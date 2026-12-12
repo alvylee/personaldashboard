@@ -64,10 +64,13 @@ export function createPodcastsModule({
   let episodes = [];
   let activeFilter = "all";
   let searchQuery = "";
-  let currentEpisode = null;
   let currentTab = "overview";
   let isSeeking = false;
+  let pendingSeekTime = null;
+  let lastLocalSaveMs = 0;
+  let lastGistSaveMs = 0;
   let state = loadLocalState();
+  let currentEpisode = state.currentEpisode || null;
 
   const els = {
     audio: document.getElementById("podcast-audio"),
@@ -113,6 +116,23 @@ export function createPodcastsModule({
     miniClose: document.getElementById("btn-player-close")
   };
 
+  function sanitizePositions(rawPos) {
+    if (!rawPos || typeof rawPos !== "object") return {};
+    const entries = Object.entries(rawPos)
+      .filter(([, v]) => v && typeof v === "object" && Number.isFinite(Number(v.time)) && Number(v.time) >= 0)
+      .sort((a, b) => Number(b[1].updatedAt || 0) - Number(a[1].updatedAt || 0))
+      .slice(0, 80);
+    const cleaned = {};
+    for (const [k, v] of entries) {
+      cleaned[k] = {
+        time: Number(v.time),
+        duration: Number.isFinite(Number(v.duration)) ? Number(v.duration) : 0,
+        updatedAt: Number(v.updatedAt || 0)
+      };
+    }
+    return cleaned;
+  }
+
   function loadLocalState() {
     try {
       const raw = localStorage.getItem(PODCAST_PREFS_KEY);
@@ -123,6 +143,8 @@ export function createPodcastsModule({
         autoNext: parsed.autoNext !== false,
         playedIds: Array.isArray(parsed.playedIds) ? parsed.playedIds : [],
         savedIds: Array.isArray(parsed.savedIds) ? parsed.savedIds : [],
+        currentEpisode: parsed.currentEpisode && parsed.currentEpisode.audio_url ? parsed.currentEpisode : null,
+        positions: sanitizePositions(parsed.positions),
         updatedAt: Number(parsed.updatedAt || 0)
       };
     } catch {
@@ -132,6 +154,8 @@ export function createPodcastsModule({
         autoNext: true,
         playedIds: [],
         savedIds: [],
+        currentEpisode: null,
+        positions: {},
         updatedAt: 0
       };
     }
@@ -141,6 +165,7 @@ export function createPodcastsModule({
     state.playedIds = state.playedIds.slice(-400);
     state.savedIds = state.savedIds.slice(-200);
     state.playlist = state.playlist.slice(0, 100);
+    state.positions = sanitizePositions(state.positions);
     localStorage.setItem(PODCAST_PREFS_KEY, JSON.stringify(state));
     if (notify && typeof onPrefsChange === "function") {
       onPrefsChange();
@@ -159,11 +184,16 @@ export function createPodcastsModule({
       autoNext: remote.autoNext !== false,
       playedIds: Array.isArray(remote.playedIds) ? remote.playedIds : [],
       savedIds: Array.isArray(remote.savedIds) ? remote.savedIds : [],
+      currentEpisode: remote.currentEpisode && remote.currentEpisode.audio_url ? remote.currentEpisode : null,
+      positions: sanitizePositions(remote.positions),
       updatedAt: Number(remote.updatedAt || Date.now())
     };
     saveState(false);
     applySpeedUI();
     if (els.autoNextCheck) els.autoNextCheck.checked = state.autoNext;
+    if (!els.audio || els.audio.paused || !els.audio.src) {
+      restoreSavedEpisode();
+    }
     renderAll();
   }
 
@@ -222,6 +252,7 @@ export function createPodcastsModule({
     return (
       episodes.find((e) => e.id === id) ||
       state.playlist.find((e) => e.id === id) ||
+      (currentEpisode?.id === id ? currentEpisode : null) ||
       null
     );
   }
@@ -232,11 +263,14 @@ export function createPodcastsModule({
     if (els.miniTimeCurrent) els.miniTimeCurrent.textContent = curText;
     if (durSec > 0) {
       const durText = formatSeconds(durSec);
-      const pct = String((curSec / durSec) * 100);
+      const pct = String(Math.min(100, Math.max(0, (curSec / durSec) * 100)));
       if (els.timeTotal) els.timeTotal.textContent = durText;
       if (els.miniTimeTotal) els.miniTimeTotal.textContent = durText;
       if (els.seekSlider) els.seekSlider.value = pct;
       if (els.miniSeek) els.miniSeek.value = pct;
+    } else {
+      if (els.seekSlider) els.seekSlider.value = "0";
+      if (els.miniSeek) els.miniSeek.value = "0";
     }
   }
 
@@ -258,6 +292,68 @@ export function createPodcastsModule({
     if (els.miniTitle) els.miniTitle.textContent = ep.title || "正在播放";
   }
 
+  function getSavedResumeSeconds(epId) {
+    const entry = state.positions?.[epId];
+    if (!entry || !Number.isFinite(entry.time) || entry.time <= 5) return 0;
+    if (entry.duration > 0 && entry.time >= entry.duration - 5) return 0;
+    return entry.time;
+  }
+
+  function applyPendingSeek() {
+    if (pendingSeekTime === null || !els.audio || els.audio.readyState < 1) return;
+    const dur = Number.isFinite(els.audio.duration) ? els.audio.duration : 0;
+    const target = dur > 0 ? Math.min(pendingSeekTime, Math.max(0, dur - 2)) : pendingSeekTime;
+    try {
+      els.audio.currentTime = target;
+      syncSeekDisplays(target, dur);
+    } catch {
+      // ignore if media not yet seekable
+    }
+    pendingSeekTime = null;
+  }
+
+  function recordCurrentPosition({ notifyGist = false } = {}) {
+    if (!currentEpisode || !els.audio || !els.audio.src) return;
+    const cur = els.audio.currentTime || 0;
+    const dur = Number.isFinite(els.audio.duration) ? els.audio.duration : (state.positions?.[currentEpisode.id]?.duration || 0);
+    if (cur <= 0) return;
+
+    state.currentEpisode = snapshotEpisode(currentEpisode);
+    state.positions[currentEpisode.id] = {
+      time: Math.floor(cur),
+      duration: Math.floor(dur),
+      updatedAt: Date.now()
+    };
+    state.updatedAt = Date.now();
+    saveState(notifyGist);
+  }
+
+  function restoreSavedEpisode() {
+    const savedEp = state.currentEpisode;
+    if (!savedEp || !savedEp.audio_url || !els.audio) {
+      updateMiniBarVisibility();
+      return;
+    }
+
+    currentEpisode = savedEp;
+    updateHeroPlayerMeta(savedEp);
+    if (els.audio.src !== savedEp.audio_url) {
+      els.audio.src = savedEp.audio_url;
+    }
+    els.audio.playbackRate = state.speed;
+
+    const savedSec = getSavedResumeSeconds(savedEp.id);
+    const savedDur = Number(state.positions?.[savedEp.id]?.duration || 0);
+    pendingSeekTime = savedSec > 0 ? savedSec : null;
+
+    syncSeekDisplays(savedSec, savedDur);
+    if (savedDur <= 0 && savedEp.duration) {
+      if (els.timeTotal) els.timeTotal.textContent = savedEp.duration;
+      if (els.miniTimeTotal) els.miniTimeTotal.textContent = savedEp.duration;
+    }
+    syncPlayButtonsUI();
+  }
+
   function playEpisode(ep) {
     if (!ep) return;
     if (!ep.audio_url) {
@@ -265,23 +361,39 @@ export function createPodcastsModule({
       return;
     }
 
-    currentEpisode = ep;
-    updateHeroPlayerMeta(ep);
-
-    if (els.audio.src !== ep.audio_url) {
-      els.audio.src = ep.audio_url;
-      if (els.seekSlider) els.seekSlider.value = "0";
-      if (els.miniSeek) els.miniSeek.value = "0";
-      if (els.timeCurrent) els.timeCurrent.textContent = "00:00";
-      if (els.miniTimeCurrent) els.miniTimeCurrent.textContent = "00:00";
-      const fallbackDur = ep.duration || "00:00";
-      if (els.timeTotal) els.timeTotal.textContent = fallbackDur;
-      if (els.miniTimeTotal) els.miniTimeTotal.textContent = fallbackDur;
+    // Save outgoing episode progress before switching
+    if (currentEpisode && currentEpisode.id !== ep.id) {
+      recordCurrentPosition({ notifyGist: false });
     }
+
+    const snap = snapshotEpisode(ep);
+    currentEpisode = snap;
+    state.currentEpisode = snap;
+    updateHeroPlayerMeta(snap);
+
+    const isDifferentSource = els.audio.src !== snap.audio_url;
+    if (isDifferentSource) {
+      els.audio.src = snap.audio_url;
+      const resumeSec = getSavedResumeSeconds(snap.id);
+      const savedDur = Number(state.positions?.[snap.id]?.duration || 0);
+      pendingSeekTime = resumeSec > 0 ? resumeSec : null;
+      syncSeekDisplays(resumeSec, savedDur);
+      if (savedDur <= 0) {
+        const fallbackDur = snap.duration || "00:00";
+        if (els.timeTotal) els.timeTotal.textContent = fallbackDur;
+        if (els.miniTimeTotal) els.miniTimeTotal.textContent = fallbackDur;
+      }
+      if (resumeSec >= 10) {
+        showToast(`已从上次进度 ${formatSeconds(resumeSec)} 继续播放`);
+      }
+    }
+
     els.audio.playbackRate = state.speed;
     els.audio
       .play()
       .then(() => {
+        els.audio.playbackRate = state.speed;
+        applyPendingSeek();
         syncPlayButtonsUI();
       })
       .catch(() => {
@@ -289,17 +401,21 @@ export function createPodcastsModule({
         showToast("浏览器限制了自动播放，请点击播放器上的「▶ 播放」");
       });
 
-    if (!state.playedIds.includes(ep.id)) {
-      state.playedIds.push(ep.id);
-      state.updatedAt = Date.now();
-      saveState(true);
+    if (!state.playedIds.includes(snap.id)) {
+      state.playedIds.push(snap.id);
     }
+    state.updatedAt = Date.now();
+    saveState(true);
     renderAll();
   }
 
   function togglePlayPause() {
     if (!els.audio) return;
     if (!els.audio.src) {
+      if (currentEpisode?.audio_url) {
+        playEpisode(currentEpisode);
+        return;
+      }
       const firstFromPl = state.playlist.find((e) => e.audio_url);
       const firstFromEp = episodes.find((e) => e.audio_url);
       if (firstFromPl || firstFromEp) {
@@ -311,7 +427,14 @@ export function createPodcastsModule({
     }
     if (els.audio.paused) {
       els.audio.playbackRate = state.speed;
-      els.audio.play().catch(() => {});
+      els.audio
+        .play()
+        .then(() => {
+          els.audio.playbackRate = state.speed;
+          applyPendingSeek();
+          syncPlayButtonsUI();
+        })
+        .catch(() => {});
     } else {
       els.audio.pause();
     }
@@ -320,9 +443,12 @@ export function createPodcastsModule({
 
   function skipSeconds(delta) {
     if (!els.audio || !els.audio.src) return;
+    const base = pendingSeekTime !== null ? pendingSeekTime : (els.audio.currentTime || 0);
     const duration = Number.isFinite(els.audio.duration) ? els.audio.duration : Infinity;
-    const next = Math.max(0, Math.min(duration, (els.audio.currentTime || 0) + delta));
+    const next = Math.max(0, Math.min(duration, base + delta));
+    pendingSeekTime = null;
     els.audio.currentTime = next;
+    recordCurrentPosition({ notifyGist: true });
   }
 
   function getPlayableSequence() {
@@ -512,6 +638,12 @@ export function createPodcastsModule({
       .join("");
   }
 
+  function formatResumeBadge(epId) {
+    const sec = getSavedResumeSeconds(epId);
+    if (sec < 10) return "";
+    return `<span class="badge badge-neutral">已听 ${formatSeconds(sec)}</span>`;
+  }
+
   function renderEpisodes() {
     const cfg = loadGitHubConfig();
     if (els.editSourcesLink) {
@@ -537,6 +669,7 @@ export function createPodcastsModule({
           const inQueue = playlistSet.has(ep.id);
           const durText = ep.duration ? `🎧 ${ep.duration}` : ep.meta_badge || "🎧 播客";
           const coverHtml = renderCoverInnerHtml(ep.image_url, ep.source_name, "pod-cover-card");
+          const resumeBadge = formatResumeBadge(ep.id);
 
           return `
             <article class="feed-item episode-card ${isPlaying ? "is-playing" : ""} ${isPlayed && !isPlaying ? "is-read" : ""}" data-id="${escapeHtml(ep.id)}">
@@ -549,9 +682,10 @@ export function createPodcastsModule({
                       <span>${escapeHtml(ep.tag || "")}</span>
                       <span>${formatTimeShort(ep.published_at)}</span>
                       <span>· ${escapeHtml(durText)}</span>
+                      ${resumeBadge}
                     </div>
                     <div class="feed-actions">
-                      <button class="btn btn-primary btn-sm" data-pod-action="play" data-id="${escapeHtml(ep.id)}" type="button">${isPlaying ? "🔊 播放中" : "▶ 播放"}</button>
+                      <button class="btn btn-primary btn-sm" data-pod-action="play" data-id="${escapeHtml(ep.id)}" type="button">${isPlaying ? "🔊 播放中" : resumeBadge ? "▶ 继续" : "▶ 播放"}</button>
                       <button class="btn btn-secondary btn-sm" data-pod-action="queue" data-id="${escapeHtml(ep.id)}" type="button">${inQueue ? "✓ 已在列表" : "+ 列表"}</button>
                       <button class="btn btn-ghost btn-sm" data-pod-action="save" data-id="${escapeHtml(ep.id)}" type="button">${isSaved ? "★" : "☆"}</button>
                     </div>
@@ -575,6 +709,7 @@ export function createPodcastsModule({
               const isPlaying = currentEpisode?.id === ep.id;
               const inQueue = playlistSet.has(ep.id);
               const coverHtml = renderCoverInnerHtml(ep.image_url, ep.source_name, "pod-cover-card");
+              const resumeBadge = formatResumeBadge(ep.id);
               return `
                 <article class="feed-item episode-card ${isPlaying ? "is-playing" : ""}">
                   <div class="episode-row-main">
@@ -584,9 +719,10 @@ export function createPodcastsModule({
                         <div class="feed-meta">
                           <span class="feed-source-tag">${escapeHtml(ep.source_name)}</span>
                           <span>${escapeHtml(ep.duration ? `🎧 ${ep.duration}` : "🎧 播客")}</span>
+                          ${resumeBadge}
                         </div>
                         <div class="feed-actions">
-                          <button class="btn btn-primary btn-sm" data-pod-action="play" data-id="${escapeHtml(ep.id)}" type="button">${isPlaying ? "🔊 播放中" : "▶ 播放"}</button>
+                          <button class="btn btn-primary btn-sm" data-pod-action="play" data-id="${escapeHtml(ep.id)}" type="button">${isPlaying ? "🔊 播放中" : resumeBadge ? "▶ 继续" : "▶ 播放"}</button>
                           <button class="btn btn-secondary btn-sm" data-pod-action="queue" data-id="${escapeHtml(ep.id)}" type="button">${inQueue ? "✓" : "+ 列表"}</button>
                         </div>
                       </div>
@@ -622,12 +758,14 @@ export function createPodcastsModule({
       .map((item, idx) => {
         const isPlaying = currentEpisode?.id === item.id;
         const coverHtml = renderCoverInnerHtml(item.image_url, item.source_name, "pod-cover-pl");
+        const resumeSec = getSavedResumeSeconds(item.id);
+        const resumeMeta = resumeSec >= 10 ? ` · 已听 ${formatSeconds(resumeSec)}` : "";
         return `
           <div class="playlist-item ${isPlaying ? "is-playing" : ""}">
             <div class="pod-cover-wrap">${coverHtml}</div>
             <div class="playlist-item-main" data-pl-action="play" data-id="${escapeHtml(item.id)}">
               <div class="playlist-item-title">${isPlaying ? "🔊 " : `${idx + 1}. `}${escapeHtml(item.title)}</div>
-              <div class="playlist-item-meta">${escapeHtml(item.source_name)}${item.duration ? ` · ${escapeHtml(item.duration)}` : ""}</div>
+              <div class="playlist-item-meta">${escapeHtml(item.source_name)}${item.duration ? ` · ${escapeHtml(item.duration)}` : ""}${resumeMeta}</div>
             </div>
             <div class="playlist-actions">
               <button class="btn btn-ghost btn-sm" data-pl-action="up" data-idx="${idx}" type="button" title="上移" ${idx === 0 ? "disabled" : ""}>↑</button>
@@ -736,7 +874,11 @@ export function createPodcastsModule({
   els.miniClose?.addEventListener("click", () => {
     els.audio?.pause();
     currentEpisode = null;
+    state.currentEpisode = null;
+    pendingSeekTime = null;
     if (els.audio) els.audio.removeAttribute("src");
+    state.updatedAt = Date.now();
+    saveState(true);
     syncPlayButtonsUI();
     renderAll();
   });
@@ -766,7 +908,9 @@ export function createPodcastsModule({
     slider.addEventListener("change", () => {
       const dur = Number.isFinite(els.audio?.duration) ? els.audio.duration : 0;
       if (dur > 0 && els.audio) {
+        pendingSeekTime = null;
         els.audio.currentTime = dur * (Number(slider.value) / 100);
+        recordCurrentPosition({ notifyGist: true });
       }
       isSeeking = false;
     });
@@ -779,22 +923,72 @@ export function createPodcastsModule({
     if (isSeeking || !els.audio) return;
     const dur = Number.isFinite(els.audio.duration) ? els.audio.duration : 0;
     const cur = els.audio.currentTime || 0;
-    syncSeekDisplays(cur, dur);
+    if (pendingSeekTime === null) {
+      syncSeekDisplays(cur, dur);
+    }
+    const now = Date.now();
+    if (cur > 0 && now - lastLocalSaveMs >= 3000) {
+      lastLocalSaveMs = now;
+      const shouldSyncGist = now - lastGistSaveMs >= 30000;
+      if (shouldSyncGist) lastGistSaveMs = now;
+      recordCurrentPosition({ notifyGist: shouldSyncGist });
+    }
   });
 
   els.audio?.addEventListener("loadedmetadata", () => {
-    if (els.audio && Number.isFinite(els.audio.duration)) {
+    if (!els.audio) return;
+    els.audio.playbackRate = state.speed;
+    applyPendingSeek();
+    if (pendingSeekTime === null && Number.isFinite(els.audio.duration)) {
       syncSeekDisplays(els.audio.currentTime || 0, els.audio.duration);
     }
   });
 
-  els.audio?.addEventListener("play", syncPlayButtonsUI);
-  els.audio?.addEventListener("pause", syncPlayButtonsUI);
+  els.audio?.addEventListener("canplay", () => {
+    if (els.audio) els.audio.playbackRate = state.speed;
+    applyPendingSeek();
+  });
+
+  els.audio?.addEventListener("seeked", () => {
+    recordCurrentPosition({ notifyGist: true });
+  });
+
+  els.audio?.addEventListener("play", () => {
+    if (els.audio) els.audio.playbackRate = state.speed;
+    syncPlayButtonsUI();
+  });
+
+  els.audio?.addEventListener("pause", () => {
+    recordCurrentPosition({ notifyGist: true });
+    syncPlayButtonsUI();
+    renderEpisodes();
+    renderPlaylist();
+  });
+
   els.audio?.addEventListener("ended", () => {
+    if (currentEpisode && state.positions?.[currentEpisode.id]) {
+      delete state.positions[currentEpisode.id];
+      state.updatedAt = Date.now();
+      saveState(true);
+    }
     syncPlayButtonsUI();
     if (state.autoNext) {
       playStep(1);
     }
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      recordCurrentPosition({ notifyGist: true });
+    }
+  });
+
+  window.addEventListener("pagehide", () => {
+    recordCurrentPosition({ notifyGist: false });
+  });
+
+  window.addEventListener("beforeunload", () => {
+    recordCurrentPosition({ notifyGist: false });
   });
 
   els.triggerBtn.addEventListener("click", async () => {
@@ -818,6 +1012,7 @@ export function createPodcastsModule({
   });
 
   applySpeedUI();
+  restoreSavedEpisode();
   renderAll();
 
   return {

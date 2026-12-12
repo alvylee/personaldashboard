@@ -8,8 +8,8 @@ import {
   setupPrivateGistAndActionsSecrets,
   testConnection
 } from "./github_api.js";
-import { createFeedsModule } from "./feeds.js?v=6";
-import { createPodcastsModule } from "./podcasts.js?v=6";
+import { createFeedsModule } from "./feeds.js?v=7";
+import { createPodcastsModule } from "./podcasts.js?v=7";
 import { createTodosModule } from "./todos.js";
 import { createCheckinsModule } from "./checkins.js";
 import { createCredentialsModule } from "./credentials.js";
