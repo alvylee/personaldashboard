@@ -1,0 +1,265 @@
+"""Offline unit tests for privacy-first check-ins and Private Gist persistence."""
+
+from __future__ import annotations
+
+import contextlib
+import io
+import json
+import unittest
+from pathlib import Path
+
+from scripts.checkins.base import parse_secret_config, redact_secrets
+from scripts.checkins.browser_checkin import run_generic_checkin
+from scripts.checkins.http_checkin import run_http_checkin
+from scripts.run_checkins import (
+    GIST_CHECKINS_FILENAME,
+    compute_random_delay,
+    format_anonymous_stdout,
+    read_checkins_from_gist,
+    run_all_checkins,
+    write_checkins_to_gist,
+)
+
+
+class _MockHTTPResponse:
+    def __init__(self, body: bytes, status: int = 200) -> None:
+        self._body = body
+        self.status = status
+
+    def read(self) -> bytes:
+        return self._body
+
+    def __enter__(self) -> _MockHTTPResponse:
+        return self
+
+    def __exit__(self, *args) -> None:
+        return None
+
+
+class TestCheckins(unittest.TestCase):
+    def test_compute_random_delay(self) -> None:
+        self.assertEqual(compute_random_delay(60, 1500, skip_delay=True), 0)
+        for _ in range(20):
+            delay = compute_random_delay(60, 1500, skip_delay=False)
+            self.assertGreaterEqual(delay, 60)
+            self.assertLessEqual(delay, 1500)
+
+    def test_parse_secret_config_json_and_raw_cookie(self) -> None:
+        raw_cookie = "session_id=abc123456; token=xyz987654"
+        parsed_raw = parse_secret_config(raw_cookie)
+        self.assertEqual(parsed_raw["mode"], "playwright")
+        self.assertEqual(parsed_raw["cookie"], raw_cookie)
+
+        json_secret = json.dumps(
+            {
+                "mode": "http",
+                "name": "Private Mall",
+                "url": "https://secret-shop.example/api/checkin",
+            }
+        )
+        parsed_json = parse_secret_config(json_secret)
+        self.assertEqual(parsed_json["mode"], "http")
+        self.assertEqual(parsed_json["name"], "Private Mall")
+        self.assertEqual(parsed_json["url"], "https://secret-shop.example/api/checkin")
+
+    def test_redact_secrets(self) -> None:
+        cookie = "sid=super_secret_cookie_value_999; other=val_123456"
+        raw = f"Request failed with Cookie: {cookie} and super_secret_cookie_value_999"
+        redacted = redact_secrets(raw, [cookie])
+        self.assertNotIn("super_secret_cookie_value_999", redacted)
+        self.assertIn("***REDACTED***", redacted)
+
+    def test_http_checkin_outcomes(self) -> None:
+        svc = {"id": "service_1", "name": "自动打卡服务 1", "url": ""}
+        secret = {"mode": "http", "url": "https://example.com/api/checkin", "cookie": "sid=secret123"}
+
+        res_ok = run_http_checkin(
+            svc,
+            secret,
+            requester=lambda *a: (200, "https://example.com/api/checkin", '{"success": true, "message": "签到成功 +10"}'),
+        )
+        self.assertEqual(res_ok.status, "success")
+
+        res_already = run_http_checkin(
+            svc,
+            secret,
+            requester=lambda *a: (200, "https://example.com/api/checkin", '{"code": 1, "msg": "今日已签到"}'),
+        )
+        self.assertEqual(res_already.status, "already_checked_in")
+
+        res_401 = run_http_checkin(
+            svc,
+            secret,
+            requester=lambda *a: (401, "https://example.com/api/checkin", "Unauthorized"),
+        )
+        self.assertEqual(res_401.status, "auth_expired")
+
+        res_redirect = run_http_checkin(
+            svc,
+            secret,
+            requester=lambda *a: (200, "https://example.com/login", "Please sign in"),
+        )
+        self.assertEqual(res_redirect.status, "auth_expired")
+
+        res_captcha = run_http_checkin(
+            svc,
+            secret,
+            requester=lambda *a: (200, "https://example.com/api/checkin", '<div class="cf-turnstile"></div>'),
+        )
+        self.assertEqual(res_captcha.status, "manual_required")
+
+    def test_generic_runner_unconfigured_http_and_playwright_validation(self) -> None:
+        svc = {
+            "id": "service_1",
+            "name": "自动打卡服务 1",
+            "type": "generic",
+            "url": "",
+            "secret_env": "CHECKIN_SERVICE_1_SECRET",
+        }
+        res_unconf = run_generic_checkin(svc, raw_secret="")
+        self.assertEqual(res_unconf.status, "not_configured")
+        self.assertEqual(res_unconf.service_name, "自动打卡服务 1")
+
+        # HTTP mode reads private name + url from encrypted secret
+        secret_json = json.dumps(
+            {
+                "mode": "http",
+                "name": "私密积分商城",
+                "url": "https://private-target.example/api/shop/checkin",
+                "method": "POST",
+                "cookie": "session=my_secret_token_12345",
+            }
+        )
+        captured_headers = {}
+
+        def fake_requester(method, url, headers, body):
+            captured_headers.update(headers)
+            return 200, url, '{"ok": true, "message": "签到成功"}'
+
+        res_ok = run_generic_checkin(svc, raw_secret=secret_json, requester=fake_requester)
+        self.assertEqual(res_ok.status, "success")
+        self.assertEqual(res_ok.service_name, "私密积分商城")
+        self.assertEqual(captured_headers.get("Referer"), "https://private-target.example/")
+        self.assertEqual(captured_headers.get("Cookie"), "session=my_secret_token_12345")
+
+        # Playwright mode requires URL inside secret when public config url is empty
+        res_missing_url = run_generic_checkin(svc, raw_secret="session=only_cookie_12345")
+        self.assertEqual(res_missing_url.status, "not_configured")
+
+    def test_gist_read_and_write_roundtrip(self) -> None:
+        sample_payload = {
+            "updated_at": "2026-12-12T00:15:00+08:00",
+            "private_mode": True,
+            "services": {"service_1": {"name": "私密站点", "last_status": "success"}},
+            "history": [],
+        }
+
+        def fake_read_opener(req, timeout=15):
+            self.assertEqual(req.get_method(), "GET")
+            self.assertIn("Bearer tok_abc", req.headers["Authorization"])
+            gist_body = {
+                "files": {
+                    GIST_CHECKINS_FILENAME: {
+                        "content": json.dumps(sample_payload)
+                    }
+                }
+            }
+            return _MockHTTPResponse(json.dumps(gist_body).encode("utf-8"))
+
+        loaded = read_checkins_from_gist("tok_abc", "gist_123", opener=fake_read_opener)
+        self.assertEqual(loaded["services"]["service_1"]["name"], "私密站点")
+
+        captured = {}
+
+        def fake_write_opener(req, timeout=15):
+            captured["method"] = req.get_method()
+            captured["body"] = json.loads(req.data.decode("utf-8"))
+            return _MockHTTPResponse(b"{}", status=200)
+
+        ok = write_checkins_to_gist("tok_abc", "gist_123", sample_payload, opener=fake_write_opener)
+        self.assertTrue(ok)
+        self.assertEqual(captured["method"], "PATCH")
+        self.assertIn(GIST_CHECKINS_FILENAME, captured["body"]["files"])
+
+    def test_run_all_checkins_retention_and_anonymous_stdout(self) -> None:
+        config = {
+            "timezone": "Asia/Shanghai",
+            "random_delay_min_seconds": 60,
+            "random_delay_max_seconds": 1500,
+            "history_limit": 30,
+            "services": [
+                {
+                    "id": "service_1",
+                    "name": "自动打卡服务 1",
+                    "type": "generic",
+                    "url": "",
+                    "enabled": True,
+                    "secret_env": "CHECKIN_SERVICE_1_SECRET",
+                }
+            ],
+        }
+        existing = {
+            "history": [
+                {
+                    "service_id": "service_1",
+                    "service_name": "TopSecretServiceName",
+                    "status": "success",
+                    "message": f"old-{i}",
+                    "ran_at": "2026-12-01T00:10:00+08:00",
+                    "duration_ms": 100,
+                    "mode": "http",
+                }
+                for i in range(30)
+            ]
+        }
+
+        secret_json = json.dumps(
+            {
+                "mode": "http",
+                "name": "TopSecretServiceName",
+                "url": "https://super-secret-domain.example/checkin",
+                "cookie": "sid=super_secret_cookie_999",
+            }
+        )
+
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            payload = run_all_checkins(
+                config=config,
+                existing_data=existing,
+                env={"CHECKIN_SERVICE_1_SECRET": secret_json},
+                skip_delay=True,
+                requester=lambda *a: (200, "https://super-secret-domain.example/checkin", '{"success": true, "message": "SecretRewardMsg"}'),
+            )
+            for line in format_anonymous_stdout(payload["history"], len(payload["services"])):
+                print(line)
+
+        stdout_text = buf.getvalue()
+        self.assertNotIn("TopSecretServiceName", stdout_text)
+        self.assertNotIn("super-secret-domain.example", stdout_text)
+        self.assertNotIn("super_secret_cookie_999", stdout_text)
+        self.assertNotIn("SecretRewardMsg", stdout_text)
+        self.assertIn("service_1: status=success", stdout_text)
+
+        self.assertEqual(len(payload["history"]), 30)
+        self.assertEqual(payload["services"]["service_1"]["name"], "TopSecretServiceName")
+        self.assertEqual(payload["services"]["service_1"]["url"], "https://super-secret-domain.example/checkin")
+
+    def test_seed_checkins_json_is_private_placeholder(self) -> None:
+        seed_path = Path(__file__).resolve().parent.parent / "docs" / "data" / "checkins.json"
+        data = json.loads(seed_path.read_text(encoding="utf-8"))
+        self.assertTrue(data.get("private_mode"))
+        self.assertNotIn("history", data)
+        self.assertNotIn("services", data)
+
+    def test_no_private_site_leaked_in_repo(self) -> None:
+        root = Path(__file__).resolve().parent.parent
+        forbidden = "".join(["luke", "academy"])
+        for path in root.rglob("*"):
+            if path.is_file() and ".git" not in path.parts and "__pycache__" not in path.parts:
+                content = path.read_text(encoding="utf-8", errors="ignore").lower()
+                self.assertNotIn(forbidden, content, f"Leaked private target string in {path}")
+
+
+if __name__ == "__main__":
+    unittest.main()

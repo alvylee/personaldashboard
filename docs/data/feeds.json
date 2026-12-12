@@ -1,0 +1,169 @@
+{
+  "updated_at": "2026-12-12T12:00:00+08:00",
+  "is_seed": true,
+  "total_items": 8,
+  "sources_status": [
+    {
+      "id": "sspai",
+      "name": "少数派",
+      "category": "rss",
+      "ok": true,
+      "count": 2,
+      "error": ""
+    },
+    {
+      "id": "ruanyifeng",
+      "name": "阮一峰的网络日志",
+      "category": "rss",
+      "ok": true,
+      "count": 1,
+      "error": ""
+    },
+    {
+      "id": "simonwillison",
+      "name": "Simon Willison's Weblog",
+      "category": "rss",
+      "ok": true,
+      "count": 1,
+      "error": ""
+    },
+    {
+      "id": "github_trending",
+      "name": "GitHub Trending",
+      "category": "github",
+      "ok": true,
+      "count": 1,
+      "error": ""
+    },
+    {
+      "id": "hacker_news",
+      "name": "Hacker News",
+      "category": "hn",
+      "ok": true,
+      "count": 1,
+      "error": ""
+    },
+    {
+      "id": "v2ex_hot",
+      "name": "V2EX 热门",
+      "category": "v2ex",
+      "ok": true,
+      "count": 1,
+      "error": ""
+    },
+    {
+      "id": "reddit_programming",
+      "name": "r/programming",
+      "category": "reddit",
+      "ok": true,
+      "count": 1,
+      "error": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "seed-sspai-1",
+      "title": "用自动化脚本接管每天 10 分钟的重复网页琐事",
+      "url": "https://sspai.com",
+      "summary": "示例内容：部署到 GitHub 后，GitHub Actions 会每 2 小时自动抓取少数派、阮一峰等订阅源并更新此页面。",
+      "source_id": "sspai",
+      "source_name": "少数派",
+      "category": "rss",
+      "tag": "效率",
+      "published_at": "2026-12-12T10:30:00+08:00",
+      "meta_badge": "",
+      "discussion_url": ""
+    },
+    {
+      "id": "seed-gh-1",
+      "title": "openai/whisper",
+      "url": "https://github.com/openai/whisper",
+      "summary": "示例内容：Robust Speech Recognition via Large-Scale Weak Supervision（GitHub Trending 每日热门示例）。",
+      "source_id": "github_trending",
+      "source_name": "GitHub Trending",
+      "category": "github",
+      "tag": "Python",
+      "published_at": "2026-12-12T10:00:00+08:00",
+      "meta_badge": "Python · 520 stars today",
+      "discussion_url": ""
+    },
+    {
+      "id": "seed-hn-1",
+      "title": "Show HN: A zero-cost personal daily portal on GitHub Pages + Actions",
+      "url": "https://news.ycombinator.com",
+      "summary": "来源域名：news.ycombinator.com（示例数据，实际运行时将显示 Hacker News 实时热榜）。",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
+      "published_at": "2026-12-12T09:40:00+08:00",
+      "meta_badge": "318 分 · 94 评论",
+      "discussion_url": "https://news.ycombinator.com"
+    },
+    {
+      "id": "seed-v2ex-1",
+      "title": "大家每天打开浏览器第一眼都会看哪些信息源？",
+      "url": "https://www.v2ex.com",
+      "summary": "节点：分享创造（示例内容，实际运行时会抓取 V2EX 热门话题列表）。",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "分享创造",
+      "published_at": "2026-12-12T09:15:00+08:00",
+      "meta_badge": "86 回复",
+      "discussion_url": "https://www.v2ex.com"
+    },
+    {
+      "id": "seed-ruanyifeng-1",
+      "title": "科技爱好者周刊：个人信息流减负指南",
+      "url": "https://www.ruanyifeng.com/blog/",
+      "summary": "示例内容：减少算法推荐干扰，只保留主动挑选的 RSS 与技术社区摘要。",
+      "source_id": "ruanyifeng",
+      "source_name": "阮一峰的网络日志",
+      "category": "rss",
+      "tag": "技术",
+      "published_at": "2026-12-12T08:45:00+08:00",
+      "meta_badge": "",
+      "discussion_url": ""
+    },
+    {
+      "id": "seed-simon-1",
+      "title": "Notes on building small personal tools that last",
+      "url": "https://simonwillison.net",
+      "summary": "示例内容：Static HTML + scheduled JSON updates keep personal dashboards maintenance-free for years.",
+      "source_id": "simonwillison",
+      "source_name": "Simon Willison's Weblog",
+      "category": "rss",
+      "tag": "AI",
+      "published_at": "2026-12-12T08:10:00+08:00",
+      "meta_badge": "",
+      "discussion_url": ""
+    },
+    {
+      "id": "seed-reddit-1",
+      "title": "How do you automate your morning routine and daily bookmarks?",
+      "url": "https://www.reddit.com/r/programming/",
+      "summary": "示例内容：来自 r/programming 的热门讨论，部署后会自动抓取配置的子版块。",
+      "source_id": "reddit_programming",
+      "source_name": "r/programming",
+      "category": "reddit",
+      "tag": "Reddit",
+      "published_at": "2026-12-12T07:50:00+08:00",
+      "meta_badge": "",
+      "discussion_url": ""
+    },
+    {
+      "id": "seed-sspai-2",
+      "title": "把 GitHub Gist 当作个人待办清单的免费云同步后端",
+      "url": "https://sspai.com",
+      "summary": "示例内容：无需自建数据库，利用私密 Gist 即可在手机与电脑之间安全同步待办完成记录。",
+      "source_id": "sspai",
+      "source_name": "少数派",
+      "category": "rss",
+      "tag": "效率",
+      "published_at": "2026-12-12T07:20:00+08:00",
+      "meta_badge": "",
+      "discussion_url": ""
+    }
+  ]
+}

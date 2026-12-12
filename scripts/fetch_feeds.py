@@ -1,0 +1,728 @@
+"""Aggregate curated RSS/Atom feeds and community hot lists into docs/data/feeds.json."""
+
+from __future__ import annotations
+
+import email.utils
+import hashlib
+import html
+import json
+import re
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from typing import Any, Callable
+
+try:
+    import requests
+except ImportError:  # pragma: no cover - stdlib fallback
+    requests = None
+
+try:
+    import feedparser
+except ImportError:  # pragma: no cover - stdlib fallback
+    feedparser = None
+
+try:
+    from bs4 import BeautifulSoup
+except ImportError:  # pragma: no cover - stdlib fallback
+    BeautifulSoup = None
+
+CST = timezone(timedelta(hours=8))
+DEFAULT_USER_AGENT = (
+    "Mozilla/5.0 (compatible; PersonalDailyHub/1.0; +https://github.com)"
+)
+REDDIT_USER_AGENT = "PersonalDailyHub/1.0 (RSS reader)"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_CONFIG_PATH = ROOT_DIR / "config" / "feeds.json"
+DEFAULT_OUTPUT_PATH = ROOT_DIR / "docs" / "data" / "feeds.json"
+
+_TAG_RE = re.compile(r"<[^>]+>")
+_WS_RE = re.compile(r"\s+")
+
+
+def now_cst() -> datetime:
+    """Return current datetime in Asia/Shanghai (+08:00)."""
+    return datetime.now(CST)
+
+
+def make_item_id(url: str, title: str) -> str:
+    """Generate a stable short identifier for a feed item."""
+    raw = f"{normalize_url(url)}|{title.strip()}"
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
+
+
+def normalize_url(url: str) -> str:
+    """Normalize URL for deduplication (strip tracking query params and trailing slash)."""
+    if not url:
+        return ""
+    parsed = urllib.parse.urlsplit(url.strip())
+    query_pairs = [
+        (k, v)
+        for k, v in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+        if not k.lower().startswith("utm_") and k.lower() not in {"ref", "spm"}
+    ]
+    clean_path = parsed.path.rstrip("/") or "/"
+    return urllib.parse.urlunsplit(
+        (
+            parsed.scheme.lower(),
+            parsed.netloc.lower(),
+            clean_path,
+            urllib.parse.urlencode(query_pairs),
+            "",
+        )
+    )
+
+
+def clean_text(raw: str | None, max_len: int = 160) -> str:
+    """Strip HTML tags, unescape entities, collapse whitespace, and truncate cleanly."""
+    if not raw:
+        return ""
+    text = html.unescape(_TAG_RE.sub(" ", raw))
+    text = _WS_RE.sub(" ", text).strip()
+    if len(text) <= max_len:
+        return text
+    return text[: max_len - 1].rstrip() + "…"
+
+
+def to_cst_iso(raw_date: str | float | int | None, fallback: datetime | None = None) -> str:
+    """Convert RSS/Atom date strings or Unix timestamps to ISO-8601 +08:00."""
+    fallback_dt = fallback or now_cst()
+    if raw_date is None or raw_date == "":
+        return fallback_dt.isoformat(timespec="seconds")
+
+    if isinstance(raw_date, (int, float)):
+        dt = datetime.fromtimestamp(float(raw_date), tz=timezone.utc).astimezone(CST)
+        return dt.isoformat(timespec="seconds")
+
+    text = str(raw_date).strip()
+    try:
+        iso_candidate = text[:-1] + "+00:00" if text.endswith("Z") else text
+        dt = datetime.fromisoformat(iso_candidate)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=CST)
+        return dt.astimezone(CST).isoformat(timespec="seconds")
+    except ValueError:
+        pass
+
+    try:
+        dt = email.utils.parsedate_to_datetime(text)
+        if dt is not None:
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return dt.astimezone(CST).isoformat(timespec="seconds")
+    except (TypeError, ValueError):
+        pass
+
+    return fallback_dt.isoformat(timespec="seconds")
+
+
+def http_get_text(
+    url: str,
+    timeout: int = 12,
+    headers: dict[str, str] | None = None,
+) -> str:
+    """Fetch URL content as decoded text using requests or urllib."""
+    req_headers = {"User-Agent": DEFAULT_USER_AGENT}
+    if headers:
+        req_headers.update(headers)
+
+    if requests is not None:
+        resp = requests.get(url, headers=req_headers, timeout=timeout)
+        resp.raise_for_status()
+        if not resp.encoding or resp.encoding.lower() == "iso-8859-1":
+            resp.encoding = resp.apparent_encoding or "utf-8"
+        return resp.text
+
+    req = urllib.request.Request(url, headers=req_headers)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        charset = resp.headers.get_content_charset() or "utf-8"
+        return resp.read().decode(charset, errors="replace")
+
+
+def http_get_json(
+    url: str,
+    timeout: int = 12,
+    headers: dict[str, str] | None = None,
+) -> Any:
+    """Fetch URL and parse JSON response."""
+    return json.loads(http_get_text(url, timeout=timeout, headers=headers))
+
+
+def _local_name(tag: str) -> str:
+    return tag.split("}", 1)[-1].lower() if "}" in tag else tag.lower()
+
+
+def _child_text(elem: ET.Element, *names: str) -> str:
+    wanted = {n.lower() for n in names}
+    for child in elem:
+        if _local_name(child.tag) in wanted:
+            text = "".join(child.itertext()).strip()
+            if text:
+                return text
+    return ""
+
+
+def _parse_xml_stdlib(xml_text: str) -> list[dict[str, str]]:
+    """Pure-stdlib RSS 2.0 / Atom XML parser."""
+    root = ET.fromstring(xml_text.strip())
+    root_name = _local_name(root.tag)
+    entries: list[dict[str, str]] = []
+
+    if root_name == "feed":
+        for entry in root:
+            if _local_name(entry.tag) != "entry":
+                continue
+            title = _child_text(entry, "title")
+            link = ""
+            for child in entry:
+                if _local_name(child.tag) == "link":
+                    rel = child.attrib.get("rel", "alternate")
+                    href = child.attrib.get("href", "").strip()
+                    if href and (rel == "alternate" or not link):
+                        link = href
+            if not link:
+                link = _child_text(entry, "id")
+            summary = _child_text(entry, "summary", "content")
+            published = _child_text(entry, "published", "updated")
+            entries.append(
+                {
+                    "title": title,
+                    "url": link,
+                    "summary": summary,
+                    "published": published,
+                }
+            )
+        return entries
+
+    # RSS 2.0 or RDF
+    items: list[ET.Element] = []
+    for elem in root.iter():
+        if _local_name(elem.tag) == "item":
+            items.append(elem)
+
+    for item in items:
+        entries.append(
+            {
+                "title": _child_text(item, "title"),
+                "url": _child_text(item, "link", "guid"),
+                "summary": _child_text(item, "encoded", "description", "summary"),
+                "published": _child_text(item, "pubdate", "date", "published", "updated"),
+            }
+        )
+    return entries
+
+
+def parse_rss_or_atom(
+    xml_text: str,
+    source_meta: dict[str, Any],
+    limit: int = 12,
+    fallback_time: datetime | None = None,
+) -> list[dict[str, Any]]:
+    """Parse RSS 2.0 or Atom XML text into normalized feed item dictionaries."""
+    raw_entries: list[dict[str, str]] = []
+
+    if feedparser is not None:
+        parsed = feedparser.parse(xml_text)
+        for entry in parsed.entries[:limit]:
+            summary_raw = entry.get("summary") or ""
+            if not summary_raw and entry.get("content"):
+                summary_raw = entry["content"][0].get("value", "")
+            raw_entries.append(
+                {
+                    "title": entry.get("title", ""),
+                    "url": entry.get("link", ""),
+                    "summary": summary_raw,
+                    "published": (
+                        entry.get("published")
+                        or entry.get("updated")
+                        or entry.get("created")
+                        or ""
+                    ),
+                }
+            )
+
+    if not raw_entries:
+        raw_entries = _parse_xml_stdlib(xml_text)[:limit]
+
+    items: list[dict[str, Any]] = []
+    for entry in raw_entries[:limit]:
+        title = clean_text(entry.get("title"), max_len=140)
+        url = (entry.get("url") or "").strip()
+        if not title or not url:
+            continue
+        items.append(
+            {
+                "id": make_item_id(url, title),
+                "title": title,
+                "url": url,
+                "summary": clean_text(entry.get("summary"), max_len=160),
+                "source_id": source_meta["id"],
+                "source_name": source_meta["name"],
+                "category": source_meta.get("category", "rss"),
+                "tag": source_meta.get("tag", "订阅"),
+                "published_at": to_cst_iso(entry.get("published"), fallback=fallback_time),
+                "meta_badge": source_meta.get("meta_badge", ""),
+                "discussion_url": "",
+            }
+        )
+    return items
+
+
+class _GitHubTrendingHTMLParser(HTMLParser):
+    """Minimal pure-stdlib fallback parser for GitHub Trending Box-row articles."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.rows: list[dict[str, str]] = []
+        self._in_article = False
+        self._article_depth = 0
+        self._capture: str | None = None
+        self._buf: list[str] = []
+        self._current: dict[str, str] = {}
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attr_map = {k: (v or "") for k, v in attrs}
+        classes = attr_map.get("class", "").split()
+
+        if tag == "article" and "Box-row" in classes:
+            self._in_article = True
+            self._article_depth = 1
+            self._current = {"repo": "", "desc": "", "lang": "", "stars": ""}
+            return
+
+        if not self._in_article:
+            return
+
+        self._article_depth += 1
+        if tag == "a" and not self._current["repo"]:
+            href = attr_map.get("href", "").strip("/")
+            if href and href.count("/") == 1 and "stargazers" not in href:
+                self._current["repo"] = href
+                return
+
+        if tag == "p" and not self._current["desc"]:
+            self._capture = "desc"
+            self._buf = []
+        elif tag == "span" and attr_map.get("itemprop") == "programmingLanguage":
+            self._capture = "lang"
+            self._buf = []
+        elif tag == "span" and "float-sm-right" in classes:
+            self._capture = "stars"
+            self._buf = []
+
+    def handle_data(self, data: str) -> None:
+        if self._capture:
+            self._buf.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if not self._in_article:
+            return
+
+        if self._capture and tag in {"p", "span"}:
+            text = _WS_RE.sub(" ", "".join(self._buf)).strip()
+            if text and not self._current[self._capture]:
+                self._current[self._capture] = text
+            self._capture = None
+            self._buf = []
+
+        self._article_depth -= 1
+        if self._article_depth <= 0:
+            if self._current.get("repo"):
+                self.rows.append(self._current)
+            self._in_article = False
+
+
+def parse_github_trending_html(
+    html_text: str,
+    limit: int = 12,
+    fetched_at: datetime | None = None,
+) -> list[dict[str, Any]]:
+    """Parse GitHub Trending page HTML into normalized feed items."""
+    timestamp = (fetched_at or now_cst()).isoformat(timespec="seconds")
+    parsed_rows: list[dict[str, str]] = []
+
+    if BeautifulSoup is not None:
+        soup = BeautifulSoup(html_text, "html.parser")
+        for article in soup.select("article.Box-row")[:limit]:
+            link_el = article.select_one("h2 a")
+            if not link_el or not link_el.get("href"):
+                continue
+            repo_path = link_el["href"].strip("/")
+            desc_el = article.select_one("p")
+            lang_el = article.select_one('[itemprop="programmingLanguage"]')
+            stars_el = article.select_one("span.d-inline-block.float-sm-right")
+            parsed_rows.append(
+                {
+                    "repo": repo_path,
+                    "desc": desc_el.get_text(" ", strip=True) if desc_el else "",
+                    "lang": lang_el.get_text(strip=True) if lang_el else "",
+                    "stars": stars_el.get_text(" ", strip=True) if stars_el else "",
+                }
+            )
+    else:
+        parser = _GitHubTrendingHTMLParser()
+        parser.feed(html_text)
+        parsed_rows = parser.rows[:limit]
+
+    items: list[dict[str, Any]] = []
+    for row in parsed_rows[:limit]:
+        repo = _WS_RE.sub("", row["repo"])
+        url = f"https://github.com/{repo}"
+        badge_parts = [p for p in (row.get("lang"), row.get("stars")) if p]
+        items.append(
+            {
+                "id": make_item_id(url, repo),
+                "title": repo,
+                "url": url,
+                "summary": clean_text(row.get("desc"), max_len=160) or "GitHub 今日热门开源项目",
+                "source_id": "github_trending",
+                "source_name": "GitHub Trending",
+                "category": "github",
+                "tag": row.get("lang") or "开源",
+                "published_at": timestamp,
+                "meta_badge": " · ".join(badge_parts),
+                "discussion_url": "",
+            }
+        )
+    return items
+
+
+def fetch_github_trending(cfg: dict[str, Any], fetcher: Callable[..., str] = http_get_text) -> list[dict[str, Any]]:
+    """Fetch and parse GitHub Trending repositories."""
+    since = cfg.get("since", "daily")
+    limit = int(cfg.get("limit", 12))
+    url = f"https://github.com/trending?since={urllib.parse.quote(str(since))}"
+    html_text = fetcher(url)
+    return parse_github_trending_html(html_text, limit=limit)
+
+
+def fetch_hacker_news(
+    cfg: dict[str, Any],
+    json_fetcher: Callable[..., Any] = http_get_json,
+) -> list[dict[str, Any]]:
+    """Fetch top stories from Hacker News Firebase API."""
+    limit = int(cfg.get("limit", 12))
+    story_ids = json_fetcher("https://hacker-news.firebaseio.com/v0/topstories.json")
+    target_ids = [int(i) for i in (story_ids or [])[:limit]]
+
+    def _get_story(sid: int) -> dict[str, Any] | None:
+        return json_fetcher(f"https://hacker-news.firebaseio.com/v0/item/{sid}.json")
+
+    stories_by_id: dict[int, dict[str, Any]] = {}
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        future_map = {pool.submit(_get_story, sid): sid for sid in target_ids}
+        for fut in as_completed(future_map):
+            sid = future_map[fut]
+            try:
+                data = fut.result()
+                if data and data.get("title"):
+                    stories_by_id[sid] = data
+            except Exception:
+                continue
+
+    items: list[dict[str, Any]] = []
+    for sid in target_ids:
+        data = stories_by_id.get(sid)
+        if not data:
+            continue
+        discussion_url = f"https://news.ycombinator.com/item?id={sid}"
+        url = data.get("url") or discussion_url
+        score = data.get("score", 0)
+        comments = data.get("descendants", 0)
+        domain = urllib.parse.urlsplit(url).netloc.removeprefix("www.")
+        items.append(
+            {
+                "id": make_item_id(url, data["title"]),
+                "title": clean_text(data["title"], max_len=140),
+                "url": url,
+                "summary": clean_text(data.get("text"), max_len=160) or f"来源域名：{domain or 'news.ycombinator.com'}",
+                "source_id": "hacker_news",
+                "source_name": "Hacker News",
+                "category": "hn",
+                "tag": "HN 热榜",
+                "published_at": to_cst_iso(data.get("time")),
+                "meta_badge": f"{score} 分 · {comments} 评论",
+                "discussion_url": discussion_url,
+            }
+        )
+    return items
+
+
+def fetch_v2ex_hot(
+    cfg: dict[str, Any],
+    json_fetcher: Callable[..., Any] = http_get_json,
+) -> list[dict[str, Any]]:
+    """Fetch hot topics from V2EX public JSON API."""
+    limit = int(cfg.get("limit", 12))
+    topics = json_fetcher("https://www.v2ex.com/api/topics/hot.json")
+    items: list[dict[str, Any]] = []
+    for topic in (topics or [])[:limit]:
+        title = clean_text(topic.get("title"), max_len=140)
+        url = (topic.get("url") or "").strip()
+        if not title or not url:
+            continue
+        node_title = (topic.get("node") or {}).get("title") or "V2EX"
+        replies = topic.get("replies", 0)
+        items.append(
+            {
+                "id": make_item_id(url, title),
+                "title": title,
+                "url": url,
+                "summary": clean_text(topic.get("content"), max_len=160) or f"节点：{node_title}",
+                "source_id": "v2ex_hot",
+                "source_name": "V2EX 热门",
+                "category": "v2ex",
+                "tag": node_title,
+                "published_at": to_cst_iso(topic.get("created")),
+                "meta_badge": f"{replies} 回复",
+                "discussion_url": url,
+            }
+        )
+    return items
+
+
+def fetch_reddit_rss(
+    cfg: dict[str, Any],
+    text_fetcher: Callable[..., str] = http_get_text,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Fetch selected subreddits via official RSS endpoints."""
+    subreddits = cfg.get("subreddits") or []
+    limit_per_sub = int(cfg.get("limit_per_sub", 6))
+    all_items: list[dict[str, Any]] = []
+    statuses: list[dict[str, Any]] = []
+
+    for sub in subreddits:
+        sub_name = str(sub).strip()
+        if not sub_name:
+            continue
+        source_meta = {
+            "id": f"reddit_{sub_name.lower()}",
+            "name": f"r/{sub_name}",
+            "category": "reddit",
+            "tag": "Reddit",
+        }
+        rss_url = f"https://www.reddit.com/r/{urllib.parse.quote(sub_name)}/.rss"
+        try:
+            xml_text = text_fetcher(rss_url, headers={"User-Agent": REDDIT_USER_AGENT})
+            items = parse_rss_or_atom(xml_text, source_meta, limit=limit_per_sub)
+            all_items.extend(items)
+            statuses.append(
+                {
+                    "id": source_meta["id"],
+                    "name": source_meta["name"],
+                    "category": "reddit",
+                    "ok": True,
+                    "count": len(items),
+                    "error": "",
+                }
+            )
+        except Exception as exc:  # noqa: BLE001
+            statuses.append(
+                {
+                    "id": source_meta["id"],
+                    "name": source_meta["name"],
+                    "category": "reddit",
+                    "ok": False,
+                    "count": 0,
+                    "error": str(exc)[:180],
+                }
+            )
+    return all_items, statuses
+
+
+def build_feeds_payload(
+    config: dict[str, Any],
+    text_fetcher: Callable[..., str] = http_get_text,
+    json_fetcher: Callable[..., Any] = http_get_json,
+    generated_at: datetime | None = None,
+) -> dict[str, Any]:
+    """Run all configured feed & community sources concurrently and build payload."""
+    max_items = int(config.get("max_items_per_source", 12))
+    rss_feeds = config.get("rss_feeds") or []
+    aggregators = config.get("aggregators") or {}
+
+    collected_items: list[dict[str, Any]] = []
+    sources_status: list[dict[str, Any]] = []
+
+    def _run_rss(feed_cfg: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+        try:
+            xml_text = text_fetcher(feed_cfg["url"])
+            items = parse_rss_or_atom(xml_text, feed_cfg, limit=max_items)
+            return items, {
+                "id": feed_cfg["id"],
+                "name": feed_cfg["name"],
+                "category": feed_cfg.get("category", "rss"),
+                "ok": True,
+                "count": len(items),
+                "error": "",
+            }
+        except Exception as exc:  # noqa: BLE001
+            return [], {
+                "id": feed_cfg["id"],
+                "name": feed_cfg["name"],
+                "category": feed_cfg.get("category", "rss"),
+                "ok": False,
+                "count": 0,
+                "error": str(exc)[:180],
+            }
+
+    def _make_rss_task(
+        feed_cfg: dict[str, Any]
+    ) -> Callable[[], tuple[list[dict[str, Any]], list[dict[str, Any]]]]:
+        def _task() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+            items, status = _run_rss(feed_cfg)
+            return items, [status]
+
+        return _task
+
+    tasks: list[Callable[[], tuple[list[dict[str, Any]], list[dict[str, Any]]]]] = []
+    for feed_cfg in rss_feeds:
+        tasks.append(_make_rss_task(feed_cfg))
+
+    if (aggregators.get("github_trending") or {}).get("enabled"):
+        gh_cfg = aggregators["github_trending"]
+
+        def _run_gh() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+            try:
+                items = fetch_github_trending(gh_cfg, fetcher=text_fetcher)
+                return items, [{
+                    "id": "github_trending",
+                    "name": gh_cfg.get("name", "GitHub Trending"),
+                    "category": "github",
+                    "ok": True,
+                    "count": len(items),
+                    "error": "",
+                }]
+            except Exception as exc:  # noqa: BLE001
+                return [], [{
+                    "id": "github_trending",
+                    "name": gh_cfg.get("name", "GitHub Trending"),
+                    "category": "github",
+                    "ok": False,
+                    "count": 0,
+                    "error": str(exc)[:180],
+                }]
+
+        tasks.append(_run_gh)
+
+    if (aggregators.get("hacker_news") or {}).get("enabled"):
+        hn_cfg = aggregators["hacker_news"]
+
+        def _run_hn() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+            try:
+                items = fetch_hacker_news(hn_cfg, json_fetcher=json_fetcher)
+                return items, [{
+                    "id": "hacker_news",
+                    "name": hn_cfg.get("name", "Hacker News"),
+                    "category": "hn",
+                    "ok": True,
+                    "count": len(items),
+                    "error": "",
+                }]
+            except Exception as exc:  # noqa: BLE001
+                return [], [{
+                    "id": "hacker_news",
+                    "name": hn_cfg.get("name", "Hacker News"),
+                    "category": "hn",
+                    "ok": False,
+                    "count": 0,
+                    "error": str(exc)[:180],
+                }]
+
+        tasks.append(_run_hn)
+
+    if (aggregators.get("v2ex_hot") or {}).get("enabled"):
+        v2_cfg = aggregators["v2ex_hot"]
+
+        def _run_v2ex() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+            try:
+                items = fetch_v2ex_hot(v2_cfg, json_fetcher=json_fetcher)
+                return items, [{
+                    "id": "v2ex_hot",
+                    "name": v2_cfg.get("name", "V2EX 热门"),
+                    "category": "v2ex",
+                    "ok": True,
+                    "count": len(items),
+                    "error": "",
+                }]
+            except Exception as exc:  # noqa: BLE001
+                return [], [{
+                    "id": "v2ex_hot",
+                    "name": v2_cfg.get("name", "V2EX 热门"),
+                    "category": "v2ex",
+                    "ok": False,
+                    "count": 0,
+                    "error": str(exc)[:180],
+                }]
+
+        tasks.append(_run_v2ex)
+
+    if (aggregators.get("reddit") or {}).get("enabled"):
+        rd_cfg = aggregators["reddit"]
+        tasks.append(lambda: fetch_reddit_rss(rd_cfg, text_fetcher=text_fetcher))
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures = [pool.submit(fn) for fn in tasks]
+        for fut in as_completed(futures):
+            items, statuses = fut.result()
+            collected_items.extend(items)
+            sources_status.extend(statuses)
+
+    # Deduplicate by normalized URL, preserving newest items first
+    collected_items.sort(key=lambda item: item.get("published_at", ""), reverse=True)
+    seen_urls: set[str] = set()
+    deduped_items: list[dict[str, Any]] = []
+    for item in collected_items:
+        norm = normalize_url(item.get("url", ""))
+        key = norm or item["id"]
+        if key in seen_urls:
+            continue
+        seen_urls.add(key)
+        deduped_items.append(item)
+
+    sources_status.sort(key=lambda s: (not s["ok"], s["category"], s["name"]))
+    timestamp = (generated_at or now_cst()).isoformat(timespec="seconds")
+    return {
+        "updated_at": timestamp,
+        "is_seed": False,
+        "total_items": len(deduped_items),
+        "sources_status": sources_status,
+        "items": deduped_items,
+    }
+
+
+def main(
+    config_path: Path = DEFAULT_CONFIG_PATH,
+    output_path: Path = DEFAULT_OUTPUT_PATH,
+) -> dict[str, Any]:
+    """Load feed configuration, aggregate all sources, and write output JSON."""
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    payload = build_feeds_payload(config)
+
+    # If every single source failed (e.g. transient outage), preserve existing items if any
+    ok_sources = sum(1 for s in payload["sources_status"] if s["ok"])
+    if ok_sources == 0 and output_path.exists():
+        print("[fetch_feeds] All sources failed; keeping previous data file.")
+        return payload
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = output_path.with_suffix(".json.tmp")
+    tmp_path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    tmp_path.replace(output_path)
+    print(
+        f"[fetch_feeds] Updated {output_path} with {payload['total_items']} items "
+        f"({ok_sources}/{len(payload['sources_status'])} sources ok)."
+    )
+    return payload
+
+
+if __name__ == "__main__":
+    main()

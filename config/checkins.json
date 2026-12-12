@@ -1,0 +1,28 @@
+{
+  "timezone": "Asia/Shanghai",
+  "random_delay_min_seconds": 60,
+  "random_delay_max_seconds": 1500,
+  "history_limit": 30,
+  "services": [
+    {
+      "id": "service_1",
+      "name": "自动打卡服务 1",
+      "type": "generic",
+      "url": "",
+      "enabled": true,
+      "secret_env": "CHECKIN_SERVICE_1_SECRET",
+      "schedule_desc": "每天 00:05 后随机延迟 1~25 分钟自动执行",
+      "notes": "真实服务名称、网址、Cookie/cURL 均加密存放在 GitHub Secrets 中"
+    },
+    {
+      "id": "service_2",
+      "name": "自动打卡服务 2",
+      "type": "generic",
+      "url": "",
+      "enabled": false,
+      "secret_env": "CHECKIN_SERVICE_2_SECRET",
+      "schedule_desc": "启用后随每日定时任务执行",
+      "notes": "预留扩展槽位"
+    }
+  ]
+}

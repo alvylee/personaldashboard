@@ -1,0 +1,71 @@
+{
+  "max_items_per_source": 12,
+  "rss_feeds": [
+    {
+      "id": "sspai",
+      "name": "少数派",
+      "category": "rss",
+      "tag": "效率",
+      "url": "https://sspai.com/feed"
+    },
+    {
+      "id": "ruanyifeng",
+      "name": "阮一峰的网络日志",
+      "category": "rss",
+      "tag": "技术",
+      "url": "https://www.ruanyifeng.com/blog/atom.xml"
+    },
+    {
+      "id": "simonwillison",
+      "name": "Simon Willison's Weblog",
+      "category": "rss",
+      "tag": "AI",
+      "url": "https://simonwillison.net/atom/everything/"
+    },
+    {
+      "id": "ifanr",
+      "name": "爱范儿",
+      "category": "rss",
+      "tag": "数码",
+      "url": "https://www.ifanr.com/feed"
+    },
+    {
+      "id": "hn_best",
+      "name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
+      "url": "https://hnrss.org/best"
+    },
+    {
+      "id": "lobsters",
+      "name": "Lobsters",
+      "category": "rss",
+      "tag": "工程",
+      "url": "https://lobste.rs/rss"
+    }
+  ],
+  "aggregators": {
+    "github_trending": {
+      "enabled": true,
+      "name": "GitHub Trending",
+      "since": "daily",
+      "limit": 12
+    },
+    "hacker_news": {
+      "enabled": true,
+      "name": "Hacker News",
+      "limit": 12
+    },
+    "v2ex_hot": {
+      "enabled": true,
+      "name": "V2EX 热门",
+      "limit": 12
+    },
+    "reddit": {
+      "enabled": true,
+      "name": "Reddit 精选",
+      "subreddits": ["programming", "LocalLLaMA"],
+      "limit_per_sub": 6
+    }
+  }
+}

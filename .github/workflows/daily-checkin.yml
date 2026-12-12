@@ -1,0 +1,81 @@
+name: Daily Auto Check-in
+
+on:
+  schedule:
+    # UTC 16:05 == Asia/Shanghai 00:05
+    - cron: '5 16 * * *'
+  workflow_dispatch:
+    inputs:
+      skip_delay:
+        description: 'Skip random jitter delay (recommended for manual testing)'
+        type: boolean
+        default: true
+      service:
+        description: 'Optional single service ID (leave empty for all enabled)'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  run-checkins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install base check-in dependencies
+        run: python -m pip install --upgrade pip && pip install requests
+
+      - name: Check if Playwright browser is required
+        id: check_pw
+        env:
+          CHECKIN_SERVICE_1_SECRET: ${{ secrets.CHECKIN_SERVICE_1_SECRET }}
+          CHECKIN_SERVICE_2_SECRET: ${{ secrets.CHECKIN_SERVICE_2_SECRET }}
+        run: |
+          python - << 'EOF'
+          import json, os
+          need = False
+          for name in ("CHECKIN_SERVICE_1_SECRET", "CHECKIN_SERVICE_2_SECRET"):
+              raw = (os.environ.get(name) or "").strip()
+              if not raw:
+                  continue
+              if not raw.startswith("{"):
+                  need = True
+                  break
+              try:
+                  cfg = json.loads(raw)
+                  mode = str(cfg.get("mode") or "").lower().strip()
+                  has_http = bool(cfg.get("headers") or cfg.get("body") or cfg.get("method"))
+                  if mode == "playwright" or (mode != "http" and not has_http):
+                      need = True
+                      break
+              except Exception:
+                  need = True
+                  break
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"needed={'true' if need else 'false'}\n")
+          print(f"Playwright needed: {need}")
+          EOF
+
+      - name: Install Playwright Chromium when needed
+        if: steps.check_pw.outputs.needed == 'true'
+        run: pip install playwright && python -m playwright install chromium --with-deps
+
+      - name: Run daily check-ins (persist privately to Gist)
+        env:
+          CHECKIN_SERVICE_1_SECRET: ${{ secrets.CHECKIN_SERVICE_1_SECRET }}
+          CHECKIN_SERVICE_2_SECRET: ${{ secrets.CHECKIN_SERVICE_2_SECRET }}
+          SYNC_GIST_TOKEN: ${{ secrets.SYNC_GIST_TOKEN }}
+          SYNC_GIST_ID: ${{ secrets.SYNC_GIST_ID }}
+          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
+          SKIP_RANDOM_DELAY: ${{ (github.event_name == 'workflow_dispatch' && inputs.skip_delay) && 'true' || 'false' }}
+          TARGET_SERVICE: ${{ github.event.inputs.service || '' }}
+        run: python scripts/run_checkins.py

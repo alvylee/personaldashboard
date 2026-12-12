@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人每日入口 · 信息流 · 待办 · 私密自动打卡</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="header-left">
+        <div class="brand-badge">每日入口</div>
+        <div>
+          <h1 id="greeting-title">你好，开启专注的一天</h1>
+          <p id="today-date" class="subtitle">正在加载日期...</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="status-pills">
+          <span id="pill-feeds" class="status-pill" title="信息流最近更新">信息流：加载中</span>
+          <span id="pill-checkins" class="status-pill" title="自动打卡今日状态">打卡：已锁定 🔒</span>
+          <span id="pill-sync" class="status-pill" title="GitHub Gist 云同步状态">本地存储</span>
+        </div>
+        <div class="header-actions">
+          <button id="btn-theme-toggle" class="btn btn-ghost" type="button" title="切换深浅色主题">🌙 深色</button>
+          <button id="btn-open-settings" class="btn btn-secondary" type="button">⚙️ GitHub 连接</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="main-nav" aria-label="主导航">
+      <button class="nav-tab active" data-tab="overview" type="button">今日概览</button>
+      <button class="nav-tab" data-tab="feeds" type="button">信息流</button>
+      <button class="nav-tab" data-tab="todos" type="button">每日待办</button>
+      <button class="nav-tab" data-tab="checkins" type="button">打卡与凭据</button>
+      <button class="nav-tab" data-tab="guide" type="button">部署指南</button>
+    </nav>
+
+    <main class="main-content">
+      <!-- 今日概览 -->
+      <section id="view-overview" class="view-panel active">
+        <div class="overview-grid">
+          <div class="overview-col">
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h2>今日待办</h2>
+                  <p id="overview-todo-summary" class="muted-text">已完成 0 / 0</p>
+                </div>
+                <button class="btn btn-link" data-goto-tab="todos" type="button">管理全部 →</button>
+              </div>
+              <div class="progress-bar-wrap">
+                <div id="overview-todo-bar" class="progress-bar-fill" style="width: 0%"></div>
+              </div>
+              <div id="overview-todo-list" class="compact-list"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h2>私密自动打卡概览</h2>
+                  <p class="muted-text">每日 00:05 后随机时间执行 · 仅本人解锁可见</p>
+                </div>
+                <button class="btn btn-link" data-goto-tab="checkins" type="button">凭据与日志 →</button>
+              </div>
+              <div id="overview-checkin-list" class="compact-list"></div>
+            </section>
+          </div>
+
+          <div class="overview-col">
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h2>精选信息流预览</h2>
+                  <p id="overview-feeds-meta" class="muted-text">高质量 RSS 与社区热榜</p>
+                </div>
+                <button class="btn btn-link" data-goto-tab="feeds" type="button">进入阅读 →</button>
+              </div>
+              <div id="overview-feeds-list" class="feed-preview-list"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- 信息流 -->
+      <section id="view-feeds" class="view-panel">
+        <section class="card">
+          <div class="toolbar">
+            <div id="feed-categories" class="chip-group"></div>
+            <div class="toolbar-actions">
+              <input id="feed-search" class="input search-input" type="search" placeholder="搜索标题、来源或关键词（按 / 聚焦）" />
+              <button id="btn-mark-all-read" class="btn btn-ghost" type="button">全部标为已读</button>
+              <button id="btn-trigger-feeds" class="btn btn-primary" type="button">立即刷新信息流</button>
+            </div>
+          </div>
+          <div id="feed-seed-banner" class="notice-banner hidden">
+            当前展示的是初始示例数据；部署到 GitHub 后，GitHub Actions 将每 2 小时自动抓取并更新真实订阅内容。
+          </div>
+          <div id="feed-sources-strip" class="sources-strip"></div>
+          <div id="feed-list" class="feed-list"></div>
+        </section>
+      </section>
+
+      <!-- 每日待办 -->
+      <section id="view-todos" class="view-panel">
+        <div class="todos-layout">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2>新增待办 / 每日习惯</h2>
+                <p class="muted-text">每日重复任务会在新的一天自动重置，并统计连续完成天数</p>
+              </div>
+              <span id="todo-progress-text" class="badge badge-neutral">0 / 0</span>
+            </div>
+
+            <div class="progress-bar-wrap">
+              <div id="todo-progress-fill" class="progress-bar-fill" style="width: 0%"></div>
+            </div>
+
+            <form id="todo-form" class="todo-form">
+              <input id="todo-title-input" class="input" type="text" placeholder="写下今天要做的事或每日习惯..." required maxlength="120" />
+              <select id="todo-type-select" class="input select-sm" aria-label="任务类型">
+                <option value="daily">每日重复</option>
+                <option value="once">一次性待办</option>
+              </select>
+              <select id="todo-priority-select" class="input select-sm" aria-label="优先级">
+                <option value="P2">P2 常规</option>
+                <option value="P1">P1 重要</option>
+                <option value="P3">P3 稍后</option>
+              </select>
+              <input id="todo-tag-input" class="input input-sm" type="text" placeholder="标签（可选）" maxlength="20" />
+              <button class="btn btn-primary" type="submit">添加</button>
+            </form>
+
+            <div class="todo-section">
+              <div class="section-subheader">
+                <h3>每日重复任务</h3>
+                <span class="muted-text">每日自动复位</span>
+              </div>
+              <div id="todo-daily-list" class="todo-list"></div>
+            </div>
+
+            <div class="todo-section">
+              <div class="section-subheader">
+                <h3>一次性待办</h3>
+                <button id="btn-clear-completed" class="btn btn-ghost btn-sm" type="button">清理已完成</button>
+              </div>
+              <div id="todo-once-list" class="todo-list"></div>
+            </div>
+          </section>
+
+          <aside class="card heatmap-card">
+            <div class="card-header">
+              <div>
+                <h2>近 14 天完成热力图</h2>
+                <p class="muted-text">记录每日完成节奏</p>
+              </div>
+            </div>
+            <div id="todo-heatmap" class="heatmap-grid"></div>
+            <div class="sync-hint-box">
+              <strong>跨设备同步提示</strong>
+              <p class="muted-text">
+                默认保存在当前浏览器本地。若在右上角「GitHub 连接」中填入个人 Token，待办、已读记录与打卡日志都会同步到你私密的 <strong>Private GitHub Gist</strong>。
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 打卡与凭据 -->
+      <section id="view-checkins" class="view-panel">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>私密自动打卡服务状态</h2>
+              <p class="muted-text">由 GitHub Actions 在北京时间 00:05 后随机延迟 1~25 分钟执行，状态与日志仅写入你的 Private Gist</p>
+            </div>
+            <div class="toolbar-actions">
+              <button id="btn-refresh-checkins" class="btn btn-secondary" type="button">刷新私密日志</button>
+              <button id="btn-trigger-checkin" class="btn btn-primary" type="button">立即测试打卡</button>
+              <a id="checkin-actions-link" class="btn btn-ghost" href="https://github.com" target="_blank" rel="noopener noreferrer">查看 Actions 日志</a>
+            </div>
+          </div>
+          <div id="checkin-run-status" class="notice-banner hidden"></div>
+          <div id="checkin-services-grid" class="services-grid"></div>
+        </section>
+
+        <section id="credentials-panel" class="card">
+          <div class="card-header">
+            <div>
+              <h2>凭据 / Cookie 托管与管理</h2>
+              <p class="muted-text">
+                服务名称、目标网址与 Cookie 仅在浏览器端使用 GitHub 公钥（libsodium Sealed Box）加密后写入仓库 Secrets，公开仓库及运行日志均不留存任何敏感信息。
+              </p>
+            </div>
+          </div>
+
+          <div class="cred-target-row">
+            <label for="cred-secret-name">目标 Secret 名称：</label>
+            <select id="cred-secret-name" class="input select-md">
+              <option value="CHECKIN_SERVICE_1_SECRET">CHECKIN_SERVICE_1_SECRET（自动打卡服务 1）</option>
+              <option value="CHECKIN_SERVICE_2_SECRET">CHECKIN_SERVICE_2_SECRET（自动打卡服务 2）</option>
+              <option value="__custom__">自定义 Secret 名称...</option>
+            </select>
+            <input id="cred-custom-secret-name" class="input input-md hidden" type="text" placeholder="例如 MY_SERVICE_SECRET" />
+            <a id="cred-manual-secrets-link" class="btn btn-link" href="https://github.com" target="_blank" rel="noopener noreferrer">手动打开 GitHub Secrets 页面 ↗</a>
+          </div>
+
+          <div class="field">
+            <label for="cred-service-display-name">服务备注名称（加密写入 Secret，仅你本人解锁后可见）</label>
+            <input id="cred-service-display-name" class="input" type="text" placeholder="例如：每日积分商城签到（可选，不填则显示为“自动打卡服务 1”）" maxlength="60" />
+          </div>
+
+          <div class="cred-tabs">
+            <button class="cred-tab active" data-cred-mode="curl" type="button">方式一：粘贴 cURL（推荐 · HTTP 模式）</button>
+            <button class="cred-tab" data-cred-mode="cookie" type="button">方式二：仅粘贴 Cookie（浏览器自动点击）</button>
+            <button class="cred-tab" data-cred-mode="webhook" type="button">失败提醒 Webhook</button>
+          </div>
+
+          <!-- cURL 模式 -->
+          <div id="cred-pane-curl" class="cred-pane active">
+            <p class="muted-text">
+              操作指南：在 Chrome 打开目标网站 → 按 F12 打开 Network → 手动点击一次签到 → 右键对应请求 → <strong>Copy → Copy as cURL (bash)</strong> → 粘贴到下方：
+            </p>
+            <textarea id="curl-input" class="textarea" rows="5" placeholder="curl 'https://example.com/api/checkin' -H 'cookie: ...' --data-raw '{}'"></textarea>
+            <div id="curl-preview" class="parsed-preview">等待粘贴 cURL 命令后自动解析 URL、Method、Cookie 与请求头…</div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="curl-success-kw">成功关键字（逗号分隔，可选）</label>
+                <input id="curl-success-kw" class="input" type="text" placeholder="例如：签到成功, success, 积分" />
+              </div>
+              <div class="field">
+                <label for="curl-expired-kw">登录失效关键字（逗号分隔，可选）</label>
+                <input id="curl-expired-kw" class="input" type="text" placeholder="例如：请先登录, unauthorized" />
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button id="btn-save-curl" class="btn btn-primary" type="button">加密并保存到 GitHub Secrets</button>
+              <button id="btn-copy-curl-json" class="btn btn-secondary" type="button">复制 Secret JSON（手动粘贴降级方案）</button>
+            </div>
+          </div>
+
+          <!-- Cookie 模式 -->
+          <div id="cred-pane-cookie" class="cred-pane">
+            <p class="muted-text">
+              如果找不到单独的签到接口，可以填写目标网址并粘贴登录后的完整 Cookie。GitHub Actions 会启动无头浏览器打开页面并尝试点击「签到」按钮（若触发人机验证会中止并提醒你手动处理）。
+            </p>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="cookie-url-input">目标页面 URL（加密保存在 Secret 中）</label>
+                <input id="cookie-url-input" class="input" type="url" value="" placeholder="https://example.com/checkin" />
+              </div>
+              <div class="field">
+                <label for="cookie-btn-text">签到按钮文字（可选）</label>
+                <input id="cookie-btn-text" class="input" type="text" placeholder="默认匹配：签到 / 每日签到 / Check in" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="cookie-input">Cookie 字符串</label>
+              <textarea id="cookie-input" class="textarea" rows="4" placeholder="粘贴完整 Cookie，例如：session=xxx; token=yyy"></textarea>
+            </div>
+            <div class="action-row">
+              <button id="btn-save-cookie" class="btn btn-primary" type="button">加密并保存到 GitHub Secrets</button>
+              <button id="btn-copy-cookie-json" class="btn btn-secondary" type="button">复制 Secret JSON（手动粘贴降级方案）</button>
+            </div>
+          </div>
+
+          <!-- Webhook 模式 -->
+          <div id="cred-pane-webhook" class="cred-pane">
+            <p class="muted-text">
+              可选配置：当自动打卡遇到 Cookie 过期、人机验证或失败时，向你的手机或聊天工具发送通知（支持 iOS Bark URL 如 <code>https://api.day.app/你的Key</code> 或飞书/企业微信/Slack Webhook）。
+            </p>
+            <div class="field">
+              <label for="webhook-url-input">NOTIFY_WEBHOOK_URL</label>
+              <input id="webhook-url-input" class="input" type="url" placeholder="https://api.day.app/your_key 或通用 Webhook 地址" />
+            </div>
+            <div class="action-row">
+              <button id="btn-save-webhook" class="btn btn-primary" type="button">加密并保存通知 Webhook</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>最近打卡记录（最多保留 30 条）</h2>
+              <p class="muted-text">全部加密保存在你的 Private Gist 中，未登录 Token 的访客无法看到</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>时间 (北京时间)</th>
+                  <th>服务</th>
+                  <th>模式</th>
+                  <th>状态</th>
+                  <th>详情</th>
+                </tr>
+              </thead>
+              <tbody id="checkin-history-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- 部署指南 -->
+      <section id="view-guide" class="view-panel">
+        <section class="card guide-card">
+          <h2>Public 仓库全链路保密 · 免费部署指南</h2>
+          <p class="muted-text">利用 Public GitHub Pages 免费托管静态页面，同时把所有个人敏感数据隔离在 GitHub Secrets 与 Private Gist 中。</p>
+
+          <div class="guide-steps">
+            <div class="guide-step">
+              <div class="step-num">1</div>
+              <div>
+                <h3>创建 Public 仓库并上传本项目</h3>
+                <p>在 GitHub 新建一个公开仓库（例如 <code>daily-hub</code>），然后将本项目代码推送到 <code>main</code> 分支。公开代码里不包含任何你的目标网址、服务名称或凭据。</p>
+              </div>
+            </div>
+
+            <div class="guide-step">
+              <div class="step-num">2</div>
+              <div>
+                <h3>开启 GitHub Pages（免费网站托管）</h3>
+                <p>进入仓库 <strong>Settings → Pages</strong>，选择 <strong>Deploy from a branch</strong>，分支选 <code>main</code>，目录选 <code>/docs</code>，点击 Save。约 1 分钟后即可获得你的专属网址。</p>
+              </div>
+            </div>
+
+            <div class="guide-step">
+              <div class="step-num">3</div>
+              <div>
+                <h3>开启 GitHub Actions 写入权限（仅用于更新信息流）</h3>
+                <p>进入仓库 <strong>Settings → Actions → General</strong>，在底部 <strong>Workflow permissions</strong> 勾选 <strong>Read and write permissions</strong> 并保存，以便每 2 小时自动更新公开信息流。</p>
+              </div>
+            </div>
+
+            <div class="guide-step">
+              <div class="step-num">4</div>
+              <div>
+                <h3>生成 Personal Access Token 并一键初始化私密同步</h3>
+                <p>在 GitHub <strong>Developer settings → Tokens (classic)</strong> 勾选 <code>repo</code>、<code>workflow</code>、<code>gist</code> 生成 Token。打开你的网站右上角「GitHub 连接」填入后，点击 <strong>一键初始化私密 Gist 并同步 Actions Secrets</strong>，系统会自动创建私密 Gist 并把 <code>SYNC_GIST_ID</code> / <code>SYNC_GIST_TOKEN</code> 加密存好。</p>
+              </div>
+            </div>
+
+            <div class="guide-step">
+              <div class="step-num">5</div>
+              <div>
+                <h3>加密配置自动签到服务</h3>
+                <p>进入「打卡与凭据」标签页，填入自定义服务备注名，粘贴从 Chrome 开发者工具复制的签到 cURL 或目标网址 + Cookie，点击「加密并保存到 GitHub Secrets」，然后点击「立即测试打卡」即可验证。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- GitHub 连接设置弹窗 -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card">
+      <div class="card-header">
+        <div>
+          <h2 id="settings-modal-title">GitHub 连接与私密同步设置</h2>
+          <p class="muted-text">Token 仅保存在当前浏览器的 localStorage 中；打卡状态与待办均存储在你的 Private Gist。</p>
+        </div>
+        <button id="btn-close-settings" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="gh-owner">GitHub 用户名（Owner）</label>
+          <input id="gh-owner" class="input" type="text" placeholder="例如 your-github-name" />
+        </div>
+        <div class="field">
+          <label for="gh-repo">仓库名称（Repo）</label>
+          <input id="gh-repo" class="input" type="text" placeholder="例如 daily-hub" />
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="gh-branch">分支名称（Branch）</label>
+          <input id="gh-branch" class="input" type="text" value="main" />
+        </div>
+        <div class="field">
+          <label for="gh-gist-id">同步 Gist ID（自动创建，可留空）</label>
+          <input id="gh-gist-id" class="input" type="text" placeholder="留空后点击下方一键初始化" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="gh-pat">GitHub Classic PAT（需勾选 repo, workflow, gist）</label>
+        <input id="gh-pat" class="input" type="password" placeholder="ghp_...（在此粘贴 Classic PAT）" autocomplete="off" />
+      </div>
+
+      <div id="gh-settings-status" class="notice-banner hidden"></div>
+
+      <div class="modal-actions">
+        <button id="btn-test-gh" class="btn btn-secondary" type="button">测试连接</button>
+        <button id="btn-sync-gist-init" class="btn btn-secondary" type="button">一键初始化私密 Gist 并同步 Actions Secrets</button>
+        <button id="btn-pull-gist" class="btn btn-ghost" type="button">从云端拉取</button>
+        <button id="btn-push-gist" class="btn btn-ghost" type="button">立即上传同步</button>
+        <button id="btn-clear-gh-pat" class="btn btn-ghost" type="button">清除 Token</button>
+        <button id="btn-save-gh-settings" class="btn btn-primary" type="button">保存设置</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
