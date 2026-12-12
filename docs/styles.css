@@ -209,6 +209,7 @@ code {
   padding: 20px;
   box-shadow: var(--shadow);
   margin-bottom: 18px;
+  min-width: 0;
 }
 
 .card-header {
@@ -232,9 +233,13 @@ code {
 
 .overview-grid {
   display: grid;
-  grid-template-columns: 1.35fr 0.95fr;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
   gap: 18px;
   align-items: start;
+}
+
+.overview-col {
+  min-width: 0;
 }
 
 .podcast-spotlight-card {
@@ -454,6 +459,7 @@ code {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 13px 15px;
+  min-width: 0;
   transition: border-color 0.15s ease, opacity 0.15s ease;
 }
 
@@ -470,6 +476,7 @@ code {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
   margin-bottom: 6px;
 }
 
@@ -488,6 +495,7 @@ code {
   background: var(--primary-soft);
   padding: 2px 8px;
   border-radius: 6px;
+  white-space: nowrap;
 }
 
 .feed-title {
@@ -496,6 +504,7 @@ code {
   font-weight: 600;
   color: var(--text);
   margin-bottom: 4px;
+  word-break: break-word;
 }
 
 .feed-summary {
@@ -513,7 +522,7 @@ code {
 /* Todos */
 .todos-layout {
   display: grid;
-  grid-template-columns: 1.5fr 0.9fr;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr);
   gap: 18px;
   align-items: start;
 }
@@ -1111,9 +1120,13 @@ body.has-mini-player .app-shell {
 /* Dedicated Podcast Section */
 .podcasts-layout {
   display: grid;
-  grid-template-columns: 1.45fr 0.95fr;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.95fr);
   gap: 18px;
   align-items: start;
+}
+
+.podcasts-main-col {
+  min-width: 0;
 }
 
 .podcast-hero-player {
@@ -1208,6 +1221,7 @@ body.has-mini-player .app-shell {
 .podcast-playlist-card {
   position: sticky;
   top: 16px;
+  min-width: 0;
 }
 
 .playlist-toolbar {
@@ -1245,6 +1259,7 @@ body.has-mini-player .app-shell {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+  min-width: 0;
 }
 
 .playlist-item.is-playing {
@@ -1261,9 +1276,13 @@ body.has-mini-player .app-shell {
 .playlist-item-title {
   font-size: 0.87rem;
   font-weight: 600;
-  white-space: nowrap;
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .playlist-item-meta {
