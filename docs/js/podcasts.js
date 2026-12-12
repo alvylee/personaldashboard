@@ -700,8 +700,8 @@ export function createPodcastsModule({
         .join("");
     }
 
-    // Overview spotlight card (top 6 podcast episodes in compact cover tiles)
-    const preview = episodes.slice(0, 6);
+    // Overview spotlight card (top 8 podcast episodes in compact cover tiles)
+    const preview = episodes.slice(0, 8);
     if (els.overviewList) {
       els.overviewList.innerHTML = preview.length
         ? preview
@@ -725,7 +725,7 @@ export function createPodcastsModule({
                   </div>
                   <div class="pod-tile-actions">
                     <button class="btn btn-primary btn-sm" style="flex:1;" data-pod-action="play" data-id="${escapeHtml(ep.id)}" type="button">${isPlaying ? "🔊 播放中" : resumeBadge ? "▶ 继续" : "▶ 播放"}</button>
-                    <button class="btn btn-secondary btn-sm" data-pod-action="queue" data-id="${escapeHtml(ep.id)}" type="button">${inQueue ? "✓" : "+ 列表"}</button>
+                    <button class="btn btn-secondary btn-sm" data-pod-action="queue" data-id="${escapeHtml(ep.id)}" type="button" title="${inQueue ? "已在播放列表" : "加入播放列表"}" aria-label="${inQueue ? "已在播放列表" : "加入播放列表"}">${inQueue ? "✓" : "+"}</button>
                   </div>
                 </article>
               `;
