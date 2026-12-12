@@ -321,6 +321,51 @@ class TestCheckins(unittest.TestCase):
         self.assertEqual(res_visible[0], "auth_expired")
         self.assertIn("请注册或登录", res_visible[1])
 
+    def test_disabled_slot_auto_enables_when_secret_present(self) -> None:
+        config = {
+            "timezone": "Asia/Shanghai",
+            "random_delay_min_seconds": 60,
+            "random_delay_max_seconds": 1500,
+            "history_limit": 30,
+            "services": [
+                {
+                    "id": "service_2",
+                    "name": "自动打卡服务 2",
+                    "type": "generic",
+                    "url": "",
+                    "enabled": False,
+                    "secret_env": "CHECKIN_SERVICE_2_SECRET",
+                }
+            ],
+        }
+
+        payload_empty = run_all_checkins(
+            config=config,
+            env={},
+            skip_delay=True,
+        )
+        self.assertEqual(payload_empty["services"]["service_2"]["mode"], "disabled")
+        self.assertEqual(len(payload_empty["history"]), 0)
+
+        secret_json = json.dumps(
+            {
+                "mode": "http",
+                "name": "第二服务",
+                "url": "https://second.example/api/checkin",
+                "cookie": "sid=tok_second_123",
+            }
+        )
+        payload_active = run_all_checkins(
+            config=config,
+            env={"CHECKIN_SERVICE_2_SECRET": secret_json},
+            skip_delay=True,
+            requester=lambda *a: (200, "https://second.example/api/checkin", '{"success": true, "message": "签到成功"}'),
+        )
+        self.assertTrue(payload_active["services"]["service_2"]["enabled"])
+        self.assertEqual(payload_active["services"]["service_2"]["last_status"], "success")
+        self.assertEqual(payload_active["services"]["service_2"]["name"], "第二服务")
+        self.assertEqual(len(payload_active["history"]), 1)
+
     def test_seed_checkins_json_is_private_placeholder(self) -> None:
         seed_path = Path(__file__).resolve().parent.parent / "docs" / "data" / "checkins.json"
         data = json.loads(seed_path.read_text(encoding="utf-8"))

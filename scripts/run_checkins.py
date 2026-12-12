@@ -205,7 +205,11 @@ def run_all_checkins(
     for svc in services_cfg:
         if target_service and svc.get("id") != target_service:
             continue
-        if not svc.get("enabled", True) and not target_service:
+        secret_env = str(svc.get("secret_env") or "")
+        raw_secret = (env_map.get(secret_env) or "").strip() if secret_env else ""
+        is_enabled = bool(svc.get("enabled", True)) or bool(raw_secret)
+
+        if not is_enabled and not target_service:
             existing_services.setdefault(
                 svc["id"],
                 {
@@ -222,8 +226,7 @@ def run_all_checkins(
             )
             continue
 
-        secret_env = str(svc.get("secret_env") or "")
-        secret_cfg = parse_secret_config(env_map.get(secret_env, "") if secret_env else "")
+        secret_cfg = parse_secret_config(raw_secret)
         private_url = str(secret_cfg.get("url") or svc.get("url") or "").strip()
 
         result = execute_service(svc, env=env_map, requester=requester)
@@ -232,7 +235,7 @@ def run_all_checkins(
             "id": svc["id"],
             "name": result.service_name,
             "url": private_url,
-            "enabled": bool(svc.get("enabled", True)),
+            "enabled": True,
             "schedule_desc": svc.get("schedule_desc", ""),
             "last_status": result.status,
             "last_message": result.message,
