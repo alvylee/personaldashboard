@@ -9,6 +9,7 @@ from pathlib import Path
 
 from scripts.fetch_feeds import (
     CST,
+    _extract_channel_image_from_xml,
     build_feeds_payload,
     format_duration,
     parse_github_trending_html,
@@ -243,6 +244,10 @@ class TestFetchFeeds(unittest.TestCase):
         self.assertEqual(ep1["meta_badge"], "🎧 42:18")
         self.assertEqual(ep1["image_url"], "https://cdn.example/show-logo.jpg")
         self.assertEqual(ep2["image_url"], "https://cdn.example/ep43-cover.jpg")
+
+        # Regex fallback handles non-strict XML when XML parser fails
+        malformed_xml = '<rss><channel><itunes:image href="https://cdn.example/fallback.png" /><unclosed>'
+        self.assertEqual(_extract_channel_image_from_xml(malformed_xml), "https://cdn.example/fallback.png")
 
     def test_build_payload_includes_podcasts_with_fault_isolation(self) -> None:
         config = {

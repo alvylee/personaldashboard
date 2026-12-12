@@ -3,6 +3,12 @@ name: Fetch Daily Feeds
 on:
   schedule:
     - cron: '0 */2 * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - 'config/feeds.json'
+      - 'scripts/fetch_feeds.py'
   workflow_dispatch:
 
 permissions:

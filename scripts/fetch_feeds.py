@@ -294,6 +294,31 @@ def _parse_xml_stdlib(xml_text: str) -> list[dict[str, str]]:
     return entries
 
 
+_ITUNES_IMAGE_RE = re.compile(
+    r"""<itunes:image\b[^>]*\bhref\s*=\s*["'](https?://[^"']+)["']""",
+    re.IGNORECASE,
+)
+
+
+def _extract_channel_image_from_xml(xml_text: str) -> str:
+    """Extract feed-level artwork via XML tree or regex fallback."""
+    try:
+        root = ET.fromstring(xml_text.strip())
+        if _local_name(root.tag) == "feed":
+            cand = _extract_image_from_xml_elem(root)
+            if cand:
+                return cand
+        for elem in root:
+            if _local_name(elem.tag) == "channel":
+                cand = _extract_image_from_xml_elem(elem)
+                if cand:
+                    return cand
+    except ET.ParseError:
+        pass
+    match = _ITUNES_IMAGE_RE.search(xml_text or "")
+    return _safe_http_url(match.group(1)) if match else ""
+
+
 def _feedparser_image_url(obj: Any) -> str:
     if not obj:
         return ""
@@ -312,6 +337,22 @@ def _feedparser_image_url(obj: Any) -> str:
             cand = _safe_http_url(thumb.get("url"))
             if cand:
                 return cand
+    for media in obj.get("media_content") or []:
+        if isinstance(media, dict):
+            medium = str(media.get("medium") or "").lower()
+            mtype = str(media.get("type") or "").lower()
+            if medium == "image" or mtype.startswith("image/"):
+                cand = _safe_http_url(media.get("url"))
+                if cand:
+                    return cand
+    for link in obj.get("links") or []:
+        if isinstance(link, dict):
+            rel = str(link.get("rel") or "").lower()
+            ltype = str(link.get("type") or "").lower()
+            if rel == "image" or ltype.startswith("image/"):
+                cand = _safe_http_url(link.get("href"))
+                if cand:
+                    return cand
     return _safe_http_url(obj.get("logo") or obj.get("icon"))
 
 
@@ -323,10 +364,15 @@ def parse_rss_or_atom(
 ) -> list[dict[str, Any]]:
     """Parse RSS 2.0 or Atom XML text into normalized feed item dictionaries."""
     raw_entries: list[dict[str, str]] = []
+    meta_image = _safe_http_url(source_meta.get("image_url"))
 
     if feedparser is not None:
         parsed = feedparser.parse(xml_text)
-        channel_image = _feedparser_image_url(parsed.get("feed"))
+        channel_image = (
+            _feedparser_image_url(parsed.get("feed"))
+            or _extract_channel_image_from_xml(xml_text)
+            or meta_image
+        )
         for entry in parsed.entries[:limit]:
             summary_raw = entry.get("summary") or ""
             if not summary_raw and entry.get("content"):
