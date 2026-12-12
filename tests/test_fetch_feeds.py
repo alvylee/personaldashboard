@@ -10,6 +10,7 @@ from pathlib import Path
 from scripts.fetch_feeds import (
     CST,
     build_feeds_payload,
+    format_duration,
     parse_github_trending_html,
     parse_rss_or_atom,
 )
@@ -61,6 +62,22 @@ GH_TRENDING_HTML = """
     <span class="d-inline-block float-sm-right">198 stars today</span>
   </article>
 </body></html>
+"""
+
+
+PODCAST_RSS_SAMPLE = """<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>Tech Podcast</title>
+    <item>
+      <title>Episode 42: AI Workflows</title>
+      <description>Deep dive into daily automation.</description>
+      <pubDate>Fri, 12 Dec 2026 04:00:00 +0000</pubDate>
+      <enclosure url="https://cdn.example/ep42.mp3" type="audio/mpeg" length="123456" />
+      <itunes:duration>2538</itunes:duration>
+    </item>
+  </channel>
+</rss>
 """
 
 
@@ -197,6 +214,54 @@ class TestFetchFeeds(unittest.TestCase):
         self.assertEqual(payload["total_items"], 8)
         urls = [i["url"] for i in payload["items"]]
         self.assertEqual(len(urls), len(set(urls)))
+
+    def test_format_duration_and_podcast_rss_parsing(self) -> None:
+        self.assertEqual(format_duration("2538"), "42:18")
+        self.assertEqual(format_duration("3930"), "1:05:30")
+        self.assertEqual(format_duration("00:28:10"), "28:10")
+
+        items = parse_rss_or_atom(
+            PODCAST_RSS_SAMPLE,
+            {"id": "pod_1", "name": "硅谷101", "category": "podcast", "tag": "科技"},
+            limit=5,
+        )
+        self.assertEqual(len(items), 1)
+        ep = items[0]
+        self.assertEqual(ep["category"], "podcast")
+        self.assertEqual(ep["audio_url"], "https://cdn.example/ep42.mp3")
+        self.assertEqual(ep["url"], "https://cdn.example/ep42.mp3")
+        self.assertEqual(ep["duration"], "42:18")
+        self.assertEqual(ep["meta_badge"], "🎧 42:18")
+
+    def test_build_payload_includes_podcasts_with_fault_isolation(self) -> None:
+        config = {
+            "max_items_per_source": 5,
+            "rss_feeds": [
+                {"id": "rss_1", "name": "RSS 1", "category": "rss", "tag": "效率", "url": "https://rss.test/feed"}
+            ],
+            "podcasts": [
+                {"id": "pod_ok", "name": "Pod OK", "category": "podcast", "tag": "科技", "url": "https://pod.test/ok", "limit": 3},
+                {"id": "pod_bad", "name": "Pod Bad", "category": "podcast", "tag": "科技", "url": "https://pod.test/bad", "limit": 3},
+            ],
+            "aggregators": {},
+        }
+
+        def fake_text_fetcher(url: str, **kwargs) -> str:
+            if "rss.test" in url:
+                return RSS_SAMPLE
+            if "pod.test/ok" in url:
+                return PODCAST_RSS_SAMPLE
+            raise RuntimeError("podcast feed unreachable")
+
+        payload = build_feeds_payload(config, text_fetcher=fake_text_fetcher)
+        status_by_id = {s["id"]: s for s in payload["sources_status"]}
+        self.assertTrue(status_by_id["rss_1"]["ok"])
+        self.assertTrue(status_by_id["pod_ok"]["ok"])
+        self.assertFalse(status_by_id["pod_bad"]["ok"])
+        self.assertEqual(payload["total_items"], 3)
+        pod_items = [i for i in payload["items"] if i["category"] == "podcast"]
+        self.assertEqual(len(pod_items), 1)
+        self.assertEqual(pod_items[0]["audio_url"], "https://cdn.example/ep42.mp3")
 
     def test_seed_feeds_json_schema(self) -> None:
         seed_path = Path(__file__).resolve().parent.parent / "docs" / "data" / "feeds.json"

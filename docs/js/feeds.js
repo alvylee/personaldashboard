@@ -1,10 +1,11 @@
-import { isGitHubConnected, triggerWorkflow } from "./github_api.js";
+import { isGitHubConnected, loadGitHubConfig, triggerWorkflow } from "./github_api.js";
 
 const FEED_PREFS_KEY = "daily_hub_feed_prefs_v1";
 
 const CATEGORY_LABELS = [
   { id: "all", label: "全部" },
   { id: "rss", label: "RSS 精选" },
+  { id: "podcast", label: "🎙️ 播客" },
   { id: "github", label: "GitHub Trending" },
   { id: "hn", label: "Hacker News" },
   { id: "v2ex", label: "V2EX" },
@@ -48,12 +49,21 @@ export function createFeedsModule({ onPrefsChange, showToast, onOpenSettings }) 
     markAllRead: document.getElementById("btn-mark-all-read"),
     triggerBtn: document.getElementById("btn-trigger-feeds"),
     seedBanner: document.getElementById("feed-seed-banner"),
+    podcastHint: document.getElementById("podcast-manage-hint"),
     sourcesStrip: document.getElementById("feed-sources-strip"),
     list: document.getElementById("feed-list"),
     overviewList: document.getElementById("overview-feeds-list"),
     overviewMeta: document.getElementById("overview-feeds-meta"),
-    pillFeeds: document.getElementById("pill-feeds")
+    pillFeeds: document.getElementById("pill-feeds"),
+    playerBar: document.getElementById("podcast-player-bar"),
+    playerShow: document.getElementById("player-show"),
+    playerTitle: document.getElementById("player-title"),
+    playerAudio: document.getElementById("podcast-audio"),
+    playerSpeedBtn: document.getElementById("btn-player-speed"),
+    playerCloseBtn: document.getElementById("btn-player-close")
   };
+  const PLAYBACK_SPEEDS = [1.0, 1.25, 1.5, 2.0];
+  let speedIdx = 0;
 
   function loadLocalPrefs() {
     try {
@@ -186,6 +196,9 @@ export function createFeedsModule({ onPrefsChange, showToast, onOpenSettings }) 
       item.discussion_url && item.discussion_url !== item.url
         ? `<a class="btn btn-ghost btn-sm" href="${escapeHtml(item.discussion_url)}" target="_blank" rel="noopener noreferrer">讨论</a>`
         : "";
+    const playHtml = item.audio_url
+      ? `<button class="btn btn-secondary btn-sm" data-action="play" data-id="${escapeHtml(item.id)}" type="button">▶ 收听</button>`
+      : "";
 
     return `
       <article class="feed-item ${isRead ? "is-read" : ""}" data-id="${escapeHtml(item.id)}">
@@ -197,6 +210,7 @@ export function createFeedsModule({ onPrefsChange, showToast, onOpenSettings }) 
             ${badgeHtml}
           </div>
           <div class="feed-actions">
+            ${playHtml}
             ${discussionHtml}
             <button class="btn btn-ghost btn-sm" data-action="save" data-id="${escapeHtml(item.id)}" type="button">${isSaved ? "★ 已收藏" : "☆ 收藏"}</button>
             <button class="btn btn-ghost btn-sm" data-action="read" data-id="${escapeHtml(item.id)}" type="button">${isRead ? "标未读" : "已读"}</button>
@@ -213,6 +227,23 @@ export function createFeedsModule({ onPrefsChange, showToast, onOpenSettings }) 
     renderSourcesStrip();
 
     els.seedBanner.classList.toggle("hidden", !feedData.is_seed);
+
+    if (els.podcastHint) {
+      if (activeCategory === "podcast") {
+        const cfg = loadGitHubConfig();
+        const editUrl =
+          cfg.owner && cfg.repo
+            ? `https://github.com/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/edit/${encodeURIComponent(cfg.branch || "main")}/config/feeds.json`
+            : "";
+        const linkHtml = editUrl
+          ? ` · <a href="${escapeHtml(editUrl)}" target="_blank" rel="noopener noreferrer">在 GitHub 编辑播客源 (config/feeds.json) ↗</a>`
+          : "";
+        els.podcastHint.innerHTML = `🎙️ 支持在线播放 RSS 音频与倍速切换，切换页面时播放器会在底部持续播放。${linkHtml}`;
+        els.podcastHint.classList.remove("hidden");
+      } else {
+        els.podcastHint.classList.add("hidden");
+      }
+    }
 
     const timeLabel = formatTimeShort(feedData.updated_at);
     const readSet = new Set(prefs.readIds);
@@ -251,6 +282,23 @@ export function createFeedsModule({ onPrefsChange, showToast, onOpenSettings }) 
     }
   }
 
+  function playEpisode(id) {
+    const item = (feedData.items || []).find((i) => i.id === id);
+    if (!item || !item.audio_url || !els.playerAudio) return;
+
+    els.playerShow.textContent = item.source_name || "播客";
+    els.playerTitle.textContent = item.title || "正在播放";
+    els.playerBar.classList.remove("hidden");
+    if (els.playerAudio.src !== item.audio_url) {
+      els.playerAudio.src = item.audio_url;
+    }
+    els.playerAudio.playbackRate = PLAYBACK_SPEEDS[speedIdx];
+    els.playerAudio.play().catch(() => {
+      showToast("浏览器阻止了自动播放，请点击底部播放器的 ▶ 按钮开始收听");
+    });
+    markRead(id);
+  }
+
   function handleListClick(e) {
     const btn = e.target.closest("[data-action]");
     if (!btn) return;
@@ -258,10 +306,23 @@ export function createFeedsModule({ onPrefsChange, showToast, onOpenSettings }) 
     const id = btn.dataset.id;
     if (!id) return;
 
-    if (action === "read") toggleRead(id);
+    if (action === "play") playEpisode(id);
+    else if (action === "read") toggleRead(id);
     else if (action === "save") toggleSaved(id);
     else if (action === "open") markRead(id);
   }
+
+  els.playerSpeedBtn?.addEventListener("click", () => {
+    speedIdx = (speedIdx + 1) % PLAYBACK_SPEEDS.length;
+    const rate = PLAYBACK_SPEEDS[speedIdx];
+    if (els.playerAudio) els.playerAudio.playbackRate = rate;
+    els.playerSpeedBtn.textContent = `${rate.toFixed(rate % 1 === 0 ? 1 : 2).replace(/0$/, "")}x`;
+  });
+
+  els.playerCloseBtn?.addEventListener("click", () => {
+    els.playerAudio?.pause();
+    els.playerBar?.classList.add("hidden");
+  });
 
   els.categories.addEventListener("click", (e) => {
     const chip = e.target.closest("[data-cat]");

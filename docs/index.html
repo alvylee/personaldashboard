@@ -98,6 +98,7 @@
           <div id="feed-seed-banner" class="notice-banner hidden">
             当前展示的是初始示例数据；部署到 GitHub 后，GitHub Actions 将每 2 小时自动抓取并更新真实订阅内容。
           </div>
+          <div id="podcast-manage-hint" class="notice-banner hidden"></div>
           <div id="feed-sources-strip" class="sources-strip"></div>
           <div id="feed-list" class="feed-list"></div>
         </section>
@@ -483,6 +484,19 @@
         <button id="btn-clear-gh-pat" class="btn btn-ghost" type="button">清除 Token</button>
         <button id="btn-save-gh-settings" class="btn btn-primary" type="button">保存设置</button>
       </div>
+    </div>
+  </div>
+
+  <!-- 悬浮播客播放器 -->
+  <div id="podcast-player-bar" class="podcast-player-bar hidden" aria-label="播客音频播放器">
+    <div class="player-meta">
+      <span id="player-show" class="feed-source-tag">播客</span>
+      <span id="player-title" class="player-title">未选择单集</span>
+    </div>
+    <audio id="podcast-audio" controls preload="none"></audio>
+    <div class="player-controls">
+      <button id="btn-player-speed" class="btn btn-secondary btn-sm" type="button" title="切换播放倍速">1.0x</button>
+      <button id="btn-player-close" class="btn btn-ghost btn-sm" type="button" title="关闭播放器">✕</button>
     </div>
   </div>
 

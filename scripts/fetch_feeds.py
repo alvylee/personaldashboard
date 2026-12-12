@@ -153,6 +153,26 @@ def http_get_json(
     return json.loads(http_get_text(url, timeout=timeout, headers=headers))
 
 
+def format_duration(raw: str | int | None) -> str:
+    """Format iTunes duration (seconds or HH:MM:SS) cleanly for display."""
+    if raw is None:
+        return ""
+    text = str(raw).strip()
+    if not text:
+        return ""
+    if text.isdigit():
+        total = int(text)
+        hours, rem = divmod(total, 3600)
+        minutes, seconds = divmod(rem, 60)
+        if hours > 0:
+            return f"{hours}:{minutes:02d}:{seconds:02d}"
+        return f"{minutes}:{seconds:02d}"
+    parts = text.split(":")
+    if len(parts) == 3 and parts[0].isdigit() and int(parts[0]) == 0:
+        return f"{parts[1]}:{parts[2]}"
+    return text
+
+
 def _local_name(tag: str) -> str:
     return tag.split("}", 1)[-1].lower() if "}" in tag else tag.lower()
 
@@ -195,6 +215,8 @@ def _parse_xml_stdlib(xml_text: str) -> list[dict[str, str]]:
                     "url": link,
                     "summary": summary,
                     "published": published,
+                    "audio_url": "",
+                    "duration": "",
                 }
             )
         return entries
@@ -206,12 +228,22 @@ def _parse_xml_stdlib(xml_text: str) -> list[dict[str, str]]:
             items.append(elem)
 
     for item in items:
+        audio_url = ""
+        for child in item:
+            if _local_name(child.tag) == "enclosure":
+                enc_url = child.attrib.get("url", "").strip()
+                enc_type = child.attrib.get("type", "").lower()
+                if enc_url and ("audio" in enc_type or not enc_type or enc_url.lower().endswith((".mp3", ".m4a", ".ogg", ".wav"))):
+                    audio_url = enc_url
+                    break
         entries.append(
             {
                 "title": _child_text(item, "title"),
-                "url": _child_text(item, "link", "guid"),
+                "url": _child_text(item, "link", "guid") or audio_url,
                 "summary": _child_text(item, "encoded", "description", "summary"),
                 "published": _child_text(item, "pubdate", "date", "published", "updated"),
+                "audio_url": audio_url,
+                "duration": _child_text(item, "duration"),
             }
         )
     return entries
@@ -232,10 +264,17 @@ def parse_rss_or_atom(
             summary_raw = entry.get("summary") or ""
             if not summary_raw and entry.get("content"):
                 summary_raw = entry["content"][0].get("value", "")
+            audio_url = ""
+            for enc in entry.get("enclosures") or []:
+                href = (enc.get("href") or enc.get("url") or "").strip()
+                enc_type = str(enc.get("type") or "").lower()
+                if href and ("audio" in enc_type or not enc_type):
+                    audio_url = href
+                    break
             raw_entries.append(
                 {
                     "title": entry.get("title", ""),
-                    "url": entry.get("link", ""),
+                    "url": entry.get("link", "") or audio_url,
                     "summary": summary_raw,
                     "published": (
                         entry.get("published")
@@ -243,18 +282,26 @@ def parse_rss_or_atom(
                         or entry.get("created")
                         or ""
                     ),
+                    "audio_url": audio_url,
+                    "duration": str(entry.get("itunes_duration") or ""),
                 }
             )
 
     if not raw_entries:
         raw_entries = _parse_xml_stdlib(xml_text)[:limit]
 
+    category = source_meta.get("category", "rss")
     items: list[dict[str, Any]] = []
     for entry in raw_entries[:limit]:
         title = clean_text(entry.get("title"), max_len=140)
-        url = (entry.get("url") or "").strip()
+        audio_url = (entry.get("audio_url") or "").strip()
+        url = (entry.get("url") or "").strip() or audio_url
         if not title or not url:
             continue
+        duration = format_duration(entry.get("duration"))
+        meta_badge = source_meta.get("meta_badge", "")
+        if category == "podcast" and not meta_badge:
+            meta_badge = f"🎧 {duration}" if duration else "🎧 播客"
         items.append(
             {
                 "id": make_item_id(url, title),
@@ -263,11 +310,13 @@ def parse_rss_or_atom(
                 "summary": clean_text(entry.get("summary"), max_len=160),
                 "source_id": source_meta["id"],
                 "source_name": source_meta["name"],
-                "category": source_meta.get("category", "rss"),
+                "category": category,
                 "tag": source_meta.get("tag", "订阅"),
                 "published_at": to_cst_iso(entry.get("published"), fallback=fallback_time),
-                "meta_badge": source_meta.get("meta_badge", ""),
+                "meta_badge": meta_badge,
                 "discussion_url": "",
+                "audio_url": audio_url,
+                "duration": duration,
             }
         )
     return items
@@ -544,15 +593,17 @@ def build_feeds_payload(
     """Run all configured feed & community sources concurrently and build payload."""
     max_items = int(config.get("max_items_per_source", 12))
     rss_feeds = config.get("rss_feeds") or []
+    podcasts = config.get("podcasts") or []
     aggregators = config.get("aggregators") or {}
 
     collected_items: list[dict[str, Any]] = []
     sources_status: list[dict[str, Any]] = []
 
-    def _run_rss(feed_cfg: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    def _run_rss(feed_cfg: dict[str, Any], default_limit: int) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+        limit = int(feed_cfg.get("limit", default_limit))
         try:
             xml_text = text_fetcher(feed_cfg["url"])
-            items = parse_rss_or_atom(xml_text, feed_cfg, limit=max_items)
+            items = parse_rss_or_atom(xml_text, feed_cfg, limit=limit)
             return items, {
                 "id": feed_cfg["id"],
                 "name": feed_cfg["name"],
@@ -572,17 +623,21 @@ def build_feeds_payload(
             }
 
     def _make_rss_task(
-        feed_cfg: dict[str, Any]
+        feed_cfg: dict[str, Any],
+        default_limit: int,
     ) -> Callable[[], tuple[list[dict[str, Any]], list[dict[str, Any]]]]:
         def _task() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-            items, status = _run_rss(feed_cfg)
+            items, status = _run_rss(feed_cfg, default_limit)
             return items, [status]
 
         return _task
 
     tasks: list[Callable[[], tuple[list[dict[str, Any]], list[dict[str, Any]]]]] = []
     for feed_cfg in rss_feeds:
-        tasks.append(_make_rss_task(feed_cfg))
+        tasks.append(_make_rss_task(feed_cfg, max_items))
+    for pod_cfg in podcasts:
+        pod_meta = {**pod_cfg, "category": pod_cfg.get("category", "podcast")}
+        tasks.append(_make_rss_task(pod_meta, min(max_items, 6)))
 
     if (aggregators.get("github_trending") or {}).get("enabled"):
         gh_cfg = aggregators["github_trending"]

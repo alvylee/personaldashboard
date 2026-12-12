@@ -1,8 +1,24 @@
 {
   "updated_at": "2026-12-12T12:00:00+08:00",
   "is_seed": true,
-  "total_items": 8,
+  "total_items": 10,
   "sources_status": [
+    {
+      "id": "podcast_sheng_espresso",
+      "name": "声动早咖啡",
+      "category": "podcast",
+      "ok": true,
+      "count": 1,
+      "error": ""
+    },
+    {
+      "id": "podcast_sv101",
+      "name": "硅谷101",
+      "category": "podcast",
+      "ok": true,
+      "count": 1,
+      "error": ""
+    },
     {
       "id": "sspai",
       "name": "少数派",
@@ -61,6 +77,36 @@
     }
   ],
   "items": [
+    {
+      "id": "seed-pod-1",
+      "title": "示例播客：AI 时代的个人工具与日常自动化",
+      "url": "https://feeds.fireside.fm/sheng-espresso/rss",
+      "summary": "示例内容：点击「🎙️ 播客」标签后可点击右侧「立即刷新信息流」获取声动早咖啡、硅谷101、津津乐道等最新节目单集。",
+      "source_id": "podcast_sheng_espresso",
+      "source_name": "声动早咖啡",
+      "category": "podcast",
+      "tag": "商业科技",
+      "published_at": "2026-12-12T10:45:00+08:00",
+      "meta_badge": "🎧 15:20",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "15:20"
+    },
+    {
+      "id": "seed-pod-2",
+      "title": "示例播客：硅谷工程团队如何构建高效工作流",
+      "url": "https://feeds.fireside.fm/sv101/rss",
+      "summary": "示例内容：支持在线收听（带 1.0x~2.0x 倍速与底部悬浮播放器），刷新信息流后即可直接播放真实音频。",
+      "source_id": "podcast_sv101",
+      "source_name": "硅谷101",
+      "category": "podcast",
+      "tag": "科技创投",
+      "published_at": "2026-12-12T10:15:00+08:00",
+      "meta_badge": "🎧 48:10",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "48:10"
+    },
     {
       "id": "seed-sspai-1",
       "title": "用自动化脚本接管每天 10 分钟的重复网页琐事",
