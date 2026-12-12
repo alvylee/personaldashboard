@@ -317,10 +317,33 @@ def _run_playwright_checkin(
         )
 
 
+def merge_secret_with_override(
+    secret_cfg: dict[str, Any],
+    override_cfg: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Overlay non-empty Private Gist config overrides onto parsed secret config."""
+    merged = dict(secret_cfg)
+    if not override_cfg:
+        return merged
+
+    for key in ("name", "url", "mode", "button_text"):
+        val = str(override_cfg.get(key) or "").strip()
+        if val:
+            merged[key] = val
+
+    for list_key in ("success_keywords", "expired_keywords", "already_keywords"):
+        raw_list = override_cfg.get(list_key)
+        if isinstance(raw_list, list) and any(str(x).strip() for x in raw_list):
+            merged[list_key] = [str(x).strip() for x in raw_list if str(x).strip()]
+
+    return merged
+
+
 def run_generic_checkin(
     service_cfg: dict[str, Any],
     raw_secret: str | None = None,
     requester: Callable[..., tuple[int, str, str]] = default_http_request,
+    override_cfg: dict[str, Any] | None = None,
 ) -> CheckinResult:
     """Execute a check-in service whose real name, URL, and credentials live in Secrets."""
     service_id = service_cfg["id"]
@@ -330,9 +353,10 @@ def run_generic_checkin(
     secret_cfg = parse_secret_config(raw)
 
     if not secret_cfg:
+        override_name = str((override_cfg or {}).get("name") or fallback_name).strip() or fallback_name
         return CheckinResult(
             service_id=service_id,
-            service_name=fallback_name,
+            service_name=override_name,
             status="not_configured",
             message="尚未配置服务凭据，请在网页「凭据管理」中粘贴 cURL 或 Cookie",
             ran_at=now_cst_iso(),
@@ -340,16 +364,17 @@ def run_generic_checkin(
             mode="unconfigured",
         )
 
-    private_name = str(secret_cfg.get("name") or fallback_name).strip() or fallback_name
-    target_url = str(secret_cfg.get("url") or service_cfg.get("url") or "").strip()
+    effective_cfg = merge_secret_with_override(secret_cfg, override_cfg)
+    private_name = str(effective_cfg.get("name") or fallback_name).strip() or fallback_name
+    target_url = str(effective_cfg.get("url") or service_cfg.get("url") or "").strip()
 
-    if _should_use_http_mode(secret_cfg):
+    if _should_use_http_mode(effective_cfg):
         private_svc_cfg = {
             **service_cfg,
             "name": private_name,
             "url": target_url,
         }
-        merged_secret = dict(secret_cfg)
+        merged_secret = dict(effective_cfg)
         headers = dict(merged_secret.get("headers") or {})
         origin = _origin_from_url(target_url)
         if origin and not any(k.lower() == "referer" for k in headers):
@@ -357,4 +382,4 @@ def run_generic_checkin(
         merged_secret["headers"] = headers
         return run_http_checkin(private_svc_cfg, merged_secret, requester=requester)
 
-    return _run_playwright_checkin(service_id, private_name, target_url, secret_cfg)
+    return _run_playwright_checkin(service_id, private_name, target_url, effective_cfg)

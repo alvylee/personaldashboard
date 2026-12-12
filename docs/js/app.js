@@ -104,14 +104,18 @@ function initApp() {
     onOpenSettings: () => openSettingsModal()
   });
 
+  let credentialsModule = null;
+
   const checkinsModule = createCheckinsModule({
     showToast,
-    onOpenSettings: () => openSettingsModal()
+    onOpenSettings: () => openSettingsModal(),
+    onAddService: (secretEnv) => credentialsModule?.selectTargetSlot(secretEnv)
   });
 
-  const credentialsModule = createCredentialsModule({
+  credentialsModule = createCredentialsModule({
     showToast,
-    onOpenSettings: () => openSettingsModal()
+    onOpenSettings: () => openSettingsModal(),
+    onCredentialsSaved: () => checkinsModule.load()
   });
 
   function buildCombinedSyncState() {

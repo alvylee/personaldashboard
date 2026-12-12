@@ -178,6 +178,7 @@
               <p class="muted-text">由 GitHub Actions 在北京时间 00:05 后随机延迟 1~25 分钟执行，状态与日志仅写入你的 Private Gist</p>
             </div>
             <div class="toolbar-actions">
+              <button id="btn-add-checkin-service" class="btn btn-secondary" type="button">+ 新增打卡服务</button>
               <button id="btn-refresh-checkins" class="btn btn-secondary" type="button">刷新私密日志</button>
               <button id="btn-trigger-checkin" class="btn btn-primary" type="button">立即测试打卡</button>
               <a id="checkin-actions-link" class="btn btn-ghost" href="https://github.com" target="_blank" rel="noopener noreferrer">查看 Actions 日志</a>
@@ -202,6 +203,9 @@
             <select id="cred-secret-name" class="input select-md">
               <option value="CHECKIN_SERVICE_1_SECRET">CHECKIN_SERVICE_1_SECRET（自动打卡服务 1）</option>
               <option value="CHECKIN_SERVICE_2_SECRET">CHECKIN_SERVICE_2_SECRET（自动打卡服务 2）</option>
+              <option value="CHECKIN_SERVICE_3_SECRET">CHECKIN_SERVICE_3_SECRET（自动打卡服务 3）</option>
+              <option value="CHECKIN_SERVICE_4_SECRET">CHECKIN_SERVICE_4_SECRET（自动打卡服务 4）</option>
+              <option value="CHECKIN_SERVICE_5_SECRET">CHECKIN_SERVICE_5_SECRET（自动打卡服务 5）</option>
               <option value="__custom__">自定义 Secret 名称...</option>
             </select>
             <input id="cred-custom-secret-name" class="input input-md hidden" type="text" placeholder="例如 MY_SERVICE_SECRET" />
@@ -358,6 +362,77 @@
         </section>
       </section>
     </main>
+  </div>
+
+  <!-- 编辑打卡服务弹窗 -->
+  <div id="checkin-edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="checkin-edit-title">
+    <div class="modal-card">
+      <div class="card-header">
+        <div>
+          <h2 id="checkin-edit-title">编辑打卡服务配置</h2>
+          <p class="muted-text">修改名称、网址、按钮文字或暂停状态可直接保存到 Private Gist，无需重复粘贴 Cookie。</p>
+        </div>
+        <button id="btn-close-edit-svc" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+
+      <input id="edit-svc-id" type="hidden" />
+      <input id="edit-svc-secret-env" type="hidden" />
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="edit-svc-name">服务备注名称</label>
+          <input id="edit-svc-name" class="input" type="text" maxlength="60" placeholder="例如：每日积分商城签到" />
+        </div>
+        <div class="field">
+          <label for="edit-svc-enabled">运行状态</label>
+          <select id="edit-svc-enabled" class="input">
+            <option value="true">启用（每日自动执行）</option>
+            <option value="false">暂停（跳过定时执行）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="edit-svc-mode">执行模式</label>
+          <select id="edit-svc-mode" class="input">
+            <option value="">保持原模式</option>
+            <option value="http">HTTP 接口模式</option>
+            <option value="playwright">浏览器自动点击模式 (Playwright)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edit-svc-btn-text">签到按钮文字（浏览器模式可选）</label>
+          <input id="edit-svc-btn-text" class="input" type="text" placeholder="留空使用默认匹配" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="edit-svc-url">目标页面 / 接口 URL（可选覆盖）</label>
+        <input id="edit-svc-url" class="input" type="url" placeholder="https://example.com/shop" />
+      </div>
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="edit-svc-success-kw">成功关键字（逗号分隔，可选）</label>
+          <input id="edit-svc-success-kw" class="input" type="text" placeholder="例如：签到成功, success" />
+        </div>
+        <div class="field">
+          <label for="edit-svc-expired-kw">登录失效关键字（逗号分隔，可选）</label>
+          <input id="edit-svc-expired-kw" class="input" type="text" placeholder="例如：请先登录, unauthorized" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="edit-svc-credential">更新凭据：粘贴新的 Cookie 或完整 cURL（留空则保留现有加密凭据不变）</label>
+        <textarea id="edit-svc-credential" class="textarea" rows="3" placeholder="留空表示只修改上面配置，不改动当前 Cookie/cURL"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-cancel-edit-svc" class="btn btn-ghost" type="button">取消</button>
+        <button id="btn-save-edit-svc" class="btn btn-primary" type="button">保存修改</button>
+      </div>
+    </div>
   </div>
 
   <!-- GitHub 连接设置弹窗 -->

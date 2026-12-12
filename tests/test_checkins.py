@@ -17,13 +17,16 @@ from scripts.checkins.base import (
 from scripts.checkins.browser_checkin import (
     DEFAULT_BUTTON_SELECTORS,
     is_excluded_button_text,
+    merge_secret_with_override,
     run_generic_checkin,
 )
 from scripts.checkins.http_checkin import run_http_checkin
 from scripts.run_checkins import (
     GIST_CHECKINS_FILENAME,
+    GIST_CONFIG_FILENAME,
     compute_random_delay,
     format_anonymous_stdout,
+    read_checkin_config_from_gist,
     read_checkins_from_gist,
     run_all_checkins,
     write_checkins_to_gist,
@@ -341,10 +344,11 @@ class TestCheckins(unittest.TestCase):
 
         payload_empty = run_all_checkins(
             config=config,
+            existing_data={"services": {"service_2": {"id": "service_2", "name": "stale"}}},
             env={},
             skip_delay=True,
         )
-        self.assertEqual(payload_empty["services"]["service_2"]["mode"], "disabled")
+        self.assertNotIn("service_2", payload_empty["services"])
         self.assertEqual(len(payload_empty["history"]), 0)
 
         secret_json = json.dumps(
@@ -365,6 +369,69 @@ class TestCheckins(unittest.TestCase):
         self.assertEqual(payload_active["services"]["service_2"]["last_status"], "success")
         self.assertEqual(payload_active["services"]["service_2"]["name"], "第二服务")
         self.assertEqual(len(payload_active["history"]), 1)
+
+    def test_private_gist_config_override_and_pause(self) -> None:
+        cfg_payload = {"service_1": {"name": "改名后的服务", "button_text": "立即领取", "enabled": True}}
+
+        def fake_cfg_opener(req, timeout=15):
+            gist_body = {
+                "files": {
+                    GIST_CONFIG_FILENAME: {
+                        "content": json.dumps(cfg_payload)
+                    }
+                }
+            }
+            return _MockHTTPResponse(json.dumps(gist_body).encode("utf-8"))
+
+        loaded_cfg = read_checkin_config_from_gist("tok_abc", "gist_123", opener=fake_cfg_opener)
+        self.assertEqual(loaded_cfg["service_1"]["name"], "改名后的服务")
+
+        merged = merge_secret_with_override(
+            {
+                "mode": "http",
+                "name": "旧名称",
+                "url": "https://shop.example/api",
+                "cookie": "sid=keep_me_secret",
+                "headers": {"X-Custom": "1"},
+                "body": "{}",
+            },
+            {"name": "新名称", "button_text": "新按钮"},
+        )
+        self.assertEqual(merged["name"], "新名称")
+        self.assertEqual(merged["button_text"], "新按钮")
+        self.assertEqual(merged["cookie"], "sid=keep_me_secret")
+        self.assertEqual(merged["headers"], {"X-Custom": "1"})
+
+        # Pausing via Private Gist override skips execution cleanly
+        config = {
+            "timezone": "Asia/Shanghai",
+            "random_delay_min_seconds": 60,
+            "random_delay_max_seconds": 1500,
+            "history_limit": 30,
+            "services": [
+                {
+                    "id": "service_1",
+                    "name": "自动打卡服务 1",
+                    "type": "generic",
+                    "url": "",
+                    "enabled": True,
+                    "secret_env": "CHECKIN_SERVICE_1_SECRET",
+                }
+            ],
+        }
+        called = []
+        paused_payload = run_all_checkins(
+            config=config,
+            env={"CHECKIN_SERVICE_1_SECRET": json.dumps({"mode": "http", "url": "https://x.example", "cookie": "a=b"})},
+            skip_delay=True,
+            private_overrides={"service_1": {"enabled": False, "name": "暂时关闭的商城"}},
+            requester=lambda *a: called.append(a) or (200, "", "{}"),
+        )
+        self.assertEqual(called, [])
+        self.assertEqual(paused_payload["services"]["service_1"]["last_status"], "paused")
+        self.assertFalse(paused_payload["services"]["service_1"]["enabled"])
+        self.assertEqual(paused_payload["services"]["service_1"]["name"], "暂时关闭的商城")
+        self.assertEqual(len(paused_payload["history"]), 0)
 
     def test_seed_checkins_json_is_private_placeholder(self) -> None:
         seed_path = Path(__file__).resolve().parent.parent / "docs" / "data" / "checkins.json"

@@ -25,11 +25,15 @@ from scripts.checkins.base import (  # noqa: E402
     parse_secret_config,
     redact_secrets,
 )
-from scripts.checkins.browser_checkin import run_generic_checkin  # noqa: E402
+from scripts.checkins.browser_checkin import (  # noqa: E402
+    merge_secret_with_override,
+    run_generic_checkin,
+)
 from scripts.checkins.http_checkin import default_http_request  # noqa: E402
 
 DEFAULT_CONFIG_PATH = ROOT_DIR / "config" / "checkins.json"
 GIST_CHECKINS_FILENAME = "daily_hub_checkins.json"
+GIST_CONFIG_FILENAME = "daily_hub_checkin_config.json"
 ALERT_STATUSES = {"auth_expired", "manual_required", "failed"}
 
 
@@ -42,12 +46,13 @@ def compute_random_delay(min_seconds: int, max_seconds: int, skip_delay: bool) -
     return random.randint(low, high)
 
 
-def read_checkins_from_gist(
+def _read_gist_json_file(
     token: str,
     gist_id: str,
+    filename: str,
     opener: Callable[..., Any] = urllib.request.urlopen,
 ) -> dict[str, Any]:
-    """Read private check-in state and history from a Private GitHub Gist."""
+    """Read a JSON file from a Private GitHub Gist."""
     clean_token = (token or "").strip()
     clean_id = (gist_id or "").strip()
     if not clean_token or not clean_id:
@@ -65,13 +70,31 @@ def read_checkins_from_gist(
     try:
         with opener(req, timeout=15) as resp:
             data = json.loads(resp.read().decode("utf-8"))
-        file_obj = (data.get("files") or {}).get(GIST_CHECKINS_FILENAME)
+        file_obj = (data.get("files") or {}).get(filename)
         if not file_obj or not file_obj.get("content"):
             return {}
         parsed = json.loads(file_obj["content"])
         return parsed if isinstance(parsed, dict) else {}
     except Exception:  # noqa: BLE001
         return {}
+
+
+def read_checkins_from_gist(
+    token: str,
+    gist_id: str,
+    opener: Callable[..., Any] = urllib.request.urlopen,
+) -> dict[str, Any]:
+    """Read private check-in state and history from a Private GitHub Gist."""
+    return _read_gist_json_file(token, gist_id, GIST_CHECKINS_FILENAME, opener=opener)
+
+
+def read_checkin_config_from_gist(
+    token: str,
+    gist_id: str,
+    opener: Callable[..., Any] = urllib.request.urlopen,
+) -> dict[str, Any]:
+    """Read web-edited private service overrides from a Private GitHub Gist."""
+    return _read_gist_json_file(token, gist_id, GIST_CONFIG_FILENAME, opener=opener)
 
 
 def write_checkins_to_gist(
@@ -162,12 +185,18 @@ def execute_service(
     service_cfg: dict[str, Any],
     env: dict[str, str] | None = None,
     requester: Callable[..., tuple[int, str, str]] = default_http_request,
+    override_cfg: dict[str, Any] | None = None,
 ) -> CheckinResult:
     """Dispatch a single service config to the generic secret-driven runner."""
     env_map = env if env is not None else os.environ
     secret_env = str(service_cfg.get("secret_env") or "")
     raw_secret = env_map.get(secret_env, "") if secret_env else ""
-    return run_generic_checkin(service_cfg, raw_secret=raw_secret, requester=requester)
+    return run_generic_checkin(
+        service_cfg,
+        raw_secret=raw_secret,
+        requester=requester,
+        override_cfg=override_cfg,
+    )
 
 
 def run_all_checkins(
@@ -179,6 +208,7 @@ def run_all_checkins(
     delay_seconds_override: int | None = None,
     requester: Callable[..., tuple[int, str, str]] = default_http_request,
     sleep_fn: Callable[[float], None] = time.sleep,
+    private_overrides: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Run enabled check-ins and merge results into private status + bounded history."""
     env_map = env if env is not None else os.environ
@@ -200,42 +230,54 @@ def run_all_checkins(
     services_cfg = config.get("services") or []
     existing_services = dict((existing_data or {}).get("services") or {})
     existing_history = list((existing_data or {}).get("history") or [])
+    overrides_map = private_overrides if isinstance(private_overrides, dict) else {}
 
     new_results: list[CheckinResult] = []
     for svc in services_cfg:
-        if target_service and svc.get("id") != target_service:
+        svc_id = svc["id"]
+        if target_service and svc_id != target_service:
             continue
+
         secret_env = str(svc.get("secret_env") or "")
         raw_secret = (env_map.get(secret_env) or "").strip() if secret_env else ""
-        is_enabled = bool(svc.get("enabled", True)) or bool(raw_secret)
+        override_cfg = overrides_map.get(svc_id) if isinstance(overrides_map.get(svc_id), dict) else {}
 
-        if not is_enabled and not target_service:
-            existing_services.setdefault(
-                svc["id"],
-                {
-                    "id": svc["id"],
-                    "name": svc["name"],
-                    "url": "",
-                    "enabled": False,
-                    "schedule_desc": svc.get("schedule_desc", ""),
-                    "last_status": "not_configured",
-                    "last_message": "服务未启用",
-                    "last_ran_at": "",
-                    "mode": "disabled",
-                },
-            )
+        base_enabled = bool(svc.get("enabled", True)) or bool(raw_secret)
+        override_enabled = override_cfg.get("enabled")
+
+        # Unconfigured reserved slot with no override -> keep clean by omitting stale card
+        if not base_enabled and not override_cfg and not target_service:
+            existing_services.pop(svc_id, None)
             continue
 
-        secret_cfg = parse_secret_config(raw_secret)
-        private_url = str(secret_cfg.get("url") or svc.get("url") or "").strip()
+        parsed_secret = parse_secret_config(raw_secret)
+        effective_cfg = merge_secret_with_override(parsed_secret, override_cfg)
+        private_name = str(effective_cfg.get("name") or svc["name"]).strip() or svc["name"]
+        private_url = str(effective_cfg.get("url") or svc.get("url") or "").strip()
 
-        result = execute_service(svc, env=env_map, requester=requester)
+        if override_enabled is False and not target_service:
+            existing_services[svc_id] = {
+                "id": svc_id,
+                "secret_env": secret_env,
+                "name": private_name,
+                "url": private_url,
+                "enabled": False,
+                "schedule_desc": svc.get("schedule_desc", ""),
+                "last_status": "paused",
+                "last_message": "已在网页端暂停自动执行",
+                "last_ran_at": existing_services.get(svc_id, {}).get("last_ran_at", ""),
+                "mode": "paused",
+            }
+            continue
+
+        result = execute_service(svc, env=env_map, requester=requester, override_cfg=override_cfg)
         new_results.append(result)
-        existing_services[svc["id"]] = {
-            "id": svc["id"],
+        existing_services[svc_id] = {
+            "id": svc_id,
+            "secret_env": secret_env,
             "name": result.service_name,
             "url": private_url,
-            "enabled": True,
+            "enabled": True if override_enabled is None else bool(override_enabled),
             "schedule_desc": svc.get("schedule_desc", ""),
             "last_status": result.status,
             "last_message": result.message,
@@ -292,8 +334,10 @@ def main(argv: list[str] | None = None) -> int:
     gist_id = os.environ.get("SYNC_GIST_ID", "").strip()
 
     existing_data: dict[str, Any] = {}
+    private_overrides: dict[str, Any] = {}
     if gist_token and gist_id:
         existing_data = read_checkins_from_gist(gist_token, gist_id)
+        private_overrides = read_checkin_config_from_gist(gist_token, gist_id)
     elif args.output and args.output.exists():
         try:
             existing_data = json.loads(args.output.read_text(encoding="utf-8"))
@@ -305,6 +349,7 @@ def main(argv: list[str] | None = None) -> int:
         existing_data=existing_data,
         target_service=args.service.strip(),
         skip_delay=args.skip_delay,
+        private_overrides=private_overrides,
     )
 
     if gist_token and gist_id:

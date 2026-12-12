@@ -39,11 +39,15 @@ jobs:
         env:
           CHECKIN_SERVICE_1_SECRET: ${{ secrets.CHECKIN_SERVICE_1_SECRET }}
           CHECKIN_SERVICE_2_SECRET: ${{ secrets.CHECKIN_SERVICE_2_SECRET }}
+          CHECKIN_SERVICE_3_SECRET: ${{ secrets.CHECKIN_SERVICE_3_SECRET }}
+          CHECKIN_SERVICE_4_SECRET: ${{ secrets.CHECKIN_SERVICE_4_SECRET }}
+          CHECKIN_SERVICE_5_SECRET: ${{ secrets.CHECKIN_SERVICE_5_SECRET }}
         run: |
           python - << 'EOF'
           import json, os
           need = False
-          for name in ("CHECKIN_SERVICE_1_SECRET", "CHECKIN_SERVICE_2_SECRET"):
+          for i in range(1, 6):
+              name = f"CHECKIN_SERVICE_{i}_SECRET"
               raw = (os.environ.get(name) or "").strip()
               if not raw:
                   continue
@@ -73,6 +77,9 @@ jobs:
         env:
           CHECKIN_SERVICE_1_SECRET: ${{ secrets.CHECKIN_SERVICE_1_SECRET }}
           CHECKIN_SERVICE_2_SECRET: ${{ secrets.CHECKIN_SERVICE_2_SECRET }}
+          CHECKIN_SERVICE_3_SECRET: ${{ secrets.CHECKIN_SERVICE_3_SECRET }}
+          CHECKIN_SERVICE_4_SECRET: ${{ secrets.CHECKIN_SERVICE_4_SECRET }}
+          CHECKIN_SERVICE_5_SECRET: ${{ secrets.CHECKIN_SERVICE_5_SECRET }}
           SYNC_GIST_TOKEN: ${{ secrets.SYNC_GIST_TOKEN }}
           SYNC_GIST_ID: ${{ secrets.SYNC_GIST_ID }}
           NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}

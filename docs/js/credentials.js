@@ -1,6 +1,8 @@
 import {
   getSecretsSettingsUrl,
   isGitHubConnected,
+  pullPrivateCheckinBundle,
+  savePrivateCheckinFiles,
   updateRepoSecret
 } from "./github_api.js";
 
@@ -171,7 +173,7 @@ function splitKeywords(raw) {
     .filter(Boolean);
 }
 
-export function createCredentialsModule({ showToast, onOpenSettings }) {
+export function createCredentialsModule({ showToast, onOpenSettings, onCredentialsSaved }) {
   const els = {
     secretSelect: document.getElementById("cred-secret-name"),
     customSecretInput: document.getElementById("cred-custom-secret-name"),
@@ -220,7 +222,17 @@ export function createCredentialsModule({ showToast, onOpenSettings }) {
     const expiredKws = splitKeywords(els.curlExpiredKw.value);
     if (successKws.length) parsed.success_keywords = successKws;
     if (expiredKws.length) parsed.expired_keywords = expiredKws;
-    return JSON.stringify(parsed);
+    return {
+      jsonText: JSON.stringify(parsed),
+      meta: {
+        mode: "http",
+        name: displayName,
+        url: parsed.url,
+        button_text: "",
+        success_keywords: successKws,
+        expired_keywords: expiredKws
+      }
+    };
   }
 
   function buildCookieSecretPayload() {
@@ -250,10 +262,72 @@ export function createCredentialsModule({ showToast, onOpenSettings }) {
     if (buttonText) {
       payload.button_text = buttonText;
     }
-    return JSON.stringify(payload);
+    return {
+      jsonText: JSON.stringify(payload),
+      meta: {
+        mode: "playwright",
+        name: displayName,
+        url,
+        button_text: buttonText,
+        success_keywords: [],
+        expired_keywords: []
+      }
+    };
   }
 
-  async function saveToGitHubSecret(secretName, plaintext, triggerBtn) {
+  function inferServiceIdFromSecret(secretName) {
+    const m = /^CHECKIN_SERVICE_(\d+)_SECRET$/i.exec(String(secretName || "").trim());
+    return m ? `service_${m[1]}` : "";
+  }
+
+  async function syncMetadataToGist(secretName, meta) {
+    const svcId = inferServiceIdFromSecret(secretName);
+    if (!svcId || !meta) return;
+
+    const bundle = await pullPrivateCheckinBundle();
+    const checkinConfig = { ...(bundle.checkinConfig || {}) };
+    const slotNum = svcId.split("_")[1] || "1";
+    const fallbackName = `自动打卡服务 ${slotNum}`;
+    const existingCfg = checkinConfig[svcId] || {};
+
+    checkinConfig[svcId] = {
+      ...existingCfg,
+      enabled: true,
+      mode: meta.mode || existingCfg.mode || "",
+      name: meta.name || existingCfg.name || fallbackName,
+      url: meta.url || existingCfg.url || "",
+      button_text: meta.button_text || "",
+      success_keywords: meta.success_keywords || [],
+      expired_keywords: meta.expired_keywords || []
+    };
+
+    const checkins = bundle.checkins || {
+      updated_at: new Date().toISOString(),
+      private_mode: true,
+      timezone: "Asia/Shanghai",
+      services: {},
+      history: []
+    };
+    checkins.services = { ...(checkins.services || {}) };
+    const prevSvc = checkins.services[svcId] || {};
+    checkins.services[svcId] = {
+      ...prevSvc,
+      id: svcId,
+      secret_env: secretName,
+      name: checkinConfig[svcId].name,
+      url: checkinConfig[svcId].url,
+      enabled: true,
+      schedule_desc: prevSvc.schedule_desc || "每天 00:05 后随机延迟执行",
+      last_status: prevSvc.last_status && prevSvc.last_status !== "paused" ? prevSvc.last_status : "not_configured",
+      last_message: "已更新加密凭据，可点击「单独测试」或「立即测试打卡」验证",
+      last_ran_at: prevSvc.last_ran_at || "",
+      mode: meta.mode || prevSvc.mode || "unconfigured"
+    };
+
+    await savePrivateCheckinFiles({ checkins, checkinConfig });
+  }
+
+  async function saveToGitHubSecret(secretName, plaintext, triggerBtn, meta = null) {
     if (!secretName) {
       showToast("请填写有效的 Secret 名称", true);
       return;
@@ -266,12 +340,34 @@ export function createCredentialsModule({ showToast, onOpenSettings }) {
     triggerBtn.disabled = true;
     try {
       await updateRepoSecret(secretName, plaintext);
+      if (meta) {
+        try {
+          await syncMetadataToGist(secretName, meta);
+          onCredentialsSaved?.();
+        } catch {
+          // Secret already saved; Gist metadata sync is best-effort
+        }
+      }
       showToast(`已加密并成功保存到 GitHub Secret: ${secretName}`);
     } catch (err) {
       showToast(err.message, true);
     } finally {
       triggerBtn.disabled = false;
     }
+  }
+
+  function selectTargetSlot(secretEnv) {
+    const options = Array.from(els.secretSelect.options).map((o) => o.value);
+    if (options.includes(secretEnv)) {
+      els.secretSelect.value = secretEnv;
+      els.customSecretInput.classList.add("hidden");
+    } else {
+      els.secretSelect.value = "__custom__";
+      els.customSecretInput.value = secretEnv;
+      els.customSecretInput.classList.remove("hidden");
+    }
+    document.getElementById("credentials-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => els.displayNameInput?.focus(), 250);
   }
 
   async function copyToClipboard(text, label) {
@@ -321,8 +417,8 @@ export function createCredentialsModule({ showToast, onOpenSettings }) {
 
   els.btnSaveCurl.addEventListener("click", async () => {
     try {
-      const secretJson = buildCurlSecretPayload();
-      await saveToGitHubSecret(getTargetSecretName(), secretJson, els.btnSaveCurl);
+      const { jsonText, meta } = buildCurlSecretPayload();
+      await saveToGitHubSecret(getTargetSecretName(), jsonText, els.btnSaveCurl, meta);
     } catch (err) {
       showToast(err.message, true);
     }
@@ -330,8 +426,8 @@ export function createCredentialsModule({ showToast, onOpenSettings }) {
 
   els.btnCopyCurlJson.addEventListener("click", () => {
     try {
-      const secretJson = buildCurlSecretPayload();
-      copyToClipboard(secretJson, `${getTargetSecretName()} JSON`);
+      const { jsonText } = buildCurlSecretPayload();
+      copyToClipboard(jsonText, `${getTargetSecretName()} JSON`);
     } catch (err) {
       showToast(err.message, true);
     }
@@ -339,8 +435,8 @@ export function createCredentialsModule({ showToast, onOpenSettings }) {
 
   els.btnSaveCookie.addEventListener("click", async () => {
     try {
-      const secretJson = buildCookieSecretPayload();
-      await saveToGitHubSecret(getTargetSecretName(), secretJson, els.btnSaveCookie);
+      const { jsonText, meta } = buildCookieSecretPayload();
+      await saveToGitHubSecret(getTargetSecretName(), jsonText, els.btnSaveCookie, meta);
     } catch (err) {
       showToast(err.message, true);
     }
@@ -348,8 +444,8 @@ export function createCredentialsModule({ showToast, onOpenSettings }) {
 
   els.btnCopyCookieJson.addEventListener("click", () => {
     try {
-      const secretJson = buildCookieSecretPayload();
-      copyToClipboard(secretJson, `${getTargetSecretName()} JSON`);
+      const { jsonText } = buildCookieSecretPayload();
+      copyToClipboard(jsonText, `${getTargetSecretName()} JSON`);
     } catch (err) {
       showToast(err.message, true);
     }
@@ -367,6 +463,7 @@ export function createCredentialsModule({ showToast, onOpenSettings }) {
   refreshLinks();
 
   return {
-    refreshLinks
+    refreshLinks,
+    selectTargetSlot
   };
 }

@@ -3,6 +3,7 @@ import { encryptSecretForGitHub } from "./sealed_box.js";
 const CONFIG_STORAGE_KEY = "daily_hub_gh_config_v1";
 const GIST_FILENAME = "daily_hub_state.json";
 const GIST_CHECKINS_FILENAME = "daily_hub_checkins.json";
+const GIST_CONFIG_FILENAME = "daily_hub_checkin_config.json";
 const GIST_DESCRIPTION = "Personal Daily Hub Cloud Sync State (Private)";
 
 export function inferRepoFromLocation() {
@@ -182,22 +183,75 @@ export async function pullGistState() {
   }
 }
 
-export async function pullPrivateCheckins() {
+export async function pullPrivateCheckinBundle() {
   const cfg = loadGitHubConfig();
   if (!cfg.pat) {
-    return null;
+    return { checkins: null, checkinConfig: {} };
   }
   const gistId = cfg.gistId || (await findOrCreateSyncGist({ updatedAt: 0 }));
   const gist = await ghFetch(`/gists/${encodeURIComponent(gistId)}`);
-  const file = gist?.files?.[GIST_CHECKINS_FILENAME];
-  if (!file || !file.content) {
-    return null;
+
+  let checkins = null;
+  const checkinsFile = gist?.files?.[GIST_CHECKINS_FILENAME];
+  if (checkinsFile && checkinsFile.content) {
+    try {
+      checkins = JSON.parse(checkinsFile.content);
+    } catch {
+      checkins = null;
+    }
   }
-  try {
-    return JSON.parse(file.content);
-  } catch {
-    return null;
+
+  let checkinConfig = {};
+  const configFile = gist?.files?.[GIST_CONFIG_FILENAME];
+  if (configFile && configFile.content) {
+    try {
+      const parsed = JSON.parse(configFile.content);
+      if (parsed && typeof parsed === "object") {
+        checkinConfig = parsed;
+      }
+    } catch {
+      checkinConfig = {};
+    }
   }
+
+  return { checkins, checkinConfig };
+}
+
+export async function pullPrivateCheckins() {
+  const bundle = await pullPrivateCheckinBundle();
+  return bundle.checkins;
+}
+
+export async function savePrivateCheckinFiles({ checkins, checkinConfig } = {}) {
+  const cfg = loadGitHubConfig();
+  if (!cfg.pat) {
+    throw new Error("未配置 PAT，无法同步到 Private Gist");
+  }
+  const gistId = cfg.gistId || (await findOrCreateSyncGist({ updatedAt: Date.now() }));
+  const files = {};
+  if (checkins !== undefined) {
+    files[GIST_CHECKINS_FILENAME] = {
+      content: JSON.stringify(checkins, null, 2)
+    };
+  }
+  if (checkinConfig !== undefined) {
+    files[GIST_CONFIG_FILENAME] = {
+      content: JSON.stringify(checkinConfig, null, 2)
+    };
+  }
+  if (Object.keys(files).length === 0) {
+    return gistId;
+  }
+
+  await ghFetch(`/gists/${encodeURIComponent(gistId)}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      description: GIST_DESCRIPTION,
+      files
+    })
+  });
+  return gistId;
 }
 
 export async function pushGistState(stateObj) {
@@ -245,6 +299,25 @@ export async function updateRepoSecret(secretName, secretPlaintext) {
     }
   );
   return cleanName;
+}
+
+export async function deleteRepoSecret(secretName) {
+  const cfg = assertRepoConfigured();
+  const cleanName = String(secretName || "").trim();
+  if (!cleanName) {
+    return;
+  }
+  try {
+    await ghFetch(
+      `/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/actions/secrets/${encodeURIComponent(cleanName)}`,
+      { method: "DELETE" }
+    );
+  } catch (err) {
+    // 404 means the secret does not exist (already deleted)
+    if (!String(err?.message || "").includes("(404)")) {
+      throw err;
+    }
+  }
 }
 
 export async function setupPrivateGistAndActionsSecrets(initialState = { updatedAt: Date.now() }) {

@@ -12,7 +12,7 @@
       "enabled": true,
       "secret_env": "CHECKIN_SERVICE_1_SECRET",
       "schedule_desc": "每天 00:05 后随机延迟 1~25 分钟自动执行",
-      "notes": "真实服务名称、网址、Cookie/cURL 均加密存放在 GitHub Secrets 中"
+      "notes": "可在网页端编辑名称/网址/按钮、暂停/启用或删除"
     },
     {
       "id": "service_2",
@@ -22,7 +22,37 @@
       "enabled": false,
       "secret_env": "CHECKIN_SERVICE_2_SECRET",
       "schedule_desc": "配置凭据后自动启用，每天 00:05 后随机延迟执行",
-      "notes": "在网页「凭据管理」中保存 CHECKIN_SERVICE_2_SECRET 后自动生效，无需修改代码"
+      "notes": "在网页端保存凭据后自动生效，支持随时修改与删除"
+    },
+    {
+      "id": "service_3",
+      "name": "自动打卡服务 3",
+      "type": "generic",
+      "url": "",
+      "enabled": false,
+      "secret_env": "CHECKIN_SERVICE_3_SECRET",
+      "schedule_desc": "配置凭据后自动启用，每天 00:05 后随机延迟执行",
+      "notes": "在网页端保存凭据后自动生效，支持随时修改与删除"
+    },
+    {
+      "id": "service_4",
+      "name": "自动打卡服务 4",
+      "type": "generic",
+      "url": "",
+      "enabled": false,
+      "secret_env": "CHECKIN_SERVICE_4_SECRET",
+      "schedule_desc": "配置凭据后自动启用，每天 00:05 后随机延迟执行",
+      "notes": "在网页端保存凭据后自动生效，支持随时修改与删除"
+    },
+    {
+      "id": "service_5",
+      "name": "自动打卡服务 5",
+      "type": "generic",
+      "url": "",
+      "enabled": false,
+      "secret_env": "CHECKIN_SERVICE_5_SECRET",
+      "schedule_desc": "配置凭据后自动启用，每天 00:05 后随机延迟执行",
+      "notes": "在网页端保存凭据后自动生效，支持随时修改与删除"
     }
   ]
 }
