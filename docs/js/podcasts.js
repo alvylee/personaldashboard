@@ -700,7 +700,7 @@ export function createPodcastsModule({
         .join("");
     }
 
-    // Overview spotlight card (top 4 podcast episodes in 2-col grid)
+    // Overview spotlight card (top 4 podcast episodes in full-width cover tiles)
     const preview = episodes.slice(0, 4);
     if (els.overviewList) {
       els.overviewList.innerHTML = preview.length
@@ -708,26 +708,24 @@ export function createPodcastsModule({
             .map((ep) => {
               const isPlaying = currentEpisode?.id === ep.id;
               const inQueue = playlistSet.has(ep.id);
-              const coverHtml = renderCoverInnerHtml(ep.image_url, ep.source_name, "pod-cover-card");
+              const coverHtml = renderCoverInnerHtml(ep.image_url, ep.source_name, "pod-cover-tile");
               const resumeBadge = formatResumeBadge(ep.id);
               return `
-                <article class="feed-item episode-card ${isPlaying ? "is-playing" : ""}">
-                  <div class="episode-row-main">
-                    <div class="pod-cover-wrap">${coverHtml}</div>
-                    <div class="episode-row-body">
-                      <div class="feed-item-top">
-                        <div class="feed-meta">
-                          <span class="feed-source-tag">${escapeHtml(ep.source_name)}</span>
-                          <span>${escapeHtml(ep.duration ? `🎧 ${ep.duration}` : "🎧 播客")}</span>
-                          ${resumeBadge}
-                        </div>
-                        <div class="feed-actions">
-                          <button class="btn btn-primary btn-sm" data-pod-action="play" data-id="${escapeHtml(ep.id)}" type="button">${isPlaying ? "🔊 播放中" : resumeBadge ? "▶ 继续" : "▶ 播放"}</button>
-                          <button class="btn btn-secondary btn-sm" data-pod-action="queue" data-id="${escapeHtml(ep.id)}" type="button">${inQueue ? "✓" : "+ 列表"}</button>
-                        </div>
-                      </div>
-                      <div class="feed-title" style="margin-bottom:0;">${escapeHtml(ep.title)}</div>
+                <article class="podcast-tile ${isPlaying ? "is-playing" : ""}">
+                  <div class="pod-tile-cover">
+                    ${coverHtml}
+                    <span class="pod-tile-duration">${escapeHtml(ep.duration ? `🎧 ${ep.duration}` : "🎧 播客")}</span>
+                  </div>
+                  <div class="pod-tile-body">
+                    <div class="pod-tile-meta">
+                      <span class="feed-source-tag">${escapeHtml(ep.source_name)}</span>
+                      ${resumeBadge}
                     </div>
+                    <div class="pod-tile-title">${escapeHtml(ep.title)}</div>
+                  </div>
+                  <div class="pod-tile-actions">
+                    <button class="btn btn-primary btn-sm" style="flex:1;" data-pod-action="play" data-id="${escapeHtml(ep.id)}" type="button">${isPlaying ? "🔊 播放中" : resumeBadge ? "▶ 继续" : "▶ 播放"}</button>
+                    <button class="btn btn-secondary btn-sm" data-pod-action="queue" data-id="${escapeHtml(ep.id)}" type="button">${inQueue ? "✓" : "+ 列表"}</button>
                   </div>
                 </article>
               `;
