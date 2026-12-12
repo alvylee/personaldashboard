@@ -35,6 +35,7 @@ CHALLENGE_PATTERNS = (
 
 DEFAULT_EXPIRED_KEYWORDS = (
     "请先登录",
+    "请注册或登录",
     "未登录",
     "登录已过期",
     "登录失效",
@@ -42,6 +43,9 @@ DEFAULT_EXPIRED_KEYWORDS = (
     "unauthorized",
     "not logged in",
     "login required",
+    "please register or login",
+    "please sign in",
+    "please login",
     "session expired",
     "invalid token",
 )
@@ -51,9 +55,12 @@ DEFAULT_ALREADY_KEYWORDS = (
     "今日已签",
     "已经签到",
     "重复签到",
+    "明日再来",
+    "明天再来",
     "already checked",
     "already signed",
     "checked in today",
+    "come back tomorrow",
 )
 
 DEFAULT_SUCCESS_KEYWORDS = (
@@ -128,12 +135,26 @@ def parse_secret_config(raw_value: str | None) -> dict[str, Any]:
     }
 
 
-def parse_cookie_string(cookie_str: str, domain: str) -> list[dict[str, Any]]:
+def parse_cookie_string(
+    cookie_str: str,
+    domain: str = "",
+    url: str = "",
+) -> list[dict[str, Any]]:
     """Split a HTTP Cookie header string into Playwright-compatible cookie dicts."""
     cookies: list[dict[str, Any]] = []
     if not cookie_str:
         return cookies
-    clean_domain = domain.lstrip(".").split(":")[0]
+
+    parsed_url = urlsplit(url) if url else None
+    raw_domain = domain or (parsed_url.netloc if parsed_url else "")
+    clean_domain = raw_domain.lstrip(".").split(":")[0]
+    is_https = (parsed_url.scheme.lower() == "https") if (parsed_url and parsed_url.scheme) else True
+    origin_url = (
+        f"{parsed_url.scheme}://{parsed_url.netloc}/"
+        if (parsed_url and parsed_url.scheme and parsed_url.netloc)
+        else (f"https://{clean_domain}/" if clean_domain else "")
+    )
+
     for part in cookie_str.split(";"):
         piece = part.strip()
         if not piece or "=" not in piece:
@@ -143,14 +164,37 @@ def parse_cookie_string(cookie_str: str, domain: str) -> list[dict[str, Any]]:
         value = value.strip()
         if not name:
             continue
-        cookies.append(
-            {
-                "name": name,
-                "value": value,
-                "domain": clean_domain,
-                "path": "/",
-            }
-        )
+
+        if name.startswith("__Host-"):
+            if origin_url:
+                cookies.append(
+                    {
+                        "name": name,
+                        "value": value,
+                        "url": origin_url,
+                        "secure": True,
+                    }
+                )
+        elif name.startswith("__Secure-"):
+            cookies.append(
+                {
+                    "name": name,
+                    "value": value,
+                    "domain": clean_domain,
+                    "path": "/",
+                    "secure": True,
+                }
+            )
+        else:
+            cookies.append(
+                {
+                    "name": name,
+                    "value": value,
+                    "domain": clean_domain,
+                    "path": "/",
+                    "secure": is_https,
+                }
+            )
     return cookies
 
 

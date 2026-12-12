@@ -8,8 +8,17 @@ import json
 import unittest
 from pathlib import Path
 
-from scripts.checkins.base import parse_secret_config, redact_secrets
-from scripts.checkins.browser_checkin import run_generic_checkin
+from scripts.checkins.base import (
+    detect_challenge_or_auth,
+    parse_cookie_string,
+    parse_secret_config,
+    redact_secrets,
+)
+from scripts.checkins.browser_checkin import (
+    DEFAULT_BUTTON_SELECTORS,
+    is_excluded_button_text,
+    run_generic_checkin,
+)
 from scripts.checkins.http_checkin import run_http_checkin
 from scripts.run_checkins import (
     GIST_CHECKINS_FILENAME,
@@ -244,6 +253,36 @@ class TestCheckins(unittest.TestCase):
         self.assertEqual(len(payload["history"]), 30)
         self.assertEqual(payload["services"]["service_1"]["name"], "TopSecretServiceName")
         self.assertEqual(payload["services"]["service_1"]["url"], "https://super-secret-domain.example/checkin")
+
+    def test_cookie_prefixes_and_nextjs_auth_detection(self) -> None:
+        cookies = parse_cookie_string(
+            "__Host-next-auth.csrf-token=tok1; __Secure-next-auth.session-token=sess2; theme=light",
+            url="https://example.com/shop",
+        )
+        by_name = {c["name"]: c for c in cookies}
+        self.assertEqual(by_name["__Host-next-auth.csrf-token"]["url"], "https://example.com/")
+        self.assertTrue(by_name["__Host-next-auth.csrf-token"]["secure"])
+        self.assertNotIn("domain", by_name["__Host-next-auth.csrf-token"])
+
+        self.assertEqual(by_name["__Secure-next-auth.session-token"]["domain"], "example.com")
+        self.assertTrue(by_name["__Secure-next-auth.session-token"]["secure"])
+        self.assertEqual(by_name["theme"]["path"], "/")
+
+        auth_res = detect_challenge_or_auth(
+            200,
+            "https://example.com/shop",
+            "Get 15 Hearts When You Register! Please register or login 请注册或登录",
+        )
+        self.assertIsNotNone(auth_res)
+        self.assertEqual(auth_res[0], "auth_expired")
+
+    def test_dynamic_button_selector_priority_and_exclusions(self) -> None:
+        self.assertLess(
+            DEFAULT_BUTTON_SELECTORS.index("button:has-text('每日签到')"),
+            DEFAULT_BUTTON_SELECTORS.index("button:has-text('签到')"),
+        )
+        self.assertTrue(is_excluded_button_text("查看连续签到学分规则"))
+        self.assertFalse(is_excluded_button_text("每日签到 (+100 )"))
 
     def test_seed_checkins_json_is_private_placeholder(self) -> None:
         seed_path = Path(__file__).resolve().parent.parent / "docs" / "data" / "checkins.json"

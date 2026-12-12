@@ -21,15 +21,27 @@ from .base import (
 from .http_checkin import default_http_request, run_http_checkin
 
 DEFAULT_BUTTON_SELECTORS = [
-    "button:has-text('签到')",
-    "a:has-text('签到')",
     "button:has-text('每日签到')",
-    "a:has-text('每日签到')",
+    "button:has-text('立即签到')",
+    "button:has-text('点击签到')",
+    "button:has-text('Daily Check-in')",
     "button:has-text('Check in')",
     "button:has-text('Check-in')",
+    "button:has-text('签到')",
+    "a:has-text('每日签到')",
     "[data-checkin]",
     "[class*='checkin']",
 ]
+
+EXCLUDED_BUTTON_KEYWORDS = ("规则", "说明", "rules", "faq", "help")
+
+
+def is_excluded_button_text(text: str) -> bool:
+    """Skip rule/help links whose text happens to mention check-in."""
+    lowered = (text or "").strip().lower()
+    if not lowered:
+        return False
+    return any(kw in lowered for kw in EXCLUDED_BUTTON_KEYWORDS)
 
 
 def _should_use_http_mode(secret_cfg: dict[str, Any]) -> bool:
@@ -97,7 +109,7 @@ def _run_playwright_checkin(
         )
 
     domain = urlsplit(target_url).netloc
-    cookies = parse_cookie_string(cookie_str, domain=domain)
+    cookies = parse_cookie_string(cookie_str, domain=domain, url=target_url)
     if not domain or not cookies:
         return CheckinResult(
             service_id=service_id,
@@ -133,7 +145,11 @@ def _run_playwright_checkin(
             context.add_cookies(cookies)
             page = context.new_page()
             response = page.goto(target_url, wait_until="domcontentloaded", timeout=30000)
-            page.wait_for_timeout(2000)
+            try:
+                page.wait_for_load_state("networkidle", timeout=8000)
+            except Exception:  # noqa: BLE001
+                pass
+            page.wait_for_timeout(1500)
 
             status_code = response.status if response else None
             final_url = page.url
@@ -172,12 +188,41 @@ def _run_playwright_checkin(
                 )
 
             clicked_selector = ""
+            found_disabled_match = False
             for selector in selectors:
-                loc = page.locator(selector).first
-                if loc.count() > 0 and loc.is_visible() and loc.is_enabled():
-                    loc.click(timeout=5000)
+                loc = page.locator(selector)
+                count = loc.count()
+                for idx in range(min(count, 10)):
+                    candidate = loc.nth(idx)
+                    if not candidate.is_visible():
+                        continue
+                    try:
+                        btn_text = candidate.inner_text(timeout=1000)
+                    except Exception:  # noqa: BLE001
+                        btn_text = ""
+                    if is_excluded_button_text(btn_text):
+                        continue
+                    if not candidate.is_enabled():
+                        found_disabled_match = True
+                        continue
+                    candidate.click(timeout=5000)
                     clicked_selector = selector
                     break
+                if clicked_selector:
+                    break
+
+            if not clicked_selector and found_disabled_match:
+                browser.close()
+                return CheckinResult(
+                    service_id=service_id,
+                    service_name=private_name,
+                    status="already_checked_in",
+                    message="签到按钮当前为不可点击状态，今日可能已完成签到",
+                    ran_at=now_cst_iso(),
+                    duration_ms=int((time.monotonic() - start) * 1000),
+                    mode="playwright",
+                    http_status=status_code,
+                )
 
             if not clicked_selector:
                 browser.close()
@@ -195,12 +240,19 @@ def _run_playwright_checkin(
                     http_status=status_code,
                 )
 
-            page.wait_for_timeout(2500)
+            page.wait_for_timeout(3000)
             after_text = page.inner_text("body") if page.locator("body").count() else ""
             after_html = page.content()
             after_challenge = detect_challenge_or_auth(
                 status_code, page.url, f"{after_text}\n{after_html}", expired_kws
             )
+            button_now_disabled = False
+            try:
+                post_btn = page.locator(clicked_selector).first
+                if post_btn.count() == 0 or not post_btn.is_visible() or not post_btn.is_enabled():
+                    button_now_disabled = True
+            except Exception:  # noqa: BLE001
+                pass
             browser.close()
 
             if after_challenge is not None:
@@ -229,7 +281,7 @@ def _run_playwright_checkin(
                     http_status=status_code,
                 )
 
-            if any(kw in lowered_after for kw in success_kws):
+            if any(kw in lowered_after for kw in success_kws) or button_now_disabled:
                 return CheckinResult(
                     service_id=service_id,
                     service_name=private_name,
