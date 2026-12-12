@@ -69,12 +69,21 @@ PODCAST_RSS_SAMPLE = """<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
   <channel>
     <title>Tech Podcast</title>
+    <itunes:image href="https://cdn.example/show-logo.jpg" />
     <item>
       <title>Episode 42: AI Workflows</title>
       <description>Deep dive into daily automation.</description>
       <pubDate>Fri, 12 Dec 2026 04:00:00 +0000</pubDate>
       <enclosure url="https://cdn.example/ep42.mp3" type="audio/mpeg" length="123456" />
       <itunes:duration>2538</itunes:duration>
+    </item>
+    <item>
+      <title>Episode 43: Custom Cover</title>
+      <description>Episode with its own cover artwork.</description>
+      <pubDate>Fri, 12 Dec 2026 03:00:00 +0000</pubDate>
+      <enclosure url="https://cdn.example/ep43.mp3" type="audio/mpeg" length="123456" />
+      <itunes:duration>1800</itunes:duration>
+      <itunes:image href="https://cdn.example/ep43-cover.jpg" />
     </item>
   </channel>
 </rss>
@@ -225,13 +234,15 @@ class TestFetchFeeds(unittest.TestCase):
             {"id": "pod_1", "name": "硅谷101", "category": "podcast", "tag": "科技"},
             limit=5,
         )
-        self.assertEqual(len(items), 1)
-        ep = items[0]
-        self.assertEqual(ep["category"], "podcast")
-        self.assertEqual(ep["audio_url"], "https://cdn.example/ep42.mp3")
-        self.assertEqual(ep["url"], "https://cdn.example/ep42.mp3")
-        self.assertEqual(ep["duration"], "42:18")
-        self.assertEqual(ep["meta_badge"], "🎧 42:18")
+        self.assertEqual(len(items), 2)
+        ep1, ep2 = items[0], items[1]
+        self.assertEqual(ep1["category"], "podcast")
+        self.assertEqual(ep1["audio_url"], "https://cdn.example/ep42.mp3")
+        self.assertEqual(ep1["url"], "https://cdn.example/ep42.mp3")
+        self.assertEqual(ep1["duration"], "42:18")
+        self.assertEqual(ep1["meta_badge"], "🎧 42:18")
+        self.assertEqual(ep1["image_url"], "https://cdn.example/show-logo.jpg")
+        self.assertEqual(ep2["image_url"], "https://cdn.example/ep43-cover.jpg")
 
     def test_build_payload_includes_podcasts_with_fault_isolation(self) -> None:
         config = {
@@ -258,10 +269,11 @@ class TestFetchFeeds(unittest.TestCase):
         self.assertTrue(status_by_id["rss_1"]["ok"])
         self.assertTrue(status_by_id["pod_ok"]["ok"])
         self.assertFalse(status_by_id["pod_bad"]["ok"])
-        self.assertEqual(payload["total_items"], 3)
+        self.assertEqual(payload["total_items"], 4)
         pod_items = [i for i in payload["items"] if i["category"] == "podcast"]
-        self.assertEqual(len(pod_items), 1)
+        self.assertEqual(len(pod_items), 2)
         self.assertEqual(pod_items[0]["audio_url"], "https://cdn.example/ep42.mp3")
+        self.assertEqual(pod_items[0]["image_url"], "https://cdn.example/show-logo.jpg")
 
     def test_seed_feeds_json_schema(self) -> None:
         seed_path = Path(__file__).resolve().parent.parent / "docs" / "data" / "feeds.json"

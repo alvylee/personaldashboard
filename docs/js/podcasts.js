@@ -41,6 +41,19 @@ function formatSeconds(sec) {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
+function renderCoverInnerHtml(imageUrl, showName, sizeClass) {
+  const label = String(showName || "播客").trim();
+  const initial = escapeHtml(label.slice(0, 1).toUpperCase() || "🎙️");
+  const cleanUrl = String(imageUrl || "").trim();
+  if (!cleanUrl) {
+    return `<div class="pod-cover-fallback ${sizeClass}">${initial}</div>`;
+  }
+  return `
+    <img class="pod-cover-img ${sizeClass}" src="${escapeHtml(cleanUrl)}" alt="${escapeHtml(label)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" />
+    <div class="pod-cover-fallback ${sizeClass}" style="display:none">${initial}</div>
+  `;
+}
+
 export function createPodcastsModule({
   showToast,
   onPrefsChange,
@@ -58,6 +71,7 @@ export function createPodcastsModule({
 
   const els = {
     audio: document.getElementById("podcast-audio"),
+    nowCover: document.getElementById("pod-now-cover"),
     nowShow: document.getElementById("pod-now-show"),
     nowMeta: document.getElementById("pod-now-meta"),
     nowTitle: document.getElementById("pod-now-title"),
@@ -84,9 +98,16 @@ export function createPodcastsModule({
     autoNextCheck: document.getElementById("pod-auto-next"),
     playlistList: document.getElementById("podcast-playlist-list"),
     miniBar: document.getElementById("podcast-player-bar"),
+    miniCover: document.getElementById("mini-cover"),
     miniShow: document.getElementById("player-show"),
     miniTitle: document.getElementById("player-title"),
+    miniSeek: document.getElementById("mini-seek"),
+    miniTimeCurrent: document.getElementById("mini-time-current"),
+    miniTimeTotal: document.getElementById("mini-time-total"),
+    miniPrev: document.getElementById("btn-mini-prev"),
+    miniBack15: document.getElementById("btn-mini-back15"),
     miniPlayPause: document.getElementById("btn-mini-playpause"),
+    miniFwd30: document.getElementById("btn-mini-fwd30"),
     miniNext: document.getElementById("btn-mini-next"),
     miniSpeed: document.getElementById("btn-player-speed"),
     miniClose: document.getElementById("btn-player-close")
@@ -184,6 +205,7 @@ export function createPodcastsModule({
     const hasTrack = Boolean(currentEpisode && els.audio?.src);
     const showMini = hasTrack && currentTab !== "podcasts";
     els.miniBar.classList.toggle("hidden", !showMini);
+    document.body.classList.toggle("has-mini-player", showMini);
   }
 
   function setActiveTab(tabId) {
@@ -204,8 +226,28 @@ export function createPodcastsModule({
     );
   }
 
+  function syncSeekDisplays(curSec, durSec) {
+    const curText = formatSeconds(curSec);
+    if (els.timeCurrent) els.timeCurrent.textContent = curText;
+    if (els.miniTimeCurrent) els.miniTimeCurrent.textContent = curText;
+    if (durSec > 0) {
+      const durText = formatSeconds(durSec);
+      const pct = String((curSec / durSec) * 100);
+      if (els.timeTotal) els.timeTotal.textContent = durText;
+      if (els.miniTimeTotal) els.miniTimeTotal.textContent = durText;
+      if (els.seekSlider) els.seekSlider.value = pct;
+      if (els.miniSeek) els.miniSeek.value = pct;
+    }
+  }
+
   function updateHeroPlayerMeta(ep) {
     if (!ep) return;
+    if (els.nowCover) {
+      els.nowCover.innerHTML = renderCoverInnerHtml(ep.image_url, ep.source_name, "hero");
+    }
+    if (els.miniCover) {
+      els.miniCover.innerHTML = renderCoverInnerHtml(ep.image_url, ep.source_name, "mini");
+    }
     els.nowShow.textContent = ep.source_name || "播客";
     els.nowMeta.textContent = [ep.duration ? `时长 ${ep.duration}` : "", formatTimeShort(ep.published_at)]
       .filter(Boolean)
@@ -228,9 +270,13 @@ export function createPodcastsModule({
 
     if (els.audio.src !== ep.audio_url) {
       els.audio.src = ep.audio_url;
-      els.seekSlider.value = "0";
-      els.timeCurrent.textContent = "00:00";
-      els.timeTotal.textContent = ep.duration || "00:00";
+      if (els.seekSlider) els.seekSlider.value = "0";
+      if (els.miniSeek) els.miniSeek.value = "0";
+      if (els.timeCurrent) els.timeCurrent.textContent = "00:00";
+      if (els.miniTimeCurrent) els.miniTimeCurrent.textContent = "00:00";
+      const fallbackDur = ep.duration || "00:00";
+      if (els.timeTotal) els.timeTotal.textContent = fallbackDur;
+      if (els.miniTimeTotal) els.miniTimeTotal.textContent = fallbackDur;
     }
     els.audio.playbackRate = state.speed;
     els.audio
@@ -316,6 +362,20 @@ export function createPodcastsModule({
     }
   }
 
+  function snapshotEpisode(ep) {
+    return {
+      id: ep.id,
+      title: ep.title,
+      source_name: ep.source_name,
+      audio_url: ep.audio_url,
+      duration: ep.duration || "",
+      published_at: ep.published_at || "",
+      summary: ep.summary || "",
+      url: ep.url || "",
+      image_url: ep.image_url || ""
+    };
+  }
+
   function addToPlaylist(epId, playNow = false) {
     const ep = findEpisodeById(epId);
     if (!ep) return;
@@ -324,19 +384,11 @@ export function createPodcastsModule({
       return;
     }
     if (!state.playlist.some((p) => p.id === ep.id)) {
-      state.playlist.push({
-        id: ep.id,
-        title: ep.title,
-        source_name: ep.source_name,
-        audio_url: ep.audio_url,
-        duration: ep.duration || "",
-        published_at: ep.published_at || "",
-        summary: ep.summary || "",
-        url: ep.url || ""
-      });
+      state.playlist.push(snapshotEpisode(ep));
       state.updatedAt = Date.now();
       saveState(true);
       renderPlaylist();
+      renderEpisodes();
       if (!playNow) {
         showToast(`已加入播放列表：${ep.title}`);
       }
@@ -353,6 +405,7 @@ export function createPodcastsModule({
     state.updatedAt = Date.now();
     saveState(true);
     renderPlaylist();
+    renderEpisodes();
   }
 
   function movePlaylistItem(index, delta) {
@@ -373,6 +426,7 @@ export function createPodcastsModule({
     state.updatedAt = Date.now();
     saveState(true);
     renderPlaylist();
+    renderEpisodes();
     showToast("已清空播放列表");
   }
 
@@ -385,22 +439,14 @@ export function createPodcastsModule({
     let added = 0;
     for (const ep of playable) {
       if (!state.playlist.some((p) => p.id === ep.id)) {
-        state.playlist.push({
-          id: ep.id,
-          title: ep.title,
-          source_name: ep.source_name,
-          audio_url: ep.audio_url,
-          duration: ep.duration || "",
-          published_at: ep.published_at || "",
-          summary: ep.summary || "",
-          url: ep.url || ""
-        });
+        state.playlist.push(snapshotEpisode(ep));
         added += 1;
       }
     }
     state.updatedAt = Date.now();
     saveState(true);
     renderPlaylist();
+    renderEpisodes();
     showToast(added > 0 ? `已将最新 ${added} 期加入播放列表` : "最新单集已在列表中");
   }
 
@@ -490,49 +536,63 @@ export function createPodcastsModule({
           const isSaved = savedSet.has(ep.id);
           const inQueue = playlistSet.has(ep.id);
           const durText = ep.duration ? `🎧 ${ep.duration}` : ep.meta_badge || "🎧 播客";
+          const coverHtml = renderCoverInnerHtml(ep.image_url, ep.source_name, "card");
 
           return `
             <article class="feed-item episode-card ${isPlaying ? "is-playing" : ""} ${isPlayed && !isPlaying ? "is-read" : ""}" data-id="${escapeHtml(ep.id)}">
-              <div class="feed-item-top">
-                <div class="feed-meta">
-                  <span class="feed-source-tag">${escapeHtml(ep.source_name)}</span>
-                  <span>${escapeHtml(ep.tag || "")}</span>
-                  <span>${formatTimeShort(ep.published_at)}</span>
-                  <span>· ${escapeHtml(durText)}</span>
-                </div>
-                <div class="feed-actions">
-                  <button class="btn btn-primary btn-sm" data-pod-action="play" data-id="${escapeHtml(ep.id)}" type="button">${isPlaying ? "🔊 播放中" : "▶ 播放"}</button>
-                  <button class="btn btn-secondary btn-sm" data-pod-action="queue" data-id="${escapeHtml(ep.id)}" type="button">${inQueue ? "✓ 已在列表" : "+ 列表"}</button>
-                  <button class="btn btn-ghost btn-sm" data-pod-action="save" data-id="${escapeHtml(ep.id)}" type="button">${isSaved ? "★" : "☆"}</button>
+              <div class="episode-row-main">
+                <div class="pod-cover-wrap">${coverHtml}</div>
+                <div class="episode-row-body">
+                  <div class="feed-item-top">
+                    <div class="feed-meta">
+                      <span class="feed-source-tag">${escapeHtml(ep.source_name)}</span>
+                      <span>${escapeHtml(ep.tag || "")}</span>
+                      <span>${formatTimeShort(ep.published_at)}</span>
+                      <span>· ${escapeHtml(durText)}</span>
+                    </div>
+                    <div class="feed-actions">
+                      <button class="btn btn-primary btn-sm" data-pod-action="play" data-id="${escapeHtml(ep.id)}" type="button">${isPlaying ? "🔊 播放中" : "▶ 播放"}</button>
+                      <button class="btn btn-secondary btn-sm" data-pod-action="queue" data-id="${escapeHtml(ep.id)}" type="button">${inQueue ? "✓ 已在列表" : "+ 列表"}</button>
+                      <button class="btn btn-ghost btn-sm" data-pod-action="save" data-id="${escapeHtml(ep.id)}" type="button">${isSaved ? "★" : "☆"}</button>
+                    </div>
+                  </div>
+                  <a class="feed-title" href="${escapeHtml(ep.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ep.title)}</a>
+                  <p class="feed-summary">${escapeHtml(ep.summary || "")}</p>
                 </div>
               </div>
-              <a class="feed-title" href="${escapeHtml(ep.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ep.title)}</a>
-              <p class="feed-summary">${escapeHtml(ep.summary || "")}</p>
             </article>
           `;
         })
         .join("");
     }
 
-    // Overview preview card (top 3 podcast episodes)
-    const preview = episodes.slice(0, 3);
+    // Overview spotlight card (top 4 podcast episodes in 2-col grid)
+    const preview = episodes.slice(0, 4);
     if (els.overviewList) {
       els.overviewList.innerHTML = preview.length
         ? preview
             .map((ep) => {
               const isPlaying = currentEpisode?.id === ep.id;
+              const inQueue = playlistSet.has(ep.id);
+              const coverHtml = renderCoverInnerHtml(ep.image_url, ep.source_name, "card");
               return `
-                <article class="feed-item ${isPlaying ? "is-playing" : ""}">
-                  <div class="feed-item-top">
-                    <div class="feed-meta">
-                      <span class="feed-source-tag">${escapeHtml(ep.source_name)}</span>
-                      <span>${escapeHtml(ep.duration ? `🎧 ${ep.duration}` : "🎧 播客")}</span>
-                    </div>
-                    <div class="feed-actions">
-                      <button class="btn btn-secondary btn-sm" data-pod-action="play" data-id="${escapeHtml(ep.id)}" type="button">${isPlaying ? "🔊 播放中" : "▶ 播放"}</button>
+                <article class="feed-item episode-card ${isPlaying ? "is-playing" : ""}">
+                  <div class="episode-row-main">
+                    <div class="pod-cover-wrap">${coverHtml}</div>
+                    <div class="episode-row-body">
+                      <div class="feed-item-top">
+                        <div class="feed-meta">
+                          <span class="feed-source-tag">${escapeHtml(ep.source_name)}</span>
+                          <span>${escapeHtml(ep.duration ? `🎧 ${ep.duration}` : "🎧 播客")}</span>
+                        </div>
+                        <div class="feed-actions">
+                          <button class="btn btn-primary btn-sm" data-pod-action="play" data-id="${escapeHtml(ep.id)}" type="button">${isPlaying ? "🔊 播放中" : "▶ 播放"}</button>
+                          <button class="btn btn-secondary btn-sm" data-pod-action="queue" data-id="${escapeHtml(ep.id)}" type="button">${inQueue ? "✓" : "+ 列表"}</button>
+                        </div>
+                      </div>
+                      <div class="feed-title" style="margin-bottom:0;">${escapeHtml(ep.title)}</div>
                     </div>
                   </div>
-                  <div class="feed-title" style="margin-bottom:0;">${escapeHtml(ep.title)}</div>
                 </article>
               `;
             })
@@ -561,8 +621,10 @@ export function createPodcastsModule({
     els.playlistList.innerHTML = state.playlist
       .map((item, idx) => {
         const isPlaying = currentEpisode?.id === item.id;
+        const coverHtml = renderCoverInnerHtml(item.image_url, item.source_name, "pl");
         return `
           <div class="playlist-item ${isPlaying ? "is-playing" : ""}">
+            <div class="pod-cover-wrap">${coverHtml}</div>
             <div class="playlist-item-main" data-pl-action="play" data-id="${escapeHtml(item.id)}">
               <div class="playlist-item-title">${isPlaying ? "🔊 " : `${idx + 1}. `}${escapeHtml(item.title)}</div>
               <div class="playlist-item-meta">${escapeHtml(item.source_name)}${item.duration ? ` · ${escapeHtml(item.duration)}` : ""}</div>
@@ -650,8 +712,11 @@ export function createPodcastsModule({
   els.btnPlayPause.addEventListener("click", togglePlayPause);
   els.miniPlayPause?.addEventListener("click", togglePlayPause);
   els.btnBack15.addEventListener("click", () => skipSeconds(-15));
+  els.miniBack15?.addEventListener("click", () => skipSeconds(-15));
   els.btnFwd30.addEventListener("click", () => skipSeconds(30));
+  els.miniFwd30?.addEventListener("click", () => skipSeconds(30));
   els.btnPrev.addEventListener("click", () => playStep(-1));
+  els.miniPrev?.addEventListener("click", () => playStep(-1));
   els.btnNext.addEventListener("click", () => playStep(1));
   els.miniNext?.addEventListener("click", () => playStep(1));
   els.miniTitle?.addEventListener("click", () => onSwitchToPodcasts?.());
@@ -686,35 +751,40 @@ export function createPodcastsModule({
     saveState(true);
   });
 
-  els.seekSlider.addEventListener("input", () => {
-    isSeeking = true;
-    const dur = Number.isFinite(els.audio?.duration) ? els.audio.duration : 0;
-    const pct = Number(els.seekSlider.value) / 100;
-    els.timeCurrent.textContent = formatSeconds(dur * pct);
-  });
+  function bindSeekSlider(slider) {
+    if (!slider) return;
+    slider.addEventListener("input", () => {
+      isSeeking = true;
+      const dur = Number.isFinite(els.audio?.duration) ? els.audio.duration : 0;
+      const pct = Number(slider.value) / 100;
+      const curText = formatSeconds(dur * pct);
+      if (els.timeCurrent) els.timeCurrent.textContent = curText;
+      if (els.miniTimeCurrent) els.miniTimeCurrent.textContent = curText;
+      if (slider === els.seekSlider && els.miniSeek) els.miniSeek.value = slider.value;
+      if (slider === els.miniSeek && els.seekSlider) els.seekSlider.value = slider.value;
+    });
+    slider.addEventListener("change", () => {
+      const dur = Number.isFinite(els.audio?.duration) ? els.audio.duration : 0;
+      if (dur > 0 && els.audio) {
+        els.audio.currentTime = dur * (Number(slider.value) / 100);
+      }
+      isSeeking = false;
+    });
+  }
 
-  els.seekSlider.addEventListener("change", () => {
-    const dur = Number.isFinite(els.audio?.duration) ? els.audio.duration : 0;
-    if (dur > 0 && els.audio) {
-      els.audio.currentTime = dur * (Number(els.seekSlider.value) / 100);
-    }
-    isSeeking = false;
-  });
+  bindSeekSlider(els.seekSlider);
+  bindSeekSlider(els.miniSeek);
 
   els.audio?.addEventListener("timeupdate", () => {
     if (isSeeking || !els.audio) return;
     const dur = Number.isFinite(els.audio.duration) ? els.audio.duration : 0;
     const cur = els.audio.currentTime || 0;
-    els.timeCurrent.textContent = formatSeconds(cur);
-    if (dur > 0) {
-      els.timeTotal.textContent = formatSeconds(dur);
-      els.seekSlider.value = String((cur / dur) * 100);
-    }
+    syncSeekDisplays(cur, dur);
   });
 
   els.audio?.addEventListener("loadedmetadata", () => {
     if (els.audio && Number.isFinite(els.audio.duration)) {
-      els.timeTotal.textContent = formatSeconds(els.audio.duration);
+      syncSeekDisplays(els.audio.currentTime || 0, els.audio.duration);
     }
   });
 

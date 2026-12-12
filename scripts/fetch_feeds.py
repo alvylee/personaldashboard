@@ -187,6 +187,41 @@ def _child_text(elem: ET.Element, *names: str) -> str:
     return ""
 
 
+def _safe_http_url(raw: str | None) -> str:
+    """Return stripped http/https URL or empty string."""
+    val = (raw or "").strip()
+    if val.lower().startswith(("http://", "https://")):
+        return val
+    return ""
+
+
+def _extract_image_from_xml_elem(elem: ET.Element | None) -> str:
+    """Extract podcast/article artwork URL from an RSS/Atom element."""
+    if elem is None:
+        return ""
+    for child in elem:
+        name = _local_name(child.tag)
+        if name == "image":
+            href = _safe_http_url(child.attrib.get("href"))
+            if href:
+                return href
+            nested = _safe_http_url(_child_text(child, "url"))
+            if nested:
+                return nested
+        elif name in {"thumbnail", "icon", "logo"}:
+            cand = _safe_http_url(child.attrib.get("url") or child.attrib.get("href") or "".join(child.itertext()))
+            if cand:
+                return cand
+        elif name == "content":
+            medium = child.attrib.get("medium", "").lower()
+            ctype = child.attrib.get("type", "").lower()
+            if medium == "image" or ctype.startswith("image/"):
+                cand = _safe_http_url(child.attrib.get("url"))
+                if cand:
+                    return cand
+    return ""
+
+
 def _parse_xml_stdlib(xml_text: str) -> list[dict[str, str]]:
     """Pure-stdlib RSS 2.0 / Atom XML parser."""
     root = ET.fromstring(xml_text.strip())
@@ -194,6 +229,7 @@ def _parse_xml_stdlib(xml_text: str) -> list[dict[str, str]]:
     entries: list[dict[str, str]] = []
 
     if root_name == "feed":
+        feed_image = _extract_image_from_xml_elem(root)
         for entry in root:
             if _local_name(entry.tag) != "entry":
                 continue
@@ -217,11 +253,19 @@ def _parse_xml_stdlib(xml_text: str) -> list[dict[str, str]]:
                     "published": published,
                     "audio_url": "",
                     "duration": "",
+                    "image_url": _extract_image_from_xml_elem(entry) or feed_image,
                 }
             )
         return entries
 
     # RSS 2.0 or RDF
+    channel_elem = None
+    for elem in root:
+        if _local_name(elem.tag) == "channel":
+            channel_elem = elem
+            break
+    channel_image = _extract_image_from_xml_elem(channel_elem)
+
     items: list[ET.Element] = []
     for elem in root.iter():
         if _local_name(elem.tag) == "item":
@@ -244,9 +288,31 @@ def _parse_xml_stdlib(xml_text: str) -> list[dict[str, str]]:
                 "published": _child_text(item, "pubdate", "date", "published", "updated"),
                 "audio_url": audio_url,
                 "duration": _child_text(item, "duration"),
+                "image_url": _extract_image_from_xml_elem(item) or channel_image,
             }
         )
     return entries
+
+
+def _feedparser_image_url(obj: Any) -> str:
+    if not obj:
+        return ""
+    for key in ("image", "itunes_image"):
+        val = obj.get(key)
+        if isinstance(val, dict):
+            cand = _safe_http_url(val.get("href") or val.get("url"))
+            if cand:
+                return cand
+        elif isinstance(val, str):
+            cand = _safe_http_url(val)
+            if cand:
+                return cand
+    for thumb in obj.get("media_thumbnail") or []:
+        if isinstance(thumb, dict):
+            cand = _safe_http_url(thumb.get("url"))
+            if cand:
+                return cand
+    return _safe_http_url(obj.get("logo") or obj.get("icon"))
 
 
 def parse_rss_or_atom(
@@ -260,6 +326,7 @@ def parse_rss_or_atom(
 
     if feedparser is not None:
         parsed = feedparser.parse(xml_text)
+        channel_image = _feedparser_image_url(parsed.get("feed"))
         for entry in parsed.entries[:limit]:
             summary_raw = entry.get("summary") or ""
             if not summary_raw and entry.get("content"):
@@ -284,6 +351,7 @@ def parse_rss_or_atom(
                     ),
                     "audio_url": audio_url,
                     "duration": str(entry.get("itunes_duration") or ""),
+                    "image_url": _feedparser_image_url(entry) or channel_image,
                 }
             )
 
@@ -317,6 +385,7 @@ def parse_rss_or_atom(
                 "discussion_url": "",
                 "audio_url": audio_url,
                 "duration": duration,
+                "image_url": _safe_http_url(entry.get("image_url")),
             }
         )
     return items
