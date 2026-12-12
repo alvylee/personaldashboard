@@ -700,8 +700,8 @@ export function createPodcastsModule({
         .join("");
     }
 
-    // Overview spotlight card (top 4 podcast episodes in full-width cover tiles)
-    const preview = episodes.slice(0, 4);
+    // Overview spotlight card (top 6 podcast episodes in compact cover tiles)
+    const preview = episodes.slice(0, 6);
     if (els.overviewList) {
       els.overviewList.innerHTML = preview.length
         ? preview
