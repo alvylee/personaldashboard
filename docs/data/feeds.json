@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-12T13:21:22+08:00",
+  "updated_at": "2026-12-12T13:21:56+08:00",
   "is_seed": false,
-  "total_items": 114,
+  "total_items": 120,
   "sources_status": [
     {
       "id": "github_trending",
@@ -17,6 +17,14 @@
       "category": "hn",
       "ok": true,
       "count": 12,
+      "error": ""
+    },
+    {
+      "id": "podcast_latentspace",
+      "name": "Latent Space",
+      "category": "podcast",
+      "ok": true,
+      "count": 6,
       "error": ""
     },
     {
@@ -108,14 +116,6 @@
       "error": ""
     },
     {
-      "id": "podcast_latentspace",
-      "name": "Latent Space",
-      "category": "podcast",
-      "ok": false,
-      "count": 0,
-      "error": "403 Client Error: Forbidden for url: https://api.substack.com/feed/podcast/1084089.rss"
-    },
-    {
       "id": "reddit_localllama",
       "name": "r/LocalLLaMA",
       "category": "reddit",
@@ -142,7 +142,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-12T13:21:20+08:00",
+      "published_at": "2026-12-12T13:21:54+08:00",
       "meta_badge": "JavaScript · 468 stars today",
       "discussion_url": ""
     },
@@ -155,7 +155,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-12T13:21:20+08:00",
+      "published_at": "2026-12-12T13:21:54+08:00",
       "meta_badge": "JavaScript · 462 stars today",
       "discussion_url": ""
     },
@@ -168,7 +168,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-12T13:21:20+08:00",
+      "published_at": "2026-12-12T13:21:54+08:00",
       "meta_badge": "Python · 1,556 stars today",
       "discussion_url": ""
     },
@@ -181,7 +181,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-12T13:21:20+08:00",
+      "published_at": "2026-12-12T13:21:54+08:00",
       "meta_badge": "TypeScript · 675 stars today",
       "discussion_url": ""
     },
@@ -194,7 +194,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-12T13:21:20+08:00",
+      "published_at": "2026-12-12T13:21:54+08:00",
       "meta_badge": "Python · 178 stars today",
       "discussion_url": ""
     },
@@ -207,7 +207,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-12T13:21:20+08:00",
+      "published_at": "2026-12-12T13:21:54+08:00",
       "meta_badge": "Python · 1,279 stars today",
       "discussion_url": ""
     },
@@ -220,7 +220,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-12T13:21:20+08:00",
+      "published_at": "2026-12-12T13:21:54+08:00",
       "meta_badge": "Python · 213 stars today",
       "discussion_url": ""
     },
@@ -233,7 +233,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-12T13:21:20+08:00",
+      "published_at": "2026-12-12T13:21:54+08:00",
       "meta_badge": "TypeScript · 413 stars today",
       "discussion_url": ""
     },
@@ -246,7 +246,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-12T13:21:20+08:00",
+      "published_at": "2026-12-12T13:21:54+08:00",
       "meta_badge": "Python · 24 stars today",
       "discussion_url": ""
     },
@@ -259,7 +259,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-12T13:21:20+08:00",
+      "published_at": "2026-12-12T13:21:54+08:00",
       "meta_badge": "JavaScript · 643 stars today",
       "discussion_url": ""
     },
@@ -272,7 +272,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Go",
-      "published_at": "2026-12-12T13:21:20+08:00",
+      "published_at": "2026-12-12T13:21:54+08:00",
       "meta_badge": "Go · 33 stars today",
       "discussion_url": ""
     },
@@ -285,7 +285,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Lua",
-      "published_at": "2026-12-12T13:21:20+08:00",
+      "published_at": "2026-12-12T13:21:54+08:00",
       "meta_badge": "Lua · 17 stars today",
       "discussion_url": ""
     },
@@ -342,7 +342,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-12T09:09:04+08:00",
-      "meta_badge": "92 分 · 24 评论",
+      "meta_badge": "93 分 · 24 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50861500"
     },
     {
@@ -456,7 +456,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-12T07:10:41+08:00",
-      "meta_badge": "201 分 · 43 评论",
+      "meta_badge": "202 分 · 43 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50860580"
     },
     {
@@ -547,14 +547,16 @@
       "id": "9a871ea8980b",
       "title": "GPT-6.3 Astra",
       "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
-      "summary": "https://x.com/ArtificialAnlys/status/2131467792155312418",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
+      "summary": "https://x.com/ArtificialAnlys/status/2131467792155312418 Comments URL: https://news.ycombinator.com/item?id=50857431 Points: 1255 # Comments: 710",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-12T02:57:48+08:00",
-      "meta_badge": "1277 分 · 719 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50857431"
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": ""
     },
     {
       "id": "260611513034",
@@ -1152,6 +1154,21 @@
       "duration": ""
     },
     {
+      "id": "33d2f7ed488e",
+      "title": "Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special",
+      "url": "https://latent.space/p/lovable",
+      "summary": "Give 100 coding agents the same problem and you can throw out every answer that fails to compile. What if all 100 pass? At AI Engineer CODE, we teamed up with…",
+      "source_id": "podcast_latentspace",
+      "source_name": "Latent Space",
+      "category": "podcast",
+      "tag": "AI 工程",
+      "published_at": "2026-12-11T05:51:50+08:00",
+      "meta_badge": "🎧 36:24",
+      "discussion_url": "",
+      "audio_url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a26192-840d-7894-b643-ea17fb4598a3/01a26192-8792-7df2-9dc6-36b0157ff112.mp3",
+      "duration": "36:24"
+    },
+    {
       "id": "f5044cc7940d",
       "title": "Show HN: I built a retro game console for my kids",
       "url": "https://simedw.com/2026/12/10/skiva-retro-console/",
@@ -1390,6 +1407,21 @@
       "duration": ""
     },
     {
+      "id": "6d5f9ad17f8c",
+      "title": "⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify",
+      "url": "https://latent.space/p/apify",
+      "summary": "What if the first thing your agent buys is an API call? Say you want a list of events on Luma. Your agent finds a scraper that charges by the result. How much…",
+      "source_id": "podcast_latentspace",
+      "source_name": "Latent Space",
+      "category": "podcast",
+      "tag": "AI 工程",
+      "published_at": "2026-12-09T00:00:00+08:00",
+      "meta_badge": "🎧 24:12",
+      "discussion_url": "",
+      "audio_url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2562a-96b4-76ce-93df-64ceb905e2a6/01a2562a-9a42-77a8-996b-1751b57d7569.mp3",
+      "duration": "24:12"
+    },
+    {
       "id": "77f56e5cef13",
       "title": "算力真的不够用吗？那些闲置的 GPU 里藏着怎样的生意？",
       "url": "https://tk.wavpub.com/WPTK_uoLG3jsYZXjoyiEc-bcee8ce3ee62.m4a",
@@ -1418,6 +1450,66 @@
       "discussion_url": "",
       "audio_url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/0990e8ed-4754-4506-924b-3008364eeddf.mp3",
       "duration": "1:40:19"
+    },
+    {
+      "id": "505189ce312d",
+      "title": "🔬 Robotics for Personal Cell Therapy with batch size = 1 — Fred Parietti, Multiply Labs",
+      "url": "https://latent.space/p/multiply",
+      "summary": "“Ferraris should be rare. Cell therapy should not be rare.” — Fred Parietti One batch can yield five million identical tablets. With a personalized cell therap…",
+      "source_id": "podcast_latentspace",
+      "source_name": "Latent Space",
+      "category": "podcast",
+      "tag": "AI 工程",
+      "published_at": "2026-12-08T06:44:03+08:00",
+      "meta_badge": "🎧 1:30:33",
+      "discussion_url": "",
+      "audio_url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a252aa-c85c-708e-b8aa-620c9f56ea67/01a252aa-ca53-782a-818d-61119cffdad6.mp3",
+      "duration": "1:30:33"
+    },
+    {
+      "id": "d108e7888551",
+      "title": "NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026",
+      "url": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026",
+      "summary": "What we’re reading from a year of recursive agents, self-distillation, and faster inference. At NeurIPS last year ( https://www.youtube.com/watch?v=T0mZJjl_dsA…",
+      "source_id": "podcast_latentspace",
+      "source_name": "Latent Space",
+      "category": "podcast",
+      "tag": "AI 工程",
+      "published_at": "2026-12-06T13:37:01+08:00",
+      "meta_badge": "🎧 1:29:31",
+      "discussion_url": "",
+      "audio_url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a248d3-1efc-74ce-a997-6bbad7e2a971/01a249cb-2464-7519-85e7-c01d2d0abf66.mp3",
+      "duration": "1:29:31"
+    },
+    {
+      "id": "05ecc186cd19",
+      "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
+      "url": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/inside_ode_with_anthropic_s_1_5b_ai_services_bet_eddie_siegel_hugh_wimberly",
+      "summary": "Ode with Anthropic ( https://ode.com/ ) thinks you can build a trillion-dollar services business right now. Anthropic, Blackstone and Hellman & Friedman are am…",
+      "source_id": "podcast_latentspace",
+      "source_name": "Latent Space",
+      "category": "podcast",
+      "tag": "AI 工程",
+      "published_at": "2026-12-05T03:38:29+08:00",
+      "meta_badge": "🎧 1:15:07",
+      "discussion_url": "",
+      "audio_url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2427a-14b8-7bf8-96c1-70391f3d6d84/01a2427a-1638-709f-b2d6-7d45009fe106.mp3",
+      "duration": "1:15:07"
+    },
+    {
+      "id": "2c4bde48ffa7",
+      "title": "Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt",
+      "url": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt",
+      "summary": "When we first had Artificial Analysis on ( https://latent.space/p/artificialanalysis/ ), we talked about how a side project in Sydney became a leaderboard that…",
+      "source_id": "podcast_latentspace",
+      "source_name": "Latent Space",
+      "category": "podcast",
+      "tag": "AI 工程",
+      "published_at": "2026-12-05T02:24:42+08:00",
+      "meta_badge": "🎧 2:03:43",
+      "discussion_url": "",
+      "audio_url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2423f-00a7-7042-b956-6713ad184f55/01a2423f-05b8-7308-935e-96da0562ee6c.mp3",
+      "duration": "2:03:43"
     },
     {
       "id": "803f82446443",
