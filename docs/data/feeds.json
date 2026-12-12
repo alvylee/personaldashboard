@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-12T13:21:56+08:00",
+  "updated_at": "2026-12-12T13:36:16+08:00",
   "is_seed": false,
-  "total_items": 120,
+  "total_items": 121,
   "sources_status": [
     {
       "id": "github_trending",
@@ -142,7 +142,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-12T13:21:54+08:00",
+      "published_at": "2026-12-12T13:36:14+08:00",
       "meta_badge": "JavaScript · 468 stars today",
       "discussion_url": ""
     },
@@ -155,7 +155,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-12T13:21:54+08:00",
+      "published_at": "2026-12-12T13:36:14+08:00",
       "meta_badge": "JavaScript · 462 stars today",
       "discussion_url": ""
     },
@@ -168,7 +168,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-12T13:21:54+08:00",
+      "published_at": "2026-12-12T13:36:14+08:00",
       "meta_badge": "Python · 1,556 stars today",
       "discussion_url": ""
     },
@@ -181,7 +181,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-12T13:21:54+08:00",
+      "published_at": "2026-12-12T13:36:14+08:00",
       "meta_badge": "TypeScript · 675 stars today",
       "discussion_url": ""
     },
@@ -194,7 +194,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-12T13:21:54+08:00",
+      "published_at": "2026-12-12T13:36:14+08:00",
       "meta_badge": "Python · 178 stars today",
       "discussion_url": ""
     },
@@ -207,7 +207,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-12T13:21:54+08:00",
+      "published_at": "2026-12-12T13:36:14+08:00",
       "meta_badge": "Python · 1,279 stars today",
       "discussion_url": ""
     },
@@ -220,7 +220,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-12T13:21:54+08:00",
+      "published_at": "2026-12-12T13:36:14+08:00",
       "meta_badge": "Python · 213 stars today",
       "discussion_url": ""
     },
@@ -233,7 +233,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-12T13:21:54+08:00",
+      "published_at": "2026-12-12T13:36:14+08:00",
       "meta_badge": "TypeScript · 413 stars today",
       "discussion_url": ""
     },
@@ -246,7 +246,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-12T13:21:54+08:00",
+      "published_at": "2026-12-12T13:36:14+08:00",
       "meta_badge": "Python · 24 stars today",
       "discussion_url": ""
     },
@@ -259,7 +259,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-12T13:21:54+08:00",
+      "published_at": "2026-12-12T13:36:14+08:00",
       "meta_badge": "JavaScript · 643 stars today",
       "discussion_url": ""
     },
@@ -272,7 +272,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Go",
-      "published_at": "2026-12-12T13:21:54+08:00",
+      "published_at": "2026-12-12T13:36:14+08:00",
       "meta_badge": "Go · 33 stars today",
       "discussion_url": ""
     },
@@ -285,7 +285,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Lua",
-      "published_at": "2026-12-12T13:21:54+08:00",
+      "published_at": "2026-12-12T13:36:14+08:00",
       "meta_badge": "Lua · 17 stars today",
       "discussion_url": ""
     },
@@ -302,7 +302,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "1152ac94057a",
@@ -317,7 +318,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "307c413e49e2",
@@ -329,7 +331,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-12T09:34:36+08:00",
-      "meta_badge": "31 分 · 12 评论",
+      "meta_badge": "32 分 · 12 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50861666"
     },
     {
@@ -342,7 +344,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-12T09:09:04+08:00",
-      "meta_badge": "93 分 · 24 评论",
+      "meta_badge": "101 分 · 24 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50861500"
     },
     {
@@ -358,7 +360,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "b3ddc50f5d4b",
@@ -370,7 +373,7 @@
       "category": "v2ex",
       "tag": "OpenAI",
       "published_at": "2026-12-12T08:44:40+08:00",
-      "meta_badge": "41 回复",
+      "meta_badge": "44 回复",
       "discussion_url": "https://www.v2ex.com/t/1264049"
     },
     {
@@ -386,7 +389,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "f7477bed53cc",
@@ -401,7 +405,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "15b60424ed0b",
@@ -416,7 +421,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "f827f913b705",
@@ -431,7 +437,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "e5843ee254e0",
@@ -443,7 +450,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-12T07:26:07+08:00",
-      "meta_badge": "53 分 · 9 评论",
+      "meta_badge": "59 分 · 9 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50860741"
     },
     {
@@ -456,7 +463,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-12T07:10:41+08:00",
-      "meta_badge": "202 分 · 43 评论",
+      "meta_badge": "207 分 · 44 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50860580"
     },
     {
@@ -472,7 +479,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "e06752e00448",
@@ -484,7 +492,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-12T05:40:53+08:00",
-      "meta_badge": "219 分 · 31 评论",
+      "meta_badge": "225 分 · 32 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50859662"
     },
     {
@@ -500,7 +508,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "5960e3224695",
@@ -512,7 +521,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-12T05:23:24+08:00",
-      "meta_badge": "145 分 · 40 评论",
+      "meta_badge": "149 分 · 42 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50859459"
     },
     {
@@ -528,7 +537,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "5eb5111c02ee",
@@ -540,7 +550,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-12T05:12:51+08:00",
-      "meta_badge": "339 分 · 145 评论",
+      "meta_badge": "343 分 · 146 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50859326"
     },
     {
@@ -556,7 +566,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "260611513034",
@@ -568,7 +579,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-12T02:53:40+08:00",
-      "meta_badge": "331 分 · 65 评论",
+      "meta_badge": "337 分 · 65 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50857365"
     },
     {
@@ -584,7 +595,21 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "5ee99937fb6c",
+      "title": "Crush v1.0",
+      "url": "https://github.com/charmbracelet/crush/releases/tag/v1.0.0",
+      "summary": "https://github.com/charmbracelet/crush",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
+      "published_at": "2026-12-12T02:05:42+08:00",
+      "meta_badge": "205 分 · 129 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50856699"
     },
     {
       "id": "706fb68f05dd",
@@ -599,7 +624,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "73a57ebac3f1",
@@ -614,7 +640,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "9e55b6f39b36",
@@ -629,7 +656,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "e4c346beed97",
@@ -644,7 +672,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "0004c54c9d30",
@@ -659,7 +688,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "0e7edc50a337",
@@ -687,7 +717,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "885ead295125",
@@ -702,7 +733,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "778c3e6b84a9",
@@ -717,7 +749,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "bf6e8c12ecce",
@@ -732,7 +765,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "f8812f43d714",
@@ -747,7 +781,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "89a0601cbc04",
@@ -762,7 +797,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "ebcacf98fbea",
@@ -777,7 +813,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "de1f38c3047d",
@@ -792,7 +829,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "58378edfbae1",
@@ -833,7 +871,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "4b073751cabc",
@@ -848,7 +887,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "c1705e1d61a9",
@@ -860,7 +900,7 @@
       "category": "v2ex",
       "tag": "生活",
       "published_at": "2026-12-11T16:37:21+08:00",
-      "meta_badge": "35 回复",
+      "meta_badge": "38 回复",
       "discussion_url": "https://www.v2ex.com/t/1263951"
     },
     {
@@ -876,7 +916,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "afddecc5c09c",
@@ -891,7 +932,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "a77db6a1cb9b",
@@ -906,7 +948,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "c2f9fc9401d7",
@@ -921,7 +964,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "ee6dd28cda3c",
@@ -988,7 +1032,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "c676d7120754",
@@ -1000,7 +1045,7 @@
       "category": "v2ex",
       "tag": "投资",
       "published_at": "2026-12-11T14:27:11+08:00",
-      "meta_badge": "60 回复",
+      "meta_badge": "61 回复",
       "discussion_url": "https://www.v2ex.com/t/1263898"
     },
     {
@@ -1016,7 +1061,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "51b5f025583e",
@@ -1031,7 +1077,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "50f93d3b30c8",
@@ -1046,7 +1093,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "603da740b45b",
@@ -1061,7 +1109,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "9ca1942f581d",
@@ -1076,7 +1125,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "03f39099a384",
@@ -1091,7 +1141,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "3fa693e995e0",
@@ -1106,7 +1157,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "447400a491eb",
@@ -1121,7 +1173,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "120ca07fac87",
@@ -1136,7 +1189,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "6ec842a58a35",
@@ -1151,7 +1205,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "33d2f7ed488e",
@@ -1166,7 +1221,8 @@
       "meta_badge": "🎧 36:24",
       "discussion_url": "",
       "audio_url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a26192-840d-7894-b643-ea17fb4598a3/01a26192-8792-7df2-9dc6-36b0157ff112.mp3",
-      "duration": "36:24"
+      "duration": "36:24",
+      "image_url": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/84790e66-9ffb-4a70-b8a9-1861393c7196/Lovable-square.jpg?t=1796933976"
     },
     {
       "id": "f5044cc7940d",
@@ -1178,7 +1234,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-10T22:04:33+08:00",
-      "meta_badge": "171 分 · 43 评论",
+      "meta_badge": "175 分 · 44 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50838363"
     },
     {
@@ -1194,7 +1250,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "9d8f066b5375",
@@ -1209,7 +1266,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "82996d8ff8fa",
@@ -1224,7 +1282,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "3851fd669435",
@@ -1239,7 +1298,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "76257d2d002e",
@@ -1254,7 +1314,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "3207a9cafeca",
@@ -1269,7 +1330,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "53c9b2731eb8",
@@ -1284,7 +1346,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "e200b8bf1760",
@@ -1299,7 +1362,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "63897d45668d",
@@ -1314,7 +1378,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "83681ba2fc2a",
@@ -1329,7 +1394,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "d7f867cff9ce",
@@ -1344,7 +1410,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "6c1cb5c7bc03",
@@ -1359,7 +1426,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "e4eaa4efd8d8",
@@ -1374,7 +1442,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "340eda7abe0d",
@@ -1389,7 +1458,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "857a39cbef97",
@@ -1404,7 +1474,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "6d5f9ad17f8c",
@@ -1419,7 +1490,8 @@
       "meta_badge": "🎧 24:12",
       "discussion_url": "",
       "audio_url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2562a-96b4-76ce-93df-64ceb905e2a6/01a2562a-9a42-77a8-996b-1751b57d7569.mp3",
-      "duration": "24:12"
+      "duration": "24:12",
+      "image_url": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/818b441a-3cdd-460c-94d7-6cbd1142d4fe/Apify-cover.jpg?t=1796742093"
     },
     {
       "id": "77f56e5cef13",
@@ -1434,7 +1506,8 @@
       "meta_badge": "🎧 48:02",
       "discussion_url": "",
       "audio_url": "https://tk.wavpub.com/WPTK_uoLG3jsYZXjoyiEc-bcee8ce3ee62.m4a",
-      "duration": "48:02"
+      "duration": "48:02",
+      "image_url": "https://media-one.wavpub.com/covers/e398876c-8602-4786-a959-468fe32115e7/ep-09e14c4ae4483ff4.png"
     },
     {
       "id": "fda789027991",
@@ -1449,7 +1522,8 @@
       "meta_badge": "🎧 1:40:19",
       "discussion_url": "",
       "audio_url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/0990e8ed-4754-4506-924b-3008364eeddf.mp3",
-      "duration": "1:40:19"
+      "duration": "1:40:19",
+      "image_url": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/f/f0f20376-8faf-4940-b920-84af6c734e2d/cover.jpg?v=6"
     },
     {
       "id": "505189ce312d",
@@ -1464,7 +1538,8 @@
       "meta_badge": "🎧 1:30:33",
       "discussion_url": "",
       "audio_url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a252aa-c85c-708e-b8aa-620c9f56ea67/01a252aa-ca53-782a-818d-61119cffdad6.mp3",
-      "duration": "1:30:33"
+      "duration": "1:30:33",
+      "image_url": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/d4933544-aa8c-47f8-a092-ec3775a7abd9/podcast_artwork_20261021-241-xyrobd.jpg?t=1792609818"
     },
     {
       "id": "d108e7888551",
@@ -1479,7 +1554,8 @@
       "meta_badge": "🎧 1:29:31",
       "discussion_url": "",
       "audio_url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a248d3-1efc-74ce-a997-6bbad7e2a971/01a249cb-2464-7519-85e7-c01d2d0abf66.mp3",
-      "duration": "1:29:31"
+      "duration": "1:29:31",
+      "image_url": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/a0f14566-21a5-4cb4-9c1e-7103f775e802/cover.jpg?t=1796535913"
     },
     {
       "id": "05ecc186cd19",
@@ -1494,7 +1570,8 @@
       "meta_badge": "🎧 1:15:07",
       "discussion_url": "",
       "audio_url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2427a-14b8-7bf8-96c1-70391f3d6d84/01a2427a-1638-709f-b2d6-7d45009fe106.mp3",
-      "duration": "1:15:07"
+      "duration": "1:15:07",
+      "image_url": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/240764ab-1f82-49a8-9b6b-8e75ae3582f3/image__22_.png?t=1796413096"
     },
     {
       "id": "2c4bde48ffa7",
@@ -1509,7 +1586,8 @@
       "meta_badge": "🎧 2:03:43",
       "discussion_url": "",
       "audio_url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2423f-00a7-7042-b956-6713ad184f55/01a2423f-05b8-7308-935e-96da0562ee6c.mp3",
-      "duration": "2:03:43"
+      "duration": "2:03:43",
+      "image_url": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/cd0e5808-fe3b-40a2-bc32-5fb1e5ff0a75/A-Beehiiv-cover.jpg?t=1796408656"
     },
     {
       "id": "803f82446443",
@@ -1524,7 +1602,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "03d764f01d36",
@@ -1539,7 +1618,8 @@
       "meta_badge": "🎧 55:38",
       "discussion_url": "",
       "audio_url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/d7fb0d26-b036-4b72-89db-cbe5babc3e57.mp3",
-      "duration": "55:38"
+      "duration": "55:38",
+      "image_url": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/f/f0f20376-8faf-4940-b920-84af6c734e2d/cover.jpg?v=6"
     },
     {
       "id": "2590450aa09a",
@@ -1554,7 +1634,8 @@
       "meta_badge": "🎧 3:48:01",
       "discussion_url": "",
       "audio_url": "https://media.blubrry.com/takeituneasy/ins.blubrry.com/takeituneasy/lex_ai_daniel_kokotajlo.mp3",
-      "duration": "3:48:01"
+      "duration": "3:48:01",
+      "image_url": "https://lexfridman.com/wordpress/wp-content/uploads/powerpress/lex_fridman_podcast_cover_3000.jpg"
     },
     {
       "id": "f614b7cc9679",
@@ -1569,7 +1650,8 @@
       "meta_badge": "🎧 1:43:22",
       "discussion_url": "",
       "audio_url": "https://tk.wavpub.com/WPTK_8TC5lRCoHBDpm6bl.m4a",
-      "duration": "1:43:22"
+      "duration": "1:43:22",
+      "image_url": "https://media-one.wavpub.com/covers/e398876c-8602-4786-a959-468fe32115e7/ep-de345aa5d5f04534.jpg"
     },
     {
       "id": "2394fe953871",
@@ -1584,7 +1666,8 @@
       "meta_badge": "🎧 1:48:52",
       "discussion_url": "",
       "audio_url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/9bea3e0f-8ae1-4832-a35a-cf4fd14608e1.mp3",
-      "duration": "1:48:52"
+      "duration": "1:48:52",
+      "image_url": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/f/f0f20376-8faf-4940-b920-84af6c734e2d/cover.jpg?v=6"
     },
     {
       "id": "eeca84aac4f6",
@@ -1599,7 +1682,8 @@
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
-      "duration": ""
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "e7432f2690a0",
@@ -1614,7 +1698,8 @@
       "meta_badge": "🎧 1:30:22",
       "discussion_url": "",
       "audio_url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/9753c5f7-03dd-4cfa-8d4a-40531f7c4b79.mp3",
-      "duration": "1:30:22"
+      "duration": "1:30:22",
+      "image_url": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/f/f0f20376-8faf-4940-b920-84af6c734e2d/cover.jpg?v=6"
     },
     {
       "id": "e278e18c3b7c",
@@ -1629,7 +1714,8 @@
       "meta_badge": "🎧 1:26:24",
       "discussion_url": "",
       "audio_url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/34b5fd41-4431-485c-98e6-c8a7008b2d62.mp3",
-      "duration": "1:26:24"
+      "duration": "1:26:24",
+      "image_url": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/f/f0f20376-8faf-4940-b920-84af6c734e2d/cover.jpg?v=6"
     },
     {
       "id": "1dd6391e99b8",
@@ -1644,7 +1730,8 @@
       "meta_badge": "🎧 1:24:50",
       "discussion_url": "",
       "audio_url": "https://tk.wavpub.com/WPTK_vAi0Ca5dsV7Dr5l5.mp3",
-      "duration": "1:24:50"
+      "duration": "1:24:50",
+      "image_url": "https://media-one.wavpub.com/covers/e398876c-8602-4786-a959-468fe32115e7/ep-cf8341e157ab2a7f.jpg"
     },
     {
       "id": "248f2cf86008",
@@ -1659,7 +1746,8 @@
       "meta_badge": "🎧 2:30:43",
       "discussion_url": "",
       "audio_url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/bc105fa7-23de-4c70-a338-6d70daf9aed1.mp3",
-      "duration": "2:30:43"
+      "duration": "2:30:43",
+      "image_url": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/f/f0f20376-8faf-4940-b920-84af6c734e2d/cover.jpg?v=6"
     },
     {
       "id": "d0b9c97b64d4",
@@ -1674,7 +1762,8 @@
       "meta_badge": "🎧 3:26:58",
       "discussion_url": "",
       "audio_url": "https://media.blubrry.com/takeituneasy/ins.blubrry.com/takeituneasy/lex_ai_larry_lawton.mp3",
-      "duration": "3:26:58"
+      "duration": "3:26:58",
+      "image_url": "https://lexfridman.com/wordpress/wp-content/uploads/powerpress/lex_fridman_podcast_cover_3000.jpg"
     },
     {
       "id": "875bbfb71c85",
@@ -1689,7 +1778,8 @@
       "meta_badge": "🎧 1:24:55",
       "discussion_url": "",
       "audio_url": "https://tk.wavpub.com/WPTK_g3ttApAhL77JuHuL.mp3",
-      "duration": "1:24:55"
+      "duration": "1:24:55",
+      "image_url": "https://media-one.wavpub.com/covers/e398876c-8602-4786-a959-468fe32115e7/ep-1cbe73c2da6fe792.jpg"
     },
     {
       "id": "05f05344d368",
@@ -1704,7 +1794,8 @@
       "meta_badge": "🎧 3:01:15",
       "discussion_url": "",
       "audio_url": "https://media.blubrry.com/takeituneasy/ins.blubrry.com/takeituneasy/lex_ai_preston_stewart_michael_kofman.mp3",
-      "duration": "3:01:15"
+      "duration": "3:01:15",
+      "image_url": "https://lexfridman.com/wordpress/wp-content/uploads/powerpress/lex_fridman_podcast_cover_3000.jpg"
     },
     {
       "id": "65e734a028b5",
@@ -1719,7 +1810,8 @@
       "meta_badge": "🎧 3:42:40",
       "discussion_url": "",
       "audio_url": "https://media.blubrry.com/takeituneasy/ins.blubrry.com/takeituneasy/lex_ai_math_ai_crisis.mp3",
-      "duration": "3:42:40"
+      "duration": "3:42:40",
+      "image_url": "https://lexfridman.com/wordpress/wp-content/uploads/powerpress/lex_fridman_podcast_cover_3000.jpg"
     },
     {
       "id": "86ea2482e55f",
@@ -1734,7 +1826,8 @@
       "meta_badge": "🎧 51:16",
       "discussion_url": "",
       "audio_url": "https://tk.wavpub.com/WPTK_mvfhEquiKO4jFbL2.mp3",
-      "duration": "51:16"
+      "duration": "51:16",
+      "image_url": "https://media-one.wavpub.com/covers/e398876c-8602-4786-a959-468fe32115e7/ep-ffc4d1400b254397.jpg"
     },
     {
       "id": "fd8c966772dd",
@@ -1749,7 +1842,8 @@
       "meta_badge": "🎧 1:30:14",
       "discussion_url": "",
       "audio_url": "https://tk.wavpub.com/WPTK_MVz8Cd4oFFh2DjbV.mp3",
-      "duration": "1:30:14"
+      "duration": "1:30:14",
+      "image_url": "https://media-one.wavpub.com/covers/e398876c-8602-4786-a959-468fe32115e7/ep-b77cf138f9ea3d52.jpg"
     },
     {
       "id": "ff4d3d208584",
@@ -1764,7 +1858,8 @@
       "meta_badge": "🎧 3:43:51",
       "discussion_url": "",
       "audio_url": "https://media.blubrry.com/takeituneasy/ins.blubrry.com/takeituneasy/lex_ai_andrew_scull.mp3",
-      "duration": "3:43:51"
+      "duration": "3:43:51",
+      "image_url": "https://lexfridman.com/wordpress/wp-content/uploads/powerpress/lex_fridman_podcast_cover_3000.jpg"
     },
     {
       "id": "421d9945be78",
@@ -1779,7 +1874,8 @@
       "meta_badge": "🎧 5:21:57",
       "discussion_url": "",
       "audio_url": "https://media.blubrry.com/takeituneasy/ins.blubrry.com/takeituneasy/lex_ai_dhh_2.mp3",
-      "duration": "5:21:57"
+      "duration": "5:21:57",
+      "image_url": "https://lexfridman.com/wordpress/wp-content/uploads/powerpress/lex_fridman_podcast_cover_3000.jpg"
     },
     {
       "id": "a8ff3edf08f7",
@@ -1794,7 +1890,8 @@
       "meta_badge": "🎧 17:28",
       "discussion_url": "",
       "audio_url": "https://aphid.fireside.fm/d/1437767933/12647593-905b-40ef-8977-371837f74e89/5c4f8b64-212c-4216-a0ef-ef4cb7528a0e.mp3",
-      "duration": "17:28"
+      "duration": "17:28",
+      "image_url": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/1/12647593-905b-40ef-8977-371837f74e89/cover.jpg?v=4"
     },
     {
       "id": "c5423b59ed79",
@@ -1809,7 +1906,8 @@
       "meta_badge": "🎧 10:58",
       "discussion_url": "",
       "audio_url": "https://aphid.fireside.fm/d/1437767933/12647593-905b-40ef-8977-371837f74e89/cd6ae4d4-8af2-4b7e-8a11-1ccda5f30de0.mp3",
-      "duration": "10:58"
+      "duration": "10:58",
+      "image_url": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/1/12647593-905b-40ef-8977-371837f74e89/cover.jpg?v=4"
     },
     {
       "id": "e4cc74f6be8d",
@@ -1824,7 +1922,8 @@
       "meta_badge": "🎧 14:41",
       "discussion_url": "",
       "audio_url": "https://aphid.fireside.fm/d/1437767933/12647593-905b-40ef-8977-371837f74e89/565f7ae8-0d1d-4a7c-ae33-e15eeca7a26a.mp3",
-      "duration": "14:41"
+      "duration": "14:41",
+      "image_url": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/1/12647593-905b-40ef-8977-371837f74e89/cover.jpg?v=4"
     },
     {
       "id": "bff4497ea775",
@@ -1839,7 +1938,8 @@
       "meta_badge": "🎧 16:58",
       "discussion_url": "",
       "audio_url": "https://aphid.fireside.fm/d/1437767933/12647593-905b-40ef-8977-371837f74e89/8695b800-12be-4126-8a12-524868193458.mp3",
-      "duration": "16:58"
+      "duration": "16:58",
+      "image_url": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/1/12647593-905b-40ef-8977-371837f74e89/cover.jpg?v=4"
     },
     {
       "id": "0af97992dcb7",
@@ -1854,7 +1954,8 @@
       "meta_badge": "🎧 12:02",
       "discussion_url": "",
       "audio_url": "https://aphid.fireside.fm/d/1437767933/12647593-905b-40ef-8977-371837f74e89/0a0aa299-2021-46bf-af0d-36e1c11594ff.mp3",
-      "duration": "12:02"
+      "duration": "12:02",
+      "image_url": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/1/12647593-905b-40ef-8977-371837f74e89/cover.jpg?v=4"
     },
     {
       "id": "480f6edb6a40",
@@ -1869,7 +1970,8 @@
       "meta_badge": "🎧 15:11",
       "discussion_url": "",
       "audio_url": "https://aphid.fireside.fm/d/1437767933/12647593-905b-40ef-8977-371837f74e89/f31ffaec-7ce8-4162-9bff-acf80a785e28.mp3",
-      "duration": "15:11"
+      "duration": "15:11",
+      "image_url": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/1/12647593-905b-40ef-8977-371837f74e89/cover.jpg?v=4"
     }
   ]
 }
