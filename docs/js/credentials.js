@@ -224,7 +224,11 @@ export function createCredentialsModule({ showToast, onOpenSettings }) {
   }
 
   function buildCookieSecretPayload() {
-    const cookie = els.cookieInput.value.trim();
+    const cookie = els.cookieInput.value
+      .trim()
+      .replace(/^cookie\s*:\s*/i, "")
+      .replace(/[\r\n\t]+/g, " ")
+      .trim();
     const url = els.cookieUrlInput.value.trim();
     const buttonText = els.cookieBtnText.value.trim();
     const displayName = els.displayNameInput.value.trim();

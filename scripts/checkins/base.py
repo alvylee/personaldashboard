@@ -142,7 +142,10 @@ def parse_cookie_string(
 ) -> list[dict[str, Any]]:
     """Split a HTTP Cookie header string into Playwright-compatible cookie dicts."""
     cookies: list[dict[str, Any]] = []
-    if not cookie_str:
+    cleaned_raw = (cookie_str or "").strip().strip("'\"")
+    cleaned_raw = re.sub(r"(?i)^cookie\s*:\s*", "", cleaned_raw)
+    cleaned_raw = re.sub(r"[\r\n\t]+", " ", cleaned_raw).strip()
+    if not cleaned_raw:
         return cookies
 
     parsed_url = urlsplit(url) if url else None
@@ -155,7 +158,7 @@ def parse_cookie_string(
         else (f"https://{clean_domain}/" if clean_domain else "")
     )
 
-    for part in cookie_str.split(";"):
+    for part in cleaned_raw.split(";"):
         piece = part.strip()
         if not piece or "=" not in piece:
             continue
@@ -203,13 +206,15 @@ def detect_challenge_or_auth(
     final_url: str,
     body_text: str,
     expired_keywords: Iterable[str] = (),
+    html_text: str = "",
 ) -> tuple[str, str] | None:
     """Detect anti-bot challenge or expired auth without attempting any bypass."""
     lowered_body = (body_text or "").lower()
+    lowered_challenge_haystack = f"{body_text or ''}\n{html_text or ''}".lower()
     lowered_url = (final_url or "").lower()
 
     for pattern in CHALLENGE_PATTERNS:
-        if pattern in lowered_body:
+        if pattern in lowered_challenge_haystack:
             return (
                 "manual_required",
                 "检测到人机验证或安全拦截，请手动打开网页完成（系统不绕过人机验证）",
@@ -234,7 +239,7 @@ def detect_challenge_or_auth(
         if kw and kw in lowered_body:
             return (
                 "auth_expired",
-                "检测到未登录或登录失效提示，请在网页「凭据管理」中更新 Cookie/凭据",
+                f"检测到未登录提示（命中「{kw}」），请在网页「凭据管理」中更新 Cookie/凭据",
             )
 
     return None

@@ -157,11 +157,13 @@ def _run_playwright_checkin(
             html_text = page.content()
 
             challenge = detect_challenge_or_auth(
-                status_code, final_url, f"{page_text}\n{html_text}", expired_kws
+                status_code, final_url, page_text, expired_kws, html_text=html_text
             )
             if challenge is not None:
                 browser.close()
                 status, msg = challenge
+                if status == "auth_expired":
+                    msg = f"{msg}（已注入 {len(cookies)} 个 Cookie）"
                 return CheckinResult(
                     service_id=service_id,
                     service_name=private_name,
@@ -244,7 +246,7 @@ def _run_playwright_checkin(
             after_text = page.inner_text("body") if page.locator("body").count() else ""
             after_html = page.content()
             after_challenge = detect_challenge_or_auth(
-                status_code, page.url, f"{after_text}\n{after_html}", expired_kws
+                status_code, page.url, after_text, expired_kws, html_text=after_html
             )
             button_now_disabled = False
             try:

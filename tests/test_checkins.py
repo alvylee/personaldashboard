@@ -284,6 +284,43 @@ class TestCheckins(unittest.TestCase):
         self.assertTrue(is_excluded_button_text("查看连续签到学分规则"))
         self.assertFalse(is_excluded_button_text("每日签到 (+100 )"))
 
+    def test_cookie_header_prefix_stripping_and_html_script_isolation(self) -> None:
+        cookies = parse_cookie_string(
+            "Cookie: __Secure-sess=abc123; theme=dark",
+            url="https://example.com/shop",
+        )
+        names = [c["name"] for c in cookies]
+        self.assertEqual(names, ["__Secure-sess", "theme"])
+
+        # Auth keywords inside Next.js <script> HTML must not trigger false-positive auth_expired
+        res_none = detect_challenge_or_auth(
+            200,
+            "https://example.com/shop",
+            body_text="开始你的连续签到 每日签到 (+100)",
+            html_text='<script>{"err":"unauthorized","msg":"请注册或登录"}</script>',
+        )
+        self.assertIsNone(res_none)
+
+        # CAPTCHA markers inside HTML still trigger manual_required
+        res_captcha = detect_challenge_or_auth(
+            200,
+            "https://example.com/shop",
+            body_text="Loading...",
+            html_text='<div class="cf-turnstile"></div>',
+        )
+        self.assertIsNotNone(res_captcha)
+        self.assertEqual(res_captcha[0], "manual_required")
+
+        # Visible expired keyword reports matched keyword in message
+        res_visible = detect_challenge_or_auth(
+            200,
+            "https://example.com/shop",
+            body_text="请注册或登录",
+        )
+        self.assertIsNotNone(res_visible)
+        self.assertEqual(res_visible[0], "auth_expired")
+        self.assertIn("请注册或登录", res_visible[1])
+
     def test_seed_checkins_json_is_private_placeholder(self) -> None:
         seed_path = Path(__file__).resolve().parent.parent / "docs" / "data" / "checkins.json"
         data = json.loads(seed_path.read_text(encoding="utf-8"))
