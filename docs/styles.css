@@ -1052,42 +1052,48 @@ body.has-mini-player .app-shell {
 
 .pod-cover-img,
 .pod-cover-fallback {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 0;
+  margin: 0;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--primary-soft);
   color: var(--primary);
   font-weight: 700;
+}
+
+.pod-cover-img {
+  display: block;
   object-fit: cover;
 }
 
-.pod-cover-img.hero,
-.pod-cover-fallback.hero {
+.pod-cover-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pod-cover-hero {
   width: 72px;
   height: 72px;
   font-size: 1.5rem;
   border-radius: 14px;
 }
 
-.pod-cover-img.card,
-.pod-cover-fallback.card {
-  width: 52px;
-  height: 52px;
+.pod-cover-card {
+  width: 56px;
+  height: 56px;
   font-size: 1.15rem;
+  border-radius: 10px;
 }
 
-.pod-cover-img.mini,
-.pod-cover-fallback.mini {
+.pod-cover-mini {
   width: 44px;
   height: 44px;
   font-size: 1rem;
   border-radius: 9px;
 }
 
-.pod-cover-img.pl,
-.pod-cover-fallback.pl {
+.pod-cover-pl {
   width: 36px;
   height: 36px;
   font-size: 0.85rem;

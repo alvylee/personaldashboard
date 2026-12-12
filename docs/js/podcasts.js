@@ -243,10 +243,10 @@ export function createPodcastsModule({
   function updateHeroPlayerMeta(ep) {
     if (!ep) return;
     if (els.nowCover) {
-      els.nowCover.innerHTML = renderCoverInnerHtml(ep.image_url, ep.source_name, "hero");
+      els.nowCover.innerHTML = renderCoverInnerHtml(ep.image_url, ep.source_name, "pod-cover-hero");
     }
     if (els.miniCover) {
-      els.miniCover.innerHTML = renderCoverInnerHtml(ep.image_url, ep.source_name, "mini");
+      els.miniCover.innerHTML = renderCoverInnerHtml(ep.image_url, ep.source_name, "pod-cover-mini");
     }
     els.nowShow.textContent = ep.source_name || "播客";
     els.nowMeta.textContent = [ep.duration ? `时长 ${ep.duration}` : "", formatTimeShort(ep.published_at)]
@@ -536,7 +536,7 @@ export function createPodcastsModule({
           const isSaved = savedSet.has(ep.id);
           const inQueue = playlistSet.has(ep.id);
           const durText = ep.duration ? `🎧 ${ep.duration}` : ep.meta_badge || "🎧 播客";
-          const coverHtml = renderCoverInnerHtml(ep.image_url, ep.source_name, "card");
+          const coverHtml = renderCoverInnerHtml(ep.image_url, ep.source_name, "pod-cover-card");
 
           return `
             <article class="feed-item episode-card ${isPlaying ? "is-playing" : ""} ${isPlayed && !isPlaying ? "is-read" : ""}" data-id="${escapeHtml(ep.id)}">
@@ -574,7 +574,7 @@ export function createPodcastsModule({
             .map((ep) => {
               const isPlaying = currentEpisode?.id === ep.id;
               const inQueue = playlistSet.has(ep.id);
-              const coverHtml = renderCoverInnerHtml(ep.image_url, ep.source_name, "card");
+              const coverHtml = renderCoverInnerHtml(ep.image_url, ep.source_name, "pod-cover-card");
               return `
                 <article class="feed-item episode-card ${isPlaying ? "is-playing" : ""}">
                   <div class="episode-row-main">
@@ -621,7 +621,7 @@ export function createPodcastsModule({
     els.playlistList.innerHTML = state.playlist
       .map((item, idx) => {
         const isPlaying = currentEpisode?.id === item.id;
-        const coverHtml = renderCoverInnerHtml(item.image_url, item.source_name, "pl");
+        const coverHtml = renderCoverInnerHtml(item.image_url, item.source_name, "pod-cover-pl");
         return `
           <div class="playlist-item ${isPlaying ? "is-playing" : ""}">
             <div class="pod-cover-wrap">${coverHtml}</div>
