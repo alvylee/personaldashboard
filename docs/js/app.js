@@ -9,6 +9,7 @@ import {
   testConnection
 } from "./github_api.js";
 import { createFeedsModule } from "./feeds.js";
+import { createPodcastsModule } from "./podcasts.js";
 import { createTodosModule } from "./todos.js";
 import { createCheckinsModule } from "./checkins.js";
 import { createCredentialsModule } from "./credentials.js";
@@ -98,10 +99,22 @@ function initApp() {
     onStateChange: () => scheduleGistPush()
   });
 
+  let nav = null;
+  let podcastsModule = null;
+
   const feedsModule = createFeedsModule({
     showToast,
     onPrefsChange: () => scheduleGistPush(),
-    onOpenSettings: () => openSettingsModal()
+    onOpenSettings: () => openSettingsModal(),
+    onDataLoaded: (data) => podcastsModule?.setFeedData(data)
+  });
+
+  podcastsModule = createPodcastsModule({
+    showToast,
+    onPrefsChange: () => scheduleGistPush(),
+    onOpenSettings: () => openSettingsModal(),
+    onReloadFeeds: () => feedsModule.load(),
+    onSwitchToPodcasts: () => nav?.switchTab("podcasts")
   });
 
   let credentialsModule = null;
@@ -121,10 +134,17 @@ function initApp() {
   function buildCombinedSyncState() {
     const todos = todosModule.getState();
     const feedPrefs = feedsModule.getPrefs();
+    const podcasts = podcastsModule.getState();
     return {
-      updatedAt: Math.max(todos.updatedAt || 0, feedPrefs.updatedAt || 0, Date.now()),
+      updatedAt: Math.max(
+        todos.updatedAt || 0,
+        feedPrefs.updatedAt || 0,
+        podcasts.updatedAt || 0,
+        Date.now()
+      ),
       todos,
-      feedPrefs
+      feedPrefs,
+      podcasts
     };
   }
 
@@ -139,6 +159,7 @@ function initApp() {
       if (remote) {
         const localTodos = todosModule.getState();
         const localFeeds = feedsModule.getPrefs();
+        const localPodcasts = podcastsModule.getState();
         if (remote.todos && Number(remote.todos.updatedAt || 0) > Number(localTodos.updatedAt || 0)) {
           todosModule.applyRemoteState(remote.todos);
         }
@@ -147,6 +168,12 @@ function initApp() {
           Number(remote.feedPrefs.updatedAt || 0) > Number(localFeeds.updatedAt || 0)
         ) {
           feedsModule.applyRemotePrefs(remote.feedPrefs);
+        }
+        if (
+          remote.podcasts &&
+          Number(remote.podcasts.updatedAt || 0) > Number(localPodcasts.updatedAt || 0)
+        ) {
+          podcastsModule.applyRemoteState(remote.podcasts);
         }
       }
       setSyncPill("Gist 已同步", "ok");
@@ -292,7 +319,9 @@ function initApp() {
     }
   });
 
-  const nav = initNavigation();
+  nav = initNavigation((tabId) => {
+    podcastsModule.setActiveTab(tabId);
+  });
 
   document.addEventListener("keydown", (e) => {
     if (

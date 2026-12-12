@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>个人每日入口 · 信息流 · 待办 · 私密自动打卡</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>个人每日入口 · 信息流 · 播客 · 待办 · 私密自动打卡</title>
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <div class="app-shell">
@@ -33,6 +33,7 @@
     <nav class="main-nav" aria-label="主导航">
       <button class="nav-tab active" data-tab="overview" type="button">今日概览</button>
       <button class="nav-tab" data-tab="feeds" type="button">信息流</button>
+      <button class="nav-tab" data-tab="podcasts" type="button">🎙️ 播客</button>
       <button class="nav-tab" data-tab="todos" type="button">每日待办</button>
       <button class="nav-tab" data-tab="checkins" type="button">打卡与凭据</button>
       <button class="nav-tab" data-tab="guide" type="button">部署指南</button>
@@ -80,6 +81,17 @@
               </div>
               <div id="overview-feeds-list" class="feed-preview-list"></div>
             </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h2>最新播客单集</h2>
+                  <p class="muted-text">一键收听与连播列表</p>
+                </div>
+                <button class="btn btn-link" data-goto-tab="podcasts" type="button">进入播客 →</button>
+              </div>
+              <div id="overview-podcasts-list" class="feed-preview-list"></div>
+            </section>
           </div>
         </div>
       </section>
@@ -98,10 +110,87 @@
           <div id="feed-seed-banner" class="notice-banner hidden">
             当前展示的是初始示例数据；部署到 GitHub 后，GitHub Actions 将每 2 小时自动抓取并更新真实订阅内容。
           </div>
-          <div id="podcast-manage-hint" class="notice-banner hidden"></div>
           <div id="feed-sources-strip" class="sources-strip"></div>
           <div id="feed-list" class="feed-list"></div>
         </section>
+      </section>
+
+      <!-- 播客独立板块 -->
+      <section id="view-podcasts" class="view-panel">
+        <div class="podcasts-layout">
+          <div class="podcasts-main-col">
+            <section class="card podcast-hero-player">
+              <div class="player-hero-head">
+                <span id="pod-now-show" class="feed-source-tag">🎙️ 内置播放器</span>
+                <span id="pod-now-meta" class="muted-text">选择任意一期节目，点击「▶ 播放」开始收听</span>
+              </div>
+              <h2 id="pod-now-title" class="player-hero-title">尚未选择播客单集</h2>
+              <p id="pod-now-summary" class="muted-text player-hero-summary">支持一键播放、播放列表连播、快进/快退以及 0.75x～2.0x 多档调速。</p>
+
+              <div class="player-seek-row">
+                <span id="pod-time-current" class="time-label">00:00</span>
+                <input id="pod-seek" class="seek-slider" type="range" min="0" max="100" value="0" aria-label="播放进度" />
+                <span id="pod-time-total" class="time-label">00:00</span>
+              </div>
+
+              <div class="player-controls-row">
+                <div class="player-transport">
+                  <button id="btn-pod-prev" class="btn btn-ghost btn-sm" type="button" title="上一首">⏮ 上一首</button>
+                  <button id="btn-pod-back15" class="btn btn-ghost btn-sm" type="button" title="后退 15 秒">⏪ -15s</button>
+                  <button id="btn-pod-playpause" class="btn btn-primary" type="button">▶ 播放</button>
+                  <button id="btn-pod-fwd30" class="btn btn-ghost btn-sm" type="button" title="前进 30 秒">⏩ +30s</button>
+                  <button id="btn-pod-next" class="btn btn-ghost btn-sm" type="button" title="下一首">⏭ 下一首</button>
+                </div>
+
+                <div id="pod-speed-group" class="speed-group" aria-label="播放倍速">
+                  <span class="muted-text" style="font-size:0.8rem;">倍速</span>
+                  <button class="speed-btn" data-speed="0.75" type="button">0.75x</button>
+                  <button class="speed-btn active" data-speed="1" type="button">1.0x</button>
+                  <button class="speed-btn" data-speed="1.25" type="button">1.25x</button>
+                  <button class="speed-btn" data-speed="1.5" type="button">1.5x</button>
+                  <button class="speed-btn" data-speed="1.75" type="button">1.75x</button>
+                  <button class="speed-btn" data-speed="2" type="button">2.0x</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="toolbar">
+                <div id="podcast-show-chips" class="chip-group"></div>
+                <div class="toolbar-actions">
+                  <input id="podcast-search" class="input search-input" type="search" placeholder="搜索播客节目或单集..." />
+                  <button id="btn-trigger-podcasts" class="btn btn-primary" type="button">立即刷新播客</button>
+                  <a id="podcast-edit-sources-link" class="btn btn-ghost" href="https://github.com" target="_blank" rel="noopener noreferrer">编辑播客源 ↗</a>
+                </div>
+              </div>
+              <div id="podcast-refresh-status" class="notice-banner hidden"></div>
+              <div id="podcast-episode-list" class="feed-list"></div>
+            </section>
+          </div>
+
+          <aside class="card podcast-playlist-card">
+            <div class="card-header">
+              <div>
+                <h2>播放列表</h2>
+                <p class="muted-text">点击单集立即播放，支持排序与自动连播</p>
+              </div>
+              <span id="podcast-playlist-count" class="badge badge-neutral">0</span>
+            </div>
+
+            <div class="playlist-toolbar">
+              <div class="toolbar-actions">
+                <button id="btn-pl-play-all" class="btn btn-primary btn-sm" type="button">▶ 顺序播放</button>
+                <button id="btn-pl-clear" class="btn btn-ghost btn-sm" type="button">清空列表</button>
+              </div>
+              <label class="auto-next-toggle">
+                <input id="pod-auto-next" type="checkbox" checked />
+                <span>播完自动连播下一首</span>
+              </label>
+            </div>
+
+            <div id="podcast-playlist-list" class="playlist-list"></div>
+          </aside>
+        </div>
       </section>
 
       <!-- 每日待办 -->
@@ -487,21 +576,24 @@
     </div>
   </div>
 
-  <!-- 悬浮播客播放器 -->
-  <div id="podcast-player-bar" class="podcast-player-bar hidden" aria-label="播客音频播放器">
+  <audio id="podcast-audio" preload="metadata"></audio>
+
+  <!-- 切页后继续播放的底部迷你播放器 -->
+  <div id="podcast-player-bar" class="podcast-player-bar hidden" aria-label="播客迷你播放器">
     <div class="player-meta">
       <span id="player-show" class="feed-source-tag">播客</span>
-      <span id="player-title" class="player-title">未选择单集</span>
+      <button id="player-title" class="player-title-btn" type="button" title="回到播客板块">未选择单集</button>
     </div>
-    <audio id="podcast-audio" controls preload="none"></audio>
     <div class="player-controls">
+      <button id="btn-mini-playpause" class="btn btn-primary btn-sm" type="button">▶ 播放</button>
+      <button id="btn-mini-next" class="btn btn-ghost btn-sm" type="button">⏭ 下一首</button>
       <button id="btn-player-speed" class="btn btn-secondary btn-sm" type="button" title="切换播放倍速">1.0x</button>
-      <button id="btn-player-close" class="btn btn-ghost btn-sm" type="button" title="关闭播放器">✕</button>
+      <button id="btn-player-close" class="btn btn-ghost btn-sm" type="button" title="停止并关闭播放器">✕</button>
     </div>
   </div>
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/app.js?v=3"></script>
 </body>
 </html>
