@@ -448,6 +448,129 @@ class TestCheckins(unittest.TestCase):
                 content = path.read_text(encoding="utf-8", errors="ignore").lower()
                 self.assertNotIn(forbidden, content, f"Leaked private target string in {path}")
 
+    def test_skip_if_done_today_idempotency_and_retry(self) -> None:
+        config = {
+            "timezone": "Asia/Shanghai",
+            "random_delay_min_seconds": 60,
+            "random_delay_max_seconds": 120,
+            "history_limit": 30,
+            "services": [
+                {
+                    "id": "service_1",
+                    "name": "服务1",
+                    "type": "generic",
+                    "url": "",
+                    "enabled": True,
+                    "secret_env": "CHECKIN_SERVICE_1_SECRET",
+                },
+                {
+                    "id": "service_2",
+                    "name": "服务2",
+                    "type": "generic",
+                    "url": "",
+                    "enabled": False,
+                    "secret_env": "CHECKIN_SERVICE_2_SECRET",
+                },
+            ],
+        }
+        env = {
+            "CHECKIN_SERVICE_1_SECRET": json.dumps(
+                {"mode": "http", "name": "服务1", "url": "https://one.example/api", "cookie": "sid=1"}
+            ),
+            "CHECKIN_SERVICE_2_SECRET": json.dumps(
+                {"mode": "http", "name": "服务2", "url": "https://two.example/api", "cookie": "sid=2"}
+            ),
+        }
+        existing_done = {
+            "services": {
+                "service_1": {
+                    "id": "service_1",
+                    "name": "服务1",
+                    "last_status": "success",
+                    "last_message": "签到成功",
+                    "last_ran_at": "2026-12-13T00:15:00+08:00",
+                },
+                "service_2": {
+                    "id": "service_2",
+                    "name": "服务2",
+                    "last_status": "already_checked_in",
+                    "last_message": "今日已签到",
+                    "last_ran_at": "2026-12-13T00:16:00+08:00",
+                },
+            },
+            "history": [{"service_id": "service_1", "status": "success"}],
+        }
+
+        http_calls: list[str] = []
+        sleeps: list[float] = []
+
+        def fake_requester(method: str, url: str, *args, **kwargs):
+            http_calls.append(url)
+            return (200, url, '{"success": true}')
+
+        # 1) All active services already done today -> skip HTTP calls & skip sleep
+        res_skip = run_all_checkins(
+            config=config,
+            existing_data=existing_done,
+            env=env,
+            skip_delay=False,
+            skip_if_done_today=True,
+            today_cst="2026-12-13",
+            sleep_fn=lambda s: sleeps.append(s),
+            requester=fake_requester,
+        )
+        self.assertTrue(res_skip["skipped_all_done_today"])
+        self.assertEqual(res_skip["executed_count"], 0)
+        self.assertEqual(res_skip["last_delay_seconds"], 0)
+        self.assertEqual(http_calls, [])
+        self.assertEqual(sleeps, [])
+        self.assertEqual(len(res_skip["history"]), 1)
+
+        # 2) service_1 done today, service_2 failed earlier -> retry only service_2
+        partial_data = {
+            "services": {
+                "service_1": existing_done["services"]["service_1"],
+                "service_2": {
+                    "id": "service_2",
+                    "name": "服务2",
+                    "last_status": "failed",
+                    "last_message": "临时超时",
+                    "last_ran_at": "2026-12-13T00:16:00+08:00",
+                },
+            },
+            "history": [],
+        }
+        http_calls.clear()
+        res_partial = run_all_checkins(
+            config=config,
+            existing_data=partial_data,
+            env=env,
+            skip_delay=True,
+            skip_if_done_today=True,
+            today_cst="2026-12-13",
+            requester=fake_requester,
+        )
+        self.assertFalse(res_partial["skipped_all_done_today"])
+        self.assertEqual(res_partial["executed_count"], 1)
+        self.assertEqual(http_calls, ["https://two.example/api"])
+        self.assertEqual(res_partial["services"]["service_1"]["last_ran_at"], "2026-12-13T00:15:00+08:00")
+        self.assertEqual(res_partial["services"]["service_2"]["last_status"], "success")
+
+        # 3) Manual run (skip_if_done_today=False) runs all enabled even when done today
+        http_calls.clear()
+        res_manual = run_all_checkins(
+            config=config,
+            existing_data=existing_done,
+            env=env,
+            skip_delay=True,
+            skip_if_done_today=False,
+            today_cst="2026-12-13",
+            requester=fake_requester,
+        )
+        self.assertFalse(res_manual["skipped_all_done_today"])
+        self.assertEqual(res_manual["executed_count"], 2)
+        self.assertEqual(http_calls, ["https://one.example/api", "https://two.example/api"])
+
 
 if __name__ == "__main__":
     unittest.main()

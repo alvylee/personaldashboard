@@ -2,8 +2,12 @@ name: Daily Auto Check-in
 
 on:
   schedule:
-    # UTC 16:05 == Asia/Shanghai 00:05
-    - cron: '5 16 * * *'
+    # Off-peak UTC slots (non-round minutes) covering Beijing midnight -> morning;
+    # later slots skip automatically once enabled services have succeeded today.
+    - cron: '13 16 * * *' # Asia/Shanghai 00:13
+    - cron: '47 17 * * *' # Asia/Shanghai 01:47
+    - cron: '23 22 * * *' # Asia/Shanghai 06:23
+    - cron: '37 0 * * *'  # Asia/Shanghai 08:37
   workflow_dispatch:
     inputs:
       skip_delay:
@@ -17,6 +21,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: daily-checkin
+  cancel-in-progress: false
 
 jobs:
   run-checkins:
@@ -84,5 +92,6 @@ jobs:
           SYNC_GIST_ID: ${{ secrets.SYNC_GIST_ID }}
           NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
           SKIP_RANDOM_DELAY: ${{ (github.event_name == 'workflow_dispatch' && inputs.skip_delay) && 'true' || 'false' }}
+          SKIP_IF_DONE_TODAY: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
           TARGET_SERVICE: ${{ github.event.inputs.service || '' }}
         run: python scripts/run_checkins.py

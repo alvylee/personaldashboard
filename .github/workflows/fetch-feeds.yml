@@ -2,7 +2,7 @@ name: Fetch Daily Feeds
 
 on:
   schedule:
-    - cron: '0 */2 * * *'
+    - cron: '19 */2 * * *'
   push:
     branches:
       - main

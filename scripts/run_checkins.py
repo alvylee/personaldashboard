@@ -35,6 +35,17 @@ DEFAULT_CONFIG_PATH = ROOT_DIR / "config" / "checkins.json"
 GIST_CHECKINS_FILENAME = "daily_hub_checkins.json"
 GIST_CONFIG_FILENAME = "daily_hub_checkin_config.json"
 ALERT_STATUSES = {"auth_expired", "manual_required", "failed"}
+DONE_STATUSES = {"success", "already_checked_in"}
+
+
+def is_service_done_today(existing_service: dict[str, Any] | None, today_cst: str) -> bool:
+    """Return True if a service already completed successfully on the given CST date (YYYY-MM-DD)."""
+    if not isinstance(existing_service, dict):
+        return False
+    return (
+        existing_service.get("last_status") in DONE_STATUSES
+        and str(existing_service.get("last_ran_at") or "").startswith(today_cst)
+    )
 
 
 def compute_random_delay(min_seconds: int, max_seconds: int, skip_delay: bool) -> int:
@@ -209,30 +220,22 @@ def run_all_checkins(
     requester: Callable[..., tuple[int, str, str]] = default_http_request,
     sleep_fn: Callable[[float], None] = time.sleep,
     private_overrides: dict[str, Any] | None = None,
+    skip_if_done_today: bool = False,
+    today_cst: str | None = None,
 ) -> dict[str, Any]:
     """Run enabled check-ins and merge results into private status + bounded history."""
     env_map = env if env is not None else os.environ
     history_limit = int(config.get("history_limit", 30))
-
-    if delay_seconds_override is not None:
-        delay_seconds = max(0, int(delay_seconds_override))
-    else:
-        delay_seconds = compute_random_delay(
-            int(config.get("random_delay_min_seconds", 60)),
-            int(config.get("random_delay_max_seconds", 1500)),
-            skip_delay=skip_delay,
-        )
-
-    if delay_seconds > 0:
-        print(f"[run_checkins] CST {now_cst_iso()} waiting {delay_seconds}s random jitter...")
-        sleep_fn(delay_seconds)
+    resolved_today = (today_cst or now_cst_iso()[:10]).strip()
 
     services_cfg = config.get("services") or []
     existing_services = dict((existing_data or {}).get("services") or {})
     existing_history = list((existing_data or {}).get("history") or [])
     overrides_map = private_overrides if isinstance(private_overrides, dict) else {}
 
-    new_results: list[CheckinResult] = []
+    pending_services: list[tuple[dict[str, Any], dict[str, Any], Any, str, str]] = []
+    skipped_done_count = 0
+
     for svc in services_cfg:
         svc_id = svc["id"]
         if target_service and svc_id != target_service:
@@ -270,6 +273,44 @@ def run_all_checkins(
             }
             continue
 
+        if (
+            skip_if_done_today
+            and not target_service
+            and is_service_done_today(existing_services.get(svc_id), resolved_today)
+        ):
+            skipped_done_count += 1
+            continue
+
+        pending_services.append((svc, override_cfg, override_enabled, secret_env, private_url))
+
+    if skip_if_done_today and not target_service and skipped_done_count > 0 and not pending_services:
+        return {
+            "updated_at": now_cst_iso(),
+            "private_mode": True,
+            "timezone": config.get("timezone", "Asia/Shanghai"),
+            "last_delay_seconds": 0,
+            "services": existing_services,
+            "history": existing_history,
+            "skipped_all_done_today": True,
+            "executed_count": 0,
+        }
+
+    if delay_seconds_override is not None:
+        delay_seconds = max(0, int(delay_seconds_override))
+    else:
+        delay_seconds = compute_random_delay(
+            int(config.get("random_delay_min_seconds", 60)),
+            int(config.get("random_delay_max_seconds", 1500)),
+            skip_delay=skip_delay,
+        )
+
+    if delay_seconds > 0:
+        print(f"[run_checkins] CST {now_cst_iso()} waiting {delay_seconds}s random jitter...")
+        sleep_fn(delay_seconds)
+
+    new_results: list[CheckinResult] = []
+    for svc, override_cfg, override_enabled, secret_env, private_url in pending_services:
+        svc_id = svc["id"]
         result = execute_service(svc, env=env_map, requester=requester, override_cfg=override_cfg)
         new_results.append(result)
         existing_services[svc_id] = {
@@ -302,6 +343,8 @@ def run_all_checkins(
         "last_delay_seconds": delay_seconds,
         "services": existing_services,
         "history": merged_history,
+        "skipped_all_done_today": False,
+        "executed_count": len(new_results),
     }
 
 
@@ -327,6 +370,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         default=os.environ.get("SKIP_RANDOM_DELAY", "").lower() in {"1", "true", "yes"},
     )
+    parser.add_argument(
+        "--skip-if-done-today",
+        action="store_true",
+        default=os.environ.get("SKIP_IF_DONE_TODAY", "").lower() in {"1", "true", "yes"},
+    )
     args = parser.parse_args(argv)
 
     config = json.loads(args.config.read_text(encoding="utf-8"))
@@ -350,7 +398,12 @@ def main(argv: list[str] | None = None) -> int:
         target_service=args.service.strip(),
         skip_delay=args.skip_delay,
         private_overrides=private_overrides,
+        skip_if_done_today=args.skip_if_done_today,
     )
+
+    if payload.get("skipped_all_done_today"):
+        print("[run_checkins] All enabled services already succeeded today (CST); skipping duplicate scheduled run.")
+        return 0
 
     if gist_token and gist_id:
         ok = write_checkins_to_gist(gist_token, gist_id, payload)
@@ -372,7 +425,10 @@ def main(argv: list[str] | None = None) -> int:
             "skipping persistence so nothing is written to the public repo."
         )
 
-    for line in format_anonymous_stdout(payload["history"], len(payload["services"])):
+    for line in format_anonymous_stdout(
+        payload["history"],
+        payload.get("executed_count", len(payload["services"])),
+    ):
         print(line)
     return 0
 
