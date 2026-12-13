@@ -14,6 +14,10 @@ on:
         description: 'Skip random jitter delay (recommended for manual testing)'
         type: boolean
         default: true
+      skip_if_done_today:
+        description: 'Skip services already succeeded today CST (recommended for external cron)'
+        type: boolean
+        default: false
       service:
         description: 'Optional single service ID (leave empty for all enabled)'
         type: string
@@ -92,6 +96,6 @@ jobs:
           SYNC_GIST_ID: ${{ secrets.SYNC_GIST_ID }}
           NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
           SKIP_RANDOM_DELAY: ${{ (github.event_name == 'workflow_dispatch' && inputs.skip_delay) && 'true' || 'false' }}
-          SKIP_IF_DONE_TODAY: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
+          SKIP_IF_DONE_TODAY: ${{ (github.event_name == 'schedule' || inputs.skip_if_done_today) && 'true' || 'false' }}
           TARGET_SERVICE: ${{ github.event.inputs.service || '' }}
         run: python scripts/run_checkins.py
