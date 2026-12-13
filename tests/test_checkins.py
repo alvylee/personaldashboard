@@ -26,6 +26,8 @@ from scripts.run_checkins import (
     GIST_CONFIG_FILENAME,
     compute_random_delay,
     format_anonymous_stdout,
+    has_pending_services,
+    main as run_checkins_main,
     read_checkin_config_from_gist,
     read_checkins_from_gist,
     run_all_checkins,
@@ -570,6 +572,105 @@ class TestCheckins(unittest.TestCase):
         self.assertFalse(res_manual["skipped_all_done_today"])
         self.assertEqual(res_manual["executed_count"], 2)
         self.assertEqual(http_calls, ["https://one.example/api", "https://two.example/api"])
+
+    def test_has_pending_services_and_check_pending_cli(self) -> None:
+        import os
+        import tempfile
+        from scripts.checkins.base import now_cst_iso
+
+        today_cst = now_cst_iso()[:10]
+        config = {
+            "timezone": "Asia/Shanghai",
+            "random_delay_min_seconds": 30,
+            "random_delay_max_seconds": 600,
+            "history_limit": 30,
+            "services": [
+                {
+                    "id": "service_1",
+                    "name": "服务1",
+                    "type": "generic",
+                    "url": "",
+                    "enabled": True,
+                    "secret_env": "CHECKIN_SERVICE_1_SECRET",
+                },
+                {
+                    "id": "service_2",
+                    "name": "服务2",
+                    "type": "generic",
+                    "url": "",
+                    "enabled": False,
+                    "secret_env": "CHECKIN_SERVICE_2_SECRET",
+                },
+            ],
+        }
+
+        done_data = {
+            "services": {
+                "service_1": {
+                    "id": "service_1",
+                    "last_status": "success",
+                    "last_ran_at": f"{today_cst}T00:15:00+08:00",
+                }
+            }
+        }
+        self.assertFalse(
+            has_pending_services(config=config, existing_data=done_data, env={}, today_cst=today_cst)
+        )
+
+        yesterday_data = {
+            "services": {
+                "service_1": {
+                    "id": "service_1",
+                    "last_status": "success",
+                    "last_ran_at": "2020-01-01T00:15:00+08:00",
+                }
+            }
+        }
+        self.assertTrue(
+            has_pending_services(config=config, existing_data=yesterday_data, env={}, today_cst=today_cst)
+        )
+
+        failed_data = {
+            "services": {
+                "service_1": {
+                    "id": "service_1",
+                    "last_status": "failed",
+                    "last_ran_at": f"{today_cst}T00:15:00+08:00",
+                }
+            }
+        }
+        self.assertTrue(
+            has_pending_services(config=config, existing_data=failed_data, env={}, today_cst=today_cst)
+        )
+
+        # CLI --check-pending with local JSON output file & no Gist env vars
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            cfg_path = tmp_dir / "checkins.json"
+            out_path = tmp_dir / "state.json"
+            cfg_path.write_text(json.dumps(config), encoding="utf-8")
+
+            prev_tok = os.environ.pop("SYNC_GIST_TOKEN", None)
+            prev_id = os.environ.pop("SYNC_GIST_ID", None)
+            try:
+                out_path.write_text(json.dumps(done_data), encoding="utf-8")
+                buf_done = io.StringIO()
+                with contextlib.redirect_stdout(buf_done):
+                    rc1 = run_checkins_main(["--check-pending", "--config", str(cfg_path), "--output", str(out_path)])
+                self.assertEqual(rc1, 0)
+                self.assertEqual(buf_done.getvalue().strip(), "pending=false")
+
+                out_path.write_text(json.dumps(failed_data), encoding="utf-8")
+                buf_pending = io.StringIO()
+                with contextlib.redirect_stdout(buf_pending):
+                    rc2 = run_checkins_main(["--check-pending", "--config", str(cfg_path), "--output", str(out_path)])
+                self.assertEqual(rc2, 0)
+                self.assertEqual(buf_pending.getvalue().strip(), "pending=true")
+            finally:
+                if prev_tok is not None:
+                    os.environ["SYNC_GIST_TOKEN"] = prev_tok
+                if prev_id is not None:
+                    os.environ["SYNC_GIST_ID"] = prev_id
 
 
 if __name__ == "__main__":

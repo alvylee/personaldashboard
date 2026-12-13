@@ -11,7 +11,7 @@
       "url": "",
       "enabled": true,
       "secret_env": "CHECKIN_SERVICE_1_SECRET",
-      "schedule_desc": "每天 00:13 / 01:47 / 06:23 / 08:37 错峰自动打卡（当日成功后自动跳过）",
+      "schedule_desc": "每 2 小时云端巡检自动打卡（当日成功后自动跳过，不重复执行）",
       "notes": "可在网页端编辑名称/网址/按钮、暂停/启用或删除"
     },
     {
@@ -21,7 +21,7 @@
       "url": "",
       "enabled": false,
       "secret_env": "CHECKIN_SERVICE_2_SECRET",
-      "schedule_desc": "配置凭据后自动启用，每天 00:13~08:37 多时段错峰打卡（当日成功后自动跳过）",
+      "schedule_desc": "配置凭据后自动启用，每 2 小时云端巡检自动打卡（当日成功后跳过）",
       "notes": "在网页端保存凭据后自动生效，支持随时修改与删除"
     },
     {
@@ -31,7 +31,7 @@
       "url": "",
       "enabled": false,
       "secret_env": "CHECKIN_SERVICE_3_SECRET",
-      "schedule_desc": "配置凭据后自动启用，每天 00:13~08:37 多时段错峰打卡（当日成功后自动跳过）",
+      "schedule_desc": "配置凭据后自动启用，每 2 小时云端巡检自动打卡（当日成功后跳过）",
       "notes": "在网页端保存凭据后自动生效，支持随时修改与删除"
     },
     {
@@ -41,7 +41,7 @@
       "url": "",
       "enabled": false,
       "secret_env": "CHECKIN_SERVICE_4_SECRET",
-      "schedule_desc": "配置凭据后自动启用，每天 00:13~08:37 多时段错峰打卡（当日成功后自动跳过）",
+      "schedule_desc": "配置凭据后自动启用，每 2 小时云端巡检自动打卡（当日成功后跳过）",
       "notes": "在网页端保存凭据后自动生效，支持随时修改与删除"
     },
     {
@@ -51,7 +51,7 @@
       "url": "",
       "enabled": false,
       "secret_env": "CHECKIN_SERVICE_5_SECRET",
-      "schedule_desc": "配置凭据后自动启用，每天 00:13~08:37 多时段错峰打卡（当日成功后自动跳过）",
+      "schedule_desc": "配置凭据后自动启用，每 2 小时云端巡检自动打卡（当日成功后跳过）",
       "notes": "在网页端保存凭据后自动生效，支持随时修改与删除"
     }
   ]

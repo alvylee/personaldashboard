@@ -21,6 +21,45 @@ const STATUS_META = {
 };
 
 const ALL_SLOTS = ["service_1", "service_2", "service_3", "service_4", "service_5"];
+const AUTO_CHECKIN_STORAGE_KEY = "daily_hub_auto_checkin_date_v1";
+const DONE_STATUSES = new Set(["success", "already_checked_in"]);
+const SKIP_AUTO_STATUSES = new Set(["not_configured", "unconfigured", "paused"]);
+
+function getTodayCstDateStr() {
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Shanghai",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(new Date());
+    const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+    if (map.year && map.month && map.day) {
+      return `${map.year}-${map.month}-${map.day}`;
+    }
+  } catch {
+    // Fallback below
+  }
+  return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+function formatCstDateFromIso(iso) {
+  if (!iso) return "";
+  try {
+    const dt = new Date(iso);
+    if (Number.isNaN(dt.getTime())) return "";
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Shanghai",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(dt);
+    const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+    return map.year && map.month && map.day ? `${map.year}-${map.month}-${map.day}` : "";
+  } catch {
+    return "";
+  }
+}
 
 function escapeHtml(str) {
   return String(str || "")
@@ -62,6 +101,7 @@ export function createCheckinsModule({ showToast, onOpenSettings, onAddService }
   let checkinData = null;
   let checkinConfig = {};
   let loadError = "";
+  let autoTriggeredDate = "";
 
   const els = {
     servicesGrid: document.getElementById("checkin-services-grid"),
@@ -243,6 +283,57 @@ export function createCheckinsModule({ showToast, onOpenSettings, onAddService }
     }
   }
 
+  async function maybeAutoTriggerToday() {
+    if (!isGitHubConnected() || !checkinData) return;
+    const todayCst = getTodayCstDateStr();
+    if (autoTriggeredDate === todayCst) return;
+    try {
+      if (localStorage.getItem(AUTO_CHECKIN_STORAGE_KEY) === todayCst) return;
+    } catch {
+      // Ignore storage access restrictions
+    }
+
+    const services = Object.values(checkinData?.services || {});
+    const needsCatchup = services.some((svc) => {
+      const cfg = checkinConfig[svc.id] || {};
+      if (cfg.enabled === false) return false;
+      const status = String(svc.last_status || "");
+      if (SKIP_AUTO_STATUSES.has(status)) return false;
+      const doneToday =
+        DONE_STATUSES.has(status) && formatCstDateFromIso(svc.last_ran_at) === todayCst;
+      return !doneToday;
+    });
+    if (!needsCatchup) return;
+
+    autoTriggeredDate = todayCst;
+    try {
+      localStorage.setItem(AUTO_CHECKIN_STORAGE_KEY, todayCst);
+    } catch {
+      // Ignore storage errors
+    }
+
+    try {
+      await triggerWorkflow("daily-checkin.yml", {
+        skip_delay: "true",
+        skip_if_done_today: "true"
+      });
+      if (els.runStatusBanner) {
+        els.runStatusBanner.classList.remove("hidden", "warn", "err");
+        els.runStatusBanner.textContent = "检测到今日尚未打卡，已在后台自动触发补签（跳过随机延迟），正在查询执行状态…";
+      }
+      showToast("检测到今日尚未打卡，已在后台自动触发补签…");
+      pollRecentRun();
+    } catch {
+      // Clear guard on failure so user/next refresh can retry without blocking
+      autoTriggeredDate = "";
+      try {
+        localStorage.removeItem(AUTO_CHECKIN_STORAGE_KEY);
+      } catch {
+        // Ignore storage errors
+      }
+    }
+  }
+
   async function load() {
     loadError = "";
     if (!isGitHubConnected()) {
@@ -256,6 +347,7 @@ export function createCheckinsModule({ showToast, onOpenSettings, onAddService }
       checkinData = bundle.checkins;
       checkinConfig = bundle.checkinConfig || {};
       render();
+      maybeAutoTriggerToday();
     } catch (err) {
       loadError = err.message;
       render();

@@ -8,10 +8,10 @@ import {
   setupPrivateGistAndActionsSecrets,
   testConnection
 } from "./github_api.js";
-import { createFeedsModule } from "./feeds.js?v=10";
-import { createPodcastsModule } from "./podcasts.js?v=10";
+import { createFeedsModule } from "./feeds.js?v=11";
+import { createPodcastsModule } from "./podcasts.js?v=11";
 import { createTodosModule } from "./todos.js";
-import { createCheckinsModule } from "./checkins.js";
+import { createCheckinsModule } from "./checkins.js?v=11";
 import { createCredentialsModule } from "./credentials.js";
 
 const THEME_STORAGE_KEY = "daily_hub_theme_v1";

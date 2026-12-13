@@ -49,3 +49,8 @@ jobs:
           else
             echo "No feed changes to commit."
           fi
+
+  ensure-daily-checkin:
+    if: github.event_name == 'schedule'
+    uses: ./.github/workflows/daily-checkin.yml
+    secrets: inherit

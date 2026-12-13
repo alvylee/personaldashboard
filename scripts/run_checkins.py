@@ -210,29 +210,19 @@ def execute_service(
     )
 
 
-def run_all_checkins(
+def _plan_service_executions(
     config: dict[str, Any],
-    existing_data: dict[str, Any] | None = None,
-    env: dict[str, str] | None = None,
+    existing_services: dict[str, Any],
+    env_map: dict[str, str],
+    overrides_map: dict[str, Any],
     target_service: str = "",
-    skip_delay: bool = False,
-    delay_seconds_override: int | None = None,
-    requester: Callable[..., tuple[int, str, str]] = default_http_request,
-    sleep_fn: Callable[[float], None] = time.sleep,
-    private_overrides: dict[str, Any] | None = None,
     skip_if_done_today: bool = False,
     today_cst: str | None = None,
-) -> dict[str, Any]:
-    """Run enabled check-ins and merge results into private status + bounded history."""
-    env_map = env if env is not None else os.environ
-    history_limit = int(config.get("history_limit", 30))
+    mutate_services: bool = True,
+) -> tuple[list[tuple[dict[str, Any], dict[str, Any], Any, str, str]], int]:
+    """Collect services that need execution after applying pause, target, and daily done filters."""
     resolved_today = (today_cst or now_cst_iso()[:10]).strip()
-
     services_cfg = config.get("services") or []
-    existing_services = dict((existing_data or {}).get("services") or {})
-    existing_history = list((existing_data or {}).get("history") or [])
-    overrides_map = private_overrides if isinstance(private_overrides, dict) else {}
-
     pending_services: list[tuple[dict[str, Any], dict[str, Any], Any, str, str]] = []
     skipped_done_count = 0
 
@@ -250,7 +240,8 @@ def run_all_checkins(
 
         # Unconfigured reserved slot with no override -> keep clean by omitting stale card
         if not base_enabled and not override_cfg and not target_service:
-            existing_services.pop(svc_id, None)
+            if mutate_services:
+                existing_services.pop(svc_id, None)
             continue
 
         parsed_secret = parse_secret_config(raw_secret)
@@ -259,18 +250,19 @@ def run_all_checkins(
         private_url = str(effective_cfg.get("url") or svc.get("url") or "").strip()
 
         if override_enabled is False and not target_service:
-            existing_services[svc_id] = {
-                "id": svc_id,
-                "secret_env": secret_env,
-                "name": private_name,
-                "url": private_url,
-                "enabled": False,
-                "schedule_desc": svc.get("schedule_desc", ""),
-                "last_status": "paused",
-                "last_message": "已在网页端暂停自动执行",
-                "last_ran_at": existing_services.get(svc_id, {}).get("last_ran_at", ""),
-                "mode": "paused",
-            }
+            if mutate_services:
+                existing_services[svc_id] = {
+                    "id": svc_id,
+                    "secret_env": secret_env,
+                    "name": private_name,
+                    "url": private_url,
+                    "enabled": False,
+                    "schedule_desc": svc.get("schedule_desc", ""),
+                    "last_status": "paused",
+                    "last_message": "已在网页端暂停自动执行",
+                    "last_ran_at": existing_services.get(svc_id, {}).get("last_ran_at", ""),
+                    "mode": "paused",
+                }
             continue
 
         if (
@@ -282,6 +274,64 @@ def run_all_checkins(
             continue
 
         pending_services.append((svc, override_cfg, override_enabled, secret_env, private_url))
+
+    return pending_services, skipped_done_count
+
+
+def has_pending_services(
+    config: dict[str, Any],
+    existing_data: dict[str, Any] | None = None,
+    env: dict[str, str] | None = None,
+    private_overrides: dict[str, Any] | None = None,
+    today_cst: str | None = None,
+) -> bool:
+    """Return True if at least one enabled, non-paused service has not succeeded today (CST)."""
+    env_map = env if env is not None else os.environ
+    existing_services = dict((existing_data or {}).get("services") or {})
+    overrides_map = private_overrides if isinstance(private_overrides, dict) else {}
+    pending_services, _ = _plan_service_executions(
+        config=config,
+        existing_services=existing_services,
+        env_map=env_map,
+        overrides_map=overrides_map,
+        skip_if_done_today=True,
+        today_cst=today_cst,
+        mutate_services=False,
+    )
+    return bool(pending_services)
+
+
+def run_all_checkins(
+    config: dict[str, Any],
+    existing_data: dict[str, Any] | None = None,
+    env: dict[str, str] | None = None,
+    target_service: str = "",
+    skip_delay: bool = False,
+    delay_seconds_override: int | None = None,
+    requester: Callable[..., tuple[int, str, str]] = default_http_request,
+    sleep_fn: Callable[[float], None] = time.sleep,
+    private_overrides: dict[str, Any] | None = None,
+    skip_if_done_today: bool = False,
+    today_cst: str | None = None,
+) -> dict[str, Any]:
+    """Run enabled check-ins and merge results into private status + bounded history."""
+    env_map = env if env is not None else os.environ
+    history_limit = int(config.get("history_limit", 30))
+
+    existing_services = dict((existing_data or {}).get("services") or {})
+    existing_history = list((existing_data or {}).get("history") or [])
+    overrides_map = private_overrides if isinstance(private_overrides, dict) else {}
+
+    pending_services, skipped_done_count = _plan_service_executions(
+        config=config,
+        existing_services=existing_services,
+        env_map=env_map,
+        overrides_map=overrides_map,
+        target_service=target_service,
+        skip_if_done_today=skip_if_done_today,
+        today_cst=today_cst,
+        mutate_services=True,
+    )
 
     if skip_if_done_today and not target_service and skipped_done_count > 0 and not pending_services:
         return {
@@ -375,6 +425,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         default=os.environ.get("SKIP_IF_DONE_TODAY", "").lower() in {"1", "true", "yes"},
     )
+    parser.add_argument(
+        "--check-pending",
+        action="store_true",
+        help="Only check if any enabled service still needs check-in today (prints pending=true|false).",
+    )
     args = parser.parse_args(argv)
 
     config = json.loads(args.config.read_text(encoding="utf-8"))
@@ -391,6 +446,18 @@ def main(argv: list[str] | None = None) -> int:
             existing_data = json.loads(args.output.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
             existing_data = {}
+
+    if args.check_pending:
+        if not (gist_token and gist_id) and not (args.output and args.output.exists()):
+            print("pending=true")
+            return 0
+        pending = has_pending_services(
+            config=config,
+            existing_data=existing_data,
+            private_overrides=private_overrides,
+        )
+        print(f"pending={'true' if pending else 'false'}")
+        return 0
 
     payload = run_all_checkins(
         config=config,
