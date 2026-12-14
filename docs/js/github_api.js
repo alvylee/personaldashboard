@@ -4,6 +4,8 @@ const CONFIG_STORAGE_KEY = "daily_hub_gh_config_v1";
 const GIST_FILENAME = "daily_hub_state.json";
 const GIST_CHECKINS_FILENAME = "daily_hub_checkins.json";
 const GIST_CONFIG_FILENAME = "daily_hub_checkin_config.json";
+const GIST_PODCAST_CONFIG_FILENAME = "daily_hub_podcast_config.json";
+const GIST_PODCAST_DATA_FILENAME = "daily_hub_podcasts_data.json";
 const GIST_DESCRIPTION = "Personal Daily Hub Cloud Sync State (Private)";
 
 export function inferRepoFromLocation() {
@@ -249,6 +251,64 @@ export async function savePrivateCheckinFiles({ checkins, checkinConfig } = {}) 
     body: JSON.stringify({
       description: GIST_DESCRIPTION,
       files
+    })
+  });
+  return gistId;
+}
+
+export async function pullPrivatePodcastBundle() {
+  const cfg = loadGitHubConfig();
+  if (!cfg.pat) {
+    return { podcastData: null, podcastConfig: null };
+  }
+  const gistId = cfg.gistId || (await findOrCreateSyncGist({ updatedAt: 0 }));
+  const gist = await ghFetch(`/gists/${encodeURIComponent(gistId)}`);
+
+  let podcastData = null;
+  const dataFile = gist?.files?.[GIST_PODCAST_DATA_FILENAME];
+  if (dataFile && dataFile.content) {
+    try {
+      podcastData = JSON.parse(dataFile.content);
+    } catch {
+      podcastData = null;
+    }
+  }
+
+  let podcastConfig = null;
+  const cfgFile = gist?.files?.[GIST_PODCAST_CONFIG_FILENAME];
+  if (cfgFile && cfgFile.content) {
+    try {
+      podcastConfig = JSON.parse(cfgFile.content);
+    } catch {
+      podcastConfig = null;
+    }
+  }
+
+  return { podcastData, podcastConfig };
+}
+
+export async function savePrivatePodcastConfig(podcasts) {
+  const cfg = loadGitHubConfig();
+  if (!cfg.pat) {
+    throw new Error("未配置 PAT，无法保存到 Private Gist");
+  }
+  const gistId = cfg.gistId || (await findOrCreateSyncGist({ updatedAt: Date.now() }));
+  const payload = {
+    updated_at: new Date().toISOString(),
+    private_mode: true,
+    podcasts: Array.isArray(podcasts) ? podcasts : []
+  };
+
+  await ghFetch(`/gists/${encodeURIComponent(gistId)}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      description: GIST_DESCRIPTION,
+      files: {
+        [GIST_PODCAST_CONFIG_FILENAME]: {
+          content: JSON.stringify(payload, null, 2)
+        }
+      }
     })
   });
   return gistId;

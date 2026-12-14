@@ -1,10 +1,52 @@
 import {
   isGitHubConnected,
-  readRepoJsonFile,
-  writeRepoJsonFile
-} from "./github_api.js?v=13";
+  pullPrivatePodcastBundle,
+  savePrivatePodcastConfig,
+  triggerWorkflow
+} from "./github_api.js?v=14";
 
-const CONFIG_PATH = "config/feeds.json";
+const STARTER_PODCASTS = [
+  {
+    id: "podcast_sheng_espresso",
+    name: "声动早咖啡",
+    category: "podcast",
+    tag: "商业科技",
+    url: "https://www.xiaoyuzhoufm.com/podcast/60de7c003dd577b40d5a40f3",
+    limit: 6
+  },
+  {
+    id: "podcast_sv101",
+    name: "硅谷101",
+    category: "podcast",
+    tag: "科技创投",
+    url: "https://feeds.fireside.fm/sv101/rss",
+    limit: 6
+  },
+  {
+    id: "podcast_daopub",
+    name: "津津乐道",
+    category: "podcast",
+    tag: "泛科技",
+    url: "https://feeds.daopub.com/all.xml",
+    limit: 6
+  },
+  {
+    id: "podcast_lexfridman",
+    name: "Lex Fridman Podcast",
+    category: "podcast",
+    tag: "英文深度",
+    url: "https://lexfridman.com/feed/podcast/",
+    limit: 6
+  },
+  {
+    id: "podcast_latentspace",
+    name: "Latent Space",
+    category: "podcast",
+    tag: "AI 工程",
+    url: "https://api.substack.com/feed/podcast/1084089.rss",
+    limit: 6
+  }
+];
 
 function escapeHtml(str) {
   return String(str || "")
@@ -34,6 +76,11 @@ function isXiaoyuzhouUrl(url) {
   return normalizeFeedUrl(url).includes("xiaoyuzhoufm.com/podcast/");
 }
 
+function extractApplePodcastId(url) {
+  const m = /(?:podcasts|itunes)\.apple\.com\/.*?\bid(\d+)/i.exec(String(url || ""));
+  return m ? m[1] : "";
+}
+
 function isValidHttpUrl(url) {
   try {
     const u = new URL(String(url || "").trim());
@@ -59,15 +106,35 @@ function buildPodcastId(name, existingIds) {
   return candidate;
 }
 
+async function lookupApplePodcastById(podId) {
+  const resp = await fetch(
+    `https://itunes.apple.com/lookup?id=${encodeURIComponent(podId)}&entity=podcast`
+  );
+  if (!resp.ok) {
+    throw new Error(`Apple Podcasts 查询失败 (HTTP ${resp.status})`);
+  }
+  const data = await resp.json();
+  const raw = Array.isArray(data.results) ? data.results[0] : null;
+  if (!raw || !isValidHttpUrl(raw.feedUrl)) {
+    throw new Error("未在该 Apple Podcasts 链接下找到公开 RSS 订阅地址");
+  }
+  return {
+    title: raw.collectionName || raw.trackName || "未命名播客",
+    artist: raw.artistName || "",
+    genre: raw.primaryGenreName || "播客",
+    artwork: raw.artworkUrl100 || raw.artworkUrl60 || "",
+    feedUrl: raw.feedUrl
+  };
+}
+
 export function createPodcastManagerModule({
   showToast,
   onOpenSettings,
   onSubscriptionsSaved
 }) {
-  let repoConfig = null;
-  let fileSha = "";
   let podcastsDraft = [];
   let searchResults = [];
+  let loaded = false;
   let dirty = false;
 
   const els = {
@@ -87,6 +154,7 @@ export function createPodcastManagerModule({
     limitInput: document.getElementById("pod-mgr-limit"),
     btnAdd: document.getElementById("btn-pod-mgr-add"),
     btnCancelEdit: document.getElementById("btn-pod-mgr-cancel-edit"),
+    btnImportDefaults: document.getElementById("btn-pod-mgr-import-defaults"),
     subCount: document.getElementById("pod-mgr-sub-count"),
     subList: document.getElementById("pod-mgr-sub-list")
   };
@@ -104,7 +172,9 @@ export function createPodcastManagerModule({
 
   function updateSaveButtonUI() {
     if (!els.btnSave) return;
-    els.btnSave.textContent = dirty ? "保存更改并触发刷新 *" : "保存更改并触发刷新";
+    els.btnSave.textContent = dirty
+      ? "私密保存并抓取更新 *"
+      : "私密保存并抓取更新";
   }
 
   function resetManualForm() {
@@ -166,16 +236,20 @@ export function createPodcastManagerModule({
   function renderSubscriptions() {
     if (!els.subList || !els.subCount) return;
     els.subCount.textContent = String(podcastsDraft.length);
+    els.btnImportDefaults?.classList.toggle("hidden", podcastsDraft.length > 0);
 
     if (podcastsDraft.length === 0) {
-      els.subList.innerHTML = `<p class="muted-text" style="margin:6px 0;">当前暂无已订阅播客，请在上方搜索或粘贴链接添加。</p>`;
+      els.subList.innerHTML = `<p class="muted-text" style="margin:6px 0;">当前 Private Gist 中暂无已订阅播客。你可以在上方搜索、粘贴 Apple Podcasts / 小宇宙 / RSS 链接，或直接点击右上角导入 5 档推荐播客。</p>`;
       return;
     }
 
     els.subList.innerHTML = podcastsDraft
       .map((pod, idx) => {
-        const isXyz = isXiaoyuzhouUrl(pod.url);
-        const sourceTypeTag = isXyz ? "小宇宙" : "RSS";
+        const sourceTypeTag = isXiaoyuzhouUrl(pod.url)
+          ? "小宇宙"
+          : extractApplePodcastId(pod.url)
+            ? "Apple Podcasts"
+            : "RSS";
         const host = getHostname(pod.url);
         return `
           <div class="pod-sub-item">
@@ -201,16 +275,10 @@ export function createPodcastManagerModule({
   async function runPodcastSearch() {
     const query = (els.searchInput?.value || "").trim();
     if (!query) {
-      showToast("请输入播客名称或关键词", true);
+      showToast("请输入播客名称、英文关键词或粘贴播客链接", true);
       els.searchInput?.focus();
       return;
     }
-
-    const country = els.countrySelect?.value || "cn";
-    const limit = 10;
-    const apiUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(
-      query
-    )}&media=podcast&limit=${limit}${country ? `&country=${encodeURIComponent(country)}` : ""}`;
 
     els.btnSearch.disabled = true;
     els.btnSearch.textContent = "搜索中…";
@@ -219,24 +287,61 @@ export function createPodcastManagerModule({
     }
 
     try {
-      const resp = await fetch(apiUrl);
-      if (!resp.ok) {
-        throw new Error(`搜索接口错误 (HTTP ${resp.status})`);
+      const appleId = extractApplePodcastId(query);
+      if (appleId) {
+        const resolved = await lookupApplePodcastById(appleId);
+        searchResults = [resolved];
+        renderSearchResults();
+        return;
       }
-      const data = await resp.json();
-      const rawResults = Array.isArray(data.results) ? data.results : [];
-      searchResults = rawResults
-        .filter((r) => isValidHttpUrl(r.feedUrl))
-        .map((r) => ({
-          title: r.collectionName || r.trackName || "未命名播客",
-          artist: r.artistName || "",
-          genre: r.primaryGenreName || "播客",
-          artwork: r.artworkUrl100 || r.artworkUrl60 || "",
-          feedUrl: r.feedUrl
-        }));
 
+      if (isXiaoyuzhouUrl(query)) {
+        if (els.urlInput) els.urlInput.value = query;
+        if (els.nameInput && !els.nameInput.value.trim()) {
+          els.nameInput.focus();
+        }
+        searchResults = [];
+        els.searchResultsBox.innerHTML = `<p class="muted-text" style="padding:8px 0;">已识别小宇宙链接并填入下方「手动添加」表单，请填写播客名称后点击 <strong>+ 添加订阅</strong>。</p>`;
+        return;
+      }
+
+      const region = els.countrySelect?.value || "both";
+      const countries = region === "both" ? ["cn", "us"] : [region];
+      const responses = await Promise.all(
+        countries.map((cc) =>
+          fetch(
+            `https://itunes.apple.com/search?term=${encodeURIComponent(
+              query
+            )}&media=podcast&limit=8&country=${encodeURIComponent(cc)}`
+          ).then((resp) => {
+            if (!resp.ok) throw new Error(`搜索接口错误 (HTTP ${resp.status})`);
+            return resp.json();
+          })
+        )
+      );
+
+      const seenUrls = new Set();
+      const merged = [];
+      for (const data of responses) {
+        const rawResults = Array.isArray(data.results) ? data.results : [];
+        for (const r of rawResults) {
+          if (!isValidHttpUrl(r.feedUrl)) continue;
+          const norm = normalizeFeedUrl(r.feedUrl);
+          if (seenUrls.has(norm)) continue;
+          seenUrls.add(norm);
+          merged.push({
+            title: r.collectionName || r.trackName || "未命名播客",
+            artist: r.artistName || "",
+            genre: r.primaryGenreName || "播客",
+            artwork: r.artworkUrl100 || r.artworkUrl60 || "",
+            feedUrl: r.feedUrl
+          });
+        }
+      }
+
+      searchResults = merged.slice(0, 12);
       if (searchResults.length === 0) {
-        els.searchResultsBox.innerHTML = `<p class="muted-text" style="padding:8px 0;">未找到带公开 RSS 地址的匹配播客，可直接在下方粘贴小宇宙节目链接添加。</p>`;
+        els.searchResultsBox.innerHTML = `<p class="muted-text" style="padding:8px 0;">未找到带公开 RSS 地址的匹配播客，可直接在下方粘贴 Apple Podcasts / 小宇宙 / RSS 链接添加。</p>`;
         return;
       }
       renderSearchResults();
@@ -287,7 +392,7 @@ export function createPodcastManagerModule({
         resetManualForm();
         renderSubscriptions();
         renderSearchResults();
-        setStatus("已更新订阅草稿，点击底部「保存更改并触发刷新」生效。", "warn");
+        setStatus("已更新私密订阅草稿，点击底部「私密保存并抓取更新」生效。", "warn");
         return true;
       }
     }
@@ -309,8 +414,25 @@ export function createPodcastManagerModule({
     updateSaveButtonUI();
     renderSubscriptions();
     renderSearchResults();
-    setStatus(`已加入订阅列表（${cleanName}），点击底部「保存更改并触发刷新」后生效。`, "warn");
+    setStatus(`已加入私密订阅列表（${cleanName}），点击底部「私密保存并抓取更新」生效。`, "warn");
     return true;
+  }
+
+  function importStarterPodcasts() {
+    let added = 0;
+    for (const pod of STARTER_PODCASTS) {
+      if (!isUrlSubscribed(pod.url)) {
+        podcastsDraft.push({ ...pod });
+        added += 1;
+      }
+    }
+    if (added > 0) {
+      dirty = true;
+      updateSaveButtonUI();
+      renderSubscriptions();
+      renderSearchResults();
+      setStatus(`已导入 ${added} 档推荐播客到私密订阅草稿，点击底部「私密保存并抓取更新」生效。`, "warn");
+    }
   }
 
   function close() {
@@ -322,62 +444,51 @@ export function createPodcastManagerModule({
 
   async function open() {
     if (!isGitHubConnected()) {
-      showToast("请先在右上角「GitHub 连接」中配置仓库与 Token", true);
+      showToast("请先在右上角「GitHub 连接」中配置仓库与 Token（播客订阅加密保存在 Private Gist）", true);
       onOpenSettings?.();
       return;
     }
 
     searchResults = [];
+    loaded = false;
     dirty = false;
     resetManualForm();
     updateSaveButtonUI();
     if (els.searchInput) els.searchInput.value = "";
     if (els.searchResultsBox) els.searchResultsBox.innerHTML = "";
-    setStatus("正在从 GitHub 仓库读取现有播客订阅配置 (config/feeds.json)…");
+    setStatus("正在从你的 Private Gist 读取私密播客订阅列表…");
     els.modal?.classList.remove("hidden");
 
     try {
-      const res = await readRepoJsonFile(CONFIG_PATH);
-      repoConfig = res.data && typeof res.data === "object" ? res.data : {};
-      fileSha = res.sha || "";
-      podcastsDraft = Array.isArray(repoConfig.podcasts)
-        ? repoConfig.podcasts.map((p) => ({ ...p }))
-        : [];
+      const bundle = await pullPrivatePodcastBundle();
+      const cfgPodcasts = bundle?.podcastConfig?.podcasts;
+      podcastsDraft = Array.isArray(cfgPodcasts) ? cfgPodcasts.map((p) => ({ ...p })) : [];
+      loaded = true;
       renderSubscriptions();
       setStatus("");
       els.searchInput?.focus();
     } catch (err) {
       podcastsDraft = [];
       renderSubscriptions();
-      setStatus(`读取订阅配置失败：${err.message}`, "err");
+      setStatus(`读取 Private Gist 订阅失败：${err.message}`, "err");
     }
   }
 
-  async function saveToGitHub() {
-    if (!repoConfig || !fileSha) {
-      showToast("配置尚未加载完成，请先重新打开弹窗", true);
+  async function saveToGist() {
+    if (!loaded) {
+      showToast("订阅配置尚未加载完成，请稍候或重新打开弹窗", true);
       return;
     }
     els.btnSave.disabled = true;
-    setStatus("正在保存播客订阅到 GitHub 仓库 (config/feeds.json)…");
+    setStatus("正在保存私密播客订阅到 Private Gist，并触发后台抓取…");
     try {
-      const nextConfig = {
-        ...repoConfig,
-        podcasts: podcastsDraft
-      };
-      const res = await writeRepoJsonFile(
-        CONFIG_PATH,
-        nextConfig,
-        fileSha,
-        "chore(podcasts): update podcast subscriptions from web dashboard"
-      );
-      repoConfig = nextConfig;
-      fileSha = res.sha;
+      await savePrivatePodcastConfig(podcastsDraft);
+      await triggerWorkflow("fetch-feeds.yml");
       dirty = false;
       updateSaveButtonUI();
       setStatus("");
       els.modal?.classList.add("hidden");
-      showToast("已保存播客订阅！GitHub 后台正在自动抓取新节目，约 30~60 秒更新");
+      showToast("已私密保存播客订阅！后台正在抓取最新单集（约 30~60 秒更新）");
       onSubscriptionsSaved?.();
     } catch (err) {
       setStatus(`保存失败：${err.message}`, "err");
@@ -415,17 +526,43 @@ export function createPodcastManagerModule({
     });
   });
 
-  els.btnAdd?.addEventListener("click", () => {
+  els.btnAdd?.addEventListener("click", async () => {
+    let rawName = (els.nameInput?.value || "").trim();
+    let rawUrl = (els.urlInput?.value || "").trim();
+    let rawTag = (els.tagInput?.value || "").trim();
+    const limitVal = els.limitInput?.value || 6;
+
+    const appleId = extractApplePodcastId(rawUrl);
+    if (appleId) {
+      els.btnAdd.disabled = true;
+      els.btnAdd.textContent = "解析中…";
+      try {
+        const resolved = await lookupApplePodcastById(appleId);
+        rawUrl = resolved.feedUrl;
+        if (!rawName) rawName = resolved.title;
+        if (!rawTag) rawTag = resolved.genre || "播客";
+      } catch (err) {
+        showToast(err.message, true);
+        els.btnAdd.disabled = false;
+        els.btnAdd.textContent = els.editIndex?.value !== "" ? "更新此条" : "+ 添加订阅";
+        return;
+      } finally {
+        els.btnAdd.disabled = false;
+        els.btnAdd.textContent = els.editIndex?.value !== "" ? "更新此条" : "+ 添加订阅";
+      }
+    }
+
     const ok = addSubscription({
-      name: els.nameInput?.value,
-      url: els.urlInput?.value,
-      tag: els.tagInput?.value || "播客",
-      limit: els.limitInput?.value || 6
+      name: rawName,
+      url: rawUrl,
+      tag: rawTag || "播客",
+      limit: limitVal
     });
     if (ok) resetManualForm();
   });
 
   els.btnCancelEdit?.addEventListener("click", resetManualForm);
+  els.btnImportDefaults?.addEventListener("click", importStarterPodcasts);
 
   els.subList?.addEventListener("click", (e) => {
     const editBtn = e.target.closest("[data-pod-sub-edit]");
@@ -457,11 +594,11 @@ export function createPodcastManagerModule({
       updateSaveButtonUI();
       renderSubscriptions();
       renderSearchResults();
-      setStatus(`已移除「${pod.name}」，点击底部「保存更改并触发刷新」生效。`, "warn");
+      setStatus(`已移除「${pod.name}」，点击底部「私密保存并抓取更新」生效。`, "warn");
     }
   });
 
-  els.btnSave?.addEventListener("click", saveToGitHub);
+  els.btnSave?.addEventListener("click", saveToGist);
 
   return {
     open,

@@ -44,48 +44,7 @@
       "url": "https://lobste.rs/rss"
     }
   ],
-  "podcasts": [
-    {
-      "id": "podcast_sheng_espresso",
-      "name": "声动早咖啡",
-      "category": "podcast",
-      "tag": "商业科技",
-      "url": "https://www.xiaoyuzhoufm.com/podcast/60de7c003dd577b40d5a40f3",
-      "limit": 6
-    },
-    {
-      "id": "podcast_sv101",
-      "name": "硅谷101",
-      "category": "podcast",
-      "tag": "科技创投",
-      "url": "https://feeds.fireside.fm/sv101/rss",
-      "limit": 6
-    },
-    {
-      "id": "podcast_daopub",
-      "name": "津津乐道",
-      "category": "podcast",
-      "tag": "泛科技",
-      "url": "https://feeds.daopub.com/all.xml",
-      "limit": 6
-    },
-    {
-      "id": "podcast_lexfridman",
-      "name": "Lex Fridman Podcast",
-      "category": "podcast",
-      "tag": "英文深度",
-      "url": "https://lexfridman.com/feed/podcast/",
-      "limit": 6
-    },
-    {
-      "id": "podcast_latentspace",
-      "name": "Latent Space",
-      "category": "podcast",
-      "tag": "AI 工程",
-      "url": "https://api.substack.com/feed/podcast/1084089.rss",
-      "limit": 6
-    }
-  ],
+  "podcasts": [],
   "aggregators": {
     "github_trending": {
       "enabled": true,

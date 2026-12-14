@@ -7,13 +7,13 @@ import {
   saveGitHubConfig,
   setupPrivateGistAndActionsSecrets,
   testConnection
-} from "./github_api.js?v=13";
-import { createFeedsModule } from "./feeds.js?v=13";
-import { createPodcastsModule } from "./podcasts.js?v=13";
+} from "./github_api.js?v=14";
+import { createFeedsModule } from "./feeds.js?v=14";
+import { createPodcastsModule } from "./podcasts.js?v=14";
 import { createTodosModule } from "./todos.js";
-import { createCheckinsModule } from "./checkins.js?v=13";
+import { createCheckinsModule } from "./checkins.js?v=14";
 import { createCredentialsModule } from "./credentials.js";
-import { createPodcastManagerModule } from "./podcast_manager.js?v=13";
+import { createPodcastManagerModule } from "./podcast_manager.js?v=14";
 
 const THEME_STORAGE_KEY = "daily_hub_theme_v1";
 
@@ -106,22 +106,24 @@ function initApp() {
   const feedsModule = createFeedsModule({
     showToast,
     onPrefsChange: () => scheduleGistPush(),
-    onOpenSettings: () => openSettingsModal(),
-    onDataLoaded: (data) => podcastsModule?.setFeedData(data)
+    onOpenSettings: () => openSettingsModal()
   });
 
   podcastsModule = createPodcastsModule({
     showToast,
     onPrefsChange: () => scheduleGistPush(),
     onOpenSettings: () => openSettingsModal(),
+    onOpenManager: () => podcastManager?.open(),
     onReloadFeeds: () => feedsModule.load(),
     onSwitchToPodcasts: () => nav?.switchTab("podcasts")
   });
 
-  const podcastManager = createPodcastManagerModule({
+  let podcastManager = null;
+
+  podcastManager = createPodcastManagerModule({
     showToast,
     onOpenSettings: () => openSettingsModal(),
-    onSubscriptionsSaved: () => podcastsModule.notifyAndPollRefresh()
+    onSubscriptionsSaved: () => podcastsModule.notifyAndPollRefresh("已私密保存播客订阅，后台正在抓取最新单集…")
   });
 
   document.getElementById("btn-manage-podcasts")?.addEventListener("click", () => {
@@ -267,14 +269,16 @@ function initApp() {
     showToast("GitHub 连接配置已保存");
     syncPullFromGist(true);
     checkinsModule.load();
+    podcastsModule.loadPrivatePodcasts();
   });
 
   document.getElementById("btn-clear-gh-pat").addEventListener("click", () => {
     clearGitHubPat();
     patInput.value = "";
-    setModalStatus("已从当前浏览器移除 PAT Token，私密打卡视图已重新锁定。", "warn");
+    setModalStatus("已从当前浏览器移除 PAT Token，私密打卡与播客视图已重新锁定。", "warn");
     setSyncPill("本地存储");
     checkinsModule.load();
+    podcastsModule.loadPrivatePodcasts();
   });
 
   document.getElementById("btn-test-gh").addEventListener("click", async () => {
@@ -305,6 +309,7 @@ function initApp() {
       );
       setSyncPill("Gist 已同步", "ok");
       checkinsModule.load();
+      podcastsModule.loadPrivatePodcasts();
     } catch (err) {
       setModalStatus(err.message, "err");
     } finally {
@@ -316,6 +321,7 @@ function initApp() {
     persistModalInputs();
     await syncPullFromGist(false);
     await checkinsModule.load();
+    await podcastsModule.loadPrivatePodcasts();
   });
 
   document.getElementById("btn-push-gist").addEventListener("click", async () => {
@@ -349,6 +355,7 @@ function initApp() {
   todosModule.render();
   feedsModule.load();
   checkinsModule.load();
+  podcastsModule.loadPrivatePodcasts();
   syncPullFromGist(true);
 }
 

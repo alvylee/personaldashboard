@@ -6,6 +6,7 @@ import email.utils
 import hashlib
 import html
 import json
+import os
 import re
 import urllib.error
 import urllib.parse
@@ -40,9 +41,12 @@ REDDIT_USER_AGENT = "PersonalDailyHub/1.0 (RSS reader)"
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG_PATH = ROOT_DIR / "config" / "feeds.json"
 DEFAULT_OUTPUT_PATH = ROOT_DIR / "docs" / "data" / "feeds.json"
+GIST_PODCAST_CONFIG_FILENAME = "daily_hub_podcast_config.json"
+GIST_PODCAST_DATA_FILENAME = "daily_hub_podcasts_data.json"
 
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
+_APPLE_PODCAST_ID_RE = re.compile(r"(?:podcasts|itunes)\.apple\.com/.*?\bid(\d+)", re.IGNORECASE)
 _NEXT_DATA_RE = re.compile(
     r'<script\s+id="__NEXT_DATA__"[^>]*>(.*?)</script>',
     re.DOTALL | re.IGNORECASE,
@@ -446,6 +450,31 @@ def is_xiaoyuzhou_podcast_url(url: str) -> bool:
     return "xiaoyuzhoufm.com/podcast/" in (url or "").lower()
 
 
+def extract_apple_podcast_id(url: str) -> str:
+    """Extract numeric Apple Podcasts show ID from podcasts.apple.com URLs, or empty string."""
+    match = _APPLE_PODCAST_ID_RE.search(url or "")
+    return match.group(1) if match else ""
+
+
+def resolve_apple_podcast_feed_url(
+    url: str,
+    json_fetcher: Callable[..., Any] = http_get_json,
+) -> str:
+    """Resolve an Apple Podcasts web URL to its official RSS feedUrl via iTunes Lookup API."""
+    pod_id = extract_apple_podcast_id(url)
+    if not pod_id:
+        raise ValueError("Invalid Apple Podcasts URL (missing id)")
+    lookup_url = f"https://itunes.apple.com/lookup?id={pod_id}&entity=podcast"
+    data = json_fetcher(lookup_url)
+    results = data.get("results") if isinstance(data, dict) else None
+    feed_url = ""
+    if isinstance(results, list) and results:
+        feed_url = _safe_http_url((results[0] or {}).get("feedUrl"))
+    if not feed_url:
+        raise ValueError("Apple Podcasts show has no public RSS feedUrl")
+    return feed_url
+
+
 def parse_xiaoyuzhou_podcast(
     html_text: str,
     source_meta: dict[str, Any],
@@ -798,8 +827,11 @@ def build_feeds_payload(
     def _run_rss(feed_cfg: dict[str, Any], default_limit: int) -> tuple[list[dict[str, Any]], dict[str, Any]]:
         limit = int(feed_cfg.get("limit", default_limit))
         try:
-            raw_text = text_fetcher(feed_cfg["url"])
-            if is_xiaoyuzhou_podcast_url(feed_cfg["url"]):
+            target_url = str(feed_cfg["url"])
+            if extract_apple_podcast_id(target_url):
+                target_url = resolve_apple_podcast_feed_url(target_url, json_fetcher=json_fetcher)
+            raw_text = text_fetcher(target_url)
+            if is_xiaoyuzhou_podcast_url(target_url):
                 items = parse_xiaoyuzhou_podcast(raw_text, feed_cfg, limit=limit)
             else:
                 items = parse_rss_or_atom(raw_text, feed_cfg, limit=limit)
@@ -950,6 +982,120 @@ def build_feeds_payload(
     }
 
 
+def read_private_podcast_config_from_gist(
+    token: str,
+    gist_id: str,
+    opener: Callable[..., Any] = urllib.request.urlopen,
+) -> list[dict[str, Any]]:
+    """Read private podcast subscription list from the user's Private GitHub Gist."""
+    clean_token = (token or "").strip()
+    clean_id = (gist_id or "").strip()
+    if not clean_token or not clean_id:
+        return []
+
+    req = urllib.request.Request(
+        f"https://api.github.com/gists/{urllib.parse.quote(clean_id)}",
+        headers={
+            "Accept": "application/vnd.github+json",
+            "Authorization": f"Bearer {clean_token}",
+            "X-GitHub-Api-Version": "2022-11-28",
+        },
+        method="GET",
+    )
+    try:
+        with opener(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        file_obj = (data.get("files") or {}).get(GIST_PODCAST_CONFIG_FILENAME)
+        if not file_obj or not file_obj.get("content"):
+            return []
+        parsed = json.loads(file_obj["content"])
+        if isinstance(parsed, dict) and isinstance(parsed.get("podcasts"), list):
+            return [p for p in parsed["podcasts"] if isinstance(p, dict) and p.get("url")]
+        if isinstance(parsed, list):
+            return [p for p in parsed if isinstance(p, dict) and p.get("url")]
+        return []
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def write_private_podcasts_to_gist(
+    token: str,
+    gist_id: str,
+    payload: dict[str, Any],
+    opener: Callable[..., Any] = urllib.request.urlopen,
+) -> bool:
+    """Persist fetched private podcast episodes to the user's Private GitHub Gist."""
+    clean_token = (token or "").strip()
+    clean_id = (gist_id or "").strip()
+    if not clean_token or not clean_id:
+        return False
+
+    body = json.dumps(
+        {
+            "files": {
+                GIST_PODCAST_DATA_FILENAME: {
+                    "content": json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+                }
+            }
+        },
+        ensure_ascii=False,
+    ).encode("utf-8")
+
+    req = urllib.request.Request(
+        f"https://api.github.com/gists/{urllib.parse.quote(clean_id)}",
+        data=body,
+        headers={
+            "Accept": "application/vnd.github+json",
+            "Authorization": f"Bearer {clean_token}",
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": "2022-11-28",
+        },
+        method="PATCH",
+    )
+    try:
+        with opener(req, timeout=15) as resp:
+            return 200 <= getattr(resp, "status", 200) < 300
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def sync_private_podcasts_to_gist(
+    token: str,
+    gist_id: str,
+    max_items_per_source: int = 6,
+    text_fetcher: Callable[..., str] = http_get_text,
+    json_fetcher: Callable[..., Any] = http_get_json,
+    opener: Callable[..., Any] = urllib.request.urlopen,
+) -> dict[str, Any] | None:
+    """Fetch user's private podcast subscriptions and save only to Private Gist."""
+    clean_token = (token or "").strip()
+    clean_id = (gist_id or "").strip()
+    if not clean_token or not clean_id:
+        return None
+
+    podcasts = read_private_podcast_config_from_gist(clean_token, clean_id, opener=opener)
+    payload = build_feeds_payload(
+        {
+            "max_items_per_source": max_items_per_source,
+            "rss_feeds": [],
+            "podcasts": podcasts,
+            "aggregators": {},
+        },
+        text_fetcher=text_fetcher,
+        json_fetcher=json_fetcher,
+    )
+    payload["private_mode"] = True
+    ok = write_private_podcasts_to_gist(clean_token, clean_id, payload, opener=opener)
+    if ok:
+        print(
+            f"[fetch_feeds] Private podcasts synced to Private Gist: "
+            f"{len(podcasts)} shows, {payload['total_items']} episodes (details kept private)."
+        )
+    else:
+        print("[fetch_feeds] Warning: failed to persist private podcasts to Private Gist.")
+    return payload
+
+
 def main(
     config_path: Path = DEFAULT_CONFIG_PATH,
     output_path: Path = DEFAULT_OUTPUT_PATH,
@@ -962,19 +1108,27 @@ def main(
     ok_sources = sum(1 for s in payload["sources_status"] if s["ok"])
     if ok_sources == 0 and output_path.exists():
         print("[fetch_feeds] All sources failed; keeping previous data file.")
-        return payload
+    else:
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp_path = output_path.with_suffix(".json.tmp")
+        tmp_path.write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        tmp_path.replace(output_path)
+        print(
+            f"[fetch_feeds] Updated {output_path} with {payload['total_items']} items "
+            f"({ok_sources}/{len(payload['sources_status'])} sources ok)."
+        )
 
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = output_path.with_suffix(".json.tmp")
-    tmp_path.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    tmp_path.replace(output_path)
-    print(
-        f"[fetch_feeds] Updated {output_path} with {payload['total_items']} items "
-        f"({ok_sources}/{len(payload['sources_status'])} sources ok)."
-    )
+    gist_token = os.environ.get("SYNC_GIST_TOKEN", "").strip()
+    gist_id = os.environ.get("SYNC_GIST_ID", "").strip()
+    if gist_token and gist_id:
+        sync_private_podcasts_to_gist(
+            gist_token,
+            gist_id,
+            max_items_per_source=min(int(config.get("max_items_per_source", 6)), 10),
+        )
     return payload
 
 

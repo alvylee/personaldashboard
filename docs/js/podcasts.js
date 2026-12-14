@@ -1,9 +1,9 @@
 import {
   isGitHubConnected,
   listWorkflowRuns,
-  loadGitHubConfig,
+  pullPrivatePodcastBundle,
   triggerWorkflow
-} from "./github_api.js";
+} from "./github_api.js?v=14";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const SPEED_OPTIONS = [0.75, 1, 1.25, 1.5, 1.75, 2];
@@ -58,10 +58,14 @@ export function createPodcastsModule({
   showToast,
   onPrefsChange,
   onOpenSettings,
+  onOpenManager,
   onReloadFeeds,
   onSwitchToPodcasts
 }) {
   let episodes = [];
+  let privateConfigPodcasts = [];
+  let privateLoaded = false;
+  let privateLoadError = "";
   let activeFilter = "all";
   let searchQuery = "";
   let currentTab = "overview";
@@ -91,7 +95,6 @@ export function createPodcastsModule({
     showChips: document.getElementById("podcast-show-chips"),
     search: document.getElementById("podcast-search"),
     triggerBtn: document.getElementById("btn-trigger-podcasts"),
-    editSourcesLink: document.getElementById("podcast-edit-sources-link"),
     refreshBanner: document.getElementById("podcast-refresh-status"),
     episodeList: document.getElementById("podcast-episode-list"),
     overviewList: document.getElementById("overview-podcasts-list"),
@@ -244,8 +247,38 @@ export function createPodcastsModule({
   }
 
   function setFeedData(feedData) {
-    episodes = (feedData?.items || []).filter((i) => i.category === "podcast");
-    renderAll();
+    if (!privateLoaded && isGitHubConnected()) {
+      const legacyPods = (feedData?.items || []).filter((i) => i.category === "podcast");
+      if (legacyPods.length > 0) {
+        episodes = legacyPods;
+        renderAll();
+      }
+    }
+  }
+
+  async function loadPrivatePodcasts() {
+    privateLoadError = "";
+    if (!isGitHubConnected()) {
+      episodes = [];
+      privateConfigPodcasts = [];
+      privateLoaded = false;
+      renderAll();
+      return;
+    }
+    try {
+      const bundle = await pullPrivatePodcastBundle();
+      privateConfigPodcasts = Array.isArray(bundle?.podcastConfig?.podcasts)
+        ? bundle.podcastConfig.podcasts
+        : [];
+      episodes = Array.isArray(bundle?.podcastData?.items)
+        ? bundle.podcastData.items.filter((i) => i && i.title)
+        : [];
+      privateLoaded = true;
+      renderAll();
+    } catch (err) {
+      privateLoadError = err.message;
+      renderAll();
+    }
   }
 
   function findEpisodeById(id) {
@@ -645,12 +678,76 @@ export function createPodcastsModule({
   }
 
   function renderEpisodes() {
-    const cfg = loadGitHubConfig();
-    if (els.editSourcesLink) {
-      els.editSourcesLink.href =
-        cfg.owner && cfg.repo
-          ? `https://github.com/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/edit/${encodeURIComponent(cfg.branch || "main")}/config/feeds.json`
-          : "https://github.com";
+    if (!isGitHubConnected()) {
+      els.episodeList.innerHTML = `
+        <div class="notice-banner" style="margin-bottom:0;">
+          <strong>🔒 私密播客订阅已锁定</strong><br />
+          为保护你的个人订阅偏好，所有播客订阅列表与单集数据均仅保存在你的 <strong>Private Gist</strong> 中，公开仓库不保存任何播客订阅。<br />
+          <div style="margin-top:10px;">
+            <button id="btn-unlock-podcasts-tab" class="btn btn-primary btn-sm" type="button">连接 GitHub 解锁播客</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("btn-unlock-podcasts-tab")?.addEventListener("click", () => {
+        onOpenSettings?.();
+      });
+
+      if (els.overviewList) {
+        els.overviewList.innerHTML = `
+          <div class="notice-banner" style="margin-bottom:0;grid-column:1 / -1;">
+            🔒 私密播客订阅已锁定（连接右上角 GitHub Token 后显示最新节目）
+            <button id="btn-unlock-podcasts-overview" class="btn btn-secondary btn-sm" style="margin-left:10px;" type="button">立即解锁</button>
+          </div>
+        `;
+        document.getElementById("btn-unlock-podcasts-overview")?.addEventListener("click", () => {
+          onOpenSettings?.();
+        });
+      }
+      return;
+    }
+
+    if (privateLoadError) {
+      els.episodeList.innerHTML = `<div class="notice-banner err">读取私密播客失败：${escapeHtml(privateLoadError)}</div>`;
+      if (els.overviewList) {
+        els.overviewList.innerHTML = `<p class="muted-text" style="grid-column:1 / -1;">读取私密播客失败：${escapeHtml(privateLoadError)}</p>`;
+      }
+      return;
+    }
+
+    if (privateLoaded && episodes.length === 0) {
+      const hasSubs = privateConfigPodcasts.length > 0;
+      els.episodeList.innerHTML = hasSubs
+        ? `
+          <div class="notice-banner" style="margin-bottom:0;">
+            你在 Private Gist 中已订阅 <strong>${privateConfigPodcasts.length}</strong> 档播客，点击上方 <strong>立即刷新播客</strong> 即可抓取最新单集并同步到私密 Gist。
+          </div>
+        `
+        : `
+          <div class="notice-banner" style="margin-bottom:0;">
+            当前尚未配置私密播客订阅，点击下方按钮即可搜索 Apple Podcasts、小宇宙或 RSS 节目，或一键导入 5 档推荐播客：
+            <div style="margin-top:10px;">
+              <button id="btn-empty-open-pod-mgr" class="btn btn-primary btn-sm" type="button">⚙ 搜播客 / 导入推荐订阅</button>
+            </div>
+          </div>
+        `;
+      document.getElementById("btn-empty-open-pod-mgr")?.addEventListener("click", () => {
+        onOpenManager?.();
+      });
+
+      if (els.overviewList) {
+        els.overviewList.innerHTML = hasSubs
+          ? `<p class="muted-text" style="grid-column:1 / -1;">已配置 ${privateConfigPodcasts.length} 档私密播客，点击「播客 → 立即刷新播客」同步单集。</p>`
+          : `
+            <div class="notice-banner" style="margin-bottom:0;grid-column:1 / -1;">
+              尚未添加私密播客订阅
+              <button id="btn-overview-open-pod-mgr" class="btn btn-primary btn-sm" style="margin-left:10px;" type="button">⚙ 搜索或导入播客</button>
+            </div>
+          `;
+        document.getElementById("btn-overview-open-pod-mgr")?.addEventListener("click", () => {
+          onOpenManager?.();
+        });
+      }
+      return;
     }
 
     const playedSet = new Set(state.playedIds);
@@ -794,7 +891,10 @@ export function createPodcastsModule({
           latest.conclusion ? `（结果：${escapeHtml(latest.conclusion)}）` : ""
         } · <a href="${escapeHtml(latest.html_url)}" target="_blank" rel="noopener noreferrer">查看 GitHub Actions 日志 ↗</a>`;
         if (latest.status === "completed") {
-          setTimeout(() => onReloadFeeds?.(), 2000);
+          setTimeout(async () => {
+            await loadPrivatePodcasts();
+            onReloadFeeds?.();
+          }, 2000);
           break;
         }
       } catch {
@@ -1023,6 +1123,7 @@ export function createPodcastsModule({
 
   return {
     setFeedData,
+    loadPrivatePodcasts,
     setActiveTab,
     getState,
     applyRemoteState,

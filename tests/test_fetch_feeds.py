@@ -9,13 +9,18 @@ from pathlib import Path
 
 from scripts.fetch_feeds import (
     CST,
+    GIST_PODCAST_CONFIG_FILENAME,
+    GIST_PODCAST_DATA_FILENAME,
     _extract_channel_image_from_xml,
     build_feeds_payload,
+    extract_apple_podcast_id,
     format_duration,
     is_xiaoyuzhou_podcast_url,
     parse_github_trending_html,
     parse_rss_or_atom,
     parse_xiaoyuzhou_podcast,
+    resolve_apple_podcast_feed_url,
+    sync_private_podcasts_to_gist,
 )
 
 RSS_SAMPLE = """<?xml version="1.0" encoding="UTF-8"?>
@@ -367,6 +372,129 @@ class TestFetchFeeds(unittest.TestCase):
         )
         self.assertTrue(payload["sources_status"][0]["ok"])
         self.assertEqual(payload["total_items"], 2)
+
+    def test_apple_podcast_lookup_and_private_gist_sync(self) -> None:
+        import contextlib
+        import io
+
+        apple_url = "https://podcasts.apple.com/us/podcast/lex-fridman-podcast/id1434243584"
+        self.assertEqual(extract_apple_podcast_id(apple_url), "1434243584")
+        self.assertEqual(extract_apple_podcast_id("https://feeds.daopub.com/all.xml"), "")
+
+        resolved = resolve_apple_podcast_feed_url(
+            apple_url,
+            json_fetcher=lambda u, **kw: {"results": [{"feedUrl": "https://cdn.example/apple.rss"}]},
+        )
+        self.assertEqual(resolved, "https://cdn.example/apple.rss")
+
+        # Verify Apple Podcasts URL routes inside build_feeds_payload
+        apple_payload = build_feeds_payload(
+            {
+                "max_items_per_source": 6,
+                "rss_feeds": [],
+                "podcasts": [
+                    {
+                        "id": "pod_apple",
+                        "name": "Apple Test Show",
+                        "category": "podcast",
+                        "tag": "英文",
+                        "url": apple_url,
+                        "limit": 5,
+                    }
+                ],
+                "aggregators": {},
+            },
+            text_fetcher=lambda u, **kw: (
+                '<rss version="2.0"><channel><title>A</title><item><title>Ep 1</title>'
+                '<enclosure url="https://cdn.example/ep1.mp3" type="audio/mpeg" />'
+                "<pubDate>Sun, 14 Dec 2026 01:00:00 +0000</pubDate></item></channel></rss>"
+                if u == "https://cdn.example/apple.rss"
+                else ""
+            ),
+            json_fetcher=lambda u, **kw: {"results": [{"feedUrl": "https://cdn.example/apple.rss"}]},
+        )
+        self.assertEqual(apple_payload["total_items"], 1)
+        self.assertEqual(apple_payload["items"][0]["audio_url"], "https://cdn.example/ep1.mp3")
+
+        # Verify Private Gist sync reads private podcast config, writes data, and logs anonymously
+        secret_show_name = "MyPrivateShowXYZ"
+        secret_url = "https://secret-pod.example/private.xml"
+        patched_bodies: list[dict] = []
+
+        class _FakeResp:
+            def __init__(self, obj: dict, status: int = 200) -> None:
+                self._raw = json.dumps(obj).encode("utf-8")
+                self.status = status
+
+            def read(self) -> bytes:
+                return self._raw
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args) -> None:
+                return None
+
+        def fake_opener(req, timeout=15):
+            if req.get_method() == "GET":
+                return _FakeResp(
+                    {
+                        "files": {
+                            GIST_PODCAST_CONFIG_FILENAME: {
+                                "content": json.dumps(
+                                    {
+                                        "podcasts": [
+                                            {
+                                                "id": "pod_priv",
+                                                "name": secret_show_name,
+                                                "category": "podcast",
+                                                "tag": "私密",
+                                                "url": secret_url,
+                                                "limit": 4,
+                                            }
+                                        ]
+                                    }
+                                )
+                            }
+                        }
+                    }
+                )
+            patched_bodies.append(json.loads(req.data.decode("utf-8")))
+            return _FakeResp({"ok": True}, status=200)
+
+        rss_secret = (
+            '<rss version="2.0"><channel><title>Secret</title><item><title>SecretEpTitle999</title>'
+            '<enclosure url="https://cdn.example/priv.mp3" type="audio/mpeg" />'
+            "<pubDate>Sun, 14 Dec 2026 02:00:00 +0000</pubDate></item></channel></rss>"
+        )
+        stdout_buf = io.StringIO()
+        with contextlib.redirect_stdout(stdout_buf):
+            synced = sync_private_podcasts_to_gist(
+                "tok_123",
+                "gist_456",
+                max_items_per_source=6,
+                text_fetcher=lambda u, **kw: rss_secret if u == secret_url else "",
+                opener=fake_opener,
+            )
+
+        self.assertIsNotNone(synced)
+        self.assertTrue(synced["private_mode"])
+        self.assertEqual(synced["total_items"], 1)
+        self.assertEqual(len(patched_bodies), 1)
+        written_content = json.loads(
+            patched_bodies[0]["files"][GIST_PODCAST_DATA_FILENAME]["content"]
+        )
+        self.assertEqual(written_content["items"][0]["source_name"], secret_show_name)
+        logs = stdout_buf.getvalue()
+        self.assertNotIn(secret_show_name, logs)
+        self.assertNotIn(secret_url, logs)
+        self.assertNotIn("SecretEpTitle999", logs)
+
+        # Public config/feeds.json must have empty podcasts list
+        public_cfg = json.loads(
+            (Path(__file__).resolve().parent.parent / "config" / "feeds.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(public_cfg.get("podcasts"), [])
 
 
 if __name__ == "__main__":
