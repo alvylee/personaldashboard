@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>个人每日入口 · 信息流 · 播客 · 待办 · 私密自动打卡</title>
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
   <div class="app-shell">
@@ -166,8 +166,9 @@
                 <div id="podcast-show-chips" class="chip-group"></div>
                 <div class="toolbar-actions">
                   <input id="podcast-search" class="input search-input" type="search" placeholder="搜索播客节目或单集..." />
+                  <button id="btn-manage-podcasts" class="btn btn-secondary" type="button">⚙ 搜播客 / 管理订阅</button>
                   <button id="btn-trigger-podcasts" class="btn btn-primary" type="button">立即刷新播客</button>
-                  <a id="podcast-edit-sources-link" class="btn btn-ghost" href="https://github.com" target="_blank" rel="noopener noreferrer">编辑播客源 ↗</a>
+                  <a id="podcast-edit-sources-link" class="btn btn-ghost" href="https://github.com" target="_blank" rel="noopener noreferrer">源码配置 ↗</a>
                 </div>
               </div>
               <div id="podcast-refresh-status" class="notice-banner hidden"></div>
@@ -532,6 +533,81 @@
     </div>
   </div>
 
+  <!-- 播客搜索与订阅管理弹窗 -->
+  <div id="podcast-manager-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pod-mgr-title">
+    <div class="modal-card modal-card-lg">
+      <div class="card-header">
+        <div>
+          <h2 id="pod-mgr-title">播客搜索与订阅管理</h2>
+          <p class="muted-text">直接搜索节目或粘贴小宇宙 / RSS 链接，保存后将自动写入 GitHub 并触发抓取最新单集。</p>
+        </div>
+        <button id="btn-close-pod-mgr" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+
+      <div id="pod-mgr-status" class="notice-banner hidden"></div>
+
+      <section class="pod-mgr-section">
+        <div class="section-subheader">
+          <h3>搜索全球播客（Apple Podcasts 目录）</h3>
+          <span class="muted-text" style="font-size:0.8rem;">一键加入订阅列表</span>
+        </div>
+        <div class="pod-mgr-search-row">
+          <input id="pod-mgr-search-input" class="input" type="search" placeholder="输入播客名称、主播或英文关键词（如：无人知晓、Huberman）" />
+          <select id="pod-mgr-country" class="input select-sm" aria-label="搜索地区">
+            <option value="cn">中国区</option>
+            <option value="us">全球/美区</option>
+          </select>
+          <button id="btn-pod-mgr-search" class="btn btn-primary" type="button">搜索</button>
+        </div>
+        <div id="pod-mgr-search-results" class="pod-search-results"></div>
+      </section>
+
+      <section class="pod-mgr-section">
+        <div class="section-subheader">
+          <h3>手动添加 / 编辑订阅（支持小宇宙链接与 RSS）</h3>
+        </div>
+        <input id="pod-mgr-edit-index" type="hidden" value="" />
+        <div class="form-row-2">
+          <div class="field">
+            <label for="pod-mgr-name">播客名称</label>
+            <input id="pod-mgr-name" class="input" type="text" placeholder="例如：声动早咖啡" />
+          </div>
+          <div class="field">
+            <label for="pod-mgr-url">小宇宙播客页链接或 RSS 地址</label>
+            <input id="pod-mgr-url" class="input" type="url" placeholder="https://www.xiaoyuzhoufm.com/podcast/... 或 RSS XML" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="pod-mgr-tag">分类标签</label>
+            <input id="pod-mgr-tag" class="input" type="text" placeholder="例如：商业科技 / AI / 文化" />
+          </div>
+          <div class="field">
+            <label for="pod-mgr-limit">每次抓取最新集数（1~20）</label>
+            <input id="pod-mgr-limit" class="input" type="number" min="1" max="20" value="6" />
+          </div>
+        </div>
+        <div class="toolbar-actions">
+          <button id="btn-pod-mgr-add" class="btn btn-secondary" type="button">+ 添加订阅</button>
+          <button id="btn-pod-mgr-cancel-edit" class="btn btn-ghost hidden" type="button">取消编辑</button>
+        </div>
+      </section>
+
+      <section class="pod-mgr-section">
+        <div class="section-subheader">
+          <h3>当前已订阅播客</h3>
+          <span id="pod-mgr-sub-count" class="badge badge-neutral">0</span>
+        </div>
+        <div id="pod-mgr-sub-list" class="pod-sub-list"></div>
+      </section>
+
+      <div class="modal-actions">
+        <button id="btn-pod-mgr-close" class="btn btn-ghost" type="button">关闭</button>
+        <button id="btn-pod-mgr-save" class="btn btn-primary" type="button">保存更改并触发刷新</button>
+      </div>
+    </div>
+  </div>
+
   <!-- GitHub 连接设置弹窗 -->
   <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
     <div class="modal-card">
@@ -616,6 +692,6 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=12"></script>
+  <script type="module" src="js/app.js?v=13"></script>
 </body>
 </html>

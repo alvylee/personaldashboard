@@ -1013,11 +1013,20 @@ export function createPodcastsModule({
   restoreSavedEpisode();
   renderAll();
 
+  function notifyAndPollRefresh(message = "已更新播客订阅，正在后台抓取最新单集…") {
+    if (els.refreshBanner) {
+      els.refreshBanner.classList.remove("hidden", "warn", "err");
+      els.refreshBanner.textContent = message;
+    }
+    pollRefreshFeedsRun();
+  }
+
   return {
     setFeedData,
     setActiveTab,
     getState,
     applyRemoteState,
+    notifyAndPollRefresh,
     render: renderAll
   };
 }

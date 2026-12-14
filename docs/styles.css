@@ -1409,6 +1409,103 @@ body.has-mini-player .app-shell {
   flex-shrink: 0;
 }
 
+.modal-card-lg {
+  max-width: 780px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.pod-mgr-section {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  background: var(--bg);
+}
+
+.pod-mgr-search-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.pod-mgr-search-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.pod-search-results,
+.pod-sub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.pod-search-item,
+.pod-sub-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.pod-cover-search {
+  width: 52px;
+  height: 52px;
+  font-size: 1.2rem;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+
+.pod-search-info,
+.pod-sub-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.pod-search-title,
+.pod-sub-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.pod-search-meta,
+.pod-sub-url {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  word-break: break-all;
+}
+
+.pod-mgr-warn {
+  margin-top: 4px;
+  font-size: 0.76rem;
+  color: var(--amber);
+}
+
+.pod-search-actions,
+.pod-sub-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
 @media (max-width: 1080px) {
   .podcast-spotlight-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1653,5 +1750,29 @@ body.has-mini-player .app-shell {
   .player-controls .btn-sm {
     padding: 6px 8px;
     font-size: 0.78rem;
+  }
+
+  .pod-mgr-search-row {
+    flex-wrap: wrap;
+  }
+
+  .pod-mgr-search-row input {
+    flex: 1 1 100%;
+  }
+
+  .pod-mgr-search-row select,
+  .pod-mgr-search-row button {
+    flex: 1;
+  }
+
+  .pod-search-item,
+  .pod-sub-item {
+    flex-wrap: wrap;
+  }
+
+  .pod-search-actions,
+  .pod-sub-actions {
+    width: 100%;
+    justify-content: flex-end;
   }
 }

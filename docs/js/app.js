@@ -7,12 +7,13 @@ import {
   saveGitHubConfig,
   setupPrivateGistAndActionsSecrets,
   testConnection
-} from "./github_api.js";
-import { createFeedsModule } from "./feeds.js?v=12";
-import { createPodcastsModule } from "./podcasts.js?v=12";
+} from "./github_api.js?v=13";
+import { createFeedsModule } from "./feeds.js?v=13";
+import { createPodcastsModule } from "./podcasts.js?v=13";
 import { createTodosModule } from "./todos.js";
-import { createCheckinsModule } from "./checkins.js?v=12";
+import { createCheckinsModule } from "./checkins.js?v=13";
 import { createCredentialsModule } from "./credentials.js";
+import { createPodcastManagerModule } from "./podcast_manager.js?v=13";
 
 const THEME_STORAGE_KEY = "daily_hub_theme_v1";
 
@@ -115,6 +116,16 @@ function initApp() {
     onOpenSettings: () => openSettingsModal(),
     onReloadFeeds: () => feedsModule.load(),
     onSwitchToPodcasts: () => nav?.switchTab("podcasts")
+  });
+
+  const podcastManager = createPodcastManagerModule({
+    showToast,
+    onOpenSettings: () => openSettingsModal(),
+    onSubscriptionsSaved: () => podcastsModule.notifyAndPollRefresh()
+  });
+
+  document.getElementById("btn-manage-podcasts")?.addEventListener("click", () => {
+    podcastManager.open();
   });
 
   let credentialsModule = null;

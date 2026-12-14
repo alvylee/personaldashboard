@@ -369,3 +369,67 @@ export function getActionsPageUrl() {
   }
   return "https://github.com";
 }
+
+function encodeRepoPath(filePath) {
+  return String(filePath || "")
+    .split("/")
+    .filter(Boolean)
+    .map((seg) => encodeURIComponent(seg))
+    .join("/");
+}
+
+function decodeBase64Utf8(b64) {
+  const clean = String(b64 || "").replace(/\s+/g, "");
+  const bin = atob(clean);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i += 1) {
+    bytes[i] = bin.charCodeAt(i);
+  }
+  return new TextDecoder("utf-8").decode(bytes);
+}
+
+function encodeBase64Utf8(text) {
+  const bytes = new TextEncoder().encode(String(text || ""));
+  const chunkSize = 0x8000;
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(bin);
+}
+
+export async function readRepoJsonFile(filePath) {
+  const cfg = assertRepoConfigured();
+  const encodedPath = encodeRepoPath(filePath);
+  const branch = encodeURIComponent(cfg.branch || "main");
+  const resp = await ghFetch(
+    `/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodedPath}?ref=${branch}`
+  );
+  const text = decodeBase64Utf8(resp.content || "");
+  return {
+    sha: resp.sha || "",
+    data: text ? JSON.parse(text) : {}
+  };
+}
+
+export async function writeRepoJsonFile(filePath, data, sha, message) {
+  const cfg = assertRepoConfigured();
+  const encodedPath = encodeRepoPath(filePath);
+  const content = `${JSON.stringify(data, null, 2)}\n`;
+  const resp = await ghFetch(
+    `/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodedPath}`,
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: message || `chore: update ${filePath}`,
+        content: encodeBase64Utf8(content),
+        sha,
+        branch: cfg.branch || "main"
+      })
+    }
+  );
+  return {
+    sha: resp?.content?.sha || sha
+  };
+}
