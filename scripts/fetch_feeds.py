@@ -203,6 +203,29 @@ def _safe_http_url(raw: str | None) -> str:
     return ""
 
 
+def normalize_podcast_audio_url(url: str | None) -> str:
+    """Rewrite Ximalaya wrapped/403 audio hosts to browser-playable aod.cos.tx.xmcdn.com."""
+    clean = _safe_http_url(url)
+    if not clean:
+        return ""
+    parsed = urllib.parse.urlsplit(clean)
+    host = parsed.netloc.lower()
+    if host.endswith("ximalaya.com"):
+        qs = urllib.parse.parse_qs(parsed.query)
+        jt_vals = qs.get("jt") or []
+        if jt_vals:
+            jt_target = _safe_http_url(jt_vals[0])
+            if jt_target:
+                clean = jt_target
+                parsed = urllib.parse.urlsplit(clean)
+                host = parsed.netloc.lower()
+    if host == "podcast.xmcdn.com":
+        return urllib.parse.urlunsplit(
+            ("https", "aod.cos.tx.xmcdn.com", parsed.path, parsed.query, "")
+        )
+    return clean
+
+
 def _extract_image_from_xml_elem(elem: ET.Element | None) -> str:
     """Extract podcast/article artwork URL from an RSS/Atom element."""
     if elem is None:
@@ -416,7 +439,7 @@ def parse_rss_or_atom(
     items: list[dict[str, Any]] = []
     for entry in raw_entries[:limit]:
         title = clean_text(entry.get("title"), max_len=140)
-        audio_url = (entry.get("audio_url") or "").strip()
+        audio_url = normalize_podcast_audio_url(entry.get("audio_url"))
         url = (entry.get("url") or "").strip() or audio_url
         if not title or not url:
             continue

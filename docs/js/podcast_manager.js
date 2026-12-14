@@ -3,7 +3,7 @@ import {
   pullPrivatePodcastBundle,
   savePrivatePodcastConfig,
   triggerWorkflow
-} from "./github_api.js?v=14";
+} from "./github_api.js?v=15";
 
 const STARTER_PODCASTS = [
   {
@@ -66,10 +66,6 @@ function getHostname(url) {
   } catch {
     return "";
   }
-}
-
-function isXimalayaUrl(url) {
-  return normalizeFeedUrl(url).includes("ximalaya.com");
 }
 
 function isXiaoyuzhouUrl(url) {
@@ -203,9 +199,6 @@ export function createPodcastManagerModule({
       .map((item, idx) => {
         const subscribed = isUrlSubscribed(item.feedUrl);
         const host = getHostname(item.feedUrl);
-        const xmWarn = isXimalayaUrl(item.feedUrl)
-          ? `<div class="pod-mgr-warn">⚠️ 喜马拉雅音频源网页端可能受限（403），如遇无法播放推荐改贴该节目小宇宙链接</div>`
-          : "";
         return `
           <div class="pod-search-item">
             ${
@@ -220,7 +213,6 @@ export function createPodcastManagerModule({
                 ${item.genre ? `<span>· ${escapeHtml(item.genre)}</span>` : ""}
                 ${host ? `<span class="feed-source-tag">${escapeHtml(host)}</span>` : ""}
               </div>
-              ${xmWarn}
             </div>
             <div class="pod-search-actions">
               <button class="btn ${subscribed ? "btn-secondary" : "btn-primary"} btn-sm" data-pod-search-add="${idx}" type="button" ${subscribed ? "disabled" : ""}>

@@ -3,7 +3,7 @@ import {
   listWorkflowRuns,
   pullPrivatePodcastBundle,
   triggerWorkflow
-} from "./github_api.js?v=14";
+} from "./github_api.js?v=15";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const SPEED_OPTIONS = [0.75, 1, 1.25, 1.5, 1.75, 2];
@@ -39,6 +39,28 @@ function formatSeconds(sec) {
     return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
   }
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function normalizePlayableAudioUrl(url) {
+  const clean = String(url || "").trim();
+  if (!clean) return "";
+  try {
+    let parsed = new URL(clean);
+    if (parsed.hostname.toLowerCase().endsWith("ximalaya.com")) {
+      const jt = parsed.searchParams.get("jt");
+      if (jt && /^https?:\/\//i.test(jt)) {
+        parsed = new URL(jt);
+      }
+    }
+    if (parsed.hostname.toLowerCase() === "podcast.xmcdn.com") {
+      parsed.protocol = "https:";
+      parsed.hostname = "aod.cos.tx.xmcdn.com";
+      return parsed.toString();
+    }
+    return parsed.toString();
+  } catch {
+    return clean;
+  }
 }
 
 function renderCoverInnerHtml(imageUrl, showName, sizeClass) {
@@ -400,6 +422,7 @@ export function createPodcastsModule({
     }
 
     const snap = snapshotEpisode(ep);
+    snap.audio_url = normalizePlayableAudioUrl(snap.audio_url);
     currentEpisode = snap;
     state.currentEpisode = snap;
     updateHeroPlayerMeta(snap);

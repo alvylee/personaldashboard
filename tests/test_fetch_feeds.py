@@ -16,6 +16,7 @@ from scripts.fetch_feeds import (
     extract_apple_podcast_id,
     format_duration,
     is_xiaoyuzhou_podcast_url,
+    normalize_podcast_audio_url,
     parse_github_trending_html,
     parse_rss_or_atom,
     parse_xiaoyuzhou_podcast,
@@ -495,6 +496,34 @@ class TestFetchFeeds(unittest.TestCase):
             (Path(__file__).resolve().parent.parent / "config" / "feeds.json").read_text(encoding="utf-8")
         )
         self.assertEqual(public_cfg.get("podcasts"), [])
+
+    def test_normalize_ximalaya_audio_url(self) -> None:
+        wrapped = (
+            "https://jt.ximalaya.com//GKwRIW4O9G2RAGzASgUMzR8z.m4a"
+            "?channel=rss&album_id=109369793&track_id=1040854165&uid=130911639"
+            "&jt=https://podcast.xmcdn.com/storages/015b-audiofreehighqps/7D/12/GKwRIW4O9G2RAGzASgUMzR8z.m4a"
+        )
+        expected = "https://aod.cos.tx.xmcdn.com/storages/015b-audiofreehighqps/7D/12/GKwRIW4O9G2RAGzASgUMzR8z.m4a"
+        self.assertEqual(normalize_podcast_audio_url(wrapped), expected)
+        self.assertEqual(
+            normalize_podcast_audio_url("https://podcast.xmcdn.com/storages/test.m4a"),
+            "https://aod.cos.tx.xmcdn.com/storages/test.m4a",
+        )
+        self.assertEqual(
+            normalize_podcast_audio_url("https://cdn.example/ep1.mp3"),
+            "https://cdn.example/ep1.mp3",
+        )
+        rss_xm = (
+            '<rss version="2.0"><channel><title>XM</title><item><title>新闻早报</title>'
+            f'<enclosure url="{wrapped.replace("&", "&amp;")}" type="audio/x-m4a" />'
+            "<pubDate>Sun, 14 Dec 2026 07:00:00 +0800</pubDate></item></channel></rss>"
+        )
+        parsed = parse_rss_or_atom(
+            rss_xm,
+            {"id": "xm_test", "name": "XM", "category": "podcast", "tag": "新闻"},
+            limit=3,
+        )
+        self.assertEqual(parsed[0]["audio_url"], expected)
 
 
 if __name__ == "__main__":
