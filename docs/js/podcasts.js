@@ -3,7 +3,7 @@ import {
   listWorkflowRuns,
   pullPrivatePodcastBundle,
   triggerWorkflow
-} from "./github_api.js?v=21";
+} from "./github_api.js?v=22";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const SPEED_OPTIONS = [0.75, 1, 1.25, 1.5, 1.75, 2];
@@ -267,7 +267,14 @@ export function createPodcastsModule({
     const playing = Boolean(els.audio && !els.audio.paused && els.audio.src);
     const label = playing ? "⏸ 暂停" : "▶ 播放";
     if (els.btnPlayPause) els.btnPlayPause.textContent = label;
-    if (els.miniPlayPause) els.miniPlayPause.textContent = label;
+    if (els.miniPlayPause) {
+      els.miniPlayPause.innerHTML = playing
+        ? `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.4"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4"/></svg>`
+        : `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>`;
+      els.miniPlayPause.title = playing ? "暂停" : "播放";
+      els.miniPlayPause.setAttribute("aria-label", playing ? "暂停" : "播放");
+      els.miniPlayPause.classList.toggle("is-playing", playing);
+    }
     updateMiniBarVisibility();
   }
 
@@ -335,14 +342,27 @@ export function createPodcastsModule({
     if (els.miniTimeCurrent) els.miniTimeCurrent.textContent = curText;
     if (durSec > 0) {
       const durText = formatSeconds(durSec);
-      const pct = String(Math.min(100, Math.max(0, (curSec / durSec) * 100)));
+      const pctNum = Math.min(100, Math.max(0, (curSec / durSec) * 100));
+      const pct = String(pctNum);
       if (els.timeTotal) els.timeTotal.textContent = durText;
       if (els.miniTimeTotal) els.miniTimeTotal.textContent = durText;
-      if (els.seekSlider) els.seekSlider.value = pct;
-      if (els.miniSeek) els.miniSeek.value = pct;
+      if (els.seekSlider) {
+        els.seekSlider.value = pct;
+        els.seekSlider.style.setProperty("--seek-pct", `${pctNum}%`);
+      }
+      if (els.miniSeek) {
+        els.miniSeek.value = pct;
+        els.miniSeek.style.setProperty("--seek-pct", `${pctNum}%`);
+      }
     } else {
-      if (els.seekSlider) els.seekSlider.value = "0";
-      if (els.miniSeek) els.miniSeek.value = "0";
+      if (els.seekSlider) {
+        els.seekSlider.value = "0";
+        els.seekSlider.style.setProperty("--seek-pct", "0%");
+      }
+      if (els.miniSeek) {
+        els.miniSeek.value = "0";
+        els.miniSeek.style.setProperty("--seek-pct", "0%");
+      }
     }
   }
 
@@ -1015,8 +1035,8 @@ export function createPodcastsModule({
   els.miniPlayPause?.addEventListener("click", togglePlayPause);
   els.btnBack15.addEventListener("click", () => skipSeconds(-15));
   els.miniBack15?.addEventListener("click", () => skipSeconds(-15));
-  els.btnFwd30.addEventListener("click", () => skipSeconds(30));
-  els.miniFwd30?.addEventListener("click", () => skipSeconds(30));
+  els.btnFwd30.addEventListener("click", () => skipSeconds(15));
+  els.miniFwd30?.addEventListener("click", () => skipSeconds(15));
   els.btnPrev.addEventListener("click", () => playStep(-1));
   els.miniPrev?.addEventListener("click", () => playStep(-1));
   els.btnNext.addEventListener("click", () => playStep(1));
@@ -1067,6 +1087,9 @@ export function createPodcastsModule({
       const curText = formatSeconds(dur * pct);
       if (els.timeCurrent) els.timeCurrent.textContent = curText;
       if (els.miniTimeCurrent) els.miniTimeCurrent.textContent = curText;
+      const pctStr = `${slider.value}%`;
+      if (els.seekSlider) els.seekSlider.style.setProperty("--seek-pct", pctStr);
+      if (els.miniSeek) els.miniSeek.style.setProperty("--seek-pct", pctStr);
       if (slider === els.seekSlider && els.miniSeek) els.miniSeek.value = slider.value;
       if (slider === els.miniSeek && els.seekSlider) els.seekSlider.value = slider.value;
     });

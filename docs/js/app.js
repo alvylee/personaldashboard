@@ -7,14 +7,14 @@ import {
   saveGitHubConfig,
   setupPrivateGistAndActionsSecrets,
   testConnection
-} from "./github_api.js?v=21";
-import { createFeedsModule } from "./feeds.js?v=21";
-import { createPodcastsModule } from "./podcasts.js?v=21";
+} from "./github_api.js?v=22";
+import { createFeedsModule } from "./feeds.js?v=22";
+import { createPodcastsModule } from "./podcasts.js?v=22";
 import { createTodosModule } from "./todos.js";
-import { createCheckinsModule } from "./checkins.js?v=21";
+import { createCheckinsModule } from "./checkins.js?v=22";
 import { createCredentialsModule } from "./credentials.js";
-import { createPodcastManagerModule } from "./podcast_manager.js?v=21";
-import { createWeatherModule } from "./weather.js?v=21";
+import { createPodcastManagerModule } from "./podcast_manager.js?v=22";
+import { createWeatherModule } from "./weather.js?v=22";
 
 const THEME_STORAGE_KEY = "daily_hub_theme_v1";
 

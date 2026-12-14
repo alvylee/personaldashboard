@@ -1,4 +1,4 @@
-import { isGitHubConnected } from "./github_api.js?v=21";
+import { isGitHubConnected } from "./github_api.js?v=22";
 
 const WEATHER_CITIES_KEY = "daily_hub_weather_cities_v1";
 const WEATHER_CACHE_KEY = "daily_hub_weather_cache_v1";
