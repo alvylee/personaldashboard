@@ -102,6 +102,7 @@ export function createCheckinsModule({ showToast, onOpenSettings, onAddService }
   let checkinConfig = {};
   let loadError = "";
   let autoTriggeredDate = "";
+  let lastLoadedCstDate = "";
 
   const els = {
     servicesGrid: document.getElementById("checkin-services-grid"),
@@ -323,7 +324,9 @@ export function createCheckinsModule({ showToast, onOpenSettings, onAddService }
       }
       showToast("检测到今日尚未打卡，已在后台自动触发补签…");
       pollRecentRun();
-    } catch {
+    } catch (err) {
+      console.warn("[checkins] auto-trigger failed:", err);
+      showToast(`自动补签触发失败：${err.message}`, true);
       // Clear guard on failure so user/next refresh can retry without blocking
       autoTriggeredDate = "";
       try {
@@ -346,6 +349,7 @@ export function createCheckinsModule({ showToast, onOpenSettings, onAddService }
       const bundle = await pullPrivateCheckinBundle();
       checkinData = bundle.checkins;
       checkinConfig = bundle.checkinConfig || {};
+      lastLoadedCstDate = getTodayCstDateStr();
       render();
       maybeAutoTriggerToday();
     } catch (err) {
@@ -625,6 +629,14 @@ export function createCheckinsModule({ showToast, onOpenSettings, onAddService }
   els.btnCloseEdit?.addEventListener("click", closeEditModal);
   els.editModal?.addEventListener("click", (e) => {
     if (e.target === els.editModal) closeEditModal();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && isGitHubConnected()) {
+      if (getTodayCstDateStr() !== lastLoadedCstDate) {
+        load();
+      }
+    }
   });
 
   return {
