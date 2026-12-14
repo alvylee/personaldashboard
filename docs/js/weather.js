@@ -1,4 +1,5 @@
-import { isGitHubConnected } from "./github_api.js?v=22";
+import { isGitHubConnected } from "./github_api.js?v=23";
+import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=23";
 
 const WEATHER_CITIES_KEY = "daily_hub_weather_cities_v1";
 const WEATHER_CACHE_KEY = "daily_hub_weather_cache_v1";
@@ -343,9 +344,9 @@ export function createWeatherModule({ showToast, onStateChange, onOpenSettings }
         const dt = new Date(updatedAtMs);
         const hh = String(dt.getHours()).padStart(2, "0");
         const mi = String(dt.getMinutes()).padStart(2, "0");
-        els.updatedMeta.textContent = `私密订阅 ${state.cities.length} 城 · ${hh}:${mi} 更新 · 点击城市查看 7 天预报`;
+        els.updatedMeta.textContent = `私密订阅 ${state.cities.length} 城 · ${hh}:${mi} 更新 · 点击查看 7 天预报 · 拖动可排序`;
       } else {
-        els.updatedMeta.textContent = `私密订阅 ${state.cities.length} 城 · 点击城市查看 7 天预报`;
+        els.updatedMeta.textContent = `私密订阅 ${state.cities.length} 城 · 点击查看 7 天预报 · 拖动可排序`;
       }
     }
 
@@ -394,7 +395,8 @@ export function createWeatherModule({ showToast, onStateChange, onOpenSettings }
         const tMax = formatNum(daily.temperature_2m_max?.[0]);
 
         return `
-          <button class="weather-city-card ${isActive ? "active" : ""}" data-weather-city="${escapeHtml(city.id)}" type="button" aria-expanded="${isActive ? "true" : "false"}">
+          <button class="weather-city-card ${isActive ? "active" : ""}" data-weather-city="${escapeHtml(city.id)}" type="button" aria-expanded="${isActive ? "true" : "false"}" title="点击查看 7 天预报，按住拖动调整顺序">
+            <span class="drag-handle wc-drag-handle" aria-hidden="true">${DRAG_HANDLE_SVG}</span>
             <span class="wc-city">${escapeHtml(city.name)}</span>
             <span class="wc-cond" title="${escapeHtml(cond.label)}">${cond.icon}</span>
             <span class="wc-temp">${formatNum(cur.temperature_2m)}°</span>
@@ -531,6 +533,7 @@ export function createWeatherModule({ showToast, onStateChange, onOpenSettings }
         const locParts = [city.admin1, city.country].filter(Boolean).join(" · ");
         return `
           <div class="pod-sub-item">
+            <span class="drag-handle" title="按住拖动排序" aria-label="按住拖动排序">${DRAG_HANDLE_SVG}</span>
             <div class="pod-sub-main">
               <div class="pod-sub-title-row">
                 <strong>${idx + 1}. ${escapeHtml(city.name)}</strong>
@@ -539,8 +542,6 @@ export function createWeatherModule({ showToast, onStateChange, onOpenSettings }
               <div class="pod-sub-url">坐标：${city.lat}, ${city.lon}</div>
             </div>
             <div class="pod-sub-actions">
-              <button class="btn btn-ghost btn-sm" data-wm-up="${idx}" type="button" title="上移" ${idx === 0 ? "disabled" : ""}>↑</button>
-              <button class="btn btn-ghost btn-sm" data-wm-down="${idx}" type="button" title="下移" ${idx === state.cities.length - 1 ? "disabled" : ""}>↓</button>
               <button class="btn btn-danger-ghost btn-sm" data-wm-del="${idx}" type="button">移除</button>
             </div>
           </div>
@@ -600,6 +601,39 @@ export function createWeatherModule({ showToast, onStateChange, onOpenSettings }
         els.mgrSearchBtn.textContent = "搜索";
       }
     }
+  }
+
+  function reorderCities(fromIdx, toIdx) {
+    if (
+      fromIdx === toIdx ||
+      fromIdx < 0 ||
+      toIdx < 0 ||
+      fromIdx >= state.cities.length ||
+      toIdx >= state.cities.length
+    ) {
+      return;
+    }
+    const nextCities = [...state.cities];
+    const [moved] = nextCities.splice(fromIdx, 1);
+    nextCities.splice(toIdx, 0, moved);
+    state.cities = nextCities;
+
+    if (cityWeatherList.length > 0) {
+      const byId = new Map(cityWeatherList.map((item) => [item.id, item]));
+      const reorderedWeather = state.cities.map((c) => byId.get(c.id)).filter(Boolean);
+      if (reorderedWeather.length === state.cities.length) {
+        cityWeatherList = reorderedWeather;
+        if (updatedAtMs > 0) {
+          writeCache(cityWeatherList, updatedAtMs);
+        }
+      }
+    }
+
+    state.updatedAt = Date.now();
+    saveLocalState();
+    onStateChange?.();
+    render();
+    renderModalSubscriptions();
   }
 
   function commitCityMutation(toastMsg) {
@@ -677,26 +711,6 @@ export function createWeatherModule({ showToast, onStateChange, onOpenSettings }
   });
 
   els.mgrSubList?.addEventListener("click", (e) => {
-    const upBtn = e.target.closest("[data-wm-up]");
-    if (upBtn) {
-      const idx = Number(upBtn.dataset.wmUp);
-      if (idx > 0 && idx < state.cities.length) {
-        [state.cities[idx - 1], state.cities[idx]] = [state.cities[idx], state.cities[idx - 1]];
-        commitCityMutation("已调整城市显示顺序");
-      }
-      return;
-    }
-
-    const downBtn = e.target.closest("[data-wm-down]");
-    if (downBtn) {
-      const idx = Number(downBtn.dataset.wmDown);
-      if (idx >= 0 && idx < state.cities.length - 1) {
-        [state.cities[idx], state.cities[idx + 1]] = [state.cities[idx + 1], state.cities[idx]];
-        commitCityMutation("已调整城市显示顺序");
-      }
-      return;
-    }
-
     const delBtn = e.target.closest("[data-wm-del]");
     if (delBtn) {
       const idx = Number(delBtn.dataset.wmDel);
@@ -705,6 +719,22 @@ export function createWeatherModule({ showToast, onStateChange, onOpenSettings }
       state.cities.splice(idx, 1);
       commitCityMutation(`已移除城市「${removed.name}」`);
     }
+  });
+
+  enableDragSort(els.citiesGrid, {
+    itemSelector: ".weather-city-card[data-weather-city]",
+    handleSelector: ".wc-drag-handle",
+    ignoreSelector: "a, input, select, textarea",
+    axis: "both",
+    onReorder: reorderCities
+  });
+
+  enableDragSort(els.mgrSubList, {
+    itemSelector: ".pod-sub-item",
+    handleSelector: ".drag-handle",
+    ignoreSelector: "button, a, input",
+    axis: "y",
+    onReorder: reorderCities
   });
 
   return {

@@ -1619,6 +1619,71 @@ body.has-mini-player .app-shell {
   align-items: center;
   gap: 8px;
   min-width: 0;
+  cursor: grab;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  opacity: 0.55;
+  padding: 4px 2px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.drag-handle:hover,
+.playlist-item:hover .drag-handle,
+.pod-sub-item:hover .drag-handle,
+.weather-city-card:hover .wc-drag-handle {
+  opacity: 0.95;
+  color: var(--primary);
+}
+
+.wc-drag-handle {
+  padding: 0;
+  margin-right: -2px;
+}
+
+.wc-drag-handle svg {
+  width: 10px;
+  height: 14px;
+}
+
+#weather-mgr-sub-list .pod-sub-item {
+  cursor: grab;
+}
+
+.is-drag-placeholder {
+  opacity: 0.28 !important;
+  border-style: dashed !important;
+  border-color: var(--primary) !important;
+  background: var(--primary-soft) !important;
+}
+
+.drag-ghost {
+  position: fixed !important;
+  margin: 0 !important;
+  z-index: 9999 !important;
+  pointer-events: none !important;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22) !important;
+  border-color: var(--primary) !important;
+  background: var(--surface) !important;
+  opacity: 0.96 !important;
+  transition: none !important;
+}
+
+body.is-dragging-sort,
+body.is-dragging-sort * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  cursor: grabbing !important;
 }
 
 .playlist-item.is-playing {
@@ -1799,7 +1864,8 @@ body.has-mini-player .app-shell {
   border-radius: 10px;
   padding: 7px 11px;
   color: var(--text);
-  cursor: pointer;
+  cursor: grab;
+  touch-action: pan-y;
   min-width: 0;
   transition: border-color 0.15s ease, background 0.15s ease;
 }

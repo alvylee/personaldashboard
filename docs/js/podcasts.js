@@ -3,7 +3,8 @@ import {
   listWorkflowRuns,
   pullPrivatePodcastBundle,
   triggerWorkflow
-} from "./github_api.js?v=22";
+} from "./github_api.js?v=23";
+import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=23";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const SPEED_OPTIONS = [0.75, 1, 1.25, 1.5, 1.75, 2];
@@ -647,12 +648,19 @@ export function createPodcastsModule({
     renderEpisodes();
   }
 
-  function movePlaylistItem(index, delta) {
-    const target = index + delta;
-    if (target < 0 || target >= state.playlist.length) return;
+  function reorderPlaylist(fromIdx, toIdx) {
+    if (
+      fromIdx === toIdx ||
+      fromIdx < 0 ||
+      toIdx < 0 ||
+      fromIdx >= state.playlist.length ||
+      toIdx >= state.playlist.length
+    ) {
+      return;
+    }
     const copy = [...state.playlist];
-    const [item] = copy.splice(index, 1);
-    copy.splice(target, 0, item);
+    const [item] = copy.splice(fromIdx, 1);
+    copy.splice(toIdx, 0, item);
     state.playlist = copy;
     state.updatedAt = Date.now();
     saveState(true);
@@ -943,14 +951,13 @@ export function createPodcastsModule({
         const resumeMeta = resumeSec >= 10 ? ` · 已听 ${formatSeconds(resumeSec)}` : "";
         return `
           <div class="playlist-item ${isPlaying ? "is-playing" : ""}">
+            <span class="drag-handle" title="按住拖动排序" aria-label="按住拖动排序">${DRAG_HANDLE_SVG}</span>
             <div class="pod-cover-wrap">${coverHtml}</div>
             <div class="playlist-item-main" data-pl-action="play" data-id="${escapeHtml(item.id)}">
               <div class="playlist-item-title">${isPlaying ? "🔊 " : `${idx + 1}. `}${escapeHtml(item.title)}</div>
               <div class="playlist-item-meta">${escapeHtml(item.source_name)}${item.duration ? ` · ${escapeHtml(item.duration)}` : ""}${resumeMeta}</div>
             </div>
             <div class="playlist-actions">
-              <button class="btn btn-ghost btn-sm" data-pl-action="up" data-idx="${idx}" type="button" title="上移" ${idx === 0 ? "disabled" : ""}>↑</button>
-              <button class="btn btn-ghost btn-sm" data-pl-action="down" data-idx="${idx}" type="button" title="下移" ${idx === state.playlist.length - 1 ? "disabled" : ""}>↓</button>
               <button class="btn btn-ghost btn-sm" data-pl-action="remove" data-id="${escapeHtml(item.id)}" type="button" title="移除">✕</button>
             </div>
           </div>
@@ -1022,13 +1029,17 @@ export function createPodcastsModule({
     const action = target.dataset.plAction;
     if (action === "play") {
       playEpisode(findEpisodeById(target.dataset.id));
-    } else if (action === "up") {
-      movePlaylistItem(Number(target.dataset.idx), -1);
-    } else if (action === "down") {
-      movePlaylistItem(Number(target.dataset.idx), 1);
     } else if (action === "remove") {
       removeFromPlaylist(target.dataset.id);
     }
+  });
+
+  enableDragSort(els.playlistList, {
+    itemSelector: ".playlist-item",
+    handleSelector: ".drag-handle",
+    ignoreSelector: "button, a, input",
+    axis: "y",
+    onReorder: reorderPlaylist
   });
 
   els.btnPlayPause.addEventListener("click", togglePlayPause);
