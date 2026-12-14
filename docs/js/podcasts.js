@@ -3,7 +3,7 @@ import {
   listWorkflowRuns,
   pullPrivatePodcastBundle,
   triggerWorkflow
-} from "./github_api.js?v=15";
+} from "./github_api.js?v=19";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const SPEED_OPTIONS = [0.75, 1, 1.25, 1.5, 1.75, 2];
@@ -61,6 +61,22 @@ function normalizePlayableAudioUrl(url) {
   } catch {
     return clean;
   }
+}
+
+function pickLatestPerShow(epList, limit = 6) {
+  const sorted = [...(epList || [])].sort((a, b) =>
+    String(b?.published_at || "").localeCompare(String(a?.published_at || ""))
+  );
+  const seenShows = new Set();
+  const result = [];
+  for (const ep of sorted) {
+    const showKey = String(ep?.source_id || ep?.source_name || ep?.id || "").trim();
+    if (!showKey || seenShows.has(showKey)) continue;
+    seenShows.add(showKey);
+    result.push(ep);
+    if (result.length >= limit) break;
+  }
+  return result;
 }
 
 function renderCoverInnerHtml(imageUrl, showName, sizeClass) {
@@ -820,8 +836,8 @@ export function createPodcastsModule({
         .join("");
     }
 
-    // Overview spotlight card (top 8 podcast episodes in compact cover tiles)
-    const preview = episodes.slice(0, 8);
+    // Overview spotlight card (1 latest episode per show, up to 6 distinct shows)
+    const preview = pickLatestPerShow(episodes, 6);
     if (els.overviewList) {
       els.overviewList.innerHTML = preview.length
         ? preview
