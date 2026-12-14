@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T12:34:54+08:00",
+  "updated_at": "2026-12-14T12:42:15+08:00",
   "is_seed": false,
   "total_items": 92,
   "sources_status": [
@@ -102,7 +102,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-14T12:34:51+08:00",
+      "published_at": "2026-12-14T12:42:14+08:00",
       "meta_badge": "JavaScript · 1,059 stars today",
       "discussion_url": ""
     },
@@ -115,7 +115,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-14T12:34:51+08:00",
+      "published_at": "2026-12-14T12:42:14+08:00",
       "meta_badge": "JavaScript · 1,316 stars today",
       "discussion_url": ""
     },
@@ -128,7 +128,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-14T12:34:51+08:00",
+      "published_at": "2026-12-14T12:42:14+08:00",
       "meta_badge": "JavaScript · 820 stars today",
       "discussion_url": ""
     },
@@ -141,7 +141,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-14T12:34:51+08:00",
+      "published_at": "2026-12-14T12:42:14+08:00",
       "meta_badge": "TypeScript · 1,646 stars today",
       "discussion_url": ""
     },
@@ -154,7 +154,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-14T12:34:51+08:00",
+      "published_at": "2026-12-14T12:42:14+08:00",
       "meta_badge": "TypeScript · 604 stars today",
       "discussion_url": ""
     },
@@ -167,7 +167,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-14T12:34:51+08:00",
+      "published_at": "2026-12-14T12:42:14+08:00",
       "meta_badge": "TypeScript · 83 stars today",
       "discussion_url": ""
     },
@@ -180,7 +180,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Rust",
-      "published_at": "2026-12-14T12:34:51+08:00",
+      "published_at": "2026-12-14T12:42:14+08:00",
       "meta_badge": "Rust · 202 stars today",
       "discussion_url": ""
     },
@@ -193,7 +193,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-14T12:34:51+08:00",
+      "published_at": "2026-12-14T12:42:14+08:00",
       "meta_badge": "Python · 576 stars today",
       "discussion_url": ""
     },
@@ -206,7 +206,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-14T12:34:51+08:00",
+      "published_at": "2026-12-14T12:42:14+08:00",
       "meta_badge": "Python · 67 stars today",
       "discussion_url": ""
     },
@@ -219,7 +219,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-14T12:34:51+08:00",
+      "published_at": "2026-12-14T12:42:14+08:00",
       "meta_badge": "Python · 31 stars today",
       "discussion_url": ""
     },
@@ -232,7 +232,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-14T12:34:51+08:00",
+      "published_at": "2026-12-14T12:42:14+08:00",
       "meta_badge": "Python · 67 stars today",
       "discussion_url": ""
     },
@@ -245,7 +245,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Go",
-      "published_at": "2026-12-14T12:34:51+08:00",
+      "published_at": "2026-12-14T12:42:14+08:00",
       "meta_badge": "Go · 134 stars today",
       "discussion_url": ""
     },
@@ -323,7 +323,7 @@
       "category": "v2ex",
       "tag": "深圳",
       "published_at": "2026-12-14T10:30:17+08:00",
-      "meta_badge": "53 回复",
+      "meta_badge": "54 回复",
       "discussion_url": "https://www.v2ex.com/t/1264437"
     },
     {
@@ -352,7 +352,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-14T09:37:28+08:00",
-      "meta_badge": "201 分 · 197 评论",
+      "meta_badge": "212 分 · 205 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50883914"
     },
     {
@@ -365,7 +365,7 @@
       "category": "v2ex",
       "tag": "汽车",
       "published_at": "2026-12-14T09:06:26+08:00",
-      "meta_badge": "110 回复",
+      "meta_badge": "111 回复",
       "discussion_url": "https://www.v2ex.com/t/1264402"
     },
     {
@@ -404,7 +404,7 @@
       "category": "v2ex",
       "tag": "互联网",
       "published_at": "2026-12-14T08:34:53+08:00",
-      "meta_badge": "57 回复",
+      "meta_badge": "58 回复",
       "discussion_url": "https://www.v2ex.com/t/1264395"
     },
     {
@@ -417,7 +417,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-14T08:33:06+08:00",
-      "meta_badge": "30 分 · 6 评论",
+      "meta_badge": "32 分 · 6 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50883376"
     },
     {
@@ -443,7 +443,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-14T08:31:21+08:00",
-      "meta_badge": "173 分 · 50 评论",
+      "meta_badge": "176 分 · 51 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50883369"
     },
     {
@@ -552,7 +552,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-14T05:00:41+08:00",
-      "meta_badge": "147 分 · 55 评论",
+      "meta_badge": "148 分 · 55 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50881180"
     },
     {
@@ -581,7 +581,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-14T03:58:37+08:00",
-      "meta_badge": "201 分 · 660 评论",
+      "meta_badge": "203 分 · 668 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50880426"
     },
     {
@@ -658,7 +658,7 @@
       "category": "v2ex",
       "tag": "生活",
       "published_at": "2026-12-14T01:14:03+08:00",
-      "meta_badge": "32 回复",
+      "meta_badge": "33 回复",
       "discussion_url": "https://www.v2ex.com/t/1264373"
     },
     {
@@ -783,7 +783,7 @@
       "category": "v2ex",
       "tag": "问与答",
       "published_at": "2026-12-13T21:07:52+08:00",
-      "meta_badge": "61 回复",
+      "meta_badge": "62 回复",
       "discussion_url": "https://www.v2ex.com/t/1264348"
     },
     {
@@ -915,7 +915,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-13T12:08:35+08:00",
-      "meta_badge": "133 分 · 31 评论",
+      "meta_badge": "135 分 · 31 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50872748"
     },
     {
@@ -1200,7 +1200,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-11T19:08:44+08:00",
-      "meta_badge": "119 分 · 53 评论",
+      "meta_badge": "121 分 · 53 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50851402"
     },
     {
@@ -1389,7 +1389,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-10T23:54:36+08:00",
-      "meta_badge": "272 分 · 125 评论",
+      "meta_badge": "276 分 · 125 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50839932"
     },
     {
