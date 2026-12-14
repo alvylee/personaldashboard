@@ -3,7 +3,7 @@ import {
   listWorkflowRuns,
   pullPrivatePodcastBundle,
   triggerWorkflow
-} from "./github_api.js?v=20";
+} from "./github_api.js?v=21";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const SPEED_OPTIONS = [0.75, 1, 1.25, 1.5, 1.75, 2];
@@ -273,10 +273,8 @@ export function createPodcastsModule({
 
   function updateMiniBarVisibility() {
     if (!els.miniBar) return;
-    const hasTrack = Boolean(currentEpisode && els.audio?.src);
-    const showMini = hasTrack && currentTab !== "podcasts";
-    els.miniBar.classList.toggle("hidden", !showMini);
-    document.body.classList.toggle("has-mini-player", showMini);
+    els.miniBar.classList.remove("hidden");
+    document.body.classList.add("has-mini-player");
   }
 
   function setActiveTab(tabId) {
@@ -312,6 +310,9 @@ export function createPodcastsModule({
         ? bundle.podcastData.items.filter((i) => i && i.title)
         : [];
       privateLoaded = true;
+      if (!currentEpisode) {
+        resetMiniPlayerMeta();
+      }
       renderAll();
     } catch (err) {
       privateLoadError = err.message;
@@ -363,6 +364,24 @@ export function createPodcastsModule({
     if (els.miniTitle) els.miniTitle.textContent = ep.title || "正在播放";
   }
 
+  function resetMiniPlayerMeta() {
+    if (els.miniCover) {
+      els.miniCover.innerHTML = `<div class="pod-cover-fallback pod-cover-mini">🎙️</div>`;
+    }
+    if (els.miniShow) els.miniShow.textContent = "播客";
+    if (els.miniTitle) {
+      const nextHint =
+        state.playlist.length > 0
+          ? `播放列表待播（${state.playlist.length} 期）· 点击 ▶ 开始`
+          : episodes.length > 0
+            ? `最新：${episodes[0].title}`
+            : "点击 ▶ 播放最新一期播客";
+      els.miniTitle.textContent = nextHint;
+    }
+    syncSeekDisplays(0, 0);
+    if (els.miniTimeTotal) els.miniTimeTotal.textContent = "00:00";
+  }
+
   function getSavedResumeSeconds(epId) {
     const entry = state.positions?.[epId];
     if (!entry || !Number.isFinite(entry.time) || entry.time <= 5) return 0;
@@ -402,14 +421,16 @@ export function createPodcastsModule({
   function restoreSavedEpisode() {
     const savedEp = state.currentEpisode;
     if (!savedEp || !savedEp.audio_url || !els.audio) {
-      updateMiniBarVisibility();
+      resetMiniPlayerMeta();
+      syncPlayButtonsUI();
       return;
     }
 
     currentEpisode = savedEp;
     updateHeroPlayerMeta(savedEp);
-    if (els.audio.src !== savedEp.audio_url) {
-      els.audio.src = savedEp.audio_url;
+    const playableUrl = normalizePlayableAudioUrl(savedEp.audio_url);
+    if (els.audio.src !== playableUrl) {
+      els.audio.src = playableUrl;
     }
     els.audio.playbackRate = state.speed;
 
@@ -1022,6 +1043,7 @@ export function createPodcastsModule({
     if (els.audio) els.audio.removeAttribute("src");
     state.updatedAt = Date.now();
     saveState(true);
+    resetMiniPlayerMeta();
     syncPlayButtonsUI();
     renderAll();
   });

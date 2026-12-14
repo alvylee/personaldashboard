@@ -49,7 +49,6 @@
 html,
 body {
   margin: 0;
-  overflow-x: clip;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
@@ -77,7 +76,8 @@ code {
 .app-shell {
   max-width: 1220px;
   margin: 0 auto;
-  padding: 20px 20px 56px;
+  padding: 20px 20px 128px;
+  overflow-x: clip;
 }
 
 .top-header {
@@ -1108,7 +1108,7 @@ code {
 .toast-container {
   position: fixed;
   right: 18px;
-  bottom: 18px;
+  bottom: 106px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1132,7 +1132,7 @@ code {
 }
 
 body.has-mini-player .app-shell {
-  padding-bottom: 136px;
+  padding-bottom: 128px;
 }
 
 .podcast-player-bar {
@@ -1140,6 +1140,7 @@ body.has-mini-player .app-shell {
   left: 0;
   right: 0;
   bottom: 0;
+  width: 100%;
   z-index: 150;
   background: var(--surface);
   border-top: 1px solid var(--border);
@@ -1148,12 +1149,18 @@ body.has-mini-player .app-shell {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
 }
 
 .mini-seek-row {
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
 }
 
 .mini-main-row {
@@ -1162,6 +1169,9 @@ body.has-mini-player .app-shell {
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
 }
 
 .mini-info {

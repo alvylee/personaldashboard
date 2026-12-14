@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>个人每日入口 · 信息流 · 播客 · 待办 · 私密自动打卡</title>
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
 <body>
   <div class="app-shell">
@@ -713,7 +713,7 @@
   <audio id="podcast-audio" preload="metadata"></audio>
 
   <!-- 切页后继续播放的底部迷你播放器 -->
-  <div id="podcast-player-bar" class="podcast-player-bar hidden" aria-label="播客迷你播放器">
+  <div id="podcast-player-bar" class="podcast-player-bar" aria-label="播客迷你播放器">
     <div class="mini-seek-row">
       <span id="mini-time-current" class="time-label">00:00</span>
       <input id="mini-seek" class="seek-slider" type="range" min="0" max="100" value="0" aria-label="迷你播放器进度" />
@@ -726,7 +726,7 @@
         </div>
         <div class="mini-text-wrap">
           <span id="player-show" class="feed-source-tag">播客</span>
-          <button id="player-title" class="player-title-btn" type="button" title="回到播客板块">未选择单集</button>
+          <button id="player-title" class="player-title-btn" type="button" title="回到播客板块">点击 ▶ 播放最新一期播客</button>
         </div>
       </div>
       <div class="player-controls">
@@ -736,13 +736,13 @@
         <button id="btn-mini-fwd30" class="btn btn-ghost btn-sm" type="button" title="前进 30 秒">+30s</button>
         <button id="btn-mini-next" class="btn btn-ghost btn-sm" type="button" title="下一首">⏭</button>
         <button id="btn-player-speed" class="btn btn-secondary btn-sm" type="button" title="切换播放倍速">1.0x</button>
-        <button id="btn-player-close" class="btn btn-ghost btn-sm" type="button" title="停止并关闭播放器">✕</button>
+        <button id="btn-player-close" class="btn btn-ghost btn-sm" type="button" title="停止播放">⏹</button>
       </div>
     </div>
   </div>
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=20"></script>
+  <script type="module" src="js/app.js?v=21"></script>
 </body>
 </html>
