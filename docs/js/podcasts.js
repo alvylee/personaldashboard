@@ -835,17 +835,17 @@ export function createPodcastsModule({
                   <div class="pod-tile-cover">
                     ${coverHtml}
                     <span class="pod-tile-duration">${escapeHtml(ep.duration ? `🎧 ${ep.duration}` : "🎧 播客")}</span>
+                    <div class="pod-tile-overlay-actions">
+                      <button class="btn btn-primary btn-sm pod-tile-play-btn" data-pod-action="play" data-id="${escapeHtml(ep.id)}" type="button" title="${isPlaying ? "正在播放" : resumeBadge ? "继续播放" : "立即播放"}" aria-label="${isPlaying ? "正在播放" : "播放"}">${isPlaying ? "🔊" : "▶"}</button>
+                      <button class="btn btn-secondary btn-sm pod-tile-queue-btn" data-pod-action="queue" data-id="${escapeHtml(ep.id)}" type="button" title="${inQueue ? "已在播放列表" : "加入播放列表"}" aria-label="${inQueue ? "已在播放列表" : "加入播放列表"}">${inQueue ? "✓" : "+"}</button>
+                    </div>
                   </div>
                   <div class="pod-tile-body">
                     <div class="pod-tile-meta">
                       <span class="feed-source-tag">${escapeHtml(ep.source_name)}</span>
                       ${resumeBadge}
                     </div>
-                    <div class="pod-tile-title">${escapeHtml(ep.title)}</div>
-                  </div>
-                  <div class="pod-tile-actions">
-                    <button class="btn btn-primary btn-sm" style="flex:1;" data-pod-action="play" data-id="${escapeHtml(ep.id)}" type="button">${isPlaying ? "🔊 播放中" : resumeBadge ? "▶ 继续" : "▶ 播放"}</button>
-                    <button class="btn btn-secondary btn-sm" data-pod-action="queue" data-id="${escapeHtml(ep.id)}" type="button" title="${inQueue ? "已在播放列表" : "加入播放列表"}" aria-label="${inQueue ? "已在播放列表" : "加入播放列表"}">${inQueue ? "✓" : "+"}</button>
+                    <div class="pod-tile-title" title="${escapeHtml(ep.title)}">${escapeHtml(ep.title)}</div>
                   </div>
                 </article>
               `;
