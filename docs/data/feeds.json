@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T12:50:47+08:00",
+  "updated_at": "2026-12-14T12:52:16+08:00",
   "is_seed": false,
   "total_items": 93,
   "sources_status": [
@@ -102,7 +102,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-14T12:50:46+08:00",
+      "published_at": "2026-12-14T12:52:16+08:00",
       "meta_badge": "JavaScript · 1,059 stars today",
       "discussion_url": ""
     },
@@ -115,7 +115,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-14T12:50:46+08:00",
+      "published_at": "2026-12-14T12:52:16+08:00",
       "meta_badge": "JavaScript · 1,316 stars today",
       "discussion_url": ""
     },
@@ -128,7 +128,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-14T12:50:46+08:00",
+      "published_at": "2026-12-14T12:52:16+08:00",
       "meta_badge": "JavaScript · 820 stars today",
       "discussion_url": ""
     },
@@ -141,7 +141,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-14T12:50:46+08:00",
+      "published_at": "2026-12-14T12:52:16+08:00",
       "meta_badge": "TypeScript · 1,646 stars today",
       "discussion_url": ""
     },
@@ -154,7 +154,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-14T12:50:46+08:00",
+      "published_at": "2026-12-14T12:52:16+08:00",
       "meta_badge": "TypeScript · 604 stars today",
       "discussion_url": ""
     },
@@ -167,7 +167,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-14T12:50:46+08:00",
+      "published_at": "2026-12-14T12:52:16+08:00",
       "meta_badge": "TypeScript · 83 stars today",
       "discussion_url": ""
     },
@@ -180,7 +180,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Rust",
-      "published_at": "2026-12-14T12:50:46+08:00",
+      "published_at": "2026-12-14T12:52:16+08:00",
       "meta_badge": "Rust · 202 stars today",
       "discussion_url": ""
     },
@@ -193,7 +193,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-14T12:50:46+08:00",
+      "published_at": "2026-12-14T12:52:16+08:00",
       "meta_badge": "Python · 576 stars today",
       "discussion_url": ""
     },
@@ -206,7 +206,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-14T12:50:46+08:00",
+      "published_at": "2026-12-14T12:52:16+08:00",
       "meta_badge": "Python · 67 stars today",
       "discussion_url": ""
     },
@@ -219,7 +219,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-14T12:50:46+08:00",
+      "published_at": "2026-12-14T12:52:16+08:00",
       "meta_badge": "Python · 31 stars today",
       "discussion_url": ""
     },
@@ -232,7 +232,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-14T12:50:46+08:00",
+      "published_at": "2026-12-14T12:52:16+08:00",
       "meta_badge": "Python · 67 stars today",
       "discussion_url": ""
     },
@@ -245,7 +245,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Go",
-      "published_at": "2026-12-14T12:50:46+08:00",
+      "published_at": "2026-12-14T12:52:16+08:00",
       "meta_badge": "Go · 134 stars today",
       "discussion_url": ""
     },
@@ -323,7 +323,7 @@
       "category": "v2ex",
       "tag": "深圳",
       "published_at": "2026-12-14T10:30:17+08:00",
-      "meta_badge": "55 回复",
+      "meta_badge": "56 回复",
       "discussion_url": "https://www.v2ex.com/t/1264437"
     },
     {
@@ -352,7 +352,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-14T09:37:28+08:00",
-      "meta_badge": "219 分 · 218 评论",
+      "meta_badge": "220 分 · 218 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50883914"
     },
     {
@@ -378,7 +378,7 @@
       "category": "v2ex",
       "tag": "问与答",
       "published_at": "2026-12-14T08:52:07+08:00",
-      "meta_badge": "45 回复",
+      "meta_badge": "46 回复",
       "discussion_url": "https://www.v2ex.com/t/1264398"
     },
     {
@@ -498,14 +498,17 @@
       "id": "863dd23ab7dc",
       "title": "I’m leaving Canonical and planning to support open source software in Namibia",
       "url": "https://vurt.org/articles/leaving-canonical/",
-      "summary": "来源域名：vurt.org",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
+      "summary": "Article URL: https://vurt.org/articles/leaving-canonical/ Comments URL: https://news.ycombinator.com/item?id=50882876 Points: 215 # Comments: 43",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-14T07:31:19+08:00",
-      "meta_badge": "222 分 · 45 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50882876"
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "719e8a8b57d7",
@@ -578,7 +581,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-14T03:58:37+08:00",
-      "meta_badge": "206 分 · 676 评论",
+      "meta_badge": "206 分 · 678 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50880426"
     },
     {
@@ -601,14 +604,17 @@
       "id": "4c9dad869b12",
       "title": "Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release",
       "url": "https://gravitylinux.org/blog/m4-release/",
-      "summary": "来源域名：gravitylinux.org",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
+      "summary": "Article URL: https://gravitylinux.org/blog/m4-release/ Comments URL: https://news.ycombinator.com/item?id=50880229 Points: 416 # Comments: 189",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-14T03:39:58+08:00",
-      "meta_badge": "423 分 · 193 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50880229"
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "2f3d9c9d3eec",
@@ -1444,7 +1450,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-08T01:51:24+08:00",
-      "meta_badge": "22 分 · 1 评论",
+      "meta_badge": "23 分 · 1 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50798138"
     },
     {
