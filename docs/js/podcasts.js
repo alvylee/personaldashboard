@@ -3,10 +3,11 @@ import {
   listWorkflowRuns,
   pullPrivatePodcastBundle,
   triggerWorkflow
-} from "./github_api.js?v=23";
-import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=23";
+} from "./github_api.js?v=24";
+import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=24";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
+const PLAYER_COLLAPSED_KEY = "daily_hub_player_collapsed_v1";
 const SPEED_OPTIONS = [0.75, 1, 1.25, 1.5, 1.75, 2];
 
 function escapeHtml(str) {
@@ -114,6 +115,13 @@ export function createPodcastsModule({
   let lastGistSaveMs = 0;
   let state = loadLocalState();
   let currentEpisode = state.currentEpisode || null;
+  let isPlayerCollapsed = (() => {
+    try {
+      return localStorage.getItem(PLAYER_COLLAPSED_KEY) === "1";
+    } catch {
+      return false;
+    }
+  })();
 
   const els = {
     audio: document.getElementById("podcast-audio"),
@@ -155,7 +163,13 @@ export function createPodcastsModule({
     miniFwd30: document.getElementById("btn-mini-fwd30"),
     miniNext: document.getElementById("btn-mini-next"),
     miniSpeed: document.getElementById("btn-player-speed"),
-    miniClose: document.getElementById("btn-player-close")
+    miniClose: document.getElementById("btn-player-close"),
+    btnCollapse: document.getElementById("btn-player-collapse"),
+    playerPill: document.getElementById("podcast-player-pill"),
+    btnPillExpand: document.getElementById("btn-pill-expand"),
+    pillCover: document.getElementById("pill-cover"),
+    pillLabel: document.getElementById("pill-label"),
+    btnPillPlayPause: document.getElementById("btn-pill-playpause")
   };
 
   function sanitizePositions(rawPos) {
@@ -276,13 +290,34 @@ export function createPodcastsModule({
       els.miniPlayPause.setAttribute("aria-label", playing ? "暂停" : "播放");
       els.miniPlayPause.classList.toggle("is-playing", playing);
     }
+    if (els.btnPillPlayPause) {
+      els.btnPillPlayPause.innerHTML = playing
+        ? `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.4"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4"/></svg>`
+        : `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>`;
+      els.btnPillPlayPause.title = playing ? "暂停" : "播放";
+      els.btnPillPlayPause.setAttribute("aria-label", playing ? "暂停" : "播放");
+    }
+    els.playerPill?.classList.toggle("is-playing", playing);
     updateMiniBarVisibility();
   }
 
   function updateMiniBarVisibility() {
     if (!els.miniBar) return;
     els.miniBar.classList.remove("hidden");
-    document.body.classList.add("has-mini-player");
+    els.miniBar.classList.toggle("is-collapsed", isPlayerCollapsed);
+    els.playerPill?.classList.toggle("is-visible", isPlayerCollapsed);
+    document.body.classList.toggle("has-mini-player", !isPlayerCollapsed);
+    document.body.classList.toggle("player-collapsed", isPlayerCollapsed);
+  }
+
+  function setPlayerCollapsed(collapsed) {
+    isPlayerCollapsed = Boolean(collapsed);
+    try {
+      localStorage.setItem(PLAYER_COLLAPSED_KEY, isPlayerCollapsed ? "1" : "0");
+    } catch {
+      // ignore storage errors
+    }
+    updateMiniBarVisibility();
   }
 
   function setActiveTab(tabId) {
@@ -383,12 +418,20 @@ export function createPodcastsModule({
     els.nowSummary.textContent = ep.summary || "";
     if (els.miniShow) els.miniShow.textContent = ep.source_name || "播客";
     if (els.miniTitle) els.miniTitle.textContent = ep.title || "正在播放";
+    if (els.pillCover) {
+      els.pillCover.innerHTML = renderCoverInnerHtml(ep.image_url, ep.source_name, "pod-cover-pill");
+    }
+    if (els.pillLabel) els.pillLabel.textContent = ep.source_name || "播客";
   }
 
   function resetMiniPlayerMeta() {
     if (els.miniCover) {
       els.miniCover.innerHTML = `<div class="pod-cover-fallback pod-cover-mini">🎙️</div>`;
     }
+    if (els.pillCover) {
+      els.pillCover.innerHTML = `<div class="pod-cover-fallback pod-cover-pill">🎙️</div>`;
+    }
+    if (els.pillLabel) els.pillLabel.textContent = "播客";
     if (els.miniShow) els.miniShow.textContent = "播客";
     if (els.miniTitle) {
       const nextHint =
@@ -1077,6 +1120,13 @@ export function createPodcastsModule({
     resetMiniPlayerMeta();
     syncPlayButtonsUI();
     renderAll();
+  });
+
+  els.btnCollapse?.addEventListener("click", () => setPlayerCollapsed(true));
+  els.btnPillExpand?.addEventListener("click", () => setPlayerCollapsed(false));
+  els.btnPillPlayPause?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    togglePlayPause();
   });
 
   els.btnPlayAll.addEventListener("click", playAllPlaylist);

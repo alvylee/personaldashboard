@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>个人每日入口 · 信息流 · 播客 · 待办 · 私密自动打卡</title>
-  <link rel="stylesheet" href="styles.css?v=23" />
+  <link rel="stylesheet" href="styles.css?v=24" />
 </head>
 <body>
   <div class="app-shell">
@@ -752,6 +752,9 @@
             <button id="btn-player-close" class="glass-icon-btn glass-stop-btn" type="button" title="停止播放" aria-label="停止播放">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
             </button>
+            <button id="btn-player-collapse" class="glass-icon-btn" type="button" title="收起播放栏" aria-label="收起播放栏">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
           </div>
         </div>
         <div class="mini-seek-row">
@@ -763,8 +766,23 @@
     </div>
   </div>
 
+  <!-- 收起后的右下角液态玻璃悬浮胶囊 -->
+  <div id="podcast-player-pill" class="podcast-player-pill" role="region" aria-label="已收起的播客播放栏">
+    <button id="btn-pill-expand" class="pill-expand-area" type="button" title="展开播客播放栏" aria-label="展开播客播放栏">
+      <div id="pill-cover" class="pod-cover-wrap pill-cover-slot">
+        <div class="pod-cover-fallback pod-cover-pill">🎙️</div>
+      </div>
+      <span class="pill-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span id="pill-label" class="pill-label">播客</span>
+      <svg class="pill-chevron" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+    <button id="btn-pill-playpause" class="pill-play-btn" type="button" title="播放" aria-label="播放">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+    </button>
+  </div>
+
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=23"></script>
+  <script type="module" src="js/app.js?v=24"></script>
 </body>
 </html>
