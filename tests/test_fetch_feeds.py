@@ -12,8 +12,10 @@ from scripts.fetch_feeds import (
     _extract_channel_image_from_xml,
     build_feeds_payload,
     format_duration,
+    is_xiaoyuzhou_podcast_url,
     parse_github_trending_html,
     parse_rss_or_atom,
+    parse_xiaoyuzhou_podcast,
 )
 
 RSS_SAMPLE = """<?xml version="1.0" encoding="UTF-8"?>
@@ -300,6 +302,71 @@ class TestFetchFeeds(unittest.TestCase):
             "discussion_url",
         }
         self.assertTrue(required_item_keys.issubset(data["items"][0].keys()))
+
+    def test_parse_xiaoyuzhou_podcast_and_routing(self) -> None:
+        xyz_url = "https://www.xiaoyuzhoufm.com/podcast/60de7c003dd577b40d5a40f3"
+        self.assertTrue(is_xiaoyuzhou_podcast_url(xyz_url))
+        self.assertFalse(is_xiaoyuzhou_podcast_url("https://feeds.fireside.fm/sv101/rss"))
+
+        sample_data = {
+            "props": {
+                "pageProps": {
+                    "podcast": {
+                        "title": "声动早咖啡",
+                        "image": {"picUrl": "https://image.xyzcdn.net/show.jpeg"},
+                        "episodes": [
+                            {
+                                "eid": "ep_101",
+                                "title": "最新早咖啡单集",
+                                "description": "<p>测试简介内容</p>",
+                                "pubDate": "2026-12-13T23:00:00.000Z",
+                                "duration": 1033,
+                                "enclosure": {"url": "https://media.xyzcdn.net/ep101.m4a"},
+                            },
+                            {
+                                "eid": "ep_102",
+                                "title": "带独立封面的单集",
+                                "description": "独立简介",
+                                "pubDate": "2026-12-10T23:00:00.000Z",
+                                "duration": 977,
+                                "enclosure": {"url": "https://media.xyzcdn.net/ep102.m4a"},
+                                "image": {"picUrl": "https://image.xyzcdn.net/ep102.jpeg"},
+                            },
+                        ],
+                    }
+                }
+            }
+        }
+        html_sample = f'<html><head><script id="__NEXT_DATA__" type="application/json">{json.dumps(sample_data)}</script></head></html>'
+        source_meta = {
+            "id": "podcast_sheng_espresso",
+            "name": "声动早咖啡",
+            "category": "podcast",
+            "tag": "商业科技",
+            "url": xyz_url,
+            "limit": 6,
+        }
+        items = parse_xiaoyuzhou_podcast(html_sample, source_meta, limit=6)
+        self.assertEqual(len(items), 2)
+        self.assertEqual(items[0]["url"], "https://www.xiaoyuzhoufm.com/episode/ep_101")
+        self.assertEqual(items[0]["audio_url"], "https://media.xyzcdn.net/ep101.m4a")
+        self.assertEqual(items[0]["duration"], "17:13")
+        self.assertEqual(items[0]["meta_badge"], "🎧 17:13")
+        self.assertEqual(items[0]["published_at"], "2026-12-14T07:00:00+08:00")
+        self.assertEqual(items[0]["image_url"], "https://image.xyzcdn.net/show.jpeg")
+        self.assertEqual(items[1]["image_url"], "https://image.xyzcdn.net/ep102.jpeg")
+
+        payload = build_feeds_payload(
+            {
+                "max_items_per_source": 6,
+                "rss_feeds": [],
+                "podcasts": [source_meta],
+                "aggregators": {},
+            },
+            text_fetcher=lambda u, **kw: html_sample,
+        )
+        self.assertTrue(payload["sources_status"][0]["ok"])
+        self.assertEqual(payload["total_items"], 2)
 
 
 if __name__ == "__main__":

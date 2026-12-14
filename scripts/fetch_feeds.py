@@ -43,6 +43,10 @@ DEFAULT_OUTPUT_PATH = ROOT_DIR / "docs" / "data" / "feeds.json"
 
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
+_NEXT_DATA_RE = re.compile(
+    r'<script\s+id="__NEXT_DATA__"[^>]*>(.*?)</script>',
+    re.DOTALL | re.IGNORECASE,
+)
 
 
 def now_cst() -> datetime:
@@ -437,6 +441,83 @@ def parse_rss_or_atom(
     return items
 
 
+def is_xiaoyuzhou_podcast_url(url: str) -> bool:
+    """Return True if URL points to a XiaoYuZhou podcast web page."""
+    return "xiaoyuzhoufm.com/podcast/" in (url or "").lower()
+
+
+def parse_xiaoyuzhou_podcast(
+    html_text: str,
+    source_meta: dict[str, Any],
+    limit: int = 6,
+    fallback_time: datetime | None = None,
+) -> list[dict[str, Any]]:
+    """Parse XiaoYuZhou podcast SSR HTML (__NEXT_DATA__) into normalized episode items."""
+    match = _NEXT_DATA_RE.search(html_text or "")
+    if not match:
+        raise ValueError("XiaoYuZhou page missing __NEXT_DATA__ payload")
+
+    payload = json.loads(match.group(1))
+    pod = ((payload.get("props") or {}).get("pageProps") or {}).get("podcast")
+    if not isinstance(pod, dict):
+        raise ValueError("XiaoYuZhou __NEXT_DATA__ missing podcast object")
+
+    pod_img_obj = pod.get("image") if isinstance(pod.get("image"), dict) else {}
+    show_image = (
+        _safe_http_url(pod_img_obj.get("picUrl") or pod_img_obj.get("largePicUrl"))
+        or _safe_http_url(source_meta.get("image_url"))
+    )
+    category = source_meta.get("category", "podcast")
+    episodes = pod.get("episodes") or []
+
+    items: list[dict[str, Any]] = []
+    for ep in episodes[:limit]:
+        if not isinstance(ep, dict):
+            continue
+        title = clean_text(ep.get("title"), max_len=140)
+        enc_url = (ep.get("enclosure") or {}).get("url") if isinstance(ep.get("enclosure"), dict) else ""
+        media_url = (
+            ((ep.get("media") or {}).get("source") or {}).get("url")
+            if isinstance(ep.get("media"), dict)
+            else ""
+        )
+        audio_url = _safe_http_url(enc_url or media_url)
+        eid = str(ep.get("eid") or "").strip()
+        url = f"https://www.xiaoyuzhoufm.com/episode/{eid}" if eid else audio_url
+        if not title or not url:
+            continue
+
+        duration = format_duration(ep.get("duration"))
+        meta_badge = source_meta.get("meta_badge", "")
+        if category == "podcast" and not meta_badge:
+            meta_badge = f"🎧 {duration}" if duration else "🎧 播客"
+
+        ep_img_obj = ep.get("image") if isinstance(ep.get("image"), dict) else {}
+        image_url = (
+            _safe_http_url(ep_img_obj.get("picUrl") or ep_img_obj.get("largePicUrl"))
+            or show_image
+        )
+        items.append(
+            {
+                "id": make_item_id(url, title),
+                "title": title,
+                "url": url,
+                "summary": clean_text(ep.get("description") or ep.get("shownotes"), max_len=160),
+                "source_id": source_meta["id"],
+                "source_name": source_meta["name"],
+                "category": category,
+                "tag": source_meta.get("tag", "订阅"),
+                "published_at": to_cst_iso(ep.get("pubDate"), fallback=fallback_time),
+                "meta_badge": meta_badge,
+                "discussion_url": "",
+                "audio_url": audio_url,
+                "duration": duration,
+                "image_url": image_url,
+            }
+        )
+    return items
+
+
 class _GitHubTrendingHTMLParser(HTMLParser):
     """Minimal pure-stdlib fallback parser for GitHub Trending Box-row articles."""
 
@@ -717,8 +798,11 @@ def build_feeds_payload(
     def _run_rss(feed_cfg: dict[str, Any], default_limit: int) -> tuple[list[dict[str, Any]], dict[str, Any]]:
         limit = int(feed_cfg.get("limit", default_limit))
         try:
-            xml_text = text_fetcher(feed_cfg["url"])
-            items = parse_rss_or_atom(xml_text, feed_cfg, limit=limit)
+            raw_text = text_fetcher(feed_cfg["url"])
+            if is_xiaoyuzhou_podcast_url(feed_cfg["url"]):
+                items = parse_xiaoyuzhou_podcast(raw_text, feed_cfg, limit=limit)
+            else:
+                items = parse_rss_or_atom(raw_text, feed_cfg, limit=limit)
             return items, {
                 "id": feed_cfg["id"],
                 "name": feed_cfg["name"],
