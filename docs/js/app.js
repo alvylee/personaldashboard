@@ -7,14 +7,14 @@ import {
   saveGitHubConfig,
   setupPrivateGistAndActionsSecrets,
   testConnection
-} from "./github_api.js?v=16";
-import { createFeedsModule } from "./feeds.js?v=16";
-import { createPodcastsModule } from "./podcasts.js?v=16";
+} from "./github_api.js?v=17";
+import { createFeedsModule } from "./feeds.js?v=17";
+import { createPodcastsModule } from "./podcasts.js?v=17";
 import { createTodosModule } from "./todos.js";
-import { createCheckinsModule } from "./checkins.js?v=16";
+import { createCheckinsModule } from "./checkins.js?v=17";
 import { createCredentialsModule } from "./credentials.js";
-import { createPodcastManagerModule } from "./podcast_manager.js?v=16";
-import { createWeatherModule } from "./weather.js?v=16";
+import { createPodcastManagerModule } from "./podcast_manager.js?v=17";
+import { createWeatherModule } from "./weather.js?v=17";
 
 const THEME_STORAGE_KEY = "daily_hub_theme_v1";
 
@@ -102,7 +102,9 @@ function initApp() {
   });
 
   const weatherModule = createWeatherModule({
-    showToast
+    showToast,
+    onStateChange: () => scheduleGistPush(),
+    onOpenSettings: () => openSettingsModal()
   });
 
   let nav = null;
@@ -153,16 +155,19 @@ function initApp() {
     const todos = todosModule.getState();
     const feedPrefs = feedsModule.getPrefs();
     const podcasts = podcastsModule.getState();
+    const weather = weatherModule.getState();
     return {
       updatedAt: Math.max(
         todos.updatedAt || 0,
         feedPrefs.updatedAt || 0,
         podcasts.updatedAt || 0,
+        weather.updatedAt || 0,
         Date.now()
       ),
       todos,
       feedPrefs,
-      podcasts
+      podcasts,
+      weather
     };
   }
 
@@ -178,6 +183,7 @@ function initApp() {
         const localTodos = todosModule.getState();
         const localFeeds = feedsModule.getPrefs();
         const localPodcasts = podcastsModule.getState();
+        const localWeather = weatherModule.getState();
         if (remote.todos && Number(remote.todos.updatedAt || 0) > Number(localTodos.updatedAt || 0)) {
           todosModule.applyRemoteState(remote.todos);
         }
@@ -192,6 +198,12 @@ function initApp() {
           Number(remote.podcasts.updatedAt || 0) > Number(localPodcasts.updatedAt || 0)
         ) {
           podcastsModule.applyRemoteState(remote.podcasts);
+        }
+        if (
+          remote.weather &&
+          Number(remote.weather.updatedAt || 0) > Number(localWeather.updatedAt || 0)
+        ) {
+          weatherModule.applyRemoteState(remote.weather);
         }
       }
       setSyncPill("Gist 已同步", "ok");
@@ -275,15 +287,17 @@ function initApp() {
     syncPullFromGist(true);
     checkinsModule.load();
     podcastsModule.loadPrivatePodcasts();
+    weatherModule.load();
   });
 
   document.getElementById("btn-clear-gh-pat").addEventListener("click", () => {
     clearGitHubPat();
     patInput.value = "";
-    setModalStatus("已从当前浏览器移除 PAT Token，私密打卡与播客视图已重新锁定。", "warn");
+    setModalStatus("已从当前浏览器移除 PAT Token，私密视图已重新锁定。", "warn");
     setSyncPill("本地存储");
     checkinsModule.load();
     podcastsModule.loadPrivatePodcasts();
+    weatherModule.load();
   });
 
   document.getElementById("btn-test-gh").addEventListener("click", async () => {
@@ -327,6 +341,7 @@ function initApp() {
     await syncPullFromGist(false);
     await checkinsModule.load();
     await podcastsModule.loadPrivatePodcasts();
+    weatherModule.load();
   });
 
   document.getElementById("btn-push-gist").addEventListener("click", async () => {

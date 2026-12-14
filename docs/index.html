@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>个人每日入口 · 信息流 · 播客 · 待办 · 私密自动打卡</title>
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body>
   <div class="app-shell">
@@ -54,12 +54,15 @@
         </section>
 
         <section class="card weather-card">
-          <div class="card-header">
-            <div>
-              <h2>🌤️ 城市天气与空气质量</h2>
-              <p id="weather-updated-meta" class="muted-text">上海 · 徐州 · 六安 · 点击城市展开详情与未来 7 天预报</p>
+          <div class="weather-bar-head">
+            <div class="weather-bar-title">
+              <h2>🌤️ 天气</h2>
+              <span id="weather-updated-meta" class="muted-text">私密订阅 · 加载中</span>
             </div>
-            <button id="btn-refresh-weather" class="btn btn-secondary btn-sm" type="button">刷新天气</button>
+            <div class="toolbar-actions">
+              <button id="btn-manage-weather" class="btn btn-secondary btn-sm" type="button">⚙ 管理城市</button>
+              <button id="btn-refresh-weather" class="btn btn-ghost btn-sm" type="button">刷新</button>
+            </div>
           </div>
           <div id="weather-cities-grid" class="weather-cities-grid"></div>
           <div id="weather-detail-panel" class="weather-detail-panel hidden"></div>
@@ -623,6 +626,42 @@
     </div>
   </div>
 
+  <!-- 城市天气订阅管理弹窗 -->
+  <div id="weather-manager-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="weather-mgr-title">
+    <div class="modal-card modal-card-lg">
+      <div class="card-header">
+        <div>
+          <h2 id="weather-mgr-title">私密城市天气管理</h2>
+          <p class="muted-text">🔒 订阅城市与排序仅保存于你的 <strong>Private Gist</strong>，公开仓库不会保存任何个人城市位置。</p>
+        </div>
+        <button id="btn-close-weather-mgr" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+
+      <section class="pod-mgr-section">
+        <div class="section-subheader">
+          <h3>搜索添加城市（实时天气 + 空气质量 + 7 天预报）</h3>
+        </div>
+        <div class="pod-mgr-search-row">
+          <input id="weather-mgr-search-input" class="input" type="search" placeholder="输入城市中文或英文名称..." />
+          <button id="btn-weather-mgr-search" class="btn btn-primary" type="button">搜索</button>
+        </div>
+        <div id="weather-mgr-search-results" class="pod-search-results"></div>
+      </section>
+
+      <section class="pod-mgr-section">
+        <div class="section-subheader">
+          <h3>已订阅城市（支持排序与移除，即时自动同步）</h3>
+          <span id="weather-mgr-sub-count" class="badge badge-neutral">0</span>
+        </div>
+        <div id="weather-mgr-sub-list" class="pod-sub-list"></div>
+      </section>
+
+      <div class="modal-actions">
+        <button id="btn-weather-mgr-close" class="btn btn-primary" type="button">完成</button>
+      </div>
+    </div>
+  </div>
+
   <!-- GitHub 连接设置弹窗 -->
   <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
     <div class="modal-card">
@@ -707,6 +746,6 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=16"></script>
+  <script type="module" src="js/app.js?v=17"></script>
 </body>
 </html>
