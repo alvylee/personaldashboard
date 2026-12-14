@@ -3,7 +3,7 @@ import {
   listWorkflowRuns,
   pullPrivatePodcastBundle,
   triggerWorkflow
-} from "./github_api.js?v=19";
+} from "./github_api.js?v=20";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const SPEED_OPTIONS = [0.75, 1, 1.25, 1.5, 1.75, 2];
@@ -716,6 +716,12 @@ export function createPodcastsModule({
     return `<span class="badge badge-neutral">已听 ${formatSeconds(sec)}</span>`;
   }
 
+  function formatTileResumePill(epId) {
+    const sec = getSavedResumeSeconds(epId);
+    if (sec < 10) return "";
+    return `<span class="pod-tile-resume">已听 ${formatSeconds(sec)}</span>`;
+  }
+
   function renderEpisodes() {
     if (!isGitHubConnected()) {
       els.episodeList.innerHTML = `
@@ -836,8 +842,8 @@ export function createPodcastsModule({
         .join("");
     }
 
-    // Overview spotlight card (1 latest episode per show, up to 6 distinct shows)
-    const preview = pickLatestPerShow(episodes, 6);
+    // Overview spotlight card (1 latest episode per show, up to 8 distinct shows)
+    const preview = pickLatestPerShow(episodes, 8);
     if (els.overviewList) {
       els.overviewList.innerHTML = preview.length
         ? preview
@@ -845,21 +851,21 @@ export function createPodcastsModule({
               const isPlaying = currentEpisode?.id === ep.id;
               const inQueue = playlistSet.has(ep.id);
               const coverHtml = renderCoverInnerHtml(ep.image_url, ep.source_name, "pod-cover-tile");
-              const resumeBadge = formatResumeBadge(ep.id);
+              const resumePill = formatTileResumePill(ep.id);
               return `
                 <article class="podcast-tile ${isPlaying ? "is-playing" : ""}">
                   <div class="pod-tile-cover">
                     ${coverHtml}
-                    <span class="pod-tile-duration">${escapeHtml(ep.duration ? `🎧 ${ep.duration}` : "🎧 播客")}</span>
+                    ${resumePill}
+                    <span class="pod-tile-duration">${escapeHtml(ep.duration || "播客")}</span>
                     <div class="pod-tile-overlay-actions">
-                      <button class="btn btn-primary btn-sm pod-tile-play-btn" data-pod-action="play" data-id="${escapeHtml(ep.id)}" type="button" title="${isPlaying ? "正在播放" : resumeBadge ? "继续播放" : "立即播放"}" aria-label="${isPlaying ? "正在播放" : "播放"}">${isPlaying ? "🔊" : "▶"}</button>
+                      <button class="btn btn-primary btn-sm pod-tile-play-btn" data-pod-action="play" data-id="${escapeHtml(ep.id)}" type="button" title="${isPlaying ? "正在播放" : resumePill ? "继续播放" : "立即播放"}" aria-label="${isPlaying ? "正在播放" : "播放"}">${isPlaying ? "🔊" : "▶"}</button>
                       <button class="btn btn-secondary btn-sm pod-tile-queue-btn" data-pod-action="queue" data-id="${escapeHtml(ep.id)}" type="button" title="${inQueue ? "已在播放列表" : "加入播放列表"}" aria-label="${inQueue ? "已在播放列表" : "加入播放列表"}">${inQueue ? "✓" : "+"}</button>
                     </div>
                   </div>
                   <div class="pod-tile-body">
                     <div class="pod-tile-meta">
-                      <span class="feed-source-tag">${escapeHtml(ep.source_name)}</span>
-                      ${resumeBadge}
+                      <span class="feed-source-tag" title="${escapeHtml(ep.source_name)}">${escapeHtml(ep.source_name)}</span>
                     </div>
                     <div class="pod-tile-title" title="${escapeHtml(ep.title)}">${escapeHtml(ep.title)}</div>
                   </div>
