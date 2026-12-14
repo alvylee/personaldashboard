@@ -30,6 +30,13 @@
       "url": "https://www.ifanr.com/feed"
     },
     {
+      "id": "solidot",
+      "name": "Solidot",
+      "category": "rss",
+      "tag": "科技资讯",
+      "url": "https://www.solidot.org/index.rss"
+    },
+    {
       "id": "hn_best",
       "name": "Hacker News Best",
       "category": "rss",

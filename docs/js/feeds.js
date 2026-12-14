@@ -2,6 +2,61 @@ import { isGitHubConnected, triggerWorkflow } from "./github_api.js";
 
 const FEED_PREFS_KEY = "daily_hub_feed_prefs_v1";
 
+const OVERVIEW_PRIORITY_SOURCES = [
+  "sspai",
+  "ifanr",
+  "solidot",
+  "v2ex_hot",
+  "ruanyifeng",
+  "simonwillison",
+  "hacker_news",
+  "hn_best"
+];
+const OVERVIEW_LOW_PRIORITY_SOURCES = new Set([
+  "lobsters",
+  "reddit_programming",
+  "reddit_localllama"
+]);
+
+function pickMixedOverviewItems(articleItems, readSet, limit = 8) {
+  const nonGithub = articleItems.filter((item) => item.category !== "github");
+  if (nonGithub.length === 0) return [];
+
+  const unread = nonGithub.filter((item) => !readSet.has(item.id));
+  const read = nonGithub.filter((item) => readSet.has(item.id));
+  const candidatePool = unread.length >= limit ? unread : [...unread, ...read];
+
+  const buckets = new Map();
+  for (const item of candidatePool) {
+    const key = item.source_id || item.source_name || "other";
+    if (!buckets.has(key)) buckets.set(key, []);
+    buckets.get(key).push(item);
+  }
+
+  const allKeys = Array.from(buckets.keys());
+  const highKeys = OVERVIEW_PRIORITY_SOURCES.filter((k) => buckets.has(k));
+  const midKeys = allKeys.filter(
+    (k) => !OVERVIEW_PRIORITY_SOURCES.includes(k) && !OVERVIEW_LOW_PRIORITY_SOURCES.has(k)
+  );
+  const lowKeys = allKeys.filter((k) => OVERVIEW_LOW_PRIORITY_SOURCES.has(k));
+  const orderedKeys = [...highKeys, ...midKeys, ...lowKeys];
+
+  const picked = [];
+  while (picked.length < limit) {
+    let addedInRound = false;
+    for (const key of orderedKeys) {
+      const queue = buckets.get(key);
+      if (queue && queue.length > 0) {
+        picked.push(queue.shift());
+        addedInRound = true;
+        if (picked.length >= limit) break;
+      }
+    }
+    if (!addedInRound) break;
+  }
+  return picked;
+}
+
 const CATEGORY_LABELS = [
   { id: "all", label: "全部" },
   { id: "rss", label: "RSS 精选" },
@@ -234,10 +289,9 @@ export function createFeedsModule({ onPrefsChange, showToast, onOpenSettings, on
       els.list.innerHTML = filtered.map((item) => renderItemCard(item, false)).join("");
     }
 
-    // Overview preview (top 5 unread or latest)
-    const unreadItems = articleItems.filter((i) => !readSet.has(i.id));
-    const previewItems = (unreadItems.length ? unreadItems : articleItems).slice(0, 5);
-    els.overviewMeta.textContent = `未读 ${unreadCount} 篇 · 更新于 ${timeLabel || "刚刚"}`;
+    // Overview preview (8 balanced mixed items, excluding GitHub Trending)
+    const previewItems = pickMixedOverviewItems(articleItems, readSet, 8);
+    els.overviewMeta.textContent = `多源混合精选（不含 GitHub 热榜）· 未读 ${unreadCount} 篇 · 更新于 ${timeLabel || "刚刚"}`;
     els.overviewList.innerHTML = previewItems.length
       ? previewItems.map((item) => renderItemCard(item, true)).join("")
       : `<p class="muted-text">暂无信息流内容。</p>`;

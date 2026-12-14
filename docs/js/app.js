@@ -7,13 +7,14 @@ import {
   saveGitHubConfig,
   setupPrivateGistAndActionsSecrets,
   testConnection
-} from "./github_api.js?v=15";
-import { createFeedsModule } from "./feeds.js?v=15";
-import { createPodcastsModule } from "./podcasts.js?v=15";
+} from "./github_api.js?v=16";
+import { createFeedsModule } from "./feeds.js?v=16";
+import { createPodcastsModule } from "./podcasts.js?v=16";
 import { createTodosModule } from "./todos.js";
-import { createCheckinsModule } from "./checkins.js?v=15";
+import { createCheckinsModule } from "./checkins.js?v=16";
 import { createCredentialsModule } from "./credentials.js";
-import { createPodcastManagerModule } from "./podcast_manager.js?v=15";
+import { createPodcastManagerModule } from "./podcast_manager.js?v=16";
+import { createWeatherModule } from "./weather.js?v=16";
 
 const THEME_STORAGE_KEY = "daily_hub_theme_v1";
 
@@ -98,6 +99,10 @@ function initApp() {
   const todosModule = createTodosModule({
     showToast,
     onStateChange: () => scheduleGistPush()
+  });
+
+  const weatherModule = createWeatherModule({
+    showToast
   });
 
   let nav = null;
@@ -353,6 +358,7 @@ function initApp() {
 
   // Initial render & async data loads
   todosModule.render();
+  weatherModule.load();
   feedsModule.load();
   checkinsModule.load();
   podcastsModule.loadPrivatePodcasts();

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>个人每日入口 · 信息流 · 播客 · 待办 · 私密自动打卡</title>
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <div class="app-shell">
@@ -51,6 +51,18 @@
             <button class="btn btn-link" data-goto-tab="podcasts" type="button">进入播客与播放列表 →</button>
           </div>
           <div id="overview-podcasts-list" class="podcast-spotlight-grid"></div>
+        </section>
+
+        <section class="card weather-card">
+          <div class="card-header">
+            <div>
+              <h2>🌤️ 城市天气与空气质量</h2>
+              <p id="weather-updated-meta" class="muted-text">上海 · 徐州 · 六安 · 点击城市展开详情与未来 7 天预报</p>
+            </div>
+            <button id="btn-refresh-weather" class="btn btn-secondary btn-sm" type="button">刷新天气</button>
+          </div>
+          <div id="weather-cities-grid" class="weather-cities-grid"></div>
+          <div id="weather-detail-panel" class="weather-detail-panel hidden"></div>
         </section>
 
         <div class="overview-grid">
@@ -695,6 +707,6 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=15"></script>
+  <script type="module" src="js/app.js?v=16"></script>
 </body>
 </html>
