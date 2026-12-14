@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-14T11:37:12+08:00",
+  "updated_at": "2026-12-14T12:34:54+08:00",
   "is_seed": false,
-  "total_items": 117,
+  "total_items": 116,
   "sources_status": [
     {
       "id": "github_trending",
@@ -142,7 +142,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-14T11:37:10+08:00",
+      "published_at": "2026-12-14T12:34:51+08:00",
       "meta_badge": "JavaScript · 1,059 stars today",
       "discussion_url": ""
     },
@@ -155,7 +155,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-14T11:37:10+08:00",
+      "published_at": "2026-12-14T12:34:51+08:00",
       "meta_badge": "JavaScript · 1,316 stars today",
       "discussion_url": ""
     },
@@ -168,7 +168,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-14T11:37:10+08:00",
+      "published_at": "2026-12-14T12:34:51+08:00",
       "meta_badge": "JavaScript · 820 stars today",
       "discussion_url": ""
     },
@@ -181,7 +181,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-14T11:37:10+08:00",
+      "published_at": "2026-12-14T12:34:51+08:00",
       "meta_badge": "TypeScript · 1,646 stars today",
       "discussion_url": ""
     },
@@ -194,7 +194,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-14T11:37:10+08:00",
+      "published_at": "2026-12-14T12:34:51+08:00",
       "meta_badge": "TypeScript · 604 stars today",
       "discussion_url": ""
     },
@@ -207,7 +207,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-14T11:37:10+08:00",
+      "published_at": "2026-12-14T12:34:51+08:00",
       "meta_badge": "TypeScript · 83 stars today",
       "discussion_url": ""
     },
@@ -220,7 +220,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Rust",
-      "published_at": "2026-12-14T11:37:10+08:00",
+      "published_at": "2026-12-14T12:34:51+08:00",
       "meta_badge": "Rust · 202 stars today",
       "discussion_url": ""
     },
@@ -233,7 +233,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-14T11:37:10+08:00",
+      "published_at": "2026-12-14T12:34:51+08:00",
       "meta_badge": "Python · 576 stars today",
       "discussion_url": ""
     },
@@ -246,7 +246,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-14T11:37:10+08:00",
+      "published_at": "2026-12-14T12:34:51+08:00",
       "meta_badge": "Python · 67 stars today",
       "discussion_url": ""
     },
@@ -259,7 +259,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-14T11:37:10+08:00",
+      "published_at": "2026-12-14T12:34:51+08:00",
       "meta_badge": "Python · 31 stars today",
       "discussion_url": ""
     },
@@ -272,7 +272,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-14T11:37:10+08:00",
+      "published_at": "2026-12-14T12:34:51+08:00",
       "meta_badge": "Python · 67 stars today",
       "discussion_url": ""
     },
@@ -285,9 +285,41 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Go",
-      "published_at": "2026-12-14T11:37:10+08:00",
+      "published_at": "2026-12-14T12:34:51+08:00",
       "meta_badge": "Go · 134 stars today",
       "discussion_url": ""
+    },
+    {
+      "id": "deb448755a24",
+      "title": "「豆包手机」官宣下线智能体服务，这是 2026 年最可惜的 AI 硬件",
+      "url": "https://www.ifanr.com/1700857?utm_source=rss&utm_medium=rss&utm_campaign",
+      "summary": "AI 手机的先行者退场 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "source_id": "ifanr",
+      "source_name": "爱范儿",
+      "category": "rss",
+      "tag": "数码",
+      "published_at": "2026-12-14T12:12:13+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "b2f5718df8ab",
+      "title": "iPhone 20 周年最强新品潮，苹果还藏了一款你买不到的硬件",
+      "url": "https://www.ifanr.com/1700842?utm_source=rss&utm_medium=rss&utm_campaign",
+      "summary": "这回能信 Siri 一次吗 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "source_id": "ifanr",
+      "source_name": "爱范儿",
+      "category": "rss",
+      "tag": "数码",
+      "published_at": "2026-12-14T12:10:55+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "bf7db701dea4",
@@ -331,7 +363,7 @@
       "category": "v2ex",
       "tag": "深圳",
       "published_at": "2026-12-14T10:30:17+08:00",
-      "meta_badge": "35 回复",
+      "meta_badge": "53 回复",
       "discussion_url": "https://www.v2ex.com/t/1264437"
     },
     {
@@ -360,21 +392,8 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-14T09:37:28+08:00",
-      "meta_badge": "88 分 · 103 评论",
+      "meta_badge": "201 分 · 197 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50883914"
-    },
-    {
-      "id": "b9d642bd4801",
-      "title": "At 17, Hannah Cairo Solved a Major Math Mystery (2025)",
-      "url": "https://www.quantamagazine.org/at-17-hannah-cairo-solved-a-major-math-mystery-20250801/",
-      "summary": "来源域名：quantamagazine.org",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
-      "published_at": "2026-12-14T09:18:15+08:00",
-      "meta_badge": "34 分 · 9 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50883757"
     },
     {
       "id": "72a277eb1e0e",
@@ -386,7 +405,7 @@
       "category": "v2ex",
       "tag": "汽车",
       "published_at": "2026-12-14T09:06:26+08:00",
-      "meta_badge": "100 回复",
+      "meta_badge": "110 回复",
       "discussion_url": "https://www.v2ex.com/t/1264402"
     },
     {
@@ -399,7 +418,7 @@
       "category": "v2ex",
       "tag": "问与答",
       "published_at": "2026-12-14T08:52:07+08:00",
-      "meta_badge": "42 回复",
+      "meta_badge": "44 回复",
       "discussion_url": "https://www.v2ex.com/t/1264398"
     },
     {
@@ -412,7 +431,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-14T08:45:48+08:00",
-      "meta_badge": "40 分 · 6 评论",
+      "meta_badge": "50 分 · 9 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50883499"
     },
     {
@@ -425,7 +444,7 @@
       "category": "v2ex",
       "tag": "互联网",
       "published_at": "2026-12-14T08:34:53+08:00",
-      "meta_badge": "55 回复",
+      "meta_badge": "57 回复",
       "discussion_url": "https://www.v2ex.com/t/1264395"
     },
     {
@@ -438,7 +457,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-14T08:33:06+08:00",
-      "meta_badge": "24 分 · 1 评论",
+      "meta_badge": "30 分 · 6 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50883376"
     },
     {
@@ -451,7 +470,7 @@
       "category": "v2ex",
       "tag": "推广",
       "published_at": "2026-12-14T08:32:36+08:00",
-      "meta_badge": "72 回复",
+      "meta_badge": "85 回复",
       "discussion_url": "https://www.v2ex.com/t/1264394"
     },
     {
@@ -464,7 +483,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-14T08:31:21+08:00",
-      "meta_badge": "146 分 · 44 评论",
+      "meta_badge": "173 分 · 50 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50883369"
     },
     {
@@ -519,14 +538,17 @@
       "id": "863dd23ab7dc",
       "title": "I’m leaving Canonical and planning to support open source software in Namibia",
       "url": "https://vurt.org/articles/leaving-canonical/",
-      "summary": "来源域名：vurt.org",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
+      "summary": "Article URL: https://vurt.org/articles/leaving-canonical/ Comments URL: https://news.ycombinator.com/item?id=50882876 Points: 215 # Comments: 43",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-14T07:31:19+08:00",
-      "meta_badge": "199 分 · 43 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50882876"
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "719e8a8b57d7",
@@ -543,6 +565,22 @@
       "audio_url": "",
       "duration": "",
       "image_url": ""
+    },
+    {
+      "id": "971ed2504bbb",
+      "title": "「全球最大咖喱连锁」壹番屋易主，咖喱饭生意为何越来越难做？",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6b1e8f781cf81347ed8fffa7",
+      "summary": "私募股权投资机构 KKR 计划将「全球最大咖喱连锁」CoCo 壹番屋私有化。此前，壹番屋和主要售卖咖喱块的好侍食品合作进入中国市场。但如果这次交易的进展顺利，好侍将会出售持有的全部壹番屋股份。卖咖喱块和开咖喱餐厅，这两门原本相辅相成的生意，如今为什么要分家？CoCo 壹番屋遇到了哪些经营难题？本期轻解读就与之相关 […",
+      "source_id": "podcast_sheng_espresso",
+      "source_name": "声动早咖啡",
+      "category": "podcast",
+      "tag": "商业科技",
+      "published_at": "2026-12-14T07:00:00+08:00",
+      "meta_badge": "🎧 17:13",
+      "discussion_url": "",
+      "audio_url": "https://media.xyzcdn.net/60de7c003dd577b40d5a40f3/nuGABQ0ZBN3voC5V8HPtOzE1fmzZ.m4a",
+      "duration": "17:13",
+      "image_url": "https://image.xyzcdn.net/FmH9eTO0HDhknAT6XajyN4yY0Naw.jpeg"
     },
     {
       "id": "d40c530397c3",
@@ -570,7 +608,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-14T05:00:41+08:00",
-      "meta_badge": "133 分 · 50 评论",
+      "meta_badge": "147 分 · 55 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50881180"
     },
     {
@@ -599,14 +637,14 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-14T03:58:37+08:00",
-      "meta_badge": "182 分 · 621 评论",
+      "meta_badge": "201 分 · 660 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50880426"
     },
     {
       "id": "1d70e8701e39",
       "title": "Global Azure Outage",
       "url": "https://azure.status.microsoft/en-us/status",
-      "summary": "Article URL: https://azure.status.microsoft/en-us/status Comments URL: https://news.ycombinator.com/item?id=50880412 Points: 210 # Comments: 46",
+      "summary": "Article URL: https://azure.status.microsoft/en-us/status Comments URL: https://news.ycombinator.com/item?id=50880412 Points: 220 # Comments: 49",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -622,7 +660,7 @@
       "id": "4c9dad869b12",
       "title": "Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release",
       "url": "https://gravitylinux.org/blog/m4-release/",
-      "summary": "Article URL: https://gravitylinux.org/blog/m4-release/ Comments URL: https://news.ycombinator.com/item?id=50880229 Points: 395 # Comments: 185",
+      "summary": "Article URL: https://gravitylinux.org/blog/m4-release/ Comments URL: https://news.ycombinator.com/item?id=50880229 Points: 416 # Comments: 189",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -638,7 +676,7 @@
       "id": "2f3d9c9d3eec",
       "title": "AI is writing the equivalent of the public internet every 15 days",
       "url": "https://www.sid.ai/research/llm-output-vs-human-text",
-      "summary": "Article URL: https://www.sid.ai/research/llm-output-vs-human-text Comments URL: https://news.ycombinator.com/item?id=50879862 Points: 364 # Comments: 244",
+      "summary": "Article URL: https://www.sid.ai/research/llm-output-vs-human-text Comments URL: https://news.ycombinator.com/item?id=50879862 Points: 375 # Comments: 247",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -667,10 +705,23 @@
       "image_url": ""
     },
     {
+      "id": "ae4867e6d6b9",
+      "title": "手机存储要爆了，里面有大量孩子的视频，已经上传到家里的备份硬盘，不想删除，各位大佬，你们是怎么处理的",
+      "url": "https://www.v2ex.com/t/1264373",
+      "summary": "我的想法 1 删除，缺点，要看孩子的视频，要去家里的硬盘翻查很麻烦 2 人工视频剪辑，缺点，没有这个经验，剪辑能力有限 3 ai 视频剪辑，我对这一方面没有啥研究，不知道什么下手 请问各位大佬，你们是怎么处理的",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "生活",
+      "published_at": "2026-12-14T01:14:03+08:00",
+      "meta_badge": "32 回复",
+      "discussion_url": "https://www.v2ex.com/t/1264373"
+    },
+    {
       "id": "35c7981437aa",
       "title": "First steps on a new server",
       "url": "https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/",
-      "summary": "Article URL: https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/ Comments URL: https://news.ycombinator.com/item?id=50876802 Points: 437 # Comment…",
+      "summary": "Article URL: https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/ Comments URL: https://news.ycombinator.com/item?id=50876802 Points: 443 # Comment…",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -686,7 +737,7 @@
       "id": "e0722de913db",
       "title": "Deterministic BitTorrent Infohashes for Open-Weight Models",
       "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
-      "summary": "Article URL: https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md Comments URL: https://news.ycombinator.com/item?id=50876782 Points: 26…",
+      "summary": "Article URL: https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md Comments URL: https://news.ycombinator.com/item?id=50876782 Points: 27…",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -788,14 +839,14 @@
       "category": "v2ex",
       "tag": "问与答",
       "published_at": "2026-12-13T21:07:52+08:00",
-      "meta_badge": "59 回复",
+      "meta_badge": "61 回复",
       "discussion_url": "https://www.v2ex.com/t/1264348"
     },
     {
       "id": "53957fcbee09",
       "title": "Apple's password reset was offline with error 503",
       "url": "https://iforgot.apple.com/",
-      "summary": "Article URL: https://iforgot.apple.com/ Comments URL: https://news.ycombinator.com/item?id=50875702 Points: 372 # Comments: 217",
+      "summary": "Article URL: https://iforgot.apple.com/ Comments URL: https://news.ycombinator.com/item?id=50875702 Points: 375 # Comments: 219",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -827,7 +878,7 @@
       "id": "8795a14735c4",
       "title": "Disappearing White Christmas",
       "url": "https://www.adriankrebs.ch/blog/white-christmas/",
-      "summary": "Article URL: https://www.adriankrebs.ch/blog/white-christmas/ Comments URL: https://news.ycombinator.com/item?id=50874752 Points: 399 # Comments: 226",
+      "summary": "Article URL: https://www.adriankrebs.ch/blog/white-christmas/ Comments URL: https://news.ycombinator.com/item?id=50874752 Points: 410 # Comments: 229",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -891,24 +942,8 @@
       "category": "v2ex",
       "tag": "OpenAI",
       "published_at": "2026-12-13T15:40:04+08:00",
-      "meta_badge": "67 回复",
+      "meta_badge": "68 回复",
       "discussion_url": "https://www.v2ex.com/t/1264289"
-    },
-    {
-      "id": "6fd36bbdecf1",
-      "title": "Memory safe C and C++, checked at compile time",
-      "url": "https://safe-c-project.github.io/",
-      "summary": "Article URL: https://safe-c-project.github.io/ Comments URL: https://news.ycombinator.com/item?id=50873078 Points: 340 # Comments: 245",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-13T13:21:47+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
     },
     {
       "id": "0004c54c9d30",
@@ -927,17 +962,17 @@
       "image_url": ""
     },
     {
-      "id": "875892275a9d",
-      "title": "[AIask]GPT-6.3 Astra，真的猛，一天调用量好几个 B。还好，倍率只有 0.013x，压力不大。",
-      "url": "https://www.v2ex.com/t/1264250",
-      "summary": "GPT-6.3 Astra，真的猛，一天调用量好几个 B。还好，倍率只有**0.013x**，压力不大。 爽吃地址：https://aiask.me ，分组：gpt - 跑量 2 ，**稳定满血满智，限时送 8 倍极速**！ 顺带发点**赛博鸡蛋**，回复用户 id 就发。 用户 ID，在登录后面板的左边 LOGO…",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "推广",
-      "published_at": "2026-12-13T11:37:53+08:00",
-      "meta_badge": "167 回复",
-      "discussion_url": "https://www.v2ex.com/t/1264250"
+      "id": "bc6887ed0bfa",
+      "title": "A guide through civil court for people who show up alone",
+      "url": "https://free.law/justice-initiatives/litigant-portal/",
+      "summary": "来源域名：free.law",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
+      "published_at": "2026-12-13T12:08:35+08:00",
+      "meta_badge": "133 分 · 31 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50872748"
     },
     {
       "id": "c2679cce613d",
@@ -1221,7 +1256,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-11T19:08:44+08:00",
-      "meta_badge": "107 分 · 43 评论",
+      "meta_badge": "119 分 · 53 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50851402"
     },
     {
@@ -1321,38 +1356,6 @@
       "image_url": ""
     },
     {
-      "id": "0d7ad7188c02",
-      "title": "TGA 2026 汇总：《逆转裁判》十年归来，GTA 6 领跑诸神之战",
-      "url": "https://www.ifanr.com/1700415?utm_source=rss&utm_medium=rss&utm_campaign",
-      "summary": "诸神之战 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-      "source_id": "ifanr",
-      "source_name": "爱范儿",
-      "category": "rss",
-      "tag": "数码",
-      "published_at": "2026-12-11T13:17:44+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
-      "id": "50f93d3b30c8",
-      "title": "预售价 33.98 万元！标配线控底盘，但智己 LS9 2.0 不只想做一辆好开的车",
-      "url": "https://www.ifanr.com/1700384?utm_source=rss&utm_medium=rss&utm_campaign",
-      "summary": "技术之外，智己也在研究怎么做好一辆家用车 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-      "source_id": "ifanr",
-      "source_name": "爱范儿",
-      "category": "rss",
-      "tag": "数码",
-      "published_at": "2026-12-11T12:41:31+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
       "id": "603da740b45b",
       "title": "AI 时代，孩子还需要培养阅读能力吗？",
       "url": "https://sspai.com/post/118462",
@@ -1433,6 +1436,22 @@
       "image_url": ""
     },
     {
+      "id": "6f5f338b6116",
+      "title": "咖啡豆｜「杨国福们」在东京大阪排起长队，麻辣烫为什么在日本火了起来？",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6b1aba6c1cf81347ed8bf5f2",
+      "summary": "感谢图拉斯对本期咖啡豆的支持！图拉斯 × Snoopy史努比冬日联名，让快乐一起掉落！现在购买联名产品，即可获得限定周边：联名磁吸相框、DIY场景限定贴纸、联名行李牌。与合拍的朋友一起，把日常生活变成随身携带的快乐记忆。点击链接解锁更多惊喜！ 恭喜本期的咖啡豆「 Ashley 」获得由图拉斯送出的 「图拉斯x史努比小…",
+      "source_id": "podcast_sheng_espresso",
+      "source_name": "声动早咖啡",
+      "category": "podcast",
+      "tag": "商业科技",
+      "published_at": "2026-12-11T07:00:00+08:00",
+      "meta_badge": "🎧 16:17",
+      "discussion_url": "",
+      "audio_url": "https://media.xyzcdn.net/60de7c003dd577b40d5a40f3/npXUV9JlHB5aAwXKlD7mO4WALQ0_.m4a",
+      "duration": "16:17",
+      "image_url": "https://image.xyzcdn.net/FmH9eTO0HDhknAT6XajyN4yY0Naw.jpeg"
+    },
+    {
       "id": "bc42fed9de94",
       "title": "The SØPHIA Android app can spot undercover cop cars using WiFi and Bluetooth",
       "url": "https://www.thedrive.com/news/your-phone-can-spot-undercover-cop-cars-for-you-using-wifi-and-bluetooth",
@@ -1442,7 +1461,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-10T23:54:36+08:00",
-      "meta_badge": "261 分 · 114 评论",
+      "meta_badge": "272 分 · 125 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50839932"
     },
     {
@@ -1494,6 +1513,38 @@
       "image_url": ""
     },
     {
+      "id": "ad4a6be809f0",
+      "title": "Lululemon 砍掉鞋类业务，新茶饮年末密集进行促销",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6b194f8d1cf81347ed8a19aa",
+      "summary": "Lululemon 将在明年上半年停止销售所有鞋类产品，对相关部门进行裁员。 古茗、茶百道和蜜雪冰城等多家新茶饮品牌，都在 12 月陆续推出买一送一等促销活动。 此外，你会听到更多与日常生活息息相关的商业科技动态： * 字节跳动大幅度调整组织架构 * 电影公司 A24 完成新一轮融资 * DeepSeek 再次进行人…",
+      "source_id": "podcast_sheng_espresso",
+      "source_name": "声动早咖啡",
+      "category": "podcast",
+      "tag": "商业科技",
+      "published_at": "2026-12-10T07:00:00+08:00",
+      "meta_badge": "🎧 11:27",
+      "discussion_url": "",
+      "audio_url": "https://media.xyzcdn.net/60de7c003dd577b40d5a40f3/nl2SwBjSsN3plUd_d2l2uReXelyr.m4a",
+      "duration": "11:27",
+      "image_url": "https://image.xyzcdn.net/FmH9eTO0HDhknAT6XajyN4yY0Naw.jpeg"
+    },
+    {
+      "id": "6dbdd76a655d",
+      "title": "美妆集合店成「韩国必逛」，Olive Young 为何能吸引全球消费者？",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6b18009c1cf81347ed8864c5",
+      "summary": "去年，国内 1600 多家购物中心里的美妆集合店，每新开 6 家，就有大约 10 家关门。不过，在韩国，连锁美妆集合店 Olive Young 这几年却增长强劲。截止到今年 9 月底，Olive Young 在韩国拥有 1300 多家门店，而在 2010 年，他们的门店数量还只有 90 家。同样是整合不同美妆品牌的零…",
+      "source_id": "podcast_sheng_espresso",
+      "source_name": "声动早咖啡",
+      "category": "podcast",
+      "tag": "商业科技",
+      "published_at": "2026-12-09T07:00:00+08:00",
+      "meta_badge": "🎧 17:33",
+      "discussion_url": "",
+      "audio_url": "https://media.xyzcdn.net/60de7c003dd577b40d5a40f3/nqEK4TVKZQv_oAexmbVGm0vDc3Vi.m4a",
+      "duration": "17:33",
+      "image_url": "https://image.xyzcdn.net/FmH9eTO0HDhknAT6XajyN4yY0Naw.jpeg"
+    },
+    {
       "id": "77f56e5cef13",
       "title": "算力真的不够用吗？那些闲置的 GPU 里藏着怎样的生意？",
       "url": "https://tk.wavpub.com/WPTK_uoLG3jsYZXjoyiEc-bcee8ce3ee62.m4a",
@@ -1524,6 +1575,38 @@
       "audio_url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/0990e8ed-4754-4506-924b-3008364eeddf.mp3",
       "duration": "1:40:19",
       "image_url": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/f/f0f20376-8faf-4940-b920-84af6c734e2d/cover.jpg?v=6"
+    },
+    {
+      "id": "82069d36f0df",
+      "title": "国内烤串门店大幅增长，耐克与上海马拉松续约五年",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6b16b8001cf81347ed86caaf",
+      "summary": "烤串门店数量大约是烤肉的 4 倍，开店成本相对较低，业态也更灵活。 耐克将继续担任上马赛事唯一的运动装备赞助商，品牌在赛道边获得曝光，也有机会进入跑者的消费。 此外，你会听到更多与日常生活息息相关的商业科技动态： * 开云押注珠宝业务 * 追觅推动复工复产 * 字节跳动发布 16000 元的头显新品 还有苹果、Dee…",
+      "source_id": "podcast_sheng_espresso",
+      "source_name": "声动早咖啡",
+      "category": "podcast",
+      "tag": "商业科技",
+      "published_at": "2026-12-08T07:00:00+08:00",
+      "meta_badge": "🎧 10:28",
+      "discussion_url": "",
+      "audio_url": "https://media.xyzcdn.net/60de7c003dd577b40d5a40f3/nneTjXbkvFqlsB40CWIy_I3qPoJn.m4a",
+      "duration": "10:28",
+      "image_url": "https://image.xyzcdn.net/FmH9eTO0HDhknAT6XajyN4yY0Naw.jpeg"
+    },
+    {
+      "id": "311ff31381a8",
+      "title": "明星扎堆打卡「海外版豆瓣」，Letterboxd 如何从老牌影评网站中突围？",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6b1562191cf81347ed8474bb",
+      "summary": "「海外版豆瓣」Letterboxd 聚集了超过 2800 万用户，正频繁出现在各大电影节和首映礼红毯上。《纽约时报》公司还打算以约 3.3 亿美元的估值收购这个平台。在电影评分领域，已经有了 IMDb 和烂番茄这些老牌平台，为什么 Letterboxd 还能成为新一代电影风向标？这个平台又面临着哪些问题？本期轻解读就…",
+      "source_id": "podcast_sheng_espresso",
+      "source_name": "声动早咖啡",
+      "category": "podcast",
+      "tag": "商业科技",
+      "published_at": "2026-12-07T07:00:00+08:00",
+      "meta_badge": "🎧 18:48",
+      "discussion_url": "",
+      "audio_url": "https://media.xyzcdn.net/60de7c003dd577b40d5a40f3/noH58fvIS-gH6XW6V7delPAiLl0d.m4a",
+      "duration": "18:48",
+      "image_url": "https://image.xyzcdn.net/FmH9eTO0HDhknAT6XajyN4yY0Naw.jpeg"
     },
     {
       "id": "803f82446443",
@@ -1812,102 +1895,6 @@
       "audio_url": "https://media.blubrry.com/takeituneasy/ins.blubrry.com/takeituneasy/lex_ai_dhh_2.mp3",
       "duration": "5:21:57",
       "image_url": "https://lexfridman.com/wordpress/wp-content/uploads/powerpress/lex_fridman_podcast_cover_3000.jpg"
-    },
-    {
-      "id": "a8ff3edf08f7",
-      "title": "又一头部鲜花电商凋零，网上「贩卖浪漫」为何如此艰难？",
-      "url": "https://sheng-espresso.fireside.fm/369",
-      "summary": "上个月月底，鲜花电商独角兽花加在内部员工信中宣布，公司因银行账户被封，无法正常履约，进入停业整顿阶段。就在几年前，鲜花垂直电商还是一个红火的赛道，2013 到 2019 年间鲜花电商赛道共有 56 起融资。垂直鲜花电商为什么黯然退场 ？网上卖鲜花到底难在哪里？本期轻解读就与之相关 [05:46]。你平时会购买鲜花吗？…",
-      "source_id": "podcast_sheng_espresso",
-      "source_name": "声动早咖啡",
-      "category": "podcast",
-      "tag": "商业科技",
-      "published_at": "2023-10-18T07:00:00+08:00",
-      "meta_badge": "🎧 17:28",
-      "discussion_url": "",
-      "audio_url": "https://aphid.fireside.fm/d/1437767933/12647593-905b-40ef-8977-371837f74e89/5c4f8b64-212c-4216-a0ef-ef4cb7528a0e.mp3",
-      "duration": "17:28",
-      "image_url": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/1/12647593-905b-40ef-8977-371837f74e89/cover.jpg?v=4"
-    },
-    {
-      "id": "c5423b59ed79",
-      "title": "安踏收购国产瑜伽品牌，Netflix 将开设线下主题门店",
-      "url": "https://sheng-espresso.fireside.fm/368",
-      "summary": "本期早咖啡为你带来与日常生活息息相关的商业科技动态，你将会听到： 小米寻求其他汽车厂商代工 SUV 天猫双 11 主打全网最低价 安踏收购玛伊娅服饰 Netflix 将开设线下门店 本期还有关于台积电、盒马、辉瑞、加拿大汽车工人工会和泰勒·斯威夫特的新动态，欢迎收听！ 加入我们 声动早咖啡节目组正在招聘内容研究岗位的…",
-      "source_id": "podcast_sheng_espresso",
-      "source_name": "声动早咖啡",
-      "category": "podcast",
-      "tag": "商业科技",
-      "published_at": "2023-10-17T07:00:00+08:00",
-      "meta_badge": "🎧 10:58",
-      "discussion_url": "",
-      "audio_url": "https://aphid.fireside.fm/d/1437767933/12647593-905b-40ef-8977-371837f74e89/cd6ae4d4-8af2-4b7e-8a11-1ccda5f30de0.mp3",
-      "duration": "10:58",
-      "image_url": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/1/12647593-905b-40ef-8977-371837f74e89/cover.jpg?v=4"
-    },
-    {
-      "id": "e4cc74f6be8d",
-      "title": "关店也挡不住利润猛增，换帅后的 Zara 如何做到强劲复苏？",
-      "url": "https://sheng-espresso.fireside.fm/367",
-      "summary": "Zara 母公司 Inditex 集团近期发布的半年度业绩显示，今年 2 月到 7 月，Inditex 的净利润猛增 4 成，达到了 27 亿美元。Inditex 所有地区和所有品牌的销售额均为正增长。去年从创始人手中接过 Inditex 董事长职务的创始人女儿玛塔·奥尔特加也靠着这份财报向投资者证明了自己的能力。曾…",
-      "source_id": "podcast_sheng_espresso",
-      "source_name": "声动早咖啡",
-      "category": "podcast",
-      "tag": "商业科技",
-      "published_at": "2023-10-16T07:00:00+08:00",
-      "meta_badge": "🎧 14:41",
-      "discussion_url": "",
-      "audio_url": "https://aphid.fireside.fm/d/1437767933/12647593-905b-40ef-8977-371837f74e89/565f7ae8-0d1d-4a7c-ae33-e15eeca7a26a.mp3",
-      "duration": "14:41",
-      "image_url": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/1/12647593-905b-40ef-8977-371837f74e89/cover.jpg?v=4"
-    },
-    {
-      "id": "bff4497ea775",
-      "title": "咖啡豆｜「超市界天花板」之一的胖东来，为何坚持不走出河南？",
-      "url": "https://sheng-espresso.fireside.fm/366",
-      "summary": "胖东来诞生在河南省许昌市，二十多年来从烟酒店逐渐成长为一家覆盖连锁超市、百货商场等业态的零售企业。胖东来目前有十多家门店，但都只开在河南的许昌和新乡两座城市。胖东来的经营模式是什么样的？为什么胖东来一直不扩张？本期的咖啡豆回复就与之相关 [07:42]。你了解过河南超市胖东来吗？你身边有没有类似这样的区域性的连锁超市…",
-      "source_id": "podcast_sheng_espresso",
-      "source_name": "声动早咖啡",
-      "category": "podcast",
-      "tag": "商业科技",
-      "published_at": "2023-10-13T07:00:00+08:00",
-      "meta_badge": "🎧 16:58",
-      "discussion_url": "",
-      "audio_url": "https://aphid.fireside.fm/d/1437767933/12647593-905b-40ef-8977-371837f74e89/8695b800-12be-4126-8a12-524868193458.mp3",
-      "duration": "16:58",
-      "image_url": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/1/12647593-905b-40ef-8977-371837f74e89/cover.jpg?v=4"
-    },
-    {
-      "id": "0af97992dcb7",
-      "title": "LVMH 营收增速下滑，荣耀重返印度手机市场",
-      "url": "https://sheng-espresso.fireside.fm/365",
-      "summary": "本期早咖啡为你带来与日常生活息息相关的商业科技动态，你将会听到： LVMH 集团三季度酒水销售大跌 荣耀重返印度手机市场 名创优品首家盲盒店落地伦敦 永辉超市将增设「正品折扣店」 本期还有关于谷歌、特斯拉、Adobe、汇丰与花旗、漫威的新动态，欢迎收听！ 加入我们 声动早咖啡节目组正在招聘内容研究岗位的实习生。如果你…",
-      "source_id": "podcast_sheng_espresso",
-      "source_name": "声动早咖啡",
-      "category": "podcast",
-      "tag": "商业科技",
-      "published_at": "2023-10-12T07:00:00+08:00",
-      "meta_badge": "🎧 12:02",
-      "discussion_url": "",
-      "audio_url": "https://aphid.fireside.fm/d/1437767933/12647593-905b-40ef-8977-371837f74e89/0a0aa299-2021-46bf-af0d-36e1c11594ff.mp3",
-      "duration": "12:02",
-      "image_url": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/1/12647593-905b-40ef-8977-371837f74e89/cover.jpg?v=4"
-    },
-    {
-      "id": "480f6edb6a40",
-      "title": "十五万人工会抗议劳资协议，美国三大车企为何同时停工？",
-      "url": "https://sheng-espresso.fireside.fm/364",
-      "summary": "9 月 15 日，全美汽车工人联合会 UAW 表示没能和通用、福特以及 Stellantis 三家车企达成劳资协议，在多个工厂同时开始罢工，这是 UAW 史上第一次同时针对美国三大车企发起罢工。UAW 是美国最大的工人协会，仅三大车企中加入的成员就接近 15 万人，占到了美国汽车制造业全部工人数量的一半以上。美国汽车…",
-      "source_id": "podcast_sheng_espresso",
-      "source_name": "声动早咖啡",
-      "category": "podcast",
-      "tag": "商业科技",
-      "published_at": "2023-10-11T07:00:00+08:00",
-      "meta_badge": "🎧 15:11",
-      "discussion_url": "",
-      "audio_url": "https://aphid.fireside.fm/d/1437767933/12647593-905b-40ef-8977-371837f74e89/f31ffaec-7ce8-4162-9bff-acf80a785e28.mp3",
-      "duration": "15:11",
-      "image_url": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/1/12647593-905b-40ef-8977-371837f74e89/cover.jpg?v=4"
     }
   ]
 }
