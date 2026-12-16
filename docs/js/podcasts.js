@@ -3,8 +3,8 @@ import {
   listWorkflowRuns,
   pullPrivatePodcastBundle,
   triggerWorkflow
-} from "./github_api.js?v=25";
-import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=25";
+} from "./github_api.js?v=26";
+import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=26";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const PLAYER_COLLAPSED_KEY = "daily_hub_player_collapsed_v1";
@@ -629,7 +629,7 @@ export function createPodcastsModule({
     currentEpisode = snap;
     state.currentEpisode = snap;
     if (!state.playlist.some((p) => p.id === snap.id)) {
-      state.playlist.push(snap);
+      state.playlist.unshift(snap);
     }
     updateHeroPlayerMeta(snap);
 
