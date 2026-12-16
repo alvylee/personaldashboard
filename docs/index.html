@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta id="meta-theme-color" name="theme-color" content="#f6f7f9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="每日入口" />
   <title>个人每日入口 · 信息流 · 播客 · 待办 · 私密自动打卡</title>
-  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css?v=27" />
 </head>
 <body>
   <div class="app-shell">
@@ -24,6 +31,7 @@
           <span id="pill-sync" class="status-pill" title="GitHub Gist 云同步状态">本地存储</span>
         </div>
         <div class="header-actions">
+          <button id="btn-install-pwa" class="btn btn-ghost" type="button" title="安装为桌面 / 手机独立 App">📲 安装 App</button>
           <button id="btn-theme-toggle" class="btn btn-ghost" type="button" title="切换深浅色主题">🌙 深色</button>
           <button id="btn-open-settings" class="btn btn-secondary" type="button">⚙️ GitHub 连接</button>
         </div>
@@ -65,6 +73,19 @@
           <div id="weather-detail-panel" class="weather-detail-panel hidden"></div>
         </section>
 
+        <section id="quick-links-card" class="card quick-links-card">
+          <div class="weather-bar-head">
+            <div class="weather-bar-title">
+              <h2>⚡ 常用直达</h2>
+              <span id="quick-links-meta" class="muted-text">私密快捷入口 · 仅存 Private Gist</span>
+            </div>
+            <div class="toolbar-actions">
+              <button id="btn-manage-quick-links" class="btn btn-secondary btn-sm" type="button">⚙ 管理网址</button>
+            </div>
+          </div>
+          <div id="quick-links-grid" class="quick-links-grid"></div>
+        </section>
+
         <div class="overview-grid">
           <div class="overview-col">
             <section class="card">
@@ -92,6 +113,26 @@
                 <div id="overview-todo-bar" class="progress-bar-fill" style="width: 0%"></div>
               </div>
               <div id="overview-todo-list" class="compact-list"></div>
+            </section>
+
+            <section id="scratchpad-card" class="card scratchpad-card">
+              <div class="card-header">
+                <div>
+                  <h2>📝 云端随手便签</h2>
+                  <p id="scratchpad-meta" class="muted-text">自动保存至 Private Gist</p>
+                </div>
+                <div class="toolbar-actions">
+                  <button id="btn-scratchpad-copy" class="btn btn-ghost btn-sm" type="button">复制</button>
+                  <button id="btn-scratchpad-clear" class="btn btn-ghost btn-sm" type="button">清空</button>
+                </div>
+              </div>
+              <div id="scratchpad-locked" class="weather-inline-notice">
+                <span>🔒 连接右上角 GitHub Token 后解锁随手便签（多端自动同步）</span>
+                <button id="btn-unlock-scratchpad" class="btn btn-secondary btn-sm" type="button">连接解锁</button>
+              </div>
+              <div id="scratchpad-body" class="hidden">
+                <textarea id="scratchpad-input" class="textarea scratchpad-textarea" rows="5" placeholder="随手记下临时灵感、快递单号、待查事项…（停止输入即自动同步到 Private Gist，Cmd/Ctrl+S 立即保存）"></textarea>
+              </div>
             </section>
 
             <section class="card card-secondary">
@@ -140,9 +181,11 @@
                   <div class="player-hero-head">
                     <span id="pod-now-show" class="feed-source-tag">🎙️ 内置播放器</span>
                     <span id="pod-now-meta" class="muted-text">选择任意一期节目，点击「▶ 播放」开始收听</span>
+                    <button id="btn-hero-notes" class="btn btn-ghost btn-sm" type="button" style="margin-left:auto;">📖 展开 Shownotes</button>
                   </div>
                   <h2 id="pod-now-title" class="player-hero-title">尚未选择播客单集</h2>
                   <p id="pod-now-summary" class="muted-text player-hero-summary">支持一键播放、播放列表连播、快进/快退以及 0.75x～2.0x 多档调速。</p>
+                  <div id="pod-hero-shownotes" class="hero-shownotes-box hidden"></div>
                 </div>
               </div>
 
@@ -718,6 +761,101 @@
     </div>
   </div>
 
+  <!-- 常用网址管理弹窗 -->
+  <div id="quick-links-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="quick-links-modal-title">
+    <div class="modal-card modal-card-lg">
+      <div class="card-header">
+        <div>
+          <h2 id="quick-links-modal-title">常用网址直达管理</h2>
+          <p class="muted-text">🔒 所有常用网址与排序仅保存于你的 <strong>Private Gist</strong>，公开仓库不会保存任何个人书签。</p>
+        </div>
+        <button id="btn-close-ql-mgr" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+
+      <section class="pod-mgr-section">
+        <div class="section-subheader" style="margin-bottom:8px;">
+          <h3>添加 / 编辑常用入口</h3>
+        </div>
+        <form id="ql-form" class="ql-form">
+          <input id="ql-name-input" class="input" type="text" placeholder="名称（如：邮箱 / 日历 / 网盘）" maxlength="32" />
+          <input id="ql-url-input" class="input" type="text" placeholder="网址（如：https://mail.google.com）" required />
+          <div class="toolbar-actions">
+            <button id="btn-ql-submit" class="btn btn-primary btn-sm" type="submit">+ 添加</button>
+            <button id="btn-ql-cancel-edit" class="btn btn-ghost btn-sm hidden" type="button">取消</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="pod-mgr-section">
+        <div class="section-subheader">
+          <h3>已保存常用网址（按住拖动可排序）</h3>
+          <span id="ql-sub-count" class="badge badge-neutral">0</span>
+        </div>
+        <div id="ql-sub-list" class="pod-sub-list"></div>
+      </section>
+
+      <div class="modal-actions">
+        <button id="btn-ql-mgr-done" class="btn btn-primary" type="button">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 单集 Shownotes 弹窗 -->
+  <div id="shownotes-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shownotes-modal-title">
+    <div class="modal-card modal-card-lg">
+      <div class="card-header shownotes-modal-head">
+        <div>
+          <h2 id="shownotes-modal-title">单集详情</h2>
+          <p id="shownotes-modal-meta" class="muted-text"></p>
+        </div>
+        <button id="btn-close-shownotes" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+      <div id="shownotes-modal-body" class="shownotes-modal-body"></div>
+      <div class="modal-actions">
+        <button id="btn-shownotes-done" class="btn btn-primary" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA 安装指引弹窗 -->
+  <div id="pwa-install-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pwa-install-modal-title">
+    <div class="modal-card">
+      <div class="card-header">
+        <div>
+          <h2 id="pwa-install-modal-title">安装「每日入口」为独立 App</h2>
+          <p class="muted-text">去除浏览器地址栏，可固定到 Mac 程序坞或手机主屏幕，随时一键打开。</p>
+        </div>
+        <button id="btn-close-pwa-modal" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+      <div class="pwa-guide-list">
+        <div class="guide-step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Mac Chrome / Edge（推荐）</h3>
+            <p>点击浏览器地址栏右侧的 <strong>「安装」</strong> 图标（或菜单 → <strong>投放、保存和分享 → 安装“个人每日入口”</strong>），即可直接生成独立桌面 App 并固定到程序坞（Dock）。</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Mac Safari（macOS Sonoma 及以上）</h3>
+            <p>点击顶部菜单栏 <strong>文件 → 添加到程序坞…</strong>，即可作为独立 Mac 应用运行。</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>iPhone / iPad Safari</h3>
+            <p>点击底部中间的 <strong>分享</strong> 按钮，向下滚动选择 <strong>「添加到主屏幕」</strong>，即可获得带独立图标的全屏 App 体验。</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-pwa-modal-done" class="btn btn-primary" type="button">我知道了</button>
+      </div>
+    </div>
+  </div>
+
   <audio id="podcast-audio" preload="metadata"></audio>
 
   <!-- 切页后继续播放的底部迷你播放器（液态玻璃悬浮栏） -->
@@ -755,6 +893,9 @@
             </button>
             <button id="btn-mini-next" class="glass-icon-btn" type="button" title="下一首" aria-label="下一首">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+            </button>
+            <button id="btn-mini-notes" class="glass-icon-btn" type="button" title="查看单集 Shownotes" aria-label="查看单集 Shownotes">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
             </button>
             <button id="btn-player-speed" class="glass-pill-btn" type="button" title="切换播放倍速">1.0x</button>
             <div id="mini-volume-wrap" class="glass-volume-wrap">
@@ -803,6 +944,6 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=26"></script>
+  <script type="module" src="js/app.js?v=27"></script>
 </body>
 </html>

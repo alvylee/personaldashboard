@@ -3,8 +3,8 @@ import {
   listWorkflowRuns,
   pullPrivatePodcastBundle,
   triggerWorkflow
-} from "./github_api.js?v=26";
-import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=26";
+} from "./github_api.js?v=27";
+import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=27";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const PLAYER_COLLAPSED_KEY = "daily_hub_player_collapsed_v1";
@@ -113,6 +113,8 @@ export function createPodcastsModule({
   let pendingSeekTime = null;
   let lastLocalSaveMs = 0;
   let lastGistSaveMs = 0;
+  let heroNotesExpanded = false;
+  const expandedNoteIds = new Set();
   let state = loadLocalState();
   let currentEpisode = state.currentEpisode || null;
   let isPlayerCollapsed = (() => {
@@ -178,7 +180,16 @@ export function createPodcastsModule({
     miniVolumePopover: document.getElementById("mini-volume-popover"),
     btnMiniMuteToggle: document.getElementById("btn-mini-mute-toggle"),
     miniVolume: document.getElementById("mini-volume"),
-    miniVolumeVal: document.getElementById("mini-volume-val")
+    miniVolumeVal: document.getElementById("mini-volume-val"),
+    btnHeroNotes: document.getElementById("btn-hero-notes"),
+    heroShownotes: document.getElementById("pod-hero-shownotes"),
+    btnMiniNotes: document.getElementById("btn-mini-notes"),
+    shownotesModal: document.getElementById("shownotes-modal"),
+    shownotesClose: document.getElementById("btn-close-shownotes"),
+    shownotesDone: document.getElementById("btn-shownotes-done"),
+    shownotesTitle: document.getElementById("shownotes-modal-title"),
+    shownotesMeta: document.getElementById("shownotes-modal-meta"),
+    shownotesBody: document.getElementById("shownotes-modal-body")
   };
 
   function clampVolume(raw) {
@@ -457,6 +468,8 @@ export function createPodcastsModule({
       privateLoaded = true;
       if (!currentEpisode) {
         resetMiniPlayerMeta();
+      } else {
+        renderHeroShownotes();
       }
       renderAll();
     } catch (err) {
@@ -504,6 +517,114 @@ export function createPodcastsModule({
     }
   }
 
+  function getEpisodeShownotes(ep) {
+    if (!ep) return "";
+    if (ep.shownotes) return ep.shownotes;
+    const full = episodes.find((e) => e.id === ep.id);
+    return full?.shownotes || ep.summary || full?.summary || "";
+  }
+
+  function formatShownotesHtml(rawText, epId = "") {
+    const text = String(rawText || "").trim();
+    if (!text) return `<p class="muted-text" style="margin:0;">暂无单集简介 / Shownotes</p>`;
+
+    const tokenRe = /(https?:\/\/[^\s<>"'）)]+)|(?<![:\d])(?:(\d{1,2}):)?([0-5]?\d):([0-5]\d)(?!\d)/g;
+    let htmlOut = "";
+    let lastIdx = 0;
+    let match;
+    while ((match = tokenRe.exec(text)) !== null) {
+      if (match.index > lastIdx) {
+        htmlOut += escapeHtml(text.slice(lastIdx, match.index)).replace(/\n/g, "<br />");
+      }
+      if (match[1]) {
+        let rawUrl = match[1];
+        let trailing = "";
+        const trimMatch = rawUrl.match(/[.,;!?。，；！？]+$/);
+        if (trimMatch) {
+          trailing = trimMatch[0];
+          rawUrl = rawUrl.slice(0, -trailing.length);
+        }
+        htmlOut += `<a href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(rawUrl)}</a>${escapeHtml(trailing)}`;
+      } else {
+        const hh = match[2] ? Number(match[2]) : 0;
+        const mm = Number(match[3]);
+        const ss = Number(match[4]);
+        const sec = hh * 3600 + mm * 60 + ss;
+        const label = match[0];
+        htmlOut += `<button class="shownotes-ts" type="button" data-pod-seek="${sec}" data-id="${escapeHtml(epId)}" title="跳转到 ${escapeHtml(label)}">⏱ ${escapeHtml(label)}</button>`;
+      }
+      lastIdx = tokenRe.lastIndex;
+    }
+    if (lastIdx < text.length) {
+      htmlOut += escapeHtml(text.slice(lastIdx)).replace(/\n/g, "<br />");
+    }
+    return htmlOut;
+  }
+
+  function renderHeroShownotes() {
+    if (!els.heroShownotes || !els.btnHeroNotes) return;
+    if (!currentEpisode) {
+      els.heroShownotes.classList.add("hidden");
+      els.heroShownotes.innerHTML = "";
+      els.btnHeroNotes.textContent = "📖 展开 Shownotes";
+      return;
+    }
+    els.btnHeroNotes.textContent = heroNotesExpanded ? "📖 收起 Shownotes" : "📖 展开 Shownotes";
+    els.heroShownotes.classList.toggle("hidden", !heroNotesExpanded);
+    if (heroNotesExpanded) {
+      const notes = getEpisodeShownotes(currentEpisode);
+      els.heroShownotes.innerHTML = `<div class="shownotes-body">${formatShownotesHtml(notes, currentEpisode.id)}</div>`;
+    }
+  }
+
+  function openShownotesModal() {
+    const ep = currentEpisode || episodes[0];
+    if (!ep) {
+      showToast("暂无可查看的单集 Shownotes", true);
+      return;
+    }
+    if (els.shownotesTitle) els.shownotesTitle.textContent = ep.title || "单集详情";
+    if (els.shownotesMeta) {
+      els.shownotesMeta.textContent = [
+        ep.source_name || "",
+        ep.duration ? `时长 ${ep.duration}` : "",
+        formatTimeShort(ep.published_at)
+      ]
+        .filter(Boolean)
+        .join(" · ");
+    }
+    if (els.shownotesBody) {
+      els.shownotesBody.innerHTML = `<div class="shownotes-body">${formatShownotesHtml(getEpisodeShownotes(ep), ep.id)}</div>`;
+    }
+    els.shownotesModal?.classList.remove("hidden");
+  }
+
+  function seekEpisodeTo(epId, rawSec) {
+    const seconds = Math.max(0, Number(rawSec) || 0);
+    const ep = (epId ? findEpisodeById(epId) : null) || currentEpisode;
+    if (!ep) return;
+    if (currentEpisode?.id === ep.id && els.audio?.src) {
+      pendingSeekTime = null;
+      const dur = Number.isFinite(els.audio.duration) ? els.audio.duration : 0;
+      const target = dur > 0 ? Math.min(seconds, Math.max(0, dur - 1)) : seconds;
+      els.audio.currentTime = target;
+      syncSeekDisplays(target, dur);
+      if (els.audio.paused) {
+        els.audio.playbackRate = state.speed;
+        els.audio.play().catch(() => {});
+      }
+      recordCurrentPosition({ notifyGist: true });
+      showToast(`已跳转至 ${formatSeconds(target)}`);
+      return;
+    }
+    playEpisode(ep);
+    pendingSeekTime = seconds;
+    const savedDur = Number(state.positions?.[ep.id]?.duration || 0);
+    syncSeekDisplays(seconds, savedDur);
+    applyPendingSeek();
+    showToast(`正在从 ${formatSeconds(seconds)} 开始播放`);
+  }
+
   function updateHeroPlayerMeta(ep) {
     if (!ep) return;
     if (els.nowCover) {
@@ -524,6 +645,7 @@ export function createPodcastsModule({
       els.pillCover.innerHTML = renderCoverInnerHtml(ep.image_url, ep.source_name, "pod-cover-pill");
     }
     if (els.pillLabel) els.pillLabel.textContent = ep.source_name || "播客";
+    renderHeroShownotes();
   }
 
   function resetMiniPlayerMeta() {
@@ -546,6 +668,7 @@ export function createPodcastsModule({
     }
     syncSeekDisplays(0, 0);
     if (els.miniTimeTotal) els.miniTimeTotal.textContent = "00:00";
+    renderHeroShownotes();
   }
 
   function getSavedResumeSeconds(epId) {
@@ -1009,6 +1132,8 @@ export function createPodcastsModule({
           const durText = ep.duration ? `🎧 ${ep.duration}` : ep.meta_badge || "🎧 播客";
           const coverHtml = renderCoverInnerHtml(ep.image_url, ep.source_name, "pod-cover-card");
           const resumeBadge = formatResumeBadge(ep.id);
+          const isNotesOpen = expandedNoteIds.has(ep.id);
+          const notesText = isNotesOpen ? getEpisodeShownotes(ep) : "";
 
           return `
             <article class="feed-item episode-card ${isPlaying ? "is-playing" : ""} ${isPlayed && !isPlaying ? "is-read" : ""}" data-id="${escapeHtml(ep.id)}">
@@ -1026,11 +1151,17 @@ export function createPodcastsModule({
                     <div class="feed-actions">
                       <button class="btn btn-primary btn-sm" data-pod-action="play" data-id="${escapeHtml(ep.id)}" type="button">${isPlaying ? "🔊 播放中" : resumeBadge ? "▶ 继续" : "▶ 播放"}</button>
                       <button class="btn btn-secondary btn-sm" data-pod-action="queue" data-id="${escapeHtml(ep.id)}" type="button">${inQueue ? "✓ 已在列表" : "+ 列表"}</button>
+                      <button class="btn btn-ghost btn-sm" data-pod-action="notes" data-id="${escapeHtml(ep.id)}" type="button">${isNotesOpen ? "📖 收起" : "📖 简介"}</button>
                       <button class="btn btn-ghost btn-sm" data-pod-action="save" data-id="${escapeHtml(ep.id)}" type="button">${isSaved ? "★" : "☆"}</button>
                     </div>
                   </div>
                   <a class="feed-title" href="${escapeHtml(ep.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ep.title)}</a>
                   <p class="feed-summary">${escapeHtml(ep.summary || "")}</p>
+                  ${
+                    isNotesOpen
+                      ? `<div class="episode-shownotes-box"><div class="shownotes-body">${formatShownotesHtml(notesText, ep.id)}</div></div>`
+                      : ""
+                  }
                 </div>
               </div>
             </article>
@@ -1158,6 +1289,11 @@ export function createPodcastsModule({
   });
 
   function handleEpisodeClick(e) {
+    const seekBtn = e.target.closest("[data-pod-seek]");
+    if (seekBtn) {
+      seekEpisodeTo(seekBtn.dataset.id, seekBtn.dataset.podSeek);
+      return;
+    }
     const btn = e.target.closest("[data-pod-action]");
     if (!btn) return;
     const action = btn.dataset.podAction;
@@ -1165,11 +1301,35 @@ export function createPodcastsModule({
     if (!id) return;
     if (action === "play") playEpisode(findEpisodeById(id));
     else if (action === "queue") addToPlaylist(id, false);
-    else if (action === "save") toggleSaved(id);
+    else if (action === "notes") {
+      if (expandedNoteIds.has(id)) expandedNoteIds.delete(id);
+      else expandedNoteIds.add(id);
+      renderEpisodes();
+    } else if (action === "save") toggleSaved(id);
+  }
+
+  function handleSeekButtonClick(e) {
+    const seekBtn = e.target.closest("[data-pod-seek]");
+    if (!seekBtn) return;
+    seekEpisodeTo(seekBtn.dataset.id, seekBtn.dataset.podSeek);
   }
 
   els.episodeList.addEventListener("click", handleEpisodeClick);
   els.overviewList?.addEventListener("click", handleEpisodeClick);
+  els.heroShownotes?.addEventListener("click", handleSeekButtonClick);
+  els.shownotesBody?.addEventListener("click", handleSeekButtonClick);
+
+  els.btnHeroNotes?.addEventListener("click", () => {
+    heroNotesExpanded = !heroNotesExpanded;
+    renderHeroShownotes();
+  });
+
+  els.btnMiniNotes?.addEventListener("click", openShownotesModal);
+  els.shownotesClose?.addEventListener("click", () => els.shownotesModal?.classList.add("hidden"));
+  els.shownotesDone?.addEventListener("click", () => els.shownotesModal?.classList.add("hidden"));
+  els.shownotesModal?.addEventListener("click", (e) => {
+    if (e.target === els.shownotesModal) els.shownotesModal.classList.add("hidden");
+  });
 
   els.playlistList.addEventListener("click", (e) => {
     const target = e.target.closest("[data-pl-action]");

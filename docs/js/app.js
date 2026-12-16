@@ -7,14 +7,16 @@ import {
   saveGitHubConfig,
   setupPrivateGistAndActionsSecrets,
   testConnection
-} from "./github_api.js?v=26";
-import { createFeedsModule } from "./feeds.js?v=26";
-import { createPodcastsModule } from "./podcasts.js?v=26";
+} from "./github_api.js?v=27";
+import { createFeedsModule } from "./feeds.js?v=27";
+import { createPodcastsModule } from "./podcasts.js?v=27";
 import { createTodosModule } from "./todos.js";
-import { createCheckinsModule } from "./checkins.js?v=26";
+import { createCheckinsModule } from "./checkins.js?v=27";
 import { createCredentialsModule } from "./credentials.js";
-import { createPodcastManagerModule } from "./podcast_manager.js?v=26";
-import { createWeatherModule } from "./weather.js?v=26";
+import { createPodcastManagerModule } from "./podcast_manager.js?v=27";
+import { createWeatherModule } from "./weather.js?v=27";
+import { createQuickLinksModule } from "./quick_links.js?v=27";
+import { createScratchpadModule } from "./scratchpad.js?v=27";
 
 const THEME_STORAGE_KEY = "daily_hub_theme_v1";
 
@@ -48,18 +50,74 @@ function updateHeaderClock() {
 
 function initTheme() {
   const btn = document.getElementById("btn-theme-toggle");
+  const metaTheme = document.getElementById("meta-theme-color");
   const saved = localStorage.getItem(THEME_STORAGE_KEY) || "light";
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem(THEME_STORAGE_KEY, theme);
     btn.textContent = theme === "dark" ? "☀️ 浅色" : "🌙 深色";
+    if (metaTheme) {
+      metaTheme.setAttribute("content", theme === "dark" ? "#0f1217" : "#f6f7f9");
+    }
   }
 
   applyTheme(saved);
   btn.addEventListener("click", () => {
     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     applyTheme(next);
+  });
+}
+
+function initPwa(showToast) {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+
+  const installBtn = document.getElementById("btn-install-pwa");
+  const pwaModal = document.getElementById("pwa-install-modal");
+  const closePwa = document.getElementById("btn-close-pwa-modal");
+  const donePwa = document.getElementById("btn-pwa-modal-done");
+  let deferredPrompt = null;
+
+  const isStandalone =
+    window.matchMedia?.("(display-mode: standalone)")?.matches ||
+    window.navigator.standalone === true;
+  if (isStandalone && installBtn) {
+    installBtn.classList.add("hidden");
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn?.classList.remove("hidden");
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    installBtn?.classList.add("hidden");
+    pwaModal?.classList.add("hidden");
+    showToast("「每日入口」已安装为独立 App");
+  });
+
+  installBtn?.addEventListener("click", async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      try {
+        await deferredPrompt.userChoice;
+      } catch {
+        // ignore prompt cancellation
+      }
+      deferredPrompt = null;
+      return;
+    }
+    pwaModal?.classList.remove("hidden");
+  });
+
+  closePwa?.addEventListener("click", () => pwaModal?.classList.add("hidden"));
+  donePwa?.addEventListener("click", () => pwaModal?.classList.add("hidden"));
+  pwaModal?.addEventListener("click", (e) => {
+    if (e.target === pwaModal) pwaModal.classList.add("hidden");
   });
 }
 
@@ -87,6 +145,7 @@ function initNavigation(onTabChange) {
 function initApp() {
   updateHeaderClock();
   initTheme();
+  initPwa(showToast);
 
   const pillSync = document.getElementById("pill-sync");
   let syncTimer = null;
@@ -102,6 +161,18 @@ function initApp() {
   });
 
   const weatherModule = createWeatherModule({
+    showToast,
+    onStateChange: () => scheduleGistPush(),
+    onOpenSettings: () => openSettingsModal()
+  });
+
+  const quickLinksModule = createQuickLinksModule({
+    showToast,
+    onStateChange: () => scheduleGistPush(),
+    onOpenSettings: () => openSettingsModal()
+  });
+
+  const scratchpadModule = createScratchpadModule({
     showToast,
     onStateChange: () => scheduleGistPush(),
     onOpenSettings: () => openSettingsModal()
@@ -156,18 +227,24 @@ function initApp() {
     const feedPrefs = feedsModule.getPrefs();
     const podcasts = podcastsModule.getState();
     const weather = weatherModule.getState();
+    const quickLinks = quickLinksModule.getState();
+    const scratchpad = scratchpadModule.getState();
     return {
       updatedAt: Math.max(
         todos.updatedAt || 0,
         feedPrefs.updatedAt || 0,
         podcasts.updatedAt || 0,
         weather.updatedAt || 0,
+        quickLinks.updatedAt || 0,
+        scratchpad.updatedAt || 0,
         Date.now()
       ),
       todos,
       feedPrefs,
       podcasts,
-      weather
+      weather,
+      quickLinks,
+      scratchpad
     };
   }
 
@@ -184,6 +261,8 @@ function initApp() {
         const localFeeds = feedsModule.getPrefs();
         const localPodcasts = podcastsModule.getState();
         const localWeather = weatherModule.getState();
+        const localQuickLinks = quickLinksModule.getState();
+        const localScratchpad = scratchpadModule.getState();
         if (remote.todos && Number(remote.todos.updatedAt || 0) > Number(localTodos.updatedAt || 0)) {
           todosModule.applyRemoteState(remote.todos);
         }
@@ -204,6 +283,18 @@ function initApp() {
           Number(remote.weather.updatedAt || 0) > Number(localWeather.updatedAt || 0)
         ) {
           weatherModule.applyRemoteState(remote.weather);
+        }
+        if (
+          remote.quickLinks &&
+          Number(remote.quickLinks.updatedAt || 0) > Number(localQuickLinks.updatedAt || 0)
+        ) {
+          quickLinksModule.applyRemoteState(remote.quickLinks);
+        }
+        if (
+          remote.scratchpad &&
+          Number(remote.scratchpad.updatedAt || 0) > Number(localScratchpad.updatedAt || 0)
+        ) {
+          scratchpadModule.applyRemoteState(remote.scratchpad);
         }
       }
       setSyncPill("Gist 已同步", "ok");
@@ -288,6 +379,8 @@ function initApp() {
     checkinsModule.load();
     podcastsModule.loadPrivatePodcasts();
     weatherModule.load();
+    quickLinksModule.render();
+    scratchpadModule.render();
   });
 
   document.getElementById("btn-clear-gh-pat").addEventListener("click", () => {
@@ -298,6 +391,8 @@ function initApp() {
     checkinsModule.load();
     podcastsModule.loadPrivatePodcasts();
     weatherModule.load();
+    quickLinksModule.render();
+    scratchpadModule.render();
   });
 
   document.getElementById("btn-test-gh").addEventListener("click", async () => {
@@ -342,6 +437,8 @@ function initApp() {
     await checkinsModule.load();
     await podcastsModule.loadPrivatePodcasts();
     weatherModule.load();
+    quickLinksModule.render();
+    scratchpadModule.render();
   });
 
   document.getElementById("btn-push-gist").addEventListener("click", async () => {
@@ -373,6 +470,8 @@ function initApp() {
 
   // Initial render & async data loads
   todosModule.render();
+  quickLinksModule.render();
+  scratchpadModule.render();
   weatherModule.load();
   feedsModule.load();
   checkinsModule.load();

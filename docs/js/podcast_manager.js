@@ -3,7 +3,7 @@ import {
   pullPrivatePodcastBundle,
   savePrivatePodcastConfig,
   triggerWorkflow
-} from "./github_api.js?v=26";
+} from "./github_api.js?v=27";
 
 const STARTER_PODCASTS = [
   {

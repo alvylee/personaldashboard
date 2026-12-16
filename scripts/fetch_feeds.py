@@ -45,6 +45,12 @@ GIST_PODCAST_CONFIG_FILENAME = "daily_hub_podcast_config.json"
 GIST_PODCAST_DATA_FILENAME = "daily_hub_podcasts_data.json"
 
 _TAG_RE = re.compile(r"<[^>]+>")
+_BLOCK_BREAK_RE = re.compile(
+    r"</?(?:br|p|div|li|tr|h[1-6]|blockquote|section)\b[^>]*>",
+    re.IGNORECASE,
+)
+_HSPACE_RE = re.compile(r"[ \t\r\f\v]+")
+_MULTI_NL_RE = re.compile(r"\n{3,}")
 _WS_RE = re.compile(r"\s+")
 _APPLE_PODCAST_ID_RE = re.compile(r"(?:podcasts|itunes)\.apple\.com/.*?\bid(\d+)", re.IGNORECASE)
 _NEXT_DATA_RE = re.compile(
@@ -92,6 +98,20 @@ def clean_text(raw: str | None, max_len: int = 160) -> str:
         return ""
     text = html.unescape(_TAG_RE.sub(" ", raw))
     text = _WS_RE.sub(" ", text).strip()
+    if len(text) <= max_len:
+        return text
+    return text[: max_len - 1].rstrip() + "…"
+
+
+def clean_shownotes(raw: str | None, max_len: int = 4000) -> str:
+    """Strip HTML tags while preserving line breaks, paragraphs, and timestamps."""
+    if not raw:
+        return ""
+    with_breaks = _BLOCK_BREAK_RE.sub("\n", raw)
+    unescaped = html.unescape(_TAG_RE.sub(" ", with_breaks))
+    lines = [_HSPACE_RE.sub(" ", line).strip() for line in unescaped.splitlines()]
+    text = "\n".join(lines)
+    text = _MULTI_NL_RE.sub("\n\n", text).strip()
     if len(text) <= max_len:
         return text
     return text[: max_len - 1].rstrip() + "…"
@@ -186,12 +206,18 @@ def _local_name(tag: str) -> str:
 
 
 def _child_text(elem: ET.Element, *names: str) -> str:
+    by_name: dict[str, str] = {}
     wanted = {n.lower() for n in names}
     for child in elem:
-        if _local_name(child.tag) in wanted:
+        lname = _local_name(child.tag)
+        if lname in wanted and lname not in by_name:
             text = "".join(child.itertext()).strip()
             if text:
-                return text
+                by_name[lname] = text
+    for name in names:
+        val = by_name.get(name.lower())
+        if val:
+            return val
     return ""
 
 
@@ -311,11 +337,15 @@ def _parse_xml_stdlib(xml_text: str) -> list[dict[str, str]]:
                 if enc_url and ("audio" in enc_type or not enc_type or enc_url.lower().endswith((".mp3", ".m4a", ".ogg", ".wav"))):
                     audio_url = enc_url
                     break
+        desc_text = _child_text(item, "description", "summary")
+        encoded_text = _child_text(item, "encoded")
+        shownotes_text = encoded_text if len(encoded_text) > len(desc_text) else desc_text
         entries.append(
             {
                 "title": _child_text(item, "title"),
                 "url": _child_text(item, "link", "guid") or audio_url,
-                "summary": _child_text(item, "encoded", "description", "summary"),
+                "summary": desc_text or encoded_text,
+                "shownotes": shownotes_text,
                 "published": _child_text(item, "pubdate", "date", "published", "updated"),
                 "audio_url": audio_url,
                 "duration": _child_text(item, "duration"),
@@ -406,8 +436,10 @@ def parse_rss_or_atom(
         )
         for entry in parsed.entries[:limit]:
             summary_raw = entry.get("summary") or ""
-            if not summary_raw and entry.get("content"):
-                summary_raw = entry["content"][0].get("value", "")
+            content_raw = entry["content"][0].get("value", "") if entry.get("content") else ""
+            if not summary_raw and content_raw:
+                summary_raw = content_raw
+            shownotes_raw = content_raw if len(content_raw) > len(summary_raw) else summary_raw
             audio_url = ""
             for enc in entry.get("enclosures") or []:
                 href = (enc.get("href") or enc.get("url") or "").strip()
@@ -420,6 +452,7 @@ def parse_rss_or_atom(
                     "title": entry.get("title", ""),
                     "url": entry.get("link", "") or audio_url,
                     "summary": summary_raw,
+                    "shownotes": shownotes_raw,
                     "published": (
                         entry.get("published")
                         or entry.get("updated")
@@ -447,24 +480,27 @@ def parse_rss_or_atom(
         meta_badge = source_meta.get("meta_badge", "")
         if category == "podcast" and not meta_badge:
             meta_badge = f"🎧 {duration}" if duration else "🎧 播客"
-        items.append(
-            {
-                "id": make_item_id(url, title),
-                "title": title,
-                "url": url,
-                "summary": clean_text(entry.get("summary"), max_len=160),
-                "source_id": source_meta["id"],
-                "source_name": source_meta["name"],
-                "category": category,
-                "tag": source_meta.get("tag", "订阅"),
-                "published_at": to_cst_iso(entry.get("published"), fallback=fallback_time),
-                "meta_badge": meta_badge,
-                "discussion_url": "",
-                "audio_url": audio_url,
-                "duration": duration,
-                "image_url": _safe_http_url(entry.get("image_url")),
-            }
-        )
+        item_dict: dict[str, Any] = {
+            "id": make_item_id(url, title),
+            "title": title,
+            "url": url,
+            "summary": clean_text(entry.get("summary"), max_len=160),
+            "source_id": source_meta["id"],
+            "source_name": source_meta["name"],
+            "category": category,
+            "tag": source_meta.get("tag", "订阅"),
+            "published_at": to_cst_iso(entry.get("published"), fallback=fallback_time),
+            "meta_badge": meta_badge,
+            "discussion_url": "",
+            "audio_url": audio_url,
+            "duration": duration,
+            "image_url": _safe_http_url(entry.get("image_url")),
+        }
+        if category == "podcast":
+            item_dict["shownotes"] = clean_shownotes(
+                entry.get("shownotes") or entry.get("summary"), max_len=4000
+            )
+        items.append(item_dict)
     return items
 
 
@@ -549,12 +585,14 @@ def parse_xiaoyuzhou_podcast(
             _safe_http_url(ep_img_obj.get("picUrl") or ep_img_obj.get("largePicUrl"))
             or show_image
         )
+        notes_raw = ep.get("shownotes") or ep.get("description") or ""
         items.append(
             {
                 "id": make_item_id(url, title),
                 "title": title,
                 "url": url,
                 "summary": clean_text(ep.get("description") or ep.get("shownotes"), max_len=160),
+                "shownotes": clean_shownotes(notes_raw, max_len=4000),
                 "source_id": source_meta["id"],
                 "source_name": source_meta["name"],
                 "category": category,

@@ -13,6 +13,7 @@ from scripts.fetch_feeds import (
     GIST_PODCAST_DATA_FILENAME,
     _extract_channel_image_from_xml,
     build_feeds_payload,
+    clean_shownotes,
     extract_apple_podcast_id,
     format_duration,
     is_xiaoyuzhou_podcast_url,
@@ -524,6 +525,37 @@ class TestFetchFeeds(unittest.TestCase):
             limit=3,
         )
         self.assertEqual(parsed[0]["audio_url"], expected)
+
+    def test_clean_shownotes_and_podcast_shownotes_extraction(self) -> None:
+        html_notes = (
+            "<p>本期导语：聊聊个人工具。</p>"
+            "<p>时间轴：<br/>04:20 第一部分<br/>1:12:05 问答环节</p>"
+            "<p>相关链接：https://example.com/guide</p>"
+        )
+        cleaned = clean_shownotes(html_notes)
+        self.assertIn("本期导语：聊聊个人工具。", cleaned)
+        self.assertIn("04:20 第一部分\n1:12:05 问答环节", cleaned)
+        self.assertIn("https://example.com/guide", cleaned)
+
+        rss_with_encoded = (
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">'
+            "<channel><title>Show</title><item>"
+            "<title>EP01</title>"
+            "<description>Short summary</description>"
+            f"<content:encoded><![CDATA[{html_notes}]]></content:encoded>"
+            '<enclosure url="https://cdn.example/ep01.mp3" type="audio/mpeg" />'
+            "<pubDate>Sun, 14 Dec 2026 07:00:00 +0800</pubDate>"
+            "</item></channel></rss>"
+        )
+        parsed = parse_rss_or_atom(
+            rss_with_encoded,
+            {"id": "pod1", "name": "Show", "category": "podcast", "tag": "文化"},
+            limit=3,
+        )
+        self.assertIn("shownotes", parsed[0])
+        self.assertIn("04:20 第一部分", parsed[0]["shownotes"])
+        self.assertIn("1:12:05 问答环节", parsed[0]["shownotes"])
 
 
 if __name__ == "__main__":
