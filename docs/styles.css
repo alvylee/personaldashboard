@@ -1156,7 +1156,6 @@ body.player-collapsed .toast-container {
   z-index: 150;
   border-radius: 22px;
   padding: 10px 16px;
-  overflow: hidden;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(244, 248, 255, 0.56) 100%);
   backdrop-filter: blur(26px) saturate(190%);
   -webkit-backdrop-filter: blur(26px) saturate(190%);
@@ -1563,6 +1562,114 @@ body.player-collapsed .toast-container {
 [data-theme="dark"] .glass-stop-btn:hover {
   color: var(--danger);
   border-color: rgba(248, 113, 113, 0.45);
+}
+
+.glass-volume-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.glass-volume-popover {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(244, 248, 255, 0.82) 100%);
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 8px, 0) scale(0.94);
+  transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.18s ease;
+  z-index: 160;
+}
+
+.glass-volume-wrap.is-open .glass-volume-popover {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+[data-theme="dark"] .glass-volume-popover {
+  background: linear-gradient(135deg, rgba(30, 38, 52, 0.92) 0%, rgba(19, 25, 35, 0.86) 100%);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.glass-vol-mute-btn {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.volume-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.volume-mute-btn {
+  padding: 5px 8px;
+}
+
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 92px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--primary) 0%,
+    var(--primary) var(--vol-pct, 100%),
+    rgba(100, 116, 139, 0.26) var(--vol-pct, 100%),
+    rgba(100, 116, 139, 0.26) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--primary);
+  box-shadow: 0 1px 5px rgba(37, 99, 235, 0.35);
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+
+.volume-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.16);
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--primary);
+  box-shadow: 0 1px 5px rgba(37, 99, 235, 0.35);
+  cursor: pointer;
+}
+
+.volume-val {
+  min-width: 34px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
 /* Podcast Cover Logos */
@@ -2552,6 +2659,18 @@ body.is-dragging-sort * {
     height: 30px;
     padding: 0 9px;
     font-size: 0.74rem;
+  }
+
+  .volume-group {
+    width: 100%;
+  }
+
+  .volume-group .volume-slider {
+    flex: 1;
+  }
+
+  .glass-volume-popover {
+    right: -36px;
   }
 
   .pod-mgr-search-row {

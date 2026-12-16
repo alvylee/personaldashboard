@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>个人每日入口 · 信息流 · 播客 · 待办 · 私密自动打卡</title>
-  <link rel="stylesheet" href="styles.css?v=24" />
+  <link rel="stylesheet" href="styles.css?v=25" />
 </head>
 <body>
   <div class="app-shell">
@@ -169,6 +169,14 @@
                   <button class="speed-btn" data-speed="1.5" type="button">1.5x</button>
                   <button class="speed-btn" data-speed="1.75" type="button">1.75x</button>
                   <button class="speed-btn" data-speed="2" type="button">2.0x</button>
+                </div>
+
+                <div class="volume-group" aria-label="音量控制">
+                  <button id="btn-pod-mute" class="btn btn-ghost btn-sm volume-mute-btn" type="button" title="静音 / 取消静音" aria-label="静音">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  </button>
+                  <input id="pod-volume" class="volume-slider" type="range" min="0" max="100" value="100" aria-label="播客音量" />
+                  <span id="pod-volume-val" class="volume-val">100%</span>
                 </div>
               </div>
             </section>
@@ -749,6 +757,18 @@
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
             </button>
             <button id="btn-player-speed" class="glass-pill-btn" type="button" title="切换播放倍速">1.0x</button>
+            <div id="mini-volume-wrap" class="glass-volume-wrap">
+              <button id="btn-mini-mute" class="glass-icon-btn" type="button" title="音量调节" aria-label="音量调节" aria-expanded="false">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              </button>
+              <div id="mini-volume-popover" class="glass-volume-popover" role="region" aria-label="播客音量调节">
+                <button id="btn-mini-mute-toggle" class="glass-icon-btn glass-vol-mute-btn" type="button" title="静音 / 取消静音" aria-label="静音">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </button>
+                <input id="mini-volume" class="volume-slider" type="range" min="0" max="100" value="100" aria-label="底栏播客音量" />
+                <span id="mini-volume-val" class="volume-val">100%</span>
+              </div>
+            </div>
             <button id="btn-player-close" class="glass-icon-btn glass-stop-btn" type="button" title="停止播放" aria-label="停止播放">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
             </button>
@@ -783,6 +803,6 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=24"></script>
+  <script type="module" src="js/app.js?v=25"></script>
 </body>
 </html>

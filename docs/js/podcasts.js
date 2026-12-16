@@ -3,8 +3,8 @@ import {
   listWorkflowRuns,
   pullPrivatePodcastBundle,
   triggerWorkflow
-} from "./github_api.js?v=24";
-import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=24";
+} from "./github_api.js?v=25";
+import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=25";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const PLAYER_COLLAPSED_KEY = "daily_hub_player_collapsed_v1";
@@ -169,8 +169,23 @@ export function createPodcastsModule({
     btnPillExpand: document.getElementById("btn-pill-expand"),
     pillCover: document.getElementById("pill-cover"),
     pillLabel: document.getElementById("pill-label"),
-    btnPillPlayPause: document.getElementById("btn-pill-playpause")
+    btnPillPlayPause: document.getElementById("btn-pill-playpause"),
+    btnPodMute: document.getElementById("btn-pod-mute"),
+    podVolume: document.getElementById("pod-volume"),
+    podVolumeVal: document.getElementById("pod-volume-val"),
+    miniVolumeWrap: document.getElementById("mini-volume-wrap"),
+    btnMiniMute: document.getElementById("btn-mini-mute"),
+    miniVolumePopover: document.getElementById("mini-volume-popover"),
+    btnMiniMuteToggle: document.getElementById("btn-mini-mute-toggle"),
+    miniVolume: document.getElementById("mini-volume"),
+    miniVolumeVal: document.getElementById("mini-volume-val")
   };
+
+  function clampVolume(raw) {
+    const n = Number(raw);
+    if (!Number.isFinite(n)) return 1;
+    return Math.min(1, Math.max(0, Number(n.toFixed(2))));
+  }
 
   function sanitizePositions(rawPos) {
     if (!rawPos || typeof rawPos !== "object") return {};
@@ -196,6 +211,8 @@ export function createPodcastsModule({
       return {
         playlist: Array.isArray(parsed.playlist) ? parsed.playlist : [],
         speed: SPEED_OPTIONS.includes(Number(parsed.speed)) ? Number(parsed.speed) : 1,
+        volume: clampVolume(parsed.volume),
+        muted: parsed.muted === true,
         autoNext: parsed.autoNext !== false,
         playedIds: Array.isArray(parsed.playedIds) ? parsed.playedIds : [],
         savedIds: Array.isArray(parsed.savedIds) ? parsed.savedIds : [],
@@ -207,6 +224,8 @@ export function createPodcastsModule({
       return {
         playlist: [],
         speed: 1,
+        volume: 1,
+        muted: false,
         autoNext: true,
         playedIds: [],
         savedIds: [],
@@ -237,6 +256,8 @@ export function createPodcastsModule({
     state = {
       playlist: Array.isArray(remote.playlist) ? remote.playlist : [],
       speed: SPEED_OPTIONS.includes(Number(remote.speed)) ? Number(remote.speed) : 1,
+      volume: clampVolume(remote.volume),
+      muted: remote.muted === true,
       autoNext: remote.autoNext !== false,
       playedIds: Array.isArray(remote.playedIds) ? remote.playedIds : [],
       savedIds: Array.isArray(remote.savedIds) ? remote.savedIds : [],
@@ -246,6 +267,7 @@ export function createPodcastsModule({
     };
     saveState(false);
     applySpeedUI();
+    applyVolumeUI();
     if (els.autoNextCheck) els.autoNextCheck.checked = state.autoNext;
     if (!els.audio || els.audio.paused || !els.audio.src) {
       restoreSavedEpisode();
@@ -276,6 +298,83 @@ export function createPodcastsModule({
     state.updatedAt = Date.now();
     applySpeedUI();
     saveState(true);
+  }
+
+  function renderVolumeSvg(effectivePct, size = 16) {
+    const base = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>`;
+    let waves = "";
+    if (effectivePct <= 0) {
+      waves = `<line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>`;
+    } else if (effectivePct <= 50) {
+      waves = `<path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>`;
+    } else {
+      waves = `<path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>`;
+    }
+    return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${base}${waves}</svg>`;
+  }
+
+  function applyVolumeUI() {
+    const vol = clampVolume(state.volume);
+    const muted = state.muted === true || vol === 0;
+    const effectivePct = muted ? 0 : Math.round(vol * 100);
+    if (els.audio) {
+      els.audio.volume = vol;
+      els.audio.muted = state.muted === true;
+    }
+    const pctText = `${effectivePct}%`;
+    const pctCss = `${effectivePct}%`;
+    if (els.podVolume) {
+      els.podVolume.value = String(effectivePct);
+      els.podVolume.style.setProperty("--vol-pct", pctCss);
+    }
+    if (els.miniVolume) {
+      els.miniVolume.value = String(effectivePct);
+      els.miniVolume.style.setProperty("--vol-pct", pctCss);
+    }
+    if (els.podVolumeVal) els.podVolumeVal.textContent = pctText;
+    if (els.miniVolumeVal) els.miniVolumeVal.textContent = pctText;
+    if (els.btnPodMute) {
+      els.btnPodMute.innerHTML = renderVolumeSvg(effectivePct, 16);
+      els.btnPodMute.title = muted ? "取消静音" : "静音";
+      els.btnPodMute.setAttribute("aria-label", muted ? "取消静音" : "静音");
+    }
+    if (els.btnMiniMute) {
+      els.btnMiniMute.innerHTML = renderVolumeSvg(effectivePct, 16);
+      els.btnMiniMute.title = `音量 ${pctText}（点击调节）`;
+    }
+    if (els.btnMiniMuteToggle) {
+      els.btnMiniMuteToggle.innerHTML = renderVolumeSvg(effectivePct, 14);
+      els.btnMiniMuteToggle.title = muted ? "取消静音" : "静音";
+      els.btnMiniMuteToggle.setAttribute("aria-label", muted ? "取消静音" : "静音");
+    }
+  }
+
+  function setVolumePercent(pct, notify = true) {
+    const clamped = Math.min(100, Math.max(0, Number(pct) || 0));
+    state.volume = clampVolume(clamped / 100);
+    state.muted = clamped === 0;
+    state.updatedAt = Date.now();
+    applyVolumeUI();
+    saveState(notify);
+  }
+
+  function toggleMute() {
+    if (state.muted || state.volume === 0) {
+      state.muted = false;
+      if (state.volume === 0) state.volume = 0.7;
+    } else {
+      state.muted = true;
+    }
+    state.updatedAt = Date.now();
+    applyVolumeUI();
+    saveState(true);
+  }
+
+  function setMiniVolumePopoverOpen(open) {
+    if (!els.miniVolumeWrap || !els.btnMiniMute) return;
+    const next = Boolean(open);
+    els.miniVolumeWrap.classList.toggle("is-open", next);
+    els.btnMiniMute.setAttribute("aria-expanded", next ? "true" : "false");
   }
 
   function syncPlayButtonsUI() {
@@ -312,6 +411,9 @@ export function createPodcastsModule({
 
   function setPlayerCollapsed(collapsed) {
     isPlayerCollapsed = Boolean(collapsed);
+    if (isPlayerCollapsed) {
+      setMiniVolumePopoverOpen(false);
+    }
     try {
       localStorage.setItem(PLAYER_COLLAPSED_KEY, isPlayerCollapsed ? "1" : "0");
     } catch {
@@ -526,6 +628,9 @@ export function createPodcastsModule({
     snap.audio_url = normalizePlayableAudioUrl(snap.audio_url);
     currentEpisode = snap;
     state.currentEpisode = snap;
+    if (!state.playlist.some((p) => p.id === snap.id)) {
+      state.playlist.push(snap);
+    }
     updateHeroPlayerMeta(snap);
 
     const isDifferentSource = els.audio.src !== snap.audio_url;
@@ -1129,6 +1234,33 @@ export function createPodcastsModule({
     togglePlayPause();
   });
 
+  els.btnPodMute?.addEventListener("click", toggleMute);
+  els.btnMiniMuteToggle?.addEventListener("click", toggleMute);
+  els.btnMiniMute?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = els.miniVolumeWrap?.classList.contains("is-open");
+    setMiniVolumePopoverOpen(!isOpen);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (
+      els.miniVolumeWrap?.classList.contains("is-open") &&
+      !els.miniVolumeWrap.contains(e.target)
+    ) {
+      setMiniVolumePopoverOpen(false);
+    }
+  });
+
+  [els.podVolume, els.miniVolume].forEach((slider) => {
+    if (!slider) return;
+    slider.addEventListener("input", () => {
+      setVolumePercent(slider.value, false);
+    });
+    slider.addEventListener("change", () => {
+      setVolumePercent(slider.value, true);
+    });
+  });
+
   els.btnPlayAll.addEventListener("click", playAllPlaylist);
   els.btnClearPl.addEventListener("click", clearPlaylist);
 
@@ -1215,15 +1347,35 @@ export function createPodcastsModule({
   });
 
   els.audio?.addEventListener("ended", () => {
-    if (currentEpisode && state.positions?.[currentEpisode.id]) {
-      delete state.positions[currentEpisode.id];
+    const finishedId = currentEpisode?.id || "";
+    let nextEp = null;
+    if (state.autoNext && finishedId) {
+      const seq = getPlayableSequence();
+      const curIdx = seq.findIndex((e) => e.id === finishedId);
+      if (curIdx >= 0 && curIdx + 1 < seq.length) {
+        nextEp = seq[curIdx + 1];
+      }
+    }
+
+    if (finishedId) {
+      if (state.positions?.[finishedId]) {
+        delete state.positions[finishedId];
+      }
+      state.playlist = state.playlist.filter((p) => p.id !== finishedId);
       state.updatedAt = Date.now();
       saveState(true);
     }
-    syncPlayButtonsUI();
-    if (state.autoNext) {
-      playStep(1);
+
+    if (nextEp) {
+      playEpisode(nextEp);
+      return;
     }
+
+    if (state.autoNext && finishedId) {
+      showToast("已播放完列表中最后一期节目");
+    }
+    syncPlayButtonsUI();
+    renderAll();
   });
 
   document.addEventListener("visibilitychange", () => {
@@ -1261,6 +1413,7 @@ export function createPodcastsModule({
   });
 
   applySpeedUI();
+  applyVolumeUI();
   restoreSavedEpisode();
   renderAll();
 
