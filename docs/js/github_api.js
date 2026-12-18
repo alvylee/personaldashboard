@@ -6,6 +6,7 @@ const GIST_CHECKINS_FILENAME = "daily_hub_checkins.json";
 const GIST_CONFIG_FILENAME = "daily_hub_checkin_config.json";
 const GIST_PODCAST_CONFIG_FILENAME = "daily_hub_podcast_config.json";
 const GIST_PODCAST_DATA_FILENAME = "daily_hub_podcasts_data.json";
+const GIST_FRENCH_FILENAME = "daily_hub_french.json";
 const GIST_DESCRIPTION = "Personal Daily Hub Cloud Sync State (Private)";
 
 export function inferRepoFromLocation() {
@@ -306,6 +307,55 @@ export async function savePrivatePodcastConfig(podcasts) {
       description: GIST_DESCRIPTION,
       files: {
         [GIST_PODCAST_CONFIG_FILENAME]: {
+          content: JSON.stringify(payload, null, 2)
+        }
+      }
+    })
+  });
+  return gistId;
+}
+
+export async function pullPrivateFrenchNotes() {
+  const cfg = loadGitHubConfig();
+  if (!cfg.pat) {
+    return null;
+  }
+  const gistId = cfg.gistId || (await findOrCreateSyncGist({ updatedAt: 0 }));
+  const gist = await ghFetch(`/gists/${encodeURIComponent(gistId)}`);
+  const file = gist?.files?.[GIST_FRENCH_FILENAME];
+  if (!file || !file.content) {
+    return { notes: [], updatedAt: 0 };
+  }
+  try {
+    const parsed = JSON.parse(file.content);
+    return {
+      notes: Array.isArray(parsed.notes) ? parsed.notes : [],
+      updatedAt: Number(parsed.updatedAt || 0)
+    };
+  } catch {
+    return { notes: [], updatedAt: 0 };
+  }
+}
+
+export async function savePrivateFrenchNotes(frenchState) {
+  const cfg = loadGitHubConfig();
+  if (!cfg.pat) {
+    throw new Error("未配置 PAT，无法保存到 Private Gist");
+  }
+  const gistId = cfg.gistId || (await findOrCreateSyncGist({ updatedAt: Date.now() }));
+  const payload = {
+    updatedAt: Number(frenchState?.updatedAt || Date.now()),
+    private_mode: true,
+    notes: Array.isArray(frenchState?.notes) ? frenchState.notes : []
+  };
+
+  await ghFetch(`/gists/${encodeURIComponent(gistId)}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      description: GIST_DESCRIPTION,
+      files: {
+        [GIST_FRENCH_FILENAME]: {
           content: JSON.stringify(payload, null, 2)
         }
       }

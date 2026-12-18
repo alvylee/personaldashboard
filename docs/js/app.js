@@ -7,16 +7,17 @@ import {
   saveGitHubConfig,
   setupPrivateGistAndActionsSecrets,
   testConnection
-} from "./github_api.js?v=27";
-import { createFeedsModule } from "./feeds.js?v=27";
-import { createPodcastsModule } from "./podcasts.js?v=27";
+} from "./github_api.js?v=28";
+import { createFeedsModule } from "./feeds.js?v=28";
+import { createPodcastsModule } from "./podcasts.js?v=28";
 import { createTodosModule } from "./todos.js";
-import { createCheckinsModule } from "./checkins.js?v=27";
+import { createCheckinsModule } from "./checkins.js?v=28";
 import { createCredentialsModule } from "./credentials.js";
-import { createPodcastManagerModule } from "./podcast_manager.js?v=27";
-import { createWeatherModule } from "./weather.js?v=27";
-import { createQuickLinksModule } from "./quick_links.js?v=27";
-import { createScratchpadModule } from "./scratchpad.js?v=27";
+import { createPodcastManagerModule } from "./podcast_manager.js?v=28";
+import { createWeatherModule } from "./weather.js?v=28";
+import { createQuickLinksModule } from "./quick_links.js?v=28";
+import { createScratchpadModule } from "./scratchpad.js?v=28";
+import { createFrenchModule } from "./french.js?v=28";
 
 const THEME_STORAGE_KEY = "daily_hub_theme_v1";
 
@@ -175,6 +176,11 @@ function initApp() {
   const scratchpadModule = createScratchpadModule({
     showToast,
     onStateChange: () => scheduleGistPush(),
+    onOpenSettings: () => openSettingsModal()
+  });
+
+  const frenchModule = createFrenchModule({
+    showToast,
     onOpenSettings: () => openSettingsModal()
   });
 
@@ -381,6 +387,7 @@ function initApp() {
     weatherModule.load();
     quickLinksModule.render();
     scratchpadModule.render();
+    frenchModule.load();
   });
 
   document.getElementById("btn-clear-gh-pat").addEventListener("click", () => {
@@ -393,6 +400,7 @@ function initApp() {
     weatherModule.load();
     quickLinksModule.render();
     scratchpadModule.render();
+    frenchModule.load();
   });
 
   document.getElementById("btn-test-gh").addEventListener("click", async () => {
@@ -424,6 +432,7 @@ function initApp() {
       setSyncPill("Gist 已同步", "ok");
       checkinsModule.load();
       podcastsModule.loadPrivatePodcasts();
+      frenchModule.load();
     } catch (err) {
       setModalStatus(err.message, "err");
     } finally {
@@ -439,6 +448,7 @@ function initApp() {
     weatherModule.load();
     quickLinksModule.render();
     scratchpadModule.render();
+    frenchModule.load();
   });
 
   document.getElementById("btn-push-gist").addEventListener("click", async () => {
@@ -472,6 +482,7 @@ function initApp() {
   todosModule.render();
   quickLinksModule.render();
   scratchpadModule.render();
+  frenchModule.load();
   weatherModule.load();
   feedsModule.load();
   checkinsModule.load();

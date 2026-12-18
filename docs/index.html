@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="styles.css?v=27" />
+  <link rel="stylesheet" href="styles.css?v=28" />
 </head>
 <body>
   <div class="app-shell">
@@ -43,6 +43,7 @@
       <button class="nav-tab" data-tab="podcasts" type="button">🎙️ 播客</button>
       <button class="nav-tab" data-tab="feeds" type="button">信息流</button>
       <button class="nav-tab" data-tab="todos" type="button">每日待办</button>
+      <button class="nav-tab" data-tab="french" type="button">🇫🇷 法语</button>
       <button class="nav-tab" data-tab="checkins" type="button">打卡与凭据</button>
       <button class="nav-tab" data-tab="guide" type="button">部署指南</button>
     </nav>
@@ -133,6 +134,17 @@
               <div id="scratchpad-body" class="hidden">
                 <textarea id="scratchpad-input" class="textarea scratchpad-textarea" rows="5" placeholder="随手记下临时灵感、快递单号、待查事项…（停止输入即自动同步到 Private Gist，Cmd/Ctrl+S 立即保存）"></textarea>
               </div>
+            </section>
+
+            <section id="overview-french-card" class="card">
+              <div class="card-header">
+                <div>
+                  <h2>🇫🇷 法语学习进度</h2>
+                  <p class="muted-text">阶段总结归档 · 锚点与易错点私密复习卡</p>
+                </div>
+                <button class="btn btn-link" data-goto-tab="french" type="button">进入法语复习 →</button>
+              </div>
+              <div id="overview-french-body"></div>
             </section>
 
             <section class="card card-secondary">
@@ -326,6 +338,39 @@
               </p>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <!-- 法语学习进度与复习汇总 -->
+      <section id="view-french" class="view-panel">
+        <section id="french-locked-card" class="card">
+          <div class="notice-banner" style="margin-bottom:0;">
+            <strong>🔒 私密法语学习档案已锁定</strong><br />
+            你的学习进度、阶段 `.md` 总结、记忆锚点与个人避坑清单均仅保存在你的 <strong>Private Gist</strong> 中，公开仓库不存储任何个人学习笔记。<br />
+            <div style="margin-top:10px;">
+              <button id="btn-unlock-french" class="btn btn-primary btn-sm" type="button">连接 GitHub 解锁法语档案</button>
+            </div>
+          </div>
+        </section>
+
+        <div id="french-main-content" class="hidden">
+          <section id="french-summary-card" class="card"></section>
+
+          <section class="card" style="padding:12px 16px;">
+            <div class="toolbar" style="margin-bottom:0;">
+              <div id="french-subtabs" class="chip-group">
+                <button class="chip active" data-fr-subtab="highlights" type="button">📌 重点汇总（锚点 & 避坑）</button>
+                <button class="chip" data-fr-subtab="notes" type="button">📚 完整笔记（按 .md 查看）</button>
+              </div>
+              <div class="toolbar-actions">
+                <input id="french-search-input" class="input search-input" type="search" placeholder="搜索法语锚点、动词变位或易错点..." />
+                <button id="btn-french-open-import" class="btn btn-secondary btn-sm" type="button">+ 导入 / 上传 .md</button>
+              </div>
+            </div>
+          </section>
+
+          <div id="french-highlights-view"></div>
+          <div id="french-notes-view" class="hidden"></div>
         </div>
       </section>
 
@@ -856,6 +901,46 @@
     </div>
   </div>
 
+  <!-- 法语 .md 总结导入 / 编辑弹窗 -->
+  <div id="french-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="french-modal-title">
+    <div class="modal-card modal-card-lg">
+      <div class="card-header">
+        <div>
+          <h2 id="french-modal-title">导入 / 新增法语总结（.md）</h2>
+          <p class="muted-text">支持直接拖入或选择 `.md` 文件，或直接粘贴 Markdown；保存后将自动解析进度、记忆锚点与避坑清单，并私密同步至 Private Gist。</p>
+        </div>
+        <button id="btn-close-french-modal" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+
+      <div id="fr-dropzone" class="fr-dropzone">
+        <div>📄 将学习总结 <code>.md</code> 文件拖到这里，或点击按钮选择文件</div>
+        <input id="fr-file-input" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" class="hidden" />
+        <button id="btn-fr-choose-file" class="btn btn-secondary btn-sm" type="button">选择 .md 文件</button>
+      </div>
+
+      <div class="form-row-2" style="margin-top:12px;">
+        <div class="field" style="margin-bottom:0;">
+          <label for="fr-note-title">总结标题（留空则自动从 # 标题提取）</label>
+          <input id="fr-note-title" class="input" type="text" placeholder="例如：法语核心造句骨架 · 复习速查卡" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="fr-note-date">整理日期</label>
+          <input id="fr-note-date" class="input" type="date" />
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:12px;">
+        <label for="fr-note-markdown">Markdown 正文</label>
+        <textarea id="fr-note-markdown" class="textarea fr-md-editor" rows="12" placeholder="# 法语核心造句骨架...&#10;&#10;支持进度表格、> 记忆锚点、个人避坑清单与 <details> 自检题目"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-french-cancel" class="btn btn-ghost" type="button">取消</button>
+        <button id="btn-french-save" class="btn btn-primary" type="button">保存并同步 Private Gist</button>
+      </div>
+    </div>
+  </div>
+
   <audio id="podcast-audio" preload="metadata"></audio>
 
   <!-- 切页后继续播放的底部迷你播放器（液态玻璃悬浮栏） -->
@@ -944,6 +1029,6 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=27"></script>
+  <script type="module" src="js/app.js?v=28"></script>
 </body>
 </html>

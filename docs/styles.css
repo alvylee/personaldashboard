@@ -2539,6 +2539,337 @@ body.is-dragging-sort * {
   margin-top: 4px;
 }
 
+/* French Learning Hub */
+.fr-ov-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fr-ov-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.fr-ov-pct {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.fr-ov-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fr-ov-chips .badge {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fr-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fr-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fr-kpi-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fr-kpi-label {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.fr-kpi-val {
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fr-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fr-skill-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.fr-skill-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.fr-skill-name {
+  font-size: 0.88rem;
+  min-width: 0;
+}
+
+.fr-skill-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+
+.fr-skill-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--text-muted);
+  transition: width 0.25s ease;
+}
+
+.fr-skill-fill.is-passed {
+  background: var(--success);
+}
+
+.fr-skill-fill.is-review {
+  background: var(--amber);
+}
+
+.fr-skill-fill.is-next {
+  background: var(--primary);
+}
+
+.fr-skill-status {
+  font-size: 0.77rem;
+  color: var(--text-muted);
+}
+
+.fr-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.fr-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fr-anchor-card,
+.fr-pitfall-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  background: var(--bg);
+}
+
+.fr-anchor-card {
+  border-left: 3px solid var(--primary);
+}
+
+.fr-pitfall-item {
+  border-left: 3px solid var(--amber);
+}
+
+.fr-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.fr-anchor-detail p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.fr-pitfall-text {
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.fr-next-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fr-next-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+
+.fr-md-content {
+  font-size: 0.91rem;
+  line-height: 1.65;
+}
+
+.fr-md-content h1,
+.fr-md-content h2,
+.fr-md-content h3,
+.fr-md-content h4 {
+  margin: 18px 0 8px;
+  line-height: 1.35;
+}
+
+.fr-md-content h1 {
+  margin-top: 4px;
+  font-size: 1.25rem;
+}
+
+.fr-md-content h2 {
+  font-size: 1.08rem;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fr-md-content p {
+  margin: 8px 0;
+}
+
+.fr-md-content ul,
+.fr-md-content ol {
+  margin: 8px 0;
+  padding-left: 22px;
+}
+
+.fr-md-content li {
+  margin-bottom: 4px;
+}
+
+.fr-callout {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--primary-soft);
+  font-size: 0.88rem;
+}
+
+.fr-table-wrap {
+  overflow-x: auto;
+  margin: 10px 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.fr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.fr-table th,
+.fr-table td {
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fr-table th {
+  background: var(--surface-muted);
+  font-weight: 700;
+}
+
+.fr-table tr:last-child td {
+  border-bottom: none;
+}
+
+.fr-code-hl {
+  color: var(--primary);
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+
+.fr-hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 14px 0;
+}
+
+.fr-pre {
+  background: var(--surface-muted);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+}
+
+.fr-quiz-details {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  padding: 8px 12px;
+}
+
+.fr-quiz-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.fr-quiz-answer {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.fr-dropzone {
+  border: 1.5px dashed var(--primary);
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+}
+
+.fr-dropzone.is-dragover {
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.fr-md-editor {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
 @media (max-width: 1080px) {
   .podcast-spotlight-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2911,5 +3242,14 @@ body.is-dragging-sort * {
 
   .quick-link-pill {
     padding: 6px 10px 6px 7px;
+  }
+
+  .fr-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fr-skills-grid,
+  .fr-highlights-grid {
+    grid-template-columns: 1fr;
   }
 }
