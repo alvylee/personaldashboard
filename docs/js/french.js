@@ -2,7 +2,7 @@ import {
   isGitHubConnected,
   pullPrivateFrenchNotes,
   savePrivateFrenchNotes
-} from "./github_api.js?v=29";
+} from "./github_api.js?v=30";
 
 const FRENCH_STORAGE_KEY = "daily_hub_french_v1";
 const ACCENT_CHARS = ["é", "è", "ê", "ë", "à", "â", "ç", "ù", "û", "î", "ô", "œ", "'"];
@@ -59,6 +59,7 @@ function stripInlineSyntax(raw) {
     .replace(/`([^`]*)`/g, "$1")
     .replace(/\*\*([^*]+)\*\*/g, "$1")
     .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/\*\*/g, "")
     .trim();
 }
 
@@ -73,11 +74,15 @@ function cleanFrenchForSpeech(raw) {
 }
 
 function looksLikeFrenchSpeechCandidate(raw) {
+  const stripped = stripInlineSyntax(raw).trim();
+  const parts = stripped.split(/\s*\/\s*/).map((p) => p.trim()).filter(Boolean);
+  if (parts.length > 0 && parts.every((p) => /^-[a-zàâéèêëîïôöùûüœ-]+$/i.test(p))) {
+    return false;
+  }
   const cleaned = cleanFrenchForSpeech(raw);
   if (!cleaned || /[█░]/.test(cleaned)) return false;
   if (/^https?:\/\//i.test(cleaned)) return false;
   if (/^[a-zA-Z0-9_-]+\.(md|js|css|json|html)$/i.test(cleaned)) return false;
-  // Avoid single hyphen morphemes like "-re" unless longer phrase or word
   if (/^-[a-z]{1,6}$/i.test(cleaned)) return false;
   return /[a-zA-Zàâäéèêëîïôöùûüÿçœæ]{2,}/.test(cleaned);
 }
@@ -89,26 +94,28 @@ function renderInlinePlain(escapedSegment) {
   );
   out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   out = out.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>");
-  return out;
+  return out.replace(/\*\*/g, "");
 }
 
 function renderInlineMd(rawText, { withTts = false } = {}) {
   const escaped = escapeHtml(rawText);
-  const parts = escaped.split(/(`[^`\n]+`)/g);
-  return parts
-    .map((part) => {
-      if (part.startsWith("`") && part.endsWith("`") && part.length >= 2) {
-        const rawCode = part.slice(1, -1);
-        const inner = rawCode.replace(/\*\*([^*]+)\*\*/g, '<strong class="fr-code-hl">$1</strong>');
-        if (withTts && looksLikeFrenchSpeechCandidate(rawCode)) {
-          const speakText = cleanFrenchForSpeech(rawCode);
-          return `<span class="fr-code-wrap"><code>${inner}</code><button class="fr-inline-speak" type="button" data-fr-speak="${escapeHtml(speakText)}" title="朗读法语">🔊</button></span>`;
-        }
-        return `<code>${inner}</code>`;
-      }
-      return renderInlinePlain(part);
-    })
-    .join("");
+  const codeTokens = [];
+  const withPlaceholders = escaped.replace(/`([^`\n]+)`/g, (_, rawCode) => {
+    const inner = rawCode
+      .replace(/\*\*([^*]+)\*\*/g, '<strong class="fr-code-hl">$1</strong>')
+      .replace(/\*\*/g, "");
+    let rendered = `<code>${inner}</code>`;
+    if (withTts && looksLikeFrenchSpeechCandidate(rawCode)) {
+      const speakText = cleanFrenchForSpeech(rawCode);
+      rendered = `<span class="fr-code-wrap"><code>${inner}</code><button class="fr-inline-speak" type="button" data-fr-speak="${escapeHtml(speakText)}" title="朗读法语">🔊</button></span>`;
+    }
+    const token = `\u0000FRCODE${codeTokens.length}\u0000`;
+    codeTokens.push(rendered);
+    return token;
+  });
+
+  const plainRendered = renderInlinePlain(withPlaceholders);
+  return plainRendered.replace(/\u0000FRCODE(\d+)\u0000/g, (_, idx) => codeTokens[Number(idx)] || "");
 }
 
 function splitTableRow(line) {
@@ -985,6 +992,10 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     unlockBtn: document.getElementById("btn-unlock-french"),
     mainContent: document.getElementById("french-main-content"),
     summaryCard: document.getElementById("french-summary-card"),
+    quickDropzone: document.getElementById("fr-quick-dropzone"),
+    quickFileInput: document.getElementById("fr-quick-file-input"),
+    quickUploadBtn: document.getElementById("btn-fr-quick-upload"),
+    pasteBtn: document.getElementById("btn-french-open-paste"),
     subtabs: document.getElementById("french-subtabs"),
     ttsLangBtn: document.getElementById("btn-fr-tts-lang"),
     ttsRateBtn: document.getElementById("btn-fr-tts-rate"),
@@ -1764,8 +1775,99 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     showToast(`已读取文件「${file.name}」，点击保存即可同步到云端`);
   }
 
+  async function quickUploadMarkdownFiles(fileList) {
+    if (!isGitHubConnected()) {
+      showToast("请先连接右上角 GitHub Token，上传的 .md 笔记将私密同步至 Private Gist", true);
+      onOpenSettings?.();
+      return;
+    }
+    const files = Array.from(fileList || []).filter((f) => f && f.size >= 0);
+    if (files.length === 0) return;
+
+    let addedCount = 0;
+    let updatedCount = 0;
+    let lastNote = null;
+
+    for (const file of files) {
+      const markdown = (await file.text()).trim();
+      if (!markdown) continue;
+      const meta = extractMetaFromMarkdown(markdown);
+      const baseName = file.name.replace(/\.(md|markdown|txt)$/i, "");
+      const title = meta.title || baseName || "法语阶段学习总结";
+      const date = meta.date || new Date().toISOString().slice(0, 10);
+      const fileName = file.name;
+
+      const existing = state.notes.find(
+        (n) => n && n.date === date && (n.title === title || (n.fileName && n.fileName === fileName))
+      );
+      if (existing) {
+        existing.title = title;
+        existing.date = date;
+        existing.fileName = fileName;
+        existing.markdown = markdown;
+        existing.updatedAt = Date.now();
+        updatedCount += 1;
+        lastNote = existing;
+      } else {
+        const newNote = {
+          id: `fr_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+          title,
+          date,
+          fileName,
+          markdown,
+          updatedAt: Date.now()
+        };
+        state.notes.unshift(newNote);
+        addedCount += 1;
+        lastNote = newNote;
+      }
+    }
+
+    if (!lastNote) {
+      showToast("所选 .md 文件内容为空", true);
+      return;
+    }
+
+    selectedNoteId = lastNote.id;
+    randomQuizQuestions = [];
+    const parsed = parseFrenchNote(lastNote);
+    const summaryAction = [
+      addedCount ? `新增 ${addedCount} 份` : "",
+      updatedCount ? `覆盖更新 ${updatedCount} 份` : ""
+    ]
+      .filter(Boolean)
+      .join("、");
+    await persistFrenchState(
+      `已${summaryAction}并同步 GitHub Private Gist（解析 ${parsed.skills.length} 项技能 · ${parsed.cards.length} 张翻翻卡 · ${parsed.quizItems.length} 道自检题）`
+    );
+  }
+
   els.unlockBtn?.addEventListener("click", () => onOpenSettings?.());
   els.uploadBtn?.addEventListener("click", () => openEditor());
+  els.pasteBtn?.addEventListener("click", () => openEditor());
+  els.quickUploadBtn?.addEventListener("click", () => els.quickFileInput?.click());
+  els.quickFileInput?.addEventListener("change", async (e) => {
+    const files = e.target.files;
+    if (files?.length) {
+      await quickUploadMarkdownFiles(files);
+    }
+    e.target.value = "";
+  });
+  els.quickDropzone?.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    els.quickDropzone.classList.add("is-dragover");
+  });
+  els.quickDropzone?.addEventListener("dragleave", () => {
+    els.quickDropzone.classList.remove("is-dragover");
+  });
+  els.quickDropzone?.addEventListener("drop", async (e) => {
+    e.preventDefault();
+    els.quickDropzone.classList.remove("is-dragover");
+    const files = e.dataTransfer?.files;
+    if (files?.length) {
+      await quickUploadMarkdownFiles(files);
+    }
+  });
   els.modalCloseBtn?.addEventListener("click", closeEditor);
   els.modalCancelBtn?.addEventListener("click", closeEditor);
   els.modal?.addEventListener("click", (e) => {

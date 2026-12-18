@@ -1,5 +1,5 @@
-import { isGitHubConnected } from "./github_api.js?v=29";
-import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=29";
+import { isGitHubConnected } from "./github_api.js?v=30";
+import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=30";
 
 const WEATHER_CITIES_KEY = "daily_hub_weather_cities_v1";
 const WEATHER_CACHE_KEY = "daily_hub_weather_cache_v1";

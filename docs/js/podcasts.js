@@ -3,8 +3,8 @@ import {
   listWorkflowRuns,
   pullPrivatePodcastBundle,
   triggerWorkflow
-} from "./github_api.js?v=29";
-import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=29";
+} from "./github_api.js?v=30";
+import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=30";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const PLAYER_COLLAPSED_KEY = "daily_hub_player_collapsed_v1";

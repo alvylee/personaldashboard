@@ -1,4 +1,4 @@
-import { isGitHubConnected } from "./github_api.js?v=29";
+import { isGitHubConnected } from "./github_api.js?v=30";
 
 const SCRATCHPAD_KEY = "daily_hub_scratchpad_v1";
 

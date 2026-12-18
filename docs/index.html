@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="styles.css?v=29" />
+  <link rel="stylesheet" href="styles.css?v=30" />
 </head>
 <body>
   <div class="app-shell">
@@ -355,6 +355,18 @@
 
         <div id="french-main-content" class="hidden">
           <section id="french-summary-card" class="card"></section>
+
+          <section id="fr-quick-dropzone" class="card fr-quick-upload-bar">
+            <div class="fr-quick-upload-copy">
+              <strong>📤 直接上传 `.md` 总结（自动解析并同步至 GitHub Private Gist）</strong>
+              <span class="muted-text">拖入或选择 `.md` 文件后立即清洗格式、生成刷题与翻翻卡并云端保存，无需等待部署。</span>
+            </div>
+            <div class="toolbar-actions">
+              <input id="fr-quick-file-input" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple class="hidden" />
+              <button id="btn-fr-quick-upload" class="btn btn-primary btn-sm" type="button">选择 .md 文件一键上传</button>
+              <button id="btn-french-open-paste" class="btn btn-secondary btn-sm" type="button">✏️ 粘贴 / 手动编辑</button>
+            </div>
+          </section>
 
           <section class="card" style="padding:12px 16px;">
             <div class="toolbar" style="margin-bottom:0;">
@@ -1035,6 +1047,6 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=29"></script>
+  <script type="module" src="js/app.js?v=30"></script>
 </body>
 </html>
