@@ -2,7 +2,7 @@ import {
   isGitHubConnected,
   pullPrivateFrenchNotes,
   savePrivateFrenchNotes
-} from "./github_api.js?v=30";
+} from "./github_api.js?v=31";
 
 const FRENCH_STORAGE_KEY = "daily_hub_french_v1";
 const ACCENT_CHARS = ["é", "è", "ê", "ë", "à", "â", "ç", "ù", "û", "î", "ô", "œ", "'"];
@@ -12,9 +12,7 @@ const SPEECH_PRONOUNS_6 = ["je", "tu", "il", "nous", "vous", "ils"];
 const DEFAULT_PRACTICE = {
   masteredCards: [],
   weakCards: [],
-  quizHistory: [],
-  ttsLang: "fr-FR",
-  ttsRate: 1.0
+  quizHistory: []
 };
 
 function normalizePractice(raw) {
@@ -30,9 +28,7 @@ function normalizePractice(raw) {
       ? src.quizHistory
           .filter((h) => h && Number(h.total) > 0)
           .slice(0, 30)
-      : [],
-    ttsLang: src.ttsLang === "fr-CA" ? "fr-CA" : "fr-FR",
-    ttsRate: Number(src.ttsRate) === 0.75 ? 0.75 : 1.0
+      : []
   };
 }
 
@@ -63,30 +59,6 @@ function stripInlineSyntax(raw) {
     .trim();
 }
 
-function cleanFrenchForSpeech(raw) {
-  return stripInlineSyntax(raw)
-    .replace(/[（(][^）)]*[\u4e00-\u9fff][^）)]*[）)]/g, " ")
-    .replace(/_{2,}/g, " ")
-    .replace(/\s*\/\s*/g, "，")
-    .replace(/[^\S\r\n]+/g, " ")
-    .replace(/^[-–—\s]+|[-–—\s]+$/g, "")
-    .trim();
-}
-
-function looksLikeFrenchSpeechCandidate(raw) {
-  const stripped = stripInlineSyntax(raw).trim();
-  const parts = stripped.split(/\s*\/\s*/).map((p) => p.trim()).filter(Boolean);
-  if (parts.length > 0 && parts.every((p) => /^-[a-zàâéèêëîïôöùûüœ-]+$/i.test(p))) {
-    return false;
-  }
-  const cleaned = cleanFrenchForSpeech(raw);
-  if (!cleaned || /[█░]/.test(cleaned)) return false;
-  if (/^https?:\/\//i.test(cleaned)) return false;
-  if (/^[a-zA-Z0-9_-]+\.(md|js|css|json|html)$/i.test(cleaned)) return false;
-  if (/^-[a-z]{1,6}$/i.test(cleaned)) return false;
-  return /[a-zA-Zàâäéèêëîïôöùûüÿçœæ]{2,}/.test(cleaned);
-}
-
 function renderInlinePlain(escapedSegment) {
   let out = escapedSegment.replace(
     /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
@@ -97,20 +69,15 @@ function renderInlinePlain(escapedSegment) {
   return out.replace(/\*\*/g, "");
 }
 
-function renderInlineMd(rawText, { withTts = false } = {}) {
+function renderInlineMd(rawText) {
   const escaped = escapeHtml(rawText);
   const codeTokens = [];
   const withPlaceholders = escaped.replace(/`([^`\n]+)`/g, (_, rawCode) => {
     const inner = rawCode
       .replace(/\*\*([^*]+)\*\*/g, '<strong class="fr-code-hl">$1</strong>')
       .replace(/\*\*/g, "");
-    let rendered = `<code>${inner}</code>`;
-    if (withTts && looksLikeFrenchSpeechCandidate(rawCode)) {
-      const speakText = cleanFrenchForSpeech(rawCode);
-      rendered = `<span class="fr-code-wrap"><code>${inner}</code><button class="fr-inline-speak" type="button" data-fr-speak="${escapeHtml(speakText)}" title="朗读法语">🔊</button></span>`;
-    }
     const token = `\u0000FRCODE${codeTokens.length}\u0000`;
-    codeTokens.push(rendered);
+    codeTokens.push(`<code>${inner}</code>`);
     return token;
   });
 
@@ -138,7 +105,7 @@ function parseTableAlignments(line) {
   });
 }
 
-function renderMarkdownBlocks(mdText, opts = { withTts: false }) {
+function renderMarkdownBlocks(mdText) {
   const lines = String(mdText || "").replace(/\r\n/g, "\n").split("\n");
   const blocks = [];
   let i = 0;
@@ -173,7 +140,7 @@ function renderMarkdownBlocks(mdText, opts = { withTts: false }) {
     const headingMatch = line.match(/^(#{1,4})\s+(.+)$/);
     if (headingMatch) {
       const level = Math.min(4, Math.max(1, headingMatch[1].length));
-      blocks.push(`<h${level}>${renderInlineMd(headingMatch[2].trim(), { withTts: false })}</h${level}>`);
+      blocks.push(`<h${level}>${renderInlineMd(headingMatch[2].trim())}</h${level}>`);
       i += 1;
       continue;
     }
@@ -187,7 +154,6 @@ function renderMarkdownBlocks(mdText, opts = { withTts: false }) {
         rows.push(splitTableRow(lines[i]));
         i += 1;
       }
-      const isProgressTable = headers.some((h) => h.includes("技能") || h.includes("进度条"));
       const thHtml = headers
         .map((h, idx) => `<th style="text-align:${aligns[idx] || "left"}">${renderInlineMd(h)}</th>`)
         .join("");
@@ -196,9 +162,7 @@ function renderMarkdownBlocks(mdText, opts = { withTts: false }) {
           const tds = headers
             .map(
               (_, idx) =>
-                `<td style="text-align:${aligns[idx] || "left"}">${renderInlineMd(row[idx] || "", {
-                  withTts: Boolean(opts.withTts && !isProgressTable)
-                })}</td>`
+                `<td style="text-align:${aligns[idx] || "left"}">${renderInlineMd(row[idx] || "")}</td>`
             )
             .join("");
           return `<tr>${tds}</tr>`;
@@ -216,7 +180,7 @@ function renderMarkdownBlocks(mdText, opts = { withTts: false }) {
         quoteLines.push(lines[i].replace(/^\s*>\s?/, ""));
         i += 1;
       }
-      const innerHtml = quoteLines.map((ql) => renderInlineMd(ql, opts)).join("<br />");
+      const innerHtml = quoteLines.map((ql) => renderInlineMd(ql)).join("<br />");
       blocks.push(`<blockquote class="fr-callout">${innerHtml}</blockquote>`);
       continue;
     }
@@ -224,7 +188,7 @@ function renderMarkdownBlocks(mdText, opts = { withTts: false }) {
     if (/^\s*[-*]\s+/.test(line)) {
       const items = [];
       while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
-        items.push(`<li>${renderInlineMd(lines[i].replace(/^\s*[-*]\s+/, ""), opts)}</li>`);
+        items.push(`<li>${renderInlineMd(lines[i].replace(/^\s*[-*]\s+/, ""))}</li>`);
         i += 1;
       }
       blocks.push(`<ul>${items.join("")}</ul>`);
@@ -234,7 +198,7 @@ function renderMarkdownBlocks(mdText, opts = { withTts: false }) {
     if (/^\s*\d+\.\s+/.test(line)) {
       const items = [];
       while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
-        items.push(`<li>${renderInlineMd(lines[i].replace(/^\s*\d+\.\s+/, ""), opts)}</li>`);
+        items.push(`<li>${renderInlineMd(lines[i].replace(/^\s*\d+\.\s+/, ""))}</li>`);
         i += 1;
       }
       blocks.push(`<ol>${items.join("")}</ol>`);
@@ -255,7 +219,7 @@ function renderMarkdownBlocks(mdText, opts = { withTts: false }) {
       paraLines.push(lines[i].trim());
       i += 1;
     }
-    blocks.push(`<p>${paraLines.map((pl) => renderInlineMd(pl, opts)).join("<br />")}</p>`);
+    blocks.push(`<p>${paraLines.map((pl) => renderInlineMd(pl)).join("<br />")}</p>`);
   }
 
   return blocks.join("\n");
@@ -269,7 +233,7 @@ function normalizeDetailsMarkup(rawMd) {
     .replace(/&lt;\/summary&gt;/gi, "</summary>");
 }
 
-function renderMarkdownHtml(rawMd, opts = { withTts: true }) {
+function renderMarkdownHtml(rawMd) {
   const normalized = normalizeDetailsMarkup(rawMd);
   const detailsRe = /<details>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/gi;
   let out = "";
@@ -277,15 +241,15 @@ function renderMarkdownHtml(rawMd, opts = { withTts: true }) {
   let m;
   while ((m = detailsRe.exec(normalized)) !== null) {
     if (m.index > lastIdx) {
-      out += renderMarkdownBlocks(normalized.slice(lastIdx, m.index), opts);
+      out += renderMarkdownBlocks(normalized.slice(lastIdx, m.index));
     }
-    const summaryText = renderInlineMd(m[1].trim(), { withTts: false });
-    const bodyHtml = renderMarkdownBlocks(m[2].trim(), opts);
+    const summaryText = renderInlineMd(m[1].trim());
+    const bodyHtml = renderMarkdownBlocks(m[2].trim());
     out += `<details class="fr-quiz-details"><summary>${summaryText}</summary><div class="fr-quiz-answer">${bodyHtml}</div></details>`;
     lastIdx = detailsRe.lastIndex;
   }
   if (lastIdx < normalized.length) {
-    out += renderMarkdownBlocks(normalized.slice(lastIdx), opts);
+    out += renderMarkdownBlocks(normalized.slice(lastIdx));
   }
   return out;
 }
@@ -457,7 +421,6 @@ function extractCardsFromNote(note, skills) {
             const back = stripInlineSyntax(rawCell);
             if (!person || !back) continue;
             const ending = endingIdx >= 0 ? stripInlineSyntax(row[endingIdx] || "") : "";
-            const speakText = cleanFrenchForSpeech(rawCell);
             const front = `${verbHeader} · ${person}`;
             const bareVerb = stripLeadingFrenchPronoun(back);
             const accepted = Array.from(new Set([back, bareVerb].filter(Boolean)));
@@ -470,11 +433,9 @@ function extractCardsFromNote(note, skills) {
               kind: "conjugation",
               frontTitle: verbHeader,
               frontSub: `请变位（人称：${person}）`,
-              frontSpeak: "",
               quizPrompt: `动词变位：${verbHeader} — 人称 ${person}`,
               backAnswer: back,
               backNote: ending ? `词尾规律：${ending}` : "",
-              speakText,
               acceptedAnswers: accepted
             });
           }
@@ -499,11 +460,9 @@ function extractCardsFromNote(note, skills) {
             kind: "transform",
             frontTitle: promptFr,
             frontSub: `${ctx ? `${ctx} · ` : ""}改为否定句`,
-            frontSpeak: cleanFrenchForSpeech(row[leftIdx] || ""),
             quizPrompt: `改写为否定句（${ctx || "语法转换"}）：${promptFr}`,
             backAnswer: ansFr,
             backNote: `原句：${promptFr}`,
-            speakText: cleanFrenchForSpeech(ansParts[0] || row[rightIdx] || ""),
             acceptedAnswers: ansParts.length > 1 ? [ansFr, ...ansParts] : [ansFr]
           });
         }
@@ -512,9 +471,6 @@ function extractCardsFromNote(note, skills) {
           const c0 = stripInlineSyntax(row[0] || "");
           const c1 = stripInlineSyntax(row[1] || "");
           if (!c0 || !c1) continue;
-          const c1Fr = looksLikeFrenchSpeechCandidate(c1);
-          const c0Fr = looksLikeFrenchSpeechCandidate(c0);
-          const speakText = c1Fr ? cleanFrenchForSpeech(c1) : c0Fr ? cleanFrenchForSpeech(c0) : "";
           cards.push({
             id: hashStableId("frcard", `${skillInfo.key}|tbl|${c0}|${c1}`),
             noteId: note.id,
@@ -524,11 +480,9 @@ function extractCardsFromNote(note, skills) {
             kind: "pair",
             frontTitle: c0,
             frontSub: `${headers[0]} → ${headers[1]}`,
-            frontSpeak: c0Fr ? cleanFrenchForSpeech(c0) : "",
             quizPrompt: `${headers[0]}「${c0}」对应的 ${headers[1]}`,
             backAnswer: c1,
             backNote: "",
-            speakText,
             acceptedAnswers: [c1]
           });
         }
@@ -560,11 +514,9 @@ function extractCardsFromNote(note, skills) {
               kind: "conjugation",
               frontTitle: `${leftRaw} · ${pronoun}`,
               frontSub: `不规则动词变位（人称：${pronoun}）`,
-              frontSpeak: "",
               quizPrompt: `不规则动词变位：${leftRaw} — 人称 ${pronoun}`,
               backAnswer: form,
-              backNote: `完整读法：${phrase}`,
-              speakText: phrase,
+              backNote: `完整写法：${phrase}`,
               acceptedAnswers: [form, phrase]
             });
           }
@@ -644,13 +596,6 @@ function extractQuizFromNote(note, skills) {
         }
       }
 
-      const speakCue = !/_{3,}/.test(promptPlain) && looksLikeFrenchSpeechCandidate(promptPlain)
-        ? cleanFrenchForSpeech(promptPlain)
-        : "";
-      const speakAnswer = /_{3,}/.test(promptPlain)
-        ? cleanFrenchForSpeech(expectedAnswers[1] || primaryAnswer)
-        : cleanFrenchForSpeech(primaryAnswer);
-
       items.push({
         id: hashStableId("frquiz", `${note.id}|${num}|${promptPlain}|${primaryAnswer}`),
         noteId: note.id,
@@ -660,10 +605,8 @@ function extractQuizFromNote(note, skills) {
         badge,
         promptText: promptPlain,
         hintText,
-        speakCue,
         expectedAnswers,
-        displayAnswer: primaryAnswer,
-        speakAnswer
+        displayAnswer: primaryAnswer
       });
     }
   }
@@ -745,10 +688,8 @@ function buildRandomTableQuiz(cards, practice, count = 5) {
       badge: card.kind === "conjugation" ? "变位" : card.kind === "transform" ? "句型" : "速记",
       promptText: card.quizPrompt,
       hintText: card.frontSub && card.kind === "transform" ? "" : "",
-      speakCue: card.frontSpeak || "",
       expectedAnswers: card.acceptedAnswers?.length ? card.acceptedAnswers : [card.backAnswer],
-      displayAnswer: card.backAnswer,
-      speakAnswer: card.speakText || card.backAnswer
+      displayAnswer: card.backAnswer
     });
   }
   return picked;
@@ -997,13 +938,10 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     quickUploadBtn: document.getElementById("btn-fr-quick-upload"),
     pasteBtn: document.getElementById("btn-french-open-paste"),
     subtabs: document.getElementById("french-subtabs"),
-    ttsLangBtn: document.getElementById("btn-fr-tts-lang"),
-    ttsRateBtn: document.getElementById("btn-fr-tts-rate"),
     searchInput: document.getElementById("french-search-input"),
     uploadBtn: document.getElementById("btn-french-open-import"),
     practiceView: document.getElementById("french-practice-view"),
     cardsView: document.getElementById("french-cards-view"),
-    highlightsView: document.getElementById("french-highlights-view"),
     notesView: document.getElementById("french-notes-view"),
     modal: document.getElementById("french-modal"),
     modalTitleHeader: document.getElementById("french-modal-title"),
@@ -1052,25 +990,6 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     } catch (err) {
       showToast(`已保存到本地，云端同步失败：${err.message}`, true);
     }
-  }
-
-  function speakFrench(rawText) {
-    if (!("speechSynthesis" in window)) {
-      showToast("当前浏览器不支持语音合成", true);
-      return;
-    }
-    const text = cleanFrenchForSpeech(rawText);
-    if (!text) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    const lang = state.practice?.ttsLang || "fr-FR";
-    utter.lang = lang;
-    utter.rate = Number(state.practice?.ttsRate || 1.0);
-    const voices = window.speechSynthesis.getVoices?.() || [];
-    const exactVoice = voices.find((v) => v.lang && v.lang.toLowerCase() === lang.toLowerCase());
-    const frVoice = exactVoice || voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("fr"));
-    if (frVoice) utter.voice = frVoice;
-    window.speechSynthesis.speak(utter);
   }
 
   function jumpToFrenchSubtab(subtab, { skillKey = "", startRandomQuiz = false } = {}) {
@@ -1176,7 +1095,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
         <div class="card-header" style="margin-bottom:0;">
           <div>
             <h2>🇫🇷 法语学习进度与互动复习室</h2>
-            <p class="muted-text">上传你的阶段总结 .md 文件后，将自动生成互动刷题、3D 翻翻卡、语音朗读与记忆锚点。</p>
+            <p class="muted-text">上传你的阶段总结 .md 文件后，将自动生成进度追踪、互动刷题与 3D 翻翻卡。</p>
           </div>
           <button id="btn-empty-import-french" class="btn btn-primary" type="button">+ 上传 / 粘贴 .md 总结</button>
         </div>
@@ -1341,7 +1260,6 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
                 feedbackHtml = `
                   <div class="fr-quiz-feedback is-correct">
                     <span>✅ 完全正确！参考：<code>${escapeHtml(item.displayAnswer)}</code></span>
-                    ${item.speakAnswer ? `<button class="fr-inline-speak" type="button" data-fr-speak="${escapeHtml(item.speakAnswer)}" title="朗读标准发音">🔊 听发音</button>` : ""}
                   </div>
                 `;
               } else if (res.status === "accent_hint") {
@@ -1349,7 +1267,6 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
                 feedbackHtml = `
                   <div class="fr-quiz-feedback is-warn">
                     <span>⚠️ 拼写基本正确，注意法语重音/连字：<code>${escapeHtml(res.matched || item.displayAnswer)}</code></span>
-                    ${item.speakAnswer ? `<button class="fr-inline-speak" type="button" data-fr-speak="${escapeHtml(item.speakAnswer)}" title="朗读标准发音">🔊 听发音</button>` : ""}
                   </div>
                 `;
               } else if (res.status === "empty") {
@@ -1357,7 +1274,6 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
                 feedbackHtml = `
                   <div class="fr-quiz-feedback is-wrong">
                     <span>请先作答，或点击查看参考答案：<code>${escapeHtml(item.displayAnswer)}</code></span>
-                    ${item.speakAnswer ? `<button class="fr-inline-speak" type="button" data-fr-speak="${escapeHtml(item.speakAnswer)}" title="朗读标准发音">🔊</button>` : ""}
                   </div>
                 `;
               } else {
@@ -1365,7 +1281,6 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
                 feedbackHtml = `
                   <div class="fr-quiz-feedback is-wrong">
                     <span>❌ 参考答案：<code>${escapeHtml(item.displayAnswer)}</code></span>
-                    ${item.speakAnswer ? `<button class="fr-inline-speak" type="button" data-fr-speak="${escapeHtml(item.speakAnswer)}" title="朗读标准发音">🔊 听发音</button>` : ""}
                   </div>
                 `;
               }
@@ -1379,7 +1294,6 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
                     <span class="badge badge-p2">${escapeHtml(item.badge)}</span>
                     <span class="feed-source-tag">${escapeHtml(item.section)}</span>
                   </div>
-                  ${item.speakCue ? `<button class="btn btn-ghost btn-sm" type="button" data-fr-speak="${escapeHtml(item.speakCue)}" title="朗读题干法语">🔊 读原句</button>` : ""}
                 </div>
                 <div class="fr-quiz-prompt">
                   <strong>${escapeHtml(item.promptText)}</strong>
@@ -1514,7 +1428,6 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
               <div class="fr-flashcard-face fr-flashcard-front">
                 <div class="fr-fc-badge-row">
                   <span class="feed-source-tag">${escapeHtml(current.section)}</span>
-                  ${current.frontSpeak ? `<button class="btn btn-ghost btn-sm" type="button" data-fr-speak="${escapeHtml(current.frontSpeak)}" data-fr-stop-flip="1">🔊 读提示</button>` : ""}
                 </div>
                 <div class="fr-fc-main-text">${escapeHtml(current.frontTitle)}</div>
                 <div class="fr-fc-sub-text">${escapeHtml(current.frontSub)}</div>
@@ -1524,7 +1437,6 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
               <div class="fr-flashcard-face fr-flashcard-back">
                 <div class="fr-fc-badge-row">
                   <span class="badge badge-p2">参考答案</span>
-                  ${current.speakText ? `<button class="btn btn-secondary btn-sm" type="button" data-fr-speak="${escapeHtml(current.speakText)}" data-fr-stop-flip="1">🔊 朗读法语</button>` : ""}
                 </div>
                 <div class="fr-fc-answer-text">${escapeHtml(current.backAnswer)}</div>
                 ${current.backNote ? `<div class="fr-fc-sub-text">${escapeHtml(current.backNote)}</div>` : ""}
@@ -1562,95 +1474,6 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
         </div>
 
         ${stageHtml}
-      </section>
-    `;
-  }
-
-  function renderHighlightsView(agg) {
-    if (!els.highlightsView) return;
-    if (agg.notesNewest.length === 0) {
-      els.highlightsView.innerHTML = "";
-      return;
-    }
-
-    const q = searchQuery.trim().toLowerCase();
-    const filteredAnchors = q
-      ? agg.anchors.filter((a) =>
-          `${a.section} ${a.headline} ${a.detailMd}`.toLowerCase().includes(q)
-        )
-      : agg.anchors;
-    const filteredPitfalls = q
-      ? agg.pitfalls.filter((p) => `${p.section} ${p.textMd}`.toLowerCase().includes(q))
-      : agg.pitfalls;
-
-    const anchorsHtml = filteredAnchors.length
-      ? filteredAnchors
-          .map(
-            (a) => `
-              <article class="fr-anchor-card">
-                <div class="fr-item-head">
-                  <span class="feed-source-tag">${escapeHtml(a.section)}</span>
-                  <span class="muted-text" style="font-size:0.75rem;">${escapeHtml(a.date)}</span>
-                </div>
-                <div class="fr-anchor-detail">${renderMarkdownBlocks(a.detailMd, { withTts: true })}</div>
-              </article>
-            `
-          )
-          .join("")
-      : `<p class="muted-text">没有匹配的记忆锚点。</p>`;
-
-    const pitfallsHtml = filteredPitfalls.length
-      ? filteredPitfalls
-          .map(
-            (p) => `
-              <div class="fr-pitfall-item">
-                <div class="fr-item-head">
-                  <span class="badge badge-warn">${escapeHtml(p.section)}</span>
-                  <span class="muted-text" style="font-size:0.75rem;">${escapeHtml(p.date)}</span>
-                </div>
-                <div class="fr-pitfall-text">${renderInlineMd(p.textMd, { withTts: true })}</div>
-              </div>
-            `
-          )
-          .join("")
-      : `<p class="muted-text">没有匹配的避坑条目。</p>`;
-
-    const nextHtml = agg.nextSkills.length
-      ? agg.nextSkills
-          .map(
-            (s) => `
-              <button class="fr-next-pill is-interactive" type="button" data-fr-next-jump="${escapeHtml(s.key || "")}" data-fr-skill-name="${escapeHtml(s.name)}" title="点击进入该技能翻翻卡">
-                <strong>${escapeHtml(s.name)}</strong>
-                <span class="badge ${s.statusKind === "review" ? "badge-warn" : "badge-p2"}">${escapeHtml(s.rawLevel)}</span>
-                <span class="muted-text" style="font-size:0.8rem;">${escapeHtml(s.statusText)}</span>
-              </button>
-            `
-          )
-          .join("")
-      : `<p class="muted-text">当前所有子技能均已通关！</p>`;
-
-    els.highlightsView.innerHTML = `
-      <div class="fr-highlights-grid">
-        <section class="card" style="margin-bottom:0;">
-          <div class="card-header">
-            <h3>💡 记忆锚点速记卡 (${filteredAnchors.length})</h3>
-          </div>
-          <div class="fr-cards-stack">${anchorsHtml}</div>
-        </section>
-
-        <section class="card" style="margin-bottom:0;">
-          <div class="card-header">
-            <h3>⚠️ 个人避坑清单汇总 (${filteredPitfalls.length})</h3>
-          </div>
-          <div class="fr-cards-stack">${pitfallsHtml}</div>
-        </section>
-      </div>
-
-      <section class="card" style="margin-top:16px;margin-bottom:0;">
-        <div class="card-header">
-          <h3>🎯 待巩固 & 下一站训练</h3>
-        </div>
-        <div class="fr-next-grid">${nextHtml}</div>
       </section>
     `;
   }
@@ -1695,19 +1518,10 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
             <button class="btn btn-danger-ghost btn-sm" data-fr-delete="${escapeHtml(activeNote.id)}" type="button">删除</button>
           </div>
         </div>
-        ${clozeMode ? `<div class="notice-banner" style="margin-bottom:12px;">🙈 已开启遮挡背诵模式：表格关键格与高频词尾已模糊遮挡，<strong>点击任意模糊色块即可揭晓并朗读</strong>。</div>` : ""}
-        <article class="fr-md-content ${clozeMode ? "is-cloze-active" : ""}">${renderMarkdownHtml(activeNote.markdown, { withTts: true })}</article>
+        ${clozeMode ? `<div class="notice-banner" style="margin-bottom:12px;">🙈 已开启遮挡背诵模式：表格关键格与高频词尾已模糊遮挡，<strong>点击任意模糊色块即可揭晓</strong>。</div>` : ""}
+        <article class="fr-md-content ${clozeMode ? "is-cloze-active" : ""}">${renderMarkdownHtml(activeNote.markdown)}</article>
       </section>
     `;
-  }
-
-  function renderTtsControls() {
-    if (els.ttsLangBtn) {
-      els.ttsLangBtn.textContent = `🔊 ${state.practice.ttsLang}`;
-    }
-    if (els.ttsRateBtn) {
-      els.ttsRateBtn.textContent = `${state.practice.ttsRate}x`;
-    }
   }
 
   function render() {
@@ -1715,7 +1529,6 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     const agg = aggregateFrenchNotes(state.notes);
 
     renderOverviewCard(agg);
-    renderTtsControls();
 
     if (!els.lockedCard || !els.mainContent) return;
     els.lockedCard.classList.toggle("hidden", connected);
@@ -1728,12 +1541,10 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     });
     els.practiceView?.classList.toggle("hidden", activeSubView !== "practice");
     els.cardsView?.classList.toggle("hidden", activeSubView !== "cards");
-    els.highlightsView?.classList.toggle("hidden", activeSubView !== "highlights");
     els.notesView?.classList.toggle("hidden", activeSubView !== "notes");
 
     renderPracticeView(agg);
     renderCardsView(agg);
-    renderHighlightsView(agg);
     renderNotesView(agg);
   }
 
@@ -1874,18 +1685,6 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     if (e.target === els.modal) closeEditor();
   });
 
-  els.ttsLangBtn?.addEventListener("click", async () => {
-    state.practice.ttsLang = state.practice.ttsLang === "fr-FR" ? "fr-CA" : "fr-FR";
-    showToast(`法语朗读口音已切换为 ${state.practice.ttsLang}`);
-    await persistFrenchState("", { silent: true });
-  });
-
-  els.ttsRateBtn?.addEventListener("click", async () => {
-    state.practice.ttsRate = Number(state.practice.ttsRate) === 1.0 ? 0.75 : 1.0;
-    showToast(`法语朗读语速已切换为 ${state.practice.ttsRate}x`);
-    await persistFrenchState("", { silent: true });
-  });
-
   els.chooseFileBtn?.addEventListener("click", () => els.fileInput?.click());
   els.fileInput?.addEventListener("change", (e) => {
     const file = e.target.files?.[0];
@@ -1957,17 +1756,6 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     searchQuery = els.searchInput.value;
     cardIndex = 0;
     render();
-  });
-
-  // Global delegated TTS button inside mainContent
-  els.mainContent?.addEventListener("click", (e) => {
-    const speakBtn = e.target.closest("[data-fr-speak]");
-    if (speakBtn) {
-      if (speakBtn.dataset.frStopFlip) {
-        e.stopPropagation();
-      }
-      speakFrench(speakBtn.dataset.frSpeak || "");
-    }
   });
 
   // Interactive Quiz event handlers
@@ -2131,8 +1919,6 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
 
   // Flashcards event handlers
   els.cardsView?.addEventListener("click", async (e) => {
-    if (e.target.closest("[data-fr-stop-flip]")) return;
-
     const skillBtn = e.target.closest("[data-fr-card-skill]");
     if (skillBtn) {
       cardSkillFilter = skillBtn.dataset.frCardSkill || "all";
@@ -2198,24 +1984,6 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     }
   });
 
-  // Highlights next-skill jump
-  els.highlightsView?.addEventListener("click", (e) => {
-    const nextBtn = e.target.closest("[data-fr-next-jump]");
-    if (!nextBtn) return;
-    const agg = aggregateFrenchNotes(state.notes);
-    const key = nextBtn.dataset.frNextJump || "";
-    const skillName = nextBtn.dataset.frSkillName || "";
-    const hasMatch = agg.cards.some((c) => c.skillKey === key);
-    cardSkillFilter = hasMatch ? key : "all";
-    if (!hasMatch) {
-      showToast(`「${skillName}」暂未提取到表格卡片，已显示全部卡片`);
-    }
-    activeSubView = "cards";
-    cardIndex = 0;
-    isCardFlipped = false;
-    render();
-  });
-
   // Keyboard shortcuts for Flashcards view
   document.addEventListener("keydown", (e) => {
     const viewPanel = document.getElementById("view-french");
@@ -2245,17 +2013,11 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       return;
     }
 
-    // Cloze blur click-to-reveal + speak
+    // Cloze blur click-to-reveal
     if (clozeMode) {
       const revealTarget = e.target.closest(".fr-table td:not(:first-child), .fr-code-hl, .fr-quiz-answer code");
-      if (revealTarget && !e.target.closest("[data-fr-speak]")) {
+      if (revealTarget) {
         revealTarget.classList.toggle("is-revealed");
-        if (revealTarget.classList.contains("is-revealed")) {
-          const text = (revealTarget.textContent || "").replace(/🔊/g, "").trim();
-          if (looksLikeFrenchSpeechCandidate(text)) {
-            speakFrench(text);
-          }
-        }
         return;
       }
     }

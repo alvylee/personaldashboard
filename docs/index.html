@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=31" />
 </head>
 <body>
   <div class="app-shell">
@@ -373,13 +373,10 @@
               <div id="french-subtabs" class="chip-group">
                 <button class="chip active" data-fr-subtab="practice" type="button">✍️ 互动刷题</button>
                 <button class="chip" data-fr-subtab="cards" type="button">🃏 翻翻卡</button>
-                <button class="chip" data-fr-subtab="highlights" type="button">📌 重点汇总</button>
                 <button class="chip" data-fr-subtab="notes" type="button">📚 完整笔记</button>
               </div>
               <div class="toolbar-actions">
-                <button id="btn-fr-tts-lang" class="btn btn-secondary btn-sm fr-tts-pill" type="button" title="切换法语朗读口音">🔊 fr-FR</button>
-                <button id="btn-fr-tts-rate" class="btn btn-secondary btn-sm fr-tts-pill" type="button" title="切换法语朗读语速">1.0x</button>
-                <input id="french-search-input" class="input search-input" type="search" placeholder="搜索法语锚点、动词变位或易错点..." />
+                <input id="french-search-input" class="input search-input" type="search" placeholder="搜索法语题干、动词变位或完整笔记..." />
                 <button id="btn-french-open-import" class="btn btn-secondary btn-sm" type="button">+ 导入 / 上传 .md</button>
               </div>
             </div>
@@ -387,7 +384,6 @@
 
           <div id="french-practice-view"></div>
           <div id="french-cards-view" class="hidden"></div>
-          <div id="french-highlights-view" class="hidden"></div>
           <div id="french-notes-view" class="hidden"></div>
         </div>
       </section>
@@ -1047,6 +1043,6 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=30"></script>
+  <script type="module" src="js/app.js?v=31"></script>
 </body>
 </html>
