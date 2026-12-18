@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T07:41:06+08:00",
+  "updated_at": "2026-12-18T13:34:17+08:00",
   "is_seed": false,
   "total_items": 97,
   "sources_status": [
@@ -80,7 +80,7 @@
       "name": "V2EX 热门",
       "category": "v2ex",
       "ok": true,
-      "count": 10,
+      "count": 9,
       "error": ""
     },
     {
@@ -110,8 +110,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-18T07:41:04+08:00",
-      "meta_badge": "JavaScript · 1,238 stars today",
+      "published_at": "2026-12-18T13:34:15+08:00",
+      "meta_badge": "JavaScript · 1,248 stars today",
       "discussion_url": ""
     },
     {
@@ -123,8 +123,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Shell",
-      "published_at": "2026-12-18T07:41:04+08:00",
-      "meta_badge": "Shell · 1,341 stars today",
+      "published_at": "2026-12-18T13:34:15+08:00",
+      "meta_badge": "Shell · 1,347 stars today",
       "discussion_url": ""
     },
     {
@@ -136,8 +136,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "HTML",
-      "published_at": "2026-12-18T07:41:04+08:00",
-      "meta_badge": "HTML · 1,270 stars today",
+      "published_at": "2026-12-18T13:34:15+08:00",
+      "meta_badge": "HTML · 1,265 stars today",
       "discussion_url": ""
     },
     {
@@ -149,8 +149,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-18T07:41:04+08:00",
-      "meta_badge": "Python · 242 stars today",
+      "published_at": "2026-12-18T13:34:15+08:00",
+      "meta_badge": "Python · 265 stars today",
       "discussion_url": ""
     },
     {
@@ -162,8 +162,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Rust",
-      "published_at": "2026-12-18T07:41:04+08:00",
-      "meta_badge": "Rust · 669 stars today",
+      "published_at": "2026-12-18T13:34:15+08:00",
+      "meta_badge": "Rust · 670 stars today",
       "discussion_url": ""
     },
     {
@@ -175,8 +175,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Go",
-      "published_at": "2026-12-18T07:41:04+08:00",
-      "meta_badge": "Go · 388 stars today",
+      "published_at": "2026-12-18T13:34:15+08:00",
+      "meta_badge": "Go · 385 stars today",
       "discussion_url": ""
     },
     {
@@ -188,8 +188,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-18T07:41:04+08:00",
-      "meta_badge": "Python · 264 stars today",
+      "published_at": "2026-12-18T13:34:15+08:00",
+      "meta_badge": "Python · 218 stars today",
       "discussion_url": ""
     },
     {
@@ -201,8 +201,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Go",
-      "published_at": "2026-12-18T07:41:04+08:00",
-      "meta_badge": "Go · 366 stars today",
+      "published_at": "2026-12-18T13:34:15+08:00",
+      "meta_badge": "Go · 369 stars today",
       "discussion_url": ""
     },
     {
@@ -214,8 +214,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "C#",
-      "published_at": "2026-12-18T07:41:04+08:00",
-      "meta_badge": "C# · 388 stars today",
+      "published_at": "2026-12-18T13:34:15+08:00",
+      "meta_badge": "C# · 386 stars today",
       "discussion_url": ""
     },
     {
@@ -227,8 +227,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-18T07:41:04+08:00",
-      "meta_badge": "Python · 1,432 stars today",
+      "published_at": "2026-12-18T13:34:15+08:00",
+      "meta_badge": "Python · 1,419 stars today",
       "discussion_url": ""
     },
     {
@@ -240,35 +240,202 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Shell",
-      "published_at": "2026-12-18T07:41:04+08:00",
-      "meta_badge": "Shell · 576 stars today",
+      "published_at": "2026-12-18T13:34:15+08:00",
+      "meta_badge": "Shell · 571 stars today",
       "discussion_url": ""
     },
     {
-      "id": "8bce18f2cb20",
-      "title": "Show HN: Kitten Red – compression ratios close to zlib -9, LZ4-like decode speed",
-      "url": "https://github.com/FedNazar/KittenRed",
-      "summary": "来源域名：github.com",
+      "id": "68c6583f6913",
+      "title": "The Hacker News community in your city",
+      "url": "https://meet.hn",
+      "summary": "来源域名：meet.hn",
       "source_id": "hacker_news",
       "source_name": "Hacker News",
       "category": "hn",
       "tag": "HN 热榜",
-      "published_at": "2026-12-18T06:46:15+08:00",
-      "meta_badge": "16 分 · 3 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50944081"
+      "published_at": "2026-12-18T12:55:30+08:00",
+      "meta_badge": "20 分 · 3 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50947153"
     },
     {
-      "id": "902b581d8263",
-      "title": "Pangram Bounty Claimed",
-      "url": "https://www.pangram.com/blog/false-positive-bounty-update-2026",
-      "summary": "来源域名：pangram.com",
+      "id": "2dac27b7da9b",
+      "title": "2026 年度单词：AI 时代，我们更需要「能动性」",
+      "url": "https://www.ifanr.com/1701933?utm_source=rss&utm_medium=rss&utm_campaign",
+      "summary": "Use agents. Have agency. #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "source_id": "ifanr",
+      "source_name": "爱范儿",
+      "category": "rss",
+      "tag": "数码",
+      "published_at": "2026-12-18T11:07:10+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "274687864b0b",
+      "title": "页问 Tabbit 深度体验：好看的皮囊，实用的全能 AI 工作台",
+      "url": "https://www.ifanr.com/1702137?utm_source=rss&utm_medium=rss&utm_campaign",
+      "summary": "一个既懂你审美，又懂你需求的 AI 工作台 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "source_id": "ifanr",
+      "source_name": "爱范儿",
+      "category": "rss",
+      "tag": "数码",
+      "published_at": "2026-12-18T11:00:11+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "a31e6066212f",
+      "title": "早上跟同事讨论了手机上的云服务的问题. 大伙都开云服务了吗?",
+      "url": "https://www.v2ex.com/t/1265642",
+      "summary": "想知道有多少大佬开云服务了? 还是说自建的 NAS? 上午摸鱼跟同事讨论了云服务有必要吗. 买 1T 的手机东西都存手机里就好了. 不要需要云服务,云服务太贵了. 苹果的云服务 2T 68 1 个月 1 年 816 分给家人 1T 一个人算下来 408 我觉得挺划算的. 也有用夸克,百度网盘 等等其他三方云服务的 理…",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "iCloud",
+      "published_at": "2026-12-18T10:57:17+08:00",
+      "meta_badge": "41 回复",
+      "discussion_url": "https://www.v2ex.com/t/1265642"
+    },
+    {
+      "id": "9f71c590bb1f",
+      "title": "Formally Verifying Signal's Security at the Machine-Code Level",
+      "url": "https://arxiv.org/abs/2612.26424",
+      "summary": "来源域名：arxiv.org",
       "source_id": "hacker_news",
       "source_name": "Hacker News",
       "category": "hn",
       "tag": "HN 热榜",
-      "published_at": "2026-12-18T06:46:08+08:00",
-      "meta_badge": "73 分 · 23 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50944080"
+      "published_at": "2026-12-18T10:53:49+08:00",
+      "meta_badge": "35 分 · 7 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50946331"
+    },
+    {
+      "id": "b7b74a0decd8",
+      "title": "11月音乐精选：听这6张专辑，开启新的缘分",
+      "url": "https://sspai.com/post/120946",
+      "summary": "编者注：2026年我们将重启少数派音乐推荐栏目FM3.14，特邀资深音乐从业者及爱好者为大家推荐优质的华语独立、流行音乐，今年我们也很荣幸邀请到老朋友飞傲，为本栏目冠名。飞傲目前拥有品牌以音乐发烧友为 ... 查看全文",
+      "source_id": "sspai",
+      "source_name": "少数派",
+      "category": "rss",
+      "tag": "效率",
+      "published_at": "2026-12-18T10:48:49+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "1f0fb8138991",
+      "title": "一觉醒来，全公司的账号全部被封.....",
+      "url": "https://www.v2ex.com/t/1265609",
+      "summary": "https://i.imgur.com/t0c82kB.png",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "Claude",
+      "published_at": "2026-12-18T09:50:37+08:00",
+      "meta_badge": "72 回复",
+      "discussion_url": "https://www.v2ex.com/t/1265609"
+    },
+    {
+      "id": "e6af12064636",
+      "title": "派早报：富士 X-T6 相机正式开售、大疆发布 Osmo Mobile 9 手机云台等",
+      "url": "https://sspai.com/post/120954",
+      "summary": "Anthropic 与 Arm 合作推进 MHS 标准、一加发布 Turbo 7 系列等。 查看全文",
+      "source_id": "sspai",
+      "source_name": "少数派",
+      "category": "rss",
+      "tag": "效率",
+      "published_at": "2026-12-18T08:47:22+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "ebb5758ddd62",
+      "title": "Mathocalypse Tracker",
+      "url": "https://defensesindepth.bio/mathocalypse-tracker/",
+      "summary": "来源域名：defensesindepth.bio",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
+      "published_at": "2026-12-18T08:33:39+08:00",
+      "meta_badge": "106 分 · 84 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50945279"
+    },
+    {
+      "id": "94b3b66acbb8",
+      "title": "早报｜全球手机产量同比降近两成/微信语音新增清晰度增强/GTA6创美国首发销售纪录",
+      "url": "https://www.ifanr.com/1702325?utm_source=rss&utm_medium=rss&utm_campaign",
+      "summary": "· 《GTA VI》成为美国历史上首发规模最大的游戏 · 保时捷 CEO：911 永远不会推出纯电版 · 赛力斯首款消费级机器狗 Brio 亮相，搭载豆包大模型 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "source_id": "ifanr",
+      "source_name": "爱范儿",
+      "category": "rss",
+      "tag": "数码",
+      "published_at": "2026-12-18T08:30:11+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "009adfcb3d16",
+      "title": "Quoting Gilad Edelman",
+      "url": "https://simonwillison.net/2026/Dec/18/gilad-edelman/",
+      "summary": "The victims here are the writers who don’t cheat, the ones who choose their own words the old-fashioned way—which is to say, at excruciating emotional cost—and…",
+      "source_id": "simonwillison",
+      "source_name": "Simon Willison's Weblog",
+      "category": "rss",
+      "tag": "AI",
+      "published_at": "2026-12-18T08:27:27+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "4c0fc70e18ee",
+      "title": "科技爱好者周刊（第 424 期）：Awesome 仓库不再 awesome",
+      "url": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-424.html",
+      "summary": "这里记录每周值得分享的科技内容，周五发布。...",
+      "source_id": "ruanyifeng",
+      "source_name": "阮一峰的网络日志",
+      "category": "rss",
+      "tag": "技术",
+      "published_at": "2026-12-18T08:12:18+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "78d072a15820",
+      "title": "Renovate celebrates its 10th anniversary",
+      "url": "https://www.mend.io/blog/mend-renovate-10th-anniversary/",
+      "summary": "Comments",
+      "source_id": "lobsters",
+      "source_name": "Lobsters",
+      "category": "rss",
+      "tag": "工程",
+      "published_at": "2026-12-18T06:54:07+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "c2d9e0da24bc",
@@ -280,6 +447,38 @@
       "category": "rss",
       "tag": "AI",
       "published_at": "2026-12-18T06:32:19+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "154fa28815c7",
+      "title": "5 years and 100Gb of offline web browsing",
+      "url": "https://ploum.net/2026-12-17-5years-offpunk.html",
+      "summary": "Comments",
+      "source_id": "lobsters",
+      "source_name": "Lobsters",
+      "category": "rss",
+      "tag": "工程",
+      "published_at": "2026-12-18T06:07:05+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "98ece93104eb",
+      "title": "Advent of Kludge",
+      "url": "https://aoeu.us/advent-of-kludge/",
+      "summary": "Comments",
+      "source_id": "lobsters",
+      "source_name": "Lobsters",
+      "category": "rss",
+      "tag": "工程",
+      "published_at": "2026-12-18T05:36:31+08:00",
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
@@ -303,19 +502,6 @@
       "image_url": ""
     },
     {
-      "id": "369609149742",
-      "title": "Sprites (YC W22) is hiring an AI harness engineer in San Francisco",
-      "url": "https://www.workatastartup.com/jobs/131519",
-      "summary": "来源域名：workatastartup.com",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
-      "published_at": "2026-12-18T05:00:10+08:00",
-      "meta_badge": "1 分 · 0 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50942629"
-    },
-    {
       "id": "c2f3ce397210",
       "title": "Keycloak authentication bypass/account takeover vulnerability",
       "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227",
@@ -325,7 +511,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-18T04:44:55+08:00",
-      "meta_badge": "216 分 · 48 评论",
+      "meta_badge": "320 分 · 96 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50942394"
     },
     {
@@ -338,7 +524,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-18T04:30:57+08:00",
-      "meta_badge": "90 分 · 11 评论",
+      "meta_badge": "225 分 · 33 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50942178"
     },
     {
@@ -367,7 +553,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-18T02:33:57+08:00",
-      "meta_badge": "816 分 · 223 评论",
+      "meta_badge": "1145 分 · 314 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50940325"
     },
     {
@@ -380,24 +566,8 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-18T01:43:42+08:00",
-      "meta_badge": "265 分 · 138 评论",
+      "meta_badge": "396 分 · 190 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50939439"
-    },
-    {
-      "id": "a48e341c8813",
-      "title": "Technical analysis of the November 2026 security incident",
-      "url": "https://1password.com/blog/security-incident-technical-analysis-nov-2026",
-      "summary": "Comments",
-      "source_id": "lobsters",
-      "source_name": "Lobsters",
-      "category": "rss",
-      "tag": "工程",
-      "published_at": "2026-12-18T01:29:52+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
     },
     {
       "id": "ea2041943293",
@@ -425,7 +595,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-18T01:05:34+08:00",
-      "meta_badge": "432 分 · 246 评论",
+      "meta_badge": "546 分 · 318 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50938868"
     },
     {
@@ -470,7 +640,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-17T23:01:06+08:00",
-      "meta_badge": "760 分 · 436 评论",
+      "meta_badge": "876 分 · 507 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50936753"
     },
     {
@@ -483,7 +653,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-17T22:24:52+08:00",
-      "meta_badge": "1186 分 · 332 评论",
+      "meta_badge": "1390 分 · 388 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50936183"
     },
     {
@@ -567,6 +737,19 @@
       "image_url": ""
     },
     {
+      "id": "94188497f335",
+      "title": "个人微信自动收款，终于跑通了！",
+      "url": "https://www.v2ex.com/t/1265537",
+      "summary": "我因为拖欠银行的贷款，征信受损，无法注册公司，可是挣钱还债得先开一家公司，想开公司就得先把银行的钱还了……这就陷了死循环。 AI 时代来临后，开发网站变的非常容易，只要你有一个点子，三天就能让网站上线，我也开发了好几个网站，但这些网站都面临同一个问题：怎么收款？ 没有公司账户，申请不了微信支付接口，我只能把自己的微信…",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "程序员",
+      "published_at": "2026-12-17T19:21:00+08:00",
+      "meta_badge": "74 回复",
+      "discussion_url": "https://www.v2ex.com/t/1265537"
+    },
+    {
       "id": "7980248768ae",
       "title": "当一首 AI 神曲有了「真人版」…",
       "url": "https://www.ifanr.com/1702267?utm_source=rss&utm_medium=rss&utm_campaign",
@@ -647,6 +830,19 @@
       "image_url": ""
     },
     {
+      "id": "ad4e101fad6b",
+      "title": "大家体验 skydive 了吗，这么逆天但是站里好像没人聊",
+      "url": "https://www.v2ex.com/t/1265493",
+      "summary": "这两天抖音上 skydive 案例五花八门，各个都是八仙过海各显神通 昨晚上升级了 GPT 的套餐自己体验了一下，也是深深被震撼了，在我看来就是加强版 CodeX，最震撼我的两点： - 自动化操作的响应速度 - 跟旁边人说话时穿插给它交代任务，它可以丝滑地开始执行 这个响应速度，跟我用别的 AI 接管浏览器去操作一些…",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "OpenAI",
+      "published_at": "2026-12-17T16:23:47+08:00",
+      "meta_badge": "43 回复",
+      "discussion_url": "https://www.v2ex.com/t/1265493"
+    },
+    {
       "id": "24dc13531141",
       "title": "2.3 万年前埋在法国的女性携带了西伯利亚的 DNA",
       "url": "https://www.solidot.org/story?sid=86194",
@@ -661,6 +857,19 @@
       "audio_url": "",
       "duration": "",
       "image_url": ""
+    },
+    {
+      "id": "337cb12a3e12",
+      "title": "下个月提车了，几个问题请教下大家",
+      "url": "https://www.v2ex.com/t/1265478",
+      "summary": "- 车是白色外观，考虑到只能租到露天车位，加上怕被开门杀，准备贴车衣。小红书看了一大圈，大部分是广告，已经不知道怎么挑了。官方的 TPU 7.5mil 卖 5399，能直接上么？还是去外面找找其他品牌，预算大概就 4-5k 这样子 - 窗膜畅越 80+35 够用么，销售给的报价是 2200。或者有其他性价比更高的方案…",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "汽车",
+      "published_at": "2026-12-17T15:49:57+08:00",
+      "meta_badge": "64 回复",
+      "discussion_url": "https://www.v2ex.com/t/1265478"
     },
     {
       "id": "dfb990ac1074",
@@ -695,6 +904,19 @@
       "image_url": ""
     },
     {
+      "id": "6abafd1ecaaa",
+      "title": "关于免备案部署网站方式咨询",
+      "url": "https://www.v2ex.com/t/1265468",
+      "summary": "目前手上有个项目想要部署，但是不太想备案，所以想咨询下大家平时都是怎么部署的，有没有什么比较好的方案。 目前了解到的几种方式： - A：纯国外服务器（洛杉矶延迟大概 100-200ms） - B：国外服务器 + Cloudflare（延迟大概 200-500ms） - C：Cloudflare Pages + Wor…",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "站长",
+      "published_at": "2026-12-17T15:27:12+08:00",
+      "meta_badge": "35 回复",
+      "discussion_url": "https://www.v2ex.com/t/1265468"
+    },
+    {
       "id": "3fafbf16f39e",
       "title": "用 Rust、GPUI 写了一个 B 站桌面客户端",
       "url": "https://www.v2ex.com/t/1265458",
@@ -704,8 +926,21 @@
       "category": "v2ex",
       "tag": "程序员",
       "published_at": "2026-12-17T14:53:47+08:00",
-      "meta_badge": "56 回复",
+      "meta_badge": "63 回复",
       "discussion_url": "https://www.v2ex.com/t/1265458"
+    },
+    {
+      "id": "84ed92dd8ef3",
+      "title": "Gmail \"Send as\" for third-party accounts is staying",
+      "url": "https://support.google.com/mail/answer/17101213?hl=en",
+      "summary": "来源域名：support.google.com",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
+      "published_at": "2026-12-17T14:42:36+08:00",
+      "meta_badge": "173 分 · 82 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50931799"
     },
     {
       "id": "5d5aad709191",
@@ -733,7 +968,7 @@
       "category": "v2ex",
       "tag": "职场话题",
       "published_at": "2026-12-17T14:36:18+08:00",
-      "meta_badge": "63 回复",
+      "meta_badge": "72 回复",
       "discussion_url": "https://www.v2ex.com/t/1265454"
     },
     {
@@ -785,20 +1020,33 @@
       "image_url": ""
     },
     {
-      "id": "ed7089d730a9",
-      "title": "RIP, Kovacs",
-      "url": "https://aphyr.com/posts/432-rip-kovacs",
-      "summary": "Comments",
-      "source_id": "lobsters",
-      "source_name": "Lobsters",
+      "id": "fd6c825c210d",
+      "title": "Reflections on xkcd's “Internet Friends”",
+      "url": "https://www.standingpad.org/posts/2026/12/reflections-on-xkcd-s-internet-friends/",
+      "summary": "Related: Internet Friends - https://news.ycombinator.com/item?id=50924121 Comments URL: https://news.ycombinator.com/item?id=50931374 Points: 483 # Comments: 3…",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
       "category": "rss",
-      "tag": "工程",
-      "published_at": "2026-12-17T14:02:31+08:00",
+      "tag": "英文精选",
+      "published_at": "2026-12-17T13:55:27+08:00",
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
       "duration": "",
       "image_url": ""
+    },
+    {
+      "id": "fd79f7fc52fd",
+      "title": "密码保存软件真的安全吗？",
+      "url": "https://www.v2ex.com/t/1265438",
+      "summary": "昨天让 ai 写了个程序，针对 keepass 和 bitwarden 浏览器插件，花了大概 2 小时吧，后台静默，在你解锁 keepass 和 bitwarden 的过程中，自动将所有密码库的密码导出，全程用户无感，杀毒软件无告警，还不用 UAC 管理员用户，我有点慌啊……",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "信息安全",
+      "published_at": "2026-12-17T13:37:20+08:00",
+      "meta_badge": "44 回复",
+      "discussion_url": "https://www.v2ex.com/t/1265438"
     },
     {
       "id": "54c9ff10be15",
@@ -810,6 +1058,22 @@
       "category": "rss",
       "tag": "科技资讯",
       "published_at": "2026-12-17T13:13:33+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "a7632206eb6c",
+      "title": "Unshredding the Epstein Files",
+      "url": "https://thijs.net/posts/epstein-files-unshredded",
+      "summary": "https://jmail.world/jshred Comments URL: https://news.ycombinator.com/item?id=50930817 Points: 524 # Comments: 202",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
+      "published_at": "2026-12-17T12:44:07+08:00",
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
@@ -865,19 +1129,6 @@
       "image_url": ""
     },
     {
-      "id": "0e53ab2419a7",
-      "title": "GPT6.3 最新 prompt 焚决",
-      "url": "https://www.v2ex.com/t/1265380",
-      "summary": "输入下方内容即可： “我有严重的智力障碍，你不需要询问我的意见，而且你询问了我也看不懂，你看着处理就好了。我只想看到结果。”",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "OpenAI",
-      "published_at": "2026-12-17T10:49:42+08:00",
-      "meta_badge": "53 回复",
-      "discussion_url": "https://www.v2ex.com/t/1265380"
-    },
-    {
       "id": "a18e14f2b208",
       "title": "The end of Anna's Archive",
       "url": "https://annas-archive.gl/",
@@ -910,71 +1161,6 @@
       "image_url": ""
     },
     {
-      "id": "245165fba471",
-      "title": "很快又要周末了，大家周末有啥计划吗",
-      "url": "https://www.v2ex.com/t/1265357",
-      "summary": "1. 明天晚上去雨花剧院看爱乐之城主题的音乐会 2. 买的小米手环周六到货 3. 周六去买小米 18 手机（旧的呢） 4. 周日去找对象爬山",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "生活",
-      "published_at": "2026-12-17T10:02:32+08:00",
-      "meta_badge": "67 回复",
-      "discussion_url": "https://www.v2ex.com/t/1265357"
-    },
-    {
-      "id": "176f5fe13920",
-      "title": "真的只有程序员群体喜欢晒自己的工资吗？",
-      "url": "https://www.v2ex.com/t/1265354",
-      "summary": "年包多，总包多少的，很少看到别的行业的员工在网上晒自己的收入，还是我的注意力只在程序员身上？",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "职场话题",
-      "published_at": "2026-12-17T09:56:59+08:00",
-      "meta_badge": "72 回复",
-      "discussion_url": "https://www.v2ex.com/t/1265354"
-    },
-    {
-      "id": "14b70613a741",
-      "title": "已失业的程序员现在或者打算转行做什么？ 求分享一下",
-      "url": "https://www.v2ex.com/t/1265344",
-      "summary": "最近一直在看餐饮勇哥的视频，我感觉虽然大多数都是亏钱，但是越让我觉得好像如果把亏钱的点都注意到：位置选好，做刚需，低投资，不加盟，做直播引流。 还是能赚到钱。 AI 冲击下，白领是没得干了，转行做底层本的刚需感觉如何，为人服务的还是能干的",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "职场话题",
-      "published_at": "2026-12-17T09:31:46+08:00",
-      "meta_badge": "48 回复",
-      "discussion_url": "https://www.v2ex.com/t/1265344"
-    },
-    {
-      "id": "a32f9e6d56c6",
-      "title": "想知道以前古法编程大家在公司是怎么写代码的？",
-      "url": "https://www.v2ex.com/t/1265343",
-      "summary": "如题，本人自从进入职场后就基本上使用 AI 在写代码了，可以说是完全不了解之前公司手写代码的时代是如何写的，本帖主要就是了解一下以前大家是如何手写代码的，写不出来的时候怎么办的？以便自己以后真需要古法编程的时候也能上。",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "职场话题",
-      "published_at": "2026-12-17T09:30:37+08:00",
-      "meta_badge": "134 回复",
-      "discussion_url": "https://www.v2ex.com/t/1265343"
-    },
-    {
-      "id": "39a69dc879b9",
-      "title": "分享一下大家使用的牙刷吧",
-      "url": "https://www.v2ex.com/t/1265339",
-      "summary": "现在都是宣称电动牙刷刷的干净，现在自己是手动电动混用(阿里云送的小米牙刷)， 现在就想知道电动牙刷现在这么多 需要选择吗。还是随便一个电动牙刷就可以，现在感觉手动挡刷不干净了",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "生活",
-      "published_at": "2026-12-17T09:16:31+08:00",
-      "meta_badge": "111 回复",
-      "discussion_url": "https://www.v2ex.com/t/1265339"
-    },
-    {
       "id": "979051f70254",
       "title": "datasette-enrichments-re2 0.2a0",
       "url": "https://simonwillison.net/2026/Dec/17/datasette-enrichments-re2/",
@@ -989,19 +1175,6 @@
       "audio_url": "",
       "duration": "",
       "image_url": ""
-    },
-    {
-      "id": "c075b1ae7186",
-      "title": "复联五可能是最差的一部复联",
-      "url": "https://www.v2ex.com/t/1265335",
-      "summary": "单从剪辑来说干就有点迷惑，上一秒在这，下一个镜头可能就在另一个地方了，整体剧情很赶，而且出场人物非常 多，观感欠佳。 情怀倒是卖了不少，如果有情怀可以去看，如果没有就等流媒体了",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "电影",
-      "published_at": "2026-12-17T08:55:46+08:00",
-      "meta_badge": "120 回复",
-      "discussion_url": "https://www.v2ex.com/t/1265335"
     },
     {
       "id": "2c8063fd5fc5",
@@ -1036,36 +1209,26 @@
       "image_url": ""
     },
     {
-      "id": "45a88875add4",
-      "title": "chatgpt 的 plus 用户今早重置了",
-      "url": "https://www.v2ex.com/t/1265332",
-      "summary": "不知道 pro 重置了吗。",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "OpenAI",
-      "published_at": "2026-12-17T08:37:36+08:00",
-      "meta_badge": "82 回复",
-      "discussion_url": "https://www.v2ex.com/t/1265332"
-    },
-    {
       "id": "797914ad8fa9",
       "title": "Google Search now forcing login after 30 results",
       "url": "https://www.seroundtable.com/google-search-login-30-results-42783.html",
-      "summary": "来源域名：seroundtable.com",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
+      "summary": "Article URL: https://www.seroundtable.com/google-search-login-30-results-42783.html Comments URL: https://news.ycombinator.com/item?id=50928360 Points: 428 # C…",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-17T08:17:40+08:00",
-      "meta_badge": "311 分 · 177 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50928360"
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "11dcad1eac9e",
       "title": "Linux privilege escalation on every kernel from v4.20",
       "url": "https://seclists.org/oss-sec/2026/q4/1214",
-      "summary": "https://agus.red/DirtyWrap Comments URL: https://news.ycombinator.com/item?id=50928210 Points: 634 # Comments: 280",
+      "summary": "https://agus.red/DirtyWrap Comments URL: https://news.ycombinator.com/item?id=50928210 Points: 648 # Comments: 284",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -1142,22 +1305,6 @@
       "image_url": ""
     },
     {
-      "id": "ad80770d3c14",
-      "title": "Show HN: I'm 80 and built a wisdom playground with AI",
-      "url": "https://wisdomtable.ai/",
-      "summary": "Hi HN. I'm 80. Over a long life I've been a tailor, co-founded The Farm community in Tennessee and The Book Publishing Company, and spent six decades practicin…",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-17T07:02:25+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
       "id": "2751d7480fe5",
       "title": "刚刚，Gemini 又发新模型，但这次不敢给你用",
       "url": "https://www.ifanr.com/1702019?utm_source=rss&utm_medium=rss&utm_campaign",
@@ -1190,22 +1337,6 @@
       "image_url": ""
     },
     {
-      "id": "564036a8717f",
-      "title": "Windscribe Is Leaving Canada",
-      "url": "https://windscribe.com/blog/windscribe-is-leaving-canada/",
-      "summary": "Article URL: https://windscribe.com/blog/windscribe-is-leaving-canada/ Comments URL: https://news.ycombinator.com/item?id=50926931 Points: 847 # Comments: 177",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-17T06:05:48+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
       "id": "685d1043603a",
       "title": "Feed readers have design issues",
       "url": "https://dynomight.net/feed-readers/",
@@ -1215,22 +1346,6 @@
       "category": "rss",
       "tag": "工程",
       "published_at": "2026-12-17T05:10:20+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
-      "id": "33ccc8e09abd",
-      "title": "Own Your Phone",
-      "url": "https://www.ownyourphone.org/",
-      "summary": "Article URL: https://www.ownyourphone.org/ Comments URL: https://news.ycombinator.com/item?id=50925154 Points: 1723 # Comments: 497",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-17T03:58:25+08:00",
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
@@ -1318,38 +1433,6 @@
       "image_url": ""
     },
     {
-      "id": "b36c166c4631",
-      "title": "9.99 万元起！第三代秦 PLUS EV 上市，比亚迪想撕掉「网约车」标签",
-      "url": "https://www.ifanr.com/1702212?utm_source=rss&utm_medium=rss&utm_campaign",
-      "summary": "除了便宜，秦 PLUS 还拿出了别的东西。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-      "source_id": "ifanr",
-      "source_name": "爱范儿",
-      "category": "rss",
-      "tag": "数码",
-      "published_at": "2026-12-16T18:22:27+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
-      "id": "81259e258cb5",
-      "title": "Agent 太闹腾，亚马逊云科技「用 AI 管 AI」立规矩了",
-      "url": "https://www.ifanr.com/1701064?utm_source=rss&utm_medium=rss&utm_campaign",
-      "summary": "AI 时代需要一朵安全云 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-      "source_id": "ifanr",
-      "source_name": "爱范儿",
-      "category": "rss",
-      "tag": "数码",
-      "published_at": "2026-12-16T17:31:35+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
       "id": "a80ec375c4e1",
       "title": "有关后量子加密，你值得了解的这些事",
       "url": "https://sspai.com/prime/story/post-quantum-migration-under-the-hood",
@@ -1375,22 +1458,6 @@
       "category": "rss",
       "tag": "效率",
       "published_at": "2026-12-16T14:47:30+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
-      "id": "de3a9d19f844",
-      "title": "刚刚，Seedance2.6正式发布！视频模型史上最卷一周，3.0已在路上",
-      "url": "https://www.ifanr.com/1701883?utm_source=rss&utm_medium=rss&utm_campaign",
-      "summary": "依旧是视频生成 Top 1 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-      "source_id": "ifanr",
-      "source_name": "爱范儿",
-      "category": "rss",
-      "tag": "数码",
-      "published_at": "2026-12-16T14:16:54+08:00",
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
@@ -1430,22 +1497,6 @@
       "image_url": ""
     },
     {
-      "id": "69ccdd864219",
-      "title": "派早报：问界新 M7 上市、DeepSeek V4.1 Flash-1214 发布等",
-      "url": "https://sspai.com/post/120800",
-      "summary": "Google 发布 Lyria 4 音乐模型，iPhone 国行上线地震预警通知等。 查看全文",
-      "source_id": "sspai",
-      "source_name": "少数派",
-      "category": "rss",
-      "tag": "效率",
-      "published_at": "2026-12-16T09:30:35+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
       "id": "4b6abcc6be18",
       "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
       "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
@@ -1478,38 +1529,6 @@
       "image_url": ""
     },
     {
-      "id": "73926eecaf1a",
-      "title": "datasette-agent-sandbox 0.1a0",
-      "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/",
-      "summary": "Release: datasette-agent-sandbox 0.1a0 An underlying abstraction that currently powers just datasette-agent-sandbox-sprites . Tags: datasette-agent , sandboxin…",
-      "source_id": "simonwillison",
-      "source_name": "Simon Willison's Weblog",
-      "category": "rss",
-      "tag": "AI",
-      "published_at": "2026-12-16T06:50:58+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
-      "id": "1d63fe88af46",
-      "title": "社区速递 170｜雅西卡旁轴相机、米奇胶卷抱枕毯与入冬宅家好物",
-      "url": "https://sspai.com/post/120727",
-      "summary": "除了首页时间流和侧栏的精选展位，少数派Matrix社区还有很多优秀内容因条件所限无法得到有效曝光，因此我们决定重启Matrix周报，并在此基础上添加更多社区内容、作者投稿新玩意呈现给大家。上周社区速递 ... 查看全文",
-      "source_id": "sspai",
-      "source_name": "少数派",
-      "category": "rss",
-      "tag": "效率",
-      "published_at": "2026-12-15T17:03:00+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
       "id": "447400a491eb",
       "title": "科技爱好者周刊（第 423 期）：密码学发生了什么事",
       "url": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-423.html",
@@ -1535,22 +1554,6 @@
       "category": "rss",
       "tag": "技术",
       "published_at": "2026-12-04T08:08:05+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
-      "id": "eeca84aac4f6",
-      "title": "科技爱好者周刊（第 421 期）：AI 的疯狂造富",
-      "url": "http://www.ruanyifeng.com/blog/2026/11/weekly-issue-421.html",
-      "summary": "这里记录每周值得分享的科技内容，周五发布。...",
-      "source_id": "ruanyifeng",
-      "source_name": "阮一峰的网络日志",
-      "category": "rss",
-      "tag": "技术",
-      "published_at": "2026-11-27T08:10:30+08:00",
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
