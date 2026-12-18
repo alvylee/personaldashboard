@@ -330,10 +330,11 @@ export async function pullPrivateFrenchNotes() {
     const parsed = JSON.parse(file.content);
     return {
       notes: Array.isArray(parsed.notes) ? parsed.notes : [],
+      practice: parsed.practice && typeof parsed.practice === "object" ? parsed.practice : {},
       updatedAt: Number(parsed.updatedAt || 0)
     };
   } catch {
-    return { notes: [], updatedAt: 0 };
+    return { notes: [], practice: {}, updatedAt: 0 };
   }
 }
 
@@ -346,7 +347,8 @@ export async function savePrivateFrenchNotes(frenchState) {
   const payload = {
     updatedAt: Number(frenchState?.updatedAt || Date.now()),
     private_mode: true,
-    notes: Array.isArray(frenchState?.notes) ? frenchState.notes : []
+    notes: Array.isArray(frenchState?.notes) ? frenchState.notes : [],
+    practice: frenchState?.practice && typeof frenchState.practice === "object" ? frenchState.practice : {}
   };
 
   await ghFetch(`/gists/${encodeURIComponent(gistId)}`, {
