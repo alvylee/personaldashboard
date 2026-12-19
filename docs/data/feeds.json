@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-19T13:25:13+08:00",
+  "updated_at": "2026-12-19T18:11:12+08:00",
   "is_seed": false,
-  "total_items": 102,
+  "total_items": 99,
   "sources_status": [
     {
       "id": "github_trending",
@@ -110,7 +110,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Shell",
-      "published_at": "2026-12-19T13:25:12+08:00",
+      "published_at": "2026-12-19T18:11:11+08:00",
       "meta_badge": "Shell · 1,243 stars today",
       "discussion_url": ""
     },
@@ -123,7 +123,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-19T13:25:12+08:00",
+      "published_at": "2026-12-19T18:11:11+08:00",
       "meta_badge": "TypeScript · 677 stars today",
       "discussion_url": ""
     },
@@ -136,7 +136,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-19T13:25:12+08:00",
+      "published_at": "2026-12-19T18:11:11+08:00",
       "meta_badge": "JavaScript · 1,136 stars today",
       "discussion_url": ""
     },
@@ -149,7 +149,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "C",
-      "published_at": "2026-12-19T13:25:12+08:00",
+      "published_at": "2026-12-19T18:11:11+08:00",
       "meta_badge": "C · 24 stars today",
       "discussion_url": ""
     },
@@ -162,7 +162,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-19T13:25:12+08:00",
+      "published_at": "2026-12-19T18:11:11+08:00",
       "meta_badge": "Python · 718 stars today",
       "discussion_url": ""
     },
@@ -175,7 +175,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-19T13:25:12+08:00",
+      "published_at": "2026-12-19T18:11:11+08:00",
       "meta_badge": "Python · 719 stars today",
       "discussion_url": ""
     },
@@ -188,7 +188,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "HTML",
-      "published_at": "2026-12-19T13:25:12+08:00",
+      "published_at": "2026-12-19T18:11:11+08:00",
       "meta_badge": "HTML · 1,184 stars today",
       "discussion_url": ""
     },
@@ -201,7 +201,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Shell",
-      "published_at": "2026-12-19T13:25:12+08:00",
+      "published_at": "2026-12-19T18:11:11+08:00",
       "meta_badge": "Shell · 712 stars today",
       "discussion_url": ""
     },
@@ -214,7 +214,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Java",
-      "published_at": "2026-12-19T13:25:12+08:00",
+      "published_at": "2026-12-19T18:11:11+08:00",
       "meta_badge": "Java · 68 stars today",
       "discussion_url": ""
     },
@@ -227,7 +227,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Rust",
-      "published_at": "2026-12-19T13:25:12+08:00",
+      "published_at": "2026-12-19T18:11:11+08:00",
       "meta_badge": "Rust · 24 stars today",
       "discussion_url": ""
     },
@@ -240,7 +240,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Go",
-      "published_at": "2026-12-19T13:25:12+08:00",
+      "published_at": "2026-12-19T18:11:11+08:00",
       "meta_badge": "Go · 323 stars today",
       "discussion_url": ""
     },
@@ -253,9 +253,80 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-19T13:25:12+08:00",
+      "published_at": "2026-12-19T18:11:11+08:00",
       "meta_badge": "Python · 22 stars today",
       "discussion_url": ""
+    },
+    {
+      "id": "561662906ba4",
+      "title": "装了啥：少数派编辑部的年度应用",
+      "url": "https://sspai.com/prime/story/zhuanglesha-261219",
+      "summary": "按：2026年即将结束，各家应用商店的年度应用也已公布。和「官方」的榜单相比，少数派编辑部成员在过去的一年里的「年度最佳应用」有什么不同？我们在编辑部里做了一番征集，以下是我们收到的答案，希望也能给你 ... 查看全文 本文为会员文章，出自 《单篇文章》 ，订阅后可阅读全文。",
+      "source_id": "sspai",
+      "source_name": "少数派",
+      "category": "rss",
+      "tag": "效率",
+      "published_at": "2026-12-19T15:59:23+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "7932245bf296",
+      "title": "中国古代寺庙认神指南",
+      "url": "https://sspai.com/post/119975",
+      "summary": "说明：本文以中国古代雕塑、艺术史与历史文化为主要讨论对象，旨在介绍佛教造像的时代背景、艺术风格及图像辨识方法。文中涉及的佛教经典、人物与宗教观念，均作为理解古代艺术作品的历史材料加以引用，不代表对相关 ... 查看全文",
+      "source_id": "sspai",
+      "source_name": "少数派",
+      "category": "rss",
+      "tag": "效率",
+      "published_at": "2026-12-19T15:45:30+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "e78e195d7d19",
+      "title": "[求助] 先接受保底 Offer，还是继续等机会",
+      "url": "https://www.v2ex.com/t/1265894",
+      "summary": "被裁三个多月了，最近拿到一个 Offer，反复纠结了好几天，想听听大家的意见~ **个人情况：** - 30 岁不到，硕士，4 年不到的开发经验。 - 有国内互联网和外企工作经历，上一份年包 35 万左右。 - 经济上暂时没有太大压力，还能支撑几个月。 **目前的 Offer：** - 上海某上市公司，年包略微上涨。…",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "职场话题",
+      "published_at": "2026-12-19T13:46:57+08:00",
+      "meta_badge": "41 回复",
+      "discussion_url": "https://www.v2ex.com/t/1265894"
+    },
+    {
+      "id": "61f11ec73155",
+      "title": "@88.com 完美邮箱即将停止运营",
+      "url": "https://www.v2ex.com/t/1265888",
+      "summary": "自 2027 年 1 月 18 日 24:00 起，88 完美邮箱产品与服务将正式停止运营。 在 2027 年 1 月 18 日 24:00 前，用户可登录您的邮件或网盘，自行留存邮件、附件、通讯录、网盘文件等数据 官方公告：https://www.88.com/notice/index.html",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "分享发现",
+      "published_at": "2026-12-19T13:20:11+08:00",
+      "meta_badge": "29 回复",
+      "discussion_url": "https://www.v2ex.com/t/1265888"
+    },
+    {
+      "id": "a6ae92ef5ca5",
+      "title": "工作困境，该何去何从(二)",
+      "url": "https://www.v2ex.com/t/1265869",
+      "summary": "坐标南方十八线小城市，软件行业，有房贷。在完全没有准备很仓促的情况下，我决定还是想走人。 原因很复杂，也很简单：受不了这个环境了。每天上班/下班的休息时间，总是很担心会被群里的领导和老板 at，总是很担心会遭到领导和老板的批评和肆意骂人(真的是肆意骂人，国骂那种)。原因当然是某些方面和工作没有做到位让他们不满意。但是…",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "职场话题",
+      "published_at": "2026-12-19T11:11:48+08:00",
+      "meta_badge": "35 回复",
+      "discussion_url": "https://www.v2ex.com/t/1265869"
     },
     {
       "id": "b599b4bf99d0",
@@ -267,8 +338,47 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-19T11:07:18+08:00",
-      "meta_badge": "105 分 · 33 评论",
+      "meta_badge": "236 分 · 75 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50960937"
+    },
+    {
+      "id": "9999706fcb47",
+      "title": "参考 https://edge.v2ex.com/t/1259198 规范做了个 ios 的液态玻璃",
+      "url": "https://www.v2ex.com/t/1265867",
+      "summary": "快去尝鲜,有修改意见也可以留言 https://v2-theme.yuy1n.io/t/liquid-glass",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "分享创造",
+      "published_at": "2026-12-19T11:06:38+08:00",
+      "meta_badge": "22 回复",
+      "discussion_url": "https://www.v2ex.com/t/1265867"
+    },
+    {
+      "id": "c02bf2636e5a",
+      "title": "你们的 Claude 日常够用嘛",
+      "url": "https://www.v2ex.com/t/1265863",
+      "summary": "自从开通了 Claude、发现经常不够用啊、每天都在等额度恢复 ``` Accounts: 1 xxx@xxx.com ACTIVE · Max 5x ├ 5h: ───────────────────────────┃── 0% ├ 7d: ━━━━━━━━━━━━━━━━━━━━━━━━━━━┃━━ 100% r…",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "Claude",
+      "published_at": "2026-12-19T10:45:14+08:00",
+      "meta_badge": "19 回复",
+      "discussion_url": "https://www.v2ex.com/t/1265863"
+    },
+    {
+      "id": "7516cdcb6a0a",
+      "title": "NativeWarden，一个开源的跨平台 Bitwarden 原生桌面客户端",
+      "url": "https://www.v2ex.com/t/1265858",
+      "summary": "NativeWarden 是一个开源的跨平台 Bitwarden 原生桌面客户端，兼容 Bitwarden 官方服务与自建 Vaultwarden，支持 Passkey 和 SSH Agent。 那么我们是怎么做到既要跨平台，又要真原生的呢？ 答案当然是用每个平台的原生技术栈分别写一遍啦（笑）。 macOS 版用 S…",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "分享创造",
+      "published_at": "2026-12-19T10:25:17+08:00",
+      "meta_badge": "28 回复",
+      "discussion_url": "https://www.v2ex.com/t/1265858"
     },
     {
       "id": "0b4aefa6a236",
@@ -312,7 +422,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-19T09:31:44+08:00",
-      "meta_badge": "120 分 · 74 评论",
+      "meta_badge": "237 分 · 131 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50960211"
     },
     {
@@ -364,6 +474,22 @@
       "image_url": ""
     },
     {
+      "id": "90296cb4eaf6",
+      "title": "GTA VI Now Playable at 30 FPS on Linux",
+      "url": "https://portwatch-vi.xyz/",
+      "summary": "Article URL: https://portwatch-vi.xyz/ Comments URL: https://news.ycombinator.com/item?id=50957790 Points: 409 # Comments: 372",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
+      "published_at": "2026-12-19T05:47:17+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
       "id": "b491d9f7b973",
       "title": "Search open data portals and import data into Datasette (Datasette Advent Day 18)",
       "url": "https://simonwillison.net/2026/Dec/18/search-open-data-portals/",
@@ -383,14 +509,17 @@
       "id": "620fa622f24e",
       "title": "Muse Glimmer 1.5",
       "url": "https://dev.meta.ai/models/muse-glimmer",
-      "summary": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
+      "summary": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B Comments URL: https://news.ycombinator.com/item?id=50957517 Points: 528 # Comments: 167",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-19T05:24:54+08:00",
-      "meta_badge": "424 分 · 131 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50957517"
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "b6cdfa417097",
@@ -418,34 +547,24 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-19T04:56:56+08:00",
-      "meta_badge": "222 分 · 86 评论",
+      "meta_badge": "274 分 · 106 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50957204"
     },
     {
       "id": "a62ae5e074a0",
       "title": "New versions of CockroachDB are going to be closed source",
       "url": "https://www.cockroachlabs.com/blog/source-code-protection/",
-      "summary": "来源域名：cockroachlabs.com",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
+      "summary": "Article URL: https://www.cockroachlabs.com/blog/source-code-protection/ Comments URL: https://news.ycombinator.com/item?id=50957123 Points: 351 # Comments: 211",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-19T04:50:26+08:00",
-      "meta_badge": "281 分 · 183 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50957123"
-    },
-    {
-      "id": "62b3ccbc7429",
-      "title": "Bongo Cat",
-      "url": "https://bongo.cat/",
-      "summary": "来源域名：bongo.cat",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
-      "published_at": "2026-12-19T04:06:49+08:00",
-      "meta_badge": "216 分 · 33 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50956647"
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "edcf07c4c30a",
@@ -473,7 +592,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-19T03:57:18+08:00",
-      "meta_badge": "256 分 · 82 评论",
+      "meta_badge": "305 分 · 93 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50956530"
     },
     {
@@ -496,7 +615,7 @@
       "id": "1b23b76c8238",
       "title": "British tax agency was hacked and never told 8.5M people their data was stolen",
       "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
-      "summary": "Article URL: https://therecord.media/british-tax-agency-hacked-and-never-told-victims Comments URL: https://news.ycombinator.com/item?id=50955223 Points: 412 #…",
+      "summary": "Article URL: https://therecord.media/british-tax-agency-hacked-and-never-told-victims Comments URL: https://news.ycombinator.com/item?id=50955223 Points: 459 #…",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -512,27 +631,17 @@
       "id": "e58ef89e593c",
       "title": "Anna's Archive Torrent Swarm Triage",
       "url": "https://project-elyx.github.io/ATor/",
-      "summary": "来源域名：project-elyx.github.io",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
+      "summary": "Article URL: https://project-elyx.github.io/ATor/ Comments URL: https://news.ycombinator.com/item?id=50955002 Points: 1131 # Comments: 311",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-19T02:06:01+08:00",
-      "meta_badge": "984 分 · 291 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50955002"
-    },
-    {
-      "id": "a81c95ce7b11",
-      "title": "Swarmholler: Search Anna's Archive and other book and paper catalogs offline",
-      "url": "https://github.com/emberian/swarmholler",
-      "summary": "\"Swarmholler is a local search engine for books and papers. It builds SQLite indexes from Anna’s Archive database dumps and other catalogs. You can search them…",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
-      "published_at": "2026-12-19T02:04:36+08:00",
-      "meta_badge": "254 分 · 18 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50954980"
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "50a4b585f835",
@@ -567,6 +676,19 @@
       "image_url": ""
     },
     {
+      "id": "1c741b5c4555",
+      "title": "agent 开发就跟最开始的提示词工程一样搞笑",
+      "url": "https://www.v2ex.com/t/1265837",
+      "summary": "RT,大模型发展这么快这种快餐职业真的能长久吗",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "程序员",
+      "published_at": "2026-12-19T00:59:58+08:00",
+      "meta_badge": "15 回复",
+      "discussion_url": "https://www.v2ex.com/t/1265837"
+    },
+    {
       "id": "11bc3a254c78",
       "title": "Gemini Helium",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
@@ -586,7 +708,7 @@
       "id": "a031094ff838",
       "title": "Anthropic's Rattle Language",
       "url": "https://github.com/anthropics/rattle",
-      "summary": "Article URL: https://github.com/anthropics/rattle Comments URL: https://news.ycombinator.com/item?id=50953345 Points: 610 # Comments: 371",
+      "summary": "Article URL: https://github.com/anthropics/rattle Comments URL: https://news.ycombinator.com/item?id=50953345 Points: 660 # Comments: 381",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -602,7 +724,7 @@
       "id": "a790e8ce9aa2",
       "title": "GPT‑Live‑1.2 with full-duplex video",
       "url": "https://openai.com/index/introducing-gpt-live-1-2/",
-      "summary": "Article URL: https://openai.com/index/introducing-gpt-live-1-2/ Comments URL: https://news.ycombinator.com/item?id=50953208 Points: 420 # Comments: 191",
+      "summary": "Article URL: https://openai.com/index/introducing-gpt-live-1-2/ Comments URL: https://news.ycombinator.com/item?id=50953208 Points: 440 # Comments: 199",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -704,8 +826,24 @@
       "category": "v2ex",
       "tag": "分享创造",
       "published_at": "2026-12-18T22:20:46+08:00",
-      "meta_badge": "22 回复",
+      "meta_badge": "30 回复",
       "discussion_url": "https://www.v2ex.com/t/1265825"
+    },
+    {
+      "id": "18cc47999830",
+      "title": "Contabo got pwned. How bad is it? They'd like to know too",
+      "url": "https://chalmovsky.com/posts/contabo",
+      "summary": "Article URL: https://chalmovsky.com/posts/contabo Comments URL: https://news.ycombinator.com/item?id=50951711 Points: 315 # Comments: 81",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
+      "published_at": "2026-12-18T22:10:45+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "1f33bd9674bd",
@@ -743,7 +881,7 @@
       "id": "e504ea43f991",
       "title": "Long Live Anna's Archive",
       "url": "https://murugappan.com/long-live-annas-archive/",
-      "summary": "Article URL: https://murugappan.com/long-live-annas-archive/ Comments URL: https://news.ycombinator.com/item?id=50951237 Points: 1185 # Comments: 315",
+      "summary": "Article URL: https://murugappan.com/long-live-annas-archive/ Comments URL: https://news.ycombinator.com/item?id=50951237 Points: 1215 # Comments: 320",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -772,22 +910,6 @@
       "image_url": ""
     },
     {
-      "id": "4a770f02fdfc",
-      "title": "Ask HN: Should HN have its own /meet page?",
-      "url": "https://news.ycombinator.com/item?id=50950472",
-      "summary": "meet.hn creator here. With meet.hn trending again ( https://news.ycombinator.com/item?id=50947153 ), I'd like to discuss adding /meet to HN itself again. When…",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-18T20:25:18+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
       "id": "338faab208e5",
       "title": "每天看那么多人吹 vibecoding，是无脑吹还是真的很厉害？",
       "url": "https://www.v2ex.com/t/1265810",
@@ -797,24 +919,8 @@
       "category": "v2ex",
       "tag": "职场话题",
       "published_at": "2026-12-18T20:24:27+08:00",
-      "meta_badge": "70 回复",
+      "meta_badge": "75 回复",
       "discussion_url": "https://www.v2ex.com/t/1265810"
-    },
-    {
-      "id": "6e487de4f3f2",
-      "title": "Everything Is Shit Now",
-      "url": "https://enshittification.peng.ly/",
-      "summary": "Article URL: https://enshittification.peng.ly/ Comments URL: https://news.ycombinator.com/item?id=50950460 Points: 806 # Comments: 477",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-18T20:24:05+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
     },
     {
       "id": "766c4e9190ff",
@@ -849,22 +955,6 @@
       "image_url": ""
     },
     {
-      "id": "6c2bc82562b9",
-      "title": "IP address retention by ISPs approved in Germany",
-      "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328",
-      "summary": "Article URL: https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328 Comments URL: https://news.ycombinator.com/item?id=5095000…",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-18T19:30:32+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
       "id": "38605070ce9a",
       "title": "The resurrection of StaLIN",
       "url": "http://www.call-with-current-continuation.org/articles/resurrection-of-stalin.txt",
@@ -879,6 +969,19 @@
       "audio_url": "",
       "duration": "",
       "image_url": ""
+    },
+    {
+      "id": "0e88bd8934fe",
+      "title": "6.3 Astra 是真的让我觉得 AGI 临近了",
+      "url": "https://www.v2ex.com/t/1265791",
+      "summary": "他给我的感觉就是在高精度视觉视频 + 长程推理 + 实时音频识别都突破到一个临界点以后，三个能力在一个模型身上有机的融合后，真正开始解决现实世界的复杂问题了。我们看到的听音识字、推理马赛克、圆明园恢复等等都是融合带来的突破。单纯说推理能力，从我 coding 体感上跟 neon 差别不大。",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "OpenAI",
+      "published_at": "2026-12-18T18:41:54+08:00",
+      "meta_badge": "21 回复",
+      "discussion_url": "https://www.v2ex.com/t/1265791"
     },
     {
       "id": "bebba6f5f27d",
@@ -913,19 +1016,6 @@
       "image_url": ""
     },
     {
-      "id": "1e5b07c0d5b9",
-      "title": "[送码] iOS 长截图工具 AnyStitch：100 枚永久 + 100 枚年度兑换码",
-      "url": "https://www.v2ex.com/t/1265780",
-      "summary": "上次发贴（ [iOS 滚动截长图工具：AnyStitch，推广太难，寻求一波种子用户](https://www.v2ex.com/t/1264509) ）得到了很多 V 友的支持，也收到了不少非常中肯的建议。后面发现还有很多朋友没领到，留邮箱的我都尽量逐一回复补发了。 这段时间根据大家的反馈，把算法和体验又死磕了一波…",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "分享创造",
-      "published_at": "2026-12-18T17:58:13+08:00",
-      "meta_badge": "24 回复",
-      "discussion_url": "https://www.v2ex.com/t/1265780"
-    },
-    {
       "id": "4e13fe223d3f",
       "title": "本周看什么 | 最近值得一看的 9 部作品",
       "url": "https://sspai.com/post/120995",
@@ -958,35 +1048,6 @@
       "image_url": ""
     },
     {
-      "id": "50f9871a0d20",
-      "title": "普通人 vibe 和码农 vibe 的区别",
-      "url": "https://www.v2ex.com/t/1265746",
-      "summary": "以前完全不懂代码的老板开始 vibe 了，并且我发现，普通人 vibe 的时候没有所谓的条条框框，不像码农把自己框起来用 vibe 一样，因为码农的知识边际有限，总觉得要按照自己的框架来 vibe，导致被束缚在了自己的框架内。而普通人没有上限。 过去，程序员的经验能有效避免试错成本。但当 AI 大幅降低试错成本以后，…",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "问与答",
-      "published_at": "2026-12-18T16:44:26+08:00",
-      "meta_badge": "44 回复",
-      "discussion_url": "https://www.v2ex.com/t/1265746"
-    },
-    {
-      "id": "08e3a54cbc68",
-      "title": "Lies, damned lies, and AI benchmarks",
-      "url": "https://hamel.dev/blog/posts/benchmarks/",
-      "summary": "Article URL: https://hamel.dev/blog/posts/benchmarks/ Comments URL: https://news.ycombinator.com/item?id=50948647 Points: 512 # Comments: 179",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-18T16:44:07+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
       "id": "4c4d64b3496e",
       "title": "Anthropic 提供 1 亿美元去验证 AI 生成的生物学猜想",
       "url": "https://www.solidot.org/story?sid=86206",
@@ -1001,19 +1062,6 @@
       "audio_url": "",
       "duration": "",
       "image_url": ""
-    },
-    {
-      "id": "8d716396727b",
-      "title": "没想到过去一年多老婆一直在和闺蜜蛐蛐我，想离婚了。",
-      "url": "https://www.v2ex.com/t/1265743",
-      "summary": "自认为虽然是个普通人，工作和家务都尽心尽力了。没想到过去一年多老婆一直在和闺蜜蛐蛐我。 以下是我发给她的信息： 我今天看了你和你闺蜜的微信聊天记录。 你说我整天只知道和 A 还有 B 瞎聊天。A，之前我就跟他聊的不多，除了去他家当面聊。B 是因为他在搞 XX 工作，我想着以后可能会一起干活，而且两家的孩子年龄很相近，…",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "情感问题",
-      "published_at": "2026-12-18T16:29:35+08:00",
-      "meta_badge": "133 回复",
-      "discussion_url": "https://www.v2ex.com/t/1265743"
     },
     {
       "id": "5f2594a185e1",
@@ -1096,19 +1144,6 @@
       "image_url": ""
     },
     {
-      "id": "4d5662e61cf0",
-      "title": "独立开大坑之上架",
-      "url": "https://www.v2ex.com/t/1265728",
-      "summary": "国内市场建议各位在开发第一个 demo 的时候就立刻申请软著，现在申请软著的速度真的非常慢，申请到了软件也开发测试到位了。申请不到就只能花 600 元搞这个《APP 软著认证电子版权》了。 Google Play 需要花 25 美元进行开发者认证，填写的地址必须要使用水电/信用卡账单地址一致，否则无法提交审核，审核通…",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "程序员",
-      "published_at": "2026-12-18T15:36:44+08:00",
-      "meta_badge": "23 回复",
-      "discussion_url": "https://www.v2ex.com/t/1265728"
-    },
-    {
       "id": "ae9d3949bb5c",
       "title": "llm-openai-via-codex 0.1a1",
       "url": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/",
@@ -1125,19 +1160,6 @@
       "image_url": ""
     },
     {
-      "id": "658c4c3aadab",
-      "title": "周年送女朋友什么礼物啊",
-      "url": "https://www.v2ex.com/t/1265713",
-      "summary": "女朋友比我小五岁 很可爱 今年刚毕业，正在找工作，由于太极品，打算让她过完年再找。 每天下班回家，看到她就彷佛回到了年轻的时候 感觉很幸福 嘻嘻没有炫耀的意思 我女朋友很可爱，身材也不错哈哈哈哈我们马上一周年了 她也不追星，不看演唱会，问她有没有特别喜欢的，她说除了我没啥喜欢的！！！ 言归正传 希望有适合她的或者兄弟…",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "生活",
-      "published_at": "2026-12-18T14:55:59+08:00",
-      "meta_badge": "34 回复",
-      "discussion_url": "https://www.v2ex.com/t/1265713"
-    },
-    {
       "id": "d7eed2b3b8bd",
       "title": "受够了在隐私和手感之间做选择，我自己做了款 iOS 输入法：Lokey",
       "url": "https://sspai.com/post/119798",
@@ -1152,19 +1174,6 @@
       "audio_url": "",
       "duration": "",
       "image_url": ""
-    },
-    {
-      "id": "43629210aeda",
-      "title": "求助帖：如果最大化利用 codex 和 antigravity 来提高高中生的成绩？",
-      "url": "https://www.v2ex.com/t/1265710",
-      "summary": "目前孩子高二理科，平时大概 500 分，家里人希望他高考能冲到 600 分以上。现在提分进度有点慢，家里人挺着急的，我就琢磨着现在 AI 这么强大，能不能借助它来提高涨分效率？不知道各位有什么高见？ 目前我已经订阅了 Codex Plus 和 Antigravity 的 Pro 账号，如果有必要也可以进一步升级。但具…",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "问与答",
-      "published_at": "2026-12-18T14:42:30+08:00",
-      "meta_badge": "42 回复",
-      "discussion_url": "https://www.v2ex.com/t/1265710"
     },
     {
       "id": "471d31920a49",
@@ -1199,19 +1208,6 @@
       "image_url": ""
     },
     {
-      "id": "dd9407828739",
-      "title": "今天发现一段提示词，AI 嘲讽自己的，挺耐人寻味的。",
-      "url": "https://www.v2ex.com/t/1265697",
-      "summary": "Based on everything you know about me, roast and don't hold back. Say it in Chinese slung just like this, but add way more Chinese swear words 把上面这段话发给你们 AI 看看…",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "分享发现",
-      "published_at": "2026-12-18T14:02:24+08:00",
-      "meta_badge": "38 回复",
-      "discussion_url": "https://www.v2ex.com/t/1265697"
-    },
-    {
       "id": "d2b89feb59ff",
       "title": "男子从电竞酒店盗窃逾 70 根内存条",
       "url": "https://www.solidot.org/story?sid=86200",
@@ -1226,19 +1222,6 @@
       "audio_url": "",
       "duration": "",
       "image_url": ""
-    },
-    {
-      "id": "f05f2c9d5bd6",
-      "title": "野心勃勃的计划，我要做一个全新的移动端操作系统，做华为也没做到的事。",
-      "url": "https://www.v2ex.com/t/1265693",
-      "summary": "https://github.com/619dev/velox-os 写代码的是 gpt 6.3 astra 欢迎大佬们多提意见",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "分享创造",
-      "published_at": "2026-12-18T13:36:15+08:00",
-      "meta_badge": "53 回复",
-      "discussion_url": "https://www.v2ex.com/t/1265693"
     },
     {
       "id": "2dac27b7da9b",
@@ -1529,22 +1512,6 @@
       "image_url": ""
     },
     {
-      "id": "2337d6786164",
-      "title": "日记 App 的文艺复兴：一本有触感、可以翻动的数字手账",
-      "url": "https://sspai.com/post/120537",
-      "summary": "Matrix首页推荐Matrix是少数派的写作社区，我们主张分享真实的产品体验，有实用价值的经验与思考。我们会不定期挑选Matrix最优质的文章，展示来自用户的最真实的体验和观点。文章代表作者个人观点 ... 查看全文",
-      "source_id": "sspai",
-      "source_name": "少数派",
-      "category": "rss",
-      "tag": "效率",
-      "published_at": "2026-12-17T11:30:39+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
       "id": "979051f70254",
       "title": "datasette-enrichments-re2 0.2a0",
       "url": "https://simonwillison.net/2026/Dec/17/datasette-enrichments-re2/",
@@ -1577,33 +1544,30 @@
       "image_url": ""
     },
     {
-      "id": "2e3cbdc6b716",
-      "title": "派早报：Google 发布决策模型 Gemini Decision 2 等",
-      "url": "https://sspai.com/post/120876",
-      "summary": "字节跳动发布新款模型、微软推出多款小型 AI 模型等。 查看全文",
-      "source_id": "sspai",
-      "source_name": "少数派",
-      "category": "rss",
-      "tag": "效率",
-      "published_at": "2026-12-17T08:40:09+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
-      "id": "ebc1053fc37c",
-      "title": "1970s Houseplants",
-      "url": "https://www.goretro.com/2015/09/its-jungle-in-there-invasion-of-1970s.html",
-      "summary": "来源域名：goretro.com",
+      "id": "ab3104802d77",
+      "title": "Making Firecracker Deterministic",
+      "url": "https://trigger.dev/blog/deterministic-firecracker-vms",
+      "summary": "来源域名：trigger.dev",
       "source_id": "hacker_news",
       "source_name": "Hacker News",
       "category": "hn",
       "tag": "HN 热榜",
-      "published_at": "2026-12-16T10:56:19+08:00",
-      "meta_badge": "38 分 · 7 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50914222"
+      "published_at": "2026-12-17T03:22:23+08:00",
+      "meta_badge": "41 分 · 3 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50924597"
+    },
+    {
+      "id": "beb92d7db097",
+      "title": "The Missing IBM Slides",
+      "url": "https://mylesmarino.com/posts/ibm",
+      "summary": "来源域名：mylesmarino.com",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
+      "published_at": "2026-12-16T22:06:04+08:00",
+      "meta_badge": "23 分 · 2 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50919853"
     },
     {
       "id": "447400a491eb",
