@@ -42,10 +42,16 @@ jobs:
 
       - name: Commit and push updated feeds
         run: |
+          set -e
+          python -m json.tool docs/data/feeds.json > /dev/null
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet docs/data/feeds.json; then
-            git pull --rebase --autostash origin "${{ github.ref_name }}"
+            cp docs/data/feeds.json /tmp/feeds.json
+            git checkout -- docs/data/feeds.json
+            git pull --rebase origin "${{ github.ref_name }}"
+            mv /tmp/feeds.json docs/data/feeds.json
+            python -m json.tool docs/data/feeds.json > /dev/null
             git add docs/data/feeds.json
             if ! git diff --cached --quiet; then
               git commit -m "chore(data): update feeds [skip ci]"

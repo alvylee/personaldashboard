@@ -1,9 +1,5 @@
 {
-<<<<<<< Updated upstream
   "updated_at": "2026-12-20T03:39:46+08:00",
-=======
-  "updated_at": "2026-12-20T03:40:30+08:00",
->>>>>>> Stashed changes
   "is_seed": false,
   "total_items": 103,
   "sources_status": [
@@ -114,11 +110,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:39:44+08:00",
-=======
-      "published_at": "2026-12-20T03:40:30+08:00",
->>>>>>> Stashed changes
       "meta_badge": "Python · 329 stars today",
       "discussion_url": ""
     },
@@ -131,11 +123,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:39:44+08:00",
-=======
-      "published_at": "2026-12-20T03:40:30+08:00",
->>>>>>> Stashed changes
       "meta_badge": "TypeScript · 1,319 stars today",
       "discussion_url": ""
     },
@@ -148,11 +136,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:39:44+08:00",
-=======
-      "published_at": "2026-12-20T03:40:30+08:00",
->>>>>>> Stashed changes
       "meta_badge": "Python · 83 stars today",
       "discussion_url": ""
     },
@@ -165,11 +149,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:39:44+08:00",
-=======
-      "published_at": "2026-12-20T03:40:30+08:00",
->>>>>>> Stashed changes
       "meta_badge": "JavaScript · 12 stars today",
       "discussion_url": ""
     },
@@ -182,11 +162,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Shell",
-<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:39:44+08:00",
-=======
-      "published_at": "2026-12-20T03:40:30+08:00",
->>>>>>> Stashed changes
       "meta_badge": "Shell · 1,170 stars today",
       "discussion_url": ""
     },
@@ -199,11 +175,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:39:44+08:00",
-=======
-      "published_at": "2026-12-20T03:40:30+08:00",
->>>>>>> Stashed changes
       "meta_badge": "Python · 383 stars today",
       "discussion_url": ""
     },
@@ -216,11 +188,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Rust",
-<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:39:44+08:00",
-=======
-      "published_at": "2026-12-20T03:40:30+08:00",
->>>>>>> Stashed changes
       "meta_badge": "Rust · 598 stars today",
       "discussion_url": ""
     },
@@ -233,11 +201,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:39:44+08:00",
-=======
-      "published_at": "2026-12-20T03:40:30+08:00",
->>>>>>> Stashed changes
       "meta_badge": "Python · 305 stars today",
       "discussion_url": ""
     },
@@ -250,11 +214,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "C",
-<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:39:44+08:00",
-=======
-      "published_at": "2026-12-20T03:40:30+08:00",
->>>>>>> Stashed changes
       "meta_badge": "C · 95 stars today",
       "discussion_url": ""
     },
@@ -267,11 +227,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:39:44+08:00",
-=======
-      "published_at": "2026-12-20T03:40:30+08:00",
->>>>>>> Stashed changes
       "meta_badge": "Python · 334 stars today",
       "discussion_url": ""
     },
@@ -284,11 +240,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Swift",
-<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:39:44+08:00",
-=======
-      "published_at": "2026-12-20T03:40:30+08:00",
->>>>>>> Stashed changes
       "meta_badge": "Swift · 189 stars today",
       "discussion_url": ""
     },
@@ -301,11 +253,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:39:44+08:00",
-=======
-      "published_at": "2026-12-20T03:40:30+08:00",
->>>>>>> Stashed changes
       "meta_badge": "TypeScript · 197 stars today",
       "discussion_url": ""
     },
@@ -335,11 +283,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-20T02:29:30+08:00",
-<<<<<<< Updated upstream
       "meta_badge": "218 分 · 77 评论",
-=======
-      "meta_badge": "220 分 · 78 评论",
->>>>>>> Stashed changes
       "discussion_url": "https://news.ycombinator.com/item?id=50968353"
     },
     {
@@ -397,7 +341,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-20T01:41:49+08:00",
-      "meta_badge": "81 分 · 11 评论",
+      "meta_badge": "80 分 · 11 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50967791"
     },
     {
@@ -500,7 +444,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-19T23:58:33+08:00",
-      "meta_badge": "183 分 · 51 评论",
+      "meta_badge": "182 分 · 50 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50966333"
     },
     {
@@ -529,11 +473,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-19T23:15:45+08:00",
-<<<<<<< Updated upstream
       "meta_badge": "76 分 · 70 评论",
-=======
-      "meta_badge": "77 分 · 71 评论",
->>>>>>> Stashed changes
       "discussion_url": "https://news.ycombinator.com/item?id=50965782"
     },
     {
@@ -1156,11 +1096,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-18T23:05:23+08:00",
-<<<<<<< Updated upstream
       "meta_badge": "84 分 · 13 评论",
-=======
-      "meta_badge": "85 分 · 13 评论",
->>>>>>> Stashed changes
       "discussion_url": "https://news.ycombinator.com/item?id=50952429"
     },
     {
@@ -1685,11 +1621,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-16T02:30:12+08:00",
-<<<<<<< Updated upstream
       "meta_badge": "23 分 · 2 评论",
-=======
-      "meta_badge": "24 分 · 2 评论",
->>>>>>> Stashed changes
       "discussion_url": "https://news.ycombinator.com/item?id=50908720"
     },
     {

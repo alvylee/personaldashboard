@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: free-games-update
+  group: data-update
   cancel-in-progress: false
 
 jobs:
@@ -42,10 +42,16 @@ jobs:
 
       - name: Commit and push updated free games
         run: |
+          set -e
+          python -m json.tool docs/data/free_games.json > /dev/null
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet docs/data/free_games.json; then
-            git pull --rebase --autostash origin "${{ github.ref_name }}"
+            cp docs/data/free_games.json /tmp/free_games.json
+            git checkout -- docs/data/free_games.json
+            git pull --rebase origin "${{ github.ref_name }}"
+            mv /tmp/free_games.json docs/data/free_games.json
+            python -m json.tool docs/data/free_games.json > /dev/null
             git add docs/data/free_games.json
             if ! git diff --cached --quiet; then
               git commit -m "chore(data): update free games [skip ci]"
