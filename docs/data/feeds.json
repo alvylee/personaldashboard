@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T02:33:14+08:00",
+  "updated_at": "2026-12-20T03:37:52+08:00",
   "is_seed": false,
   "total_items": 103,
   "sources_status": [
@@ -110,7 +110,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T02:33:12+08:00",
+      "published_at": "2026-12-20T03:37:49+08:00",
       "meta_badge": "Python · 329 stars today",
       "discussion_url": ""
     },
@@ -123,7 +123,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-20T02:33:12+08:00",
+      "published_at": "2026-12-20T03:37:49+08:00",
       "meta_badge": "TypeScript · 1,319 stars today",
       "discussion_url": ""
     },
@@ -136,7 +136,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T02:33:12+08:00",
+      "published_at": "2026-12-20T03:37:49+08:00",
       "meta_badge": "Python · 83 stars today",
       "discussion_url": ""
     },
@@ -149,7 +149,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-20T02:33:12+08:00",
+      "published_at": "2026-12-20T03:37:49+08:00",
       "meta_badge": "JavaScript · 12 stars today",
       "discussion_url": ""
     },
@@ -162,7 +162,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Shell",
-      "published_at": "2026-12-20T02:33:12+08:00",
+      "published_at": "2026-12-20T03:37:49+08:00",
       "meta_badge": "Shell · 1,170 stars today",
       "discussion_url": ""
     },
@@ -175,7 +175,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T02:33:12+08:00",
+      "published_at": "2026-12-20T03:37:49+08:00",
       "meta_badge": "Python · 383 stars today",
       "discussion_url": ""
     },
@@ -188,7 +188,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Rust",
-      "published_at": "2026-12-20T02:33:12+08:00",
+      "published_at": "2026-12-20T03:37:49+08:00",
       "meta_badge": "Rust · 598 stars today",
       "discussion_url": ""
     },
@@ -201,7 +201,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T02:33:12+08:00",
+      "published_at": "2026-12-20T03:37:49+08:00",
       "meta_badge": "Python · 305 stars today",
       "discussion_url": ""
     },
@@ -214,7 +214,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "C",
-      "published_at": "2026-12-20T02:33:12+08:00",
+      "published_at": "2026-12-20T03:37:49+08:00",
       "meta_badge": "C · 95 stars today",
       "discussion_url": ""
     },
@@ -227,7 +227,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T02:33:12+08:00",
+      "published_at": "2026-12-20T03:37:49+08:00",
       "meta_badge": "Python · 334 stars today",
       "discussion_url": ""
     },
@@ -240,7 +240,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Swift",
-      "published_at": "2026-12-20T02:33:12+08:00",
+      "published_at": "2026-12-20T03:37:49+08:00",
       "meta_badge": "Swift · 189 stars today",
       "discussion_url": ""
     },
@@ -253,9 +253,38 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-20T02:33:12+08:00",
+      "published_at": "2026-12-20T03:37:49+08:00",
       "meta_badge": "TypeScript · 197 stars today",
       "discussion_url": ""
+    },
+    {
+      "id": "60409511ad0e",
+      "title": "Deploying a payphone on a tiny Pacific Island for fun and zero profit",
+      "url": "https://nickvsnetworking.com/deploying-a-payphone-on-a-tiny-pacific-island-for-fun-and-zero-profit/",
+      "summary": "Comments",
+      "source_id": "lobsters",
+      "source_name": "Lobsters",
+      "category": "rss",
+      "tag": "工程",
+      "published_at": "2026-12-20T03:15:33+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "a98a7f5b8a01",
+      "title": "Tell HN: Opus 5.5 refuses to work on any \"biology-adjacent\" code",
+      "url": "https://news.ycombinator.com/item?id=50968353",
+      "summary": "I'm a postdoc and work in biomedical research. Our group focuses on computational analysis of human blood cells and we routinely train deep learning models on…",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
+      "published_at": "2026-12-20T02:29:30+08:00",
+      "meta_badge": "209 分 · 73 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50968353"
     },
     {
       "id": "30eb31d08af0",
@@ -283,7 +312,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-20T01:58:06+08:00",
-      "meta_badge": "17 分 · 2 评论",
+      "meta_badge": "43 分 · 10 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50967977"
     },
     {
@@ -312,8 +341,21 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-20T01:41:49+08:00",
-      "meta_badge": "32 分 · 6 评论",
+      "meta_badge": "80 分 · 11 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50967791"
+    },
+    {
+      "id": "ae0e46fb49ab",
+      "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
+      "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
+      "summary": "来源域名：manifold.security",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
+      "published_at": "2026-12-20T01:41:33+08:00",
+      "meta_badge": "27 分 · 1 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50967788"
     },
     {
       "id": "969740ef7bdf",
@@ -373,12 +415,12 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-20T00:16:56+08:00",
-      "meta_badge": "45 分 · 9 评论",
+      "meta_badge": "59 分 · 16 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50966622"
     },
     {
-      "id": "36bc58b2c336",
-      "title": "Mitnc – MIT for everyone except Anthropic license",
+      "id": "9c0273914aac",
+      "title": "MIT + NO CLAUDE License (MITNC-1.0)",
       "url": "https://github.com/the-shop/mitnc",
       "summary": "来源域名：github.com",
       "source_id": "hacker_news",
@@ -386,7 +428,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-20T00:14:51+08:00",
-      "meta_badge": "652 分 · 201 评论",
+      "meta_badge": "959 分 · 273 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50966598"
     },
     {
@@ -399,7 +441,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-19T23:58:33+08:00",
-      "meta_badge": "138 分 · 37 评论",
+      "meta_badge": "182 分 · 50 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50966333"
     },
     {
@@ -419,6 +461,19 @@
       "image_url": ""
     },
     {
+      "id": "bd409acc9006",
+      "title": "1Password to stop using Linux devices after fake job interview led to breach",
+      "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
+      "summary": "来源域名：theregister.com",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
+      "published_at": "2026-12-19T23:15:45+08:00",
+      "meta_badge": "74 分 · 69 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50965782"
+    },
+    {
       "id": "09a157959139",
       "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
       "url": "https://twitter.com/mark_k/status/2134189805395120497",
@@ -428,7 +483,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-19T22:06:24+08:00",
-      "meta_badge": "1003 分 · 393 评论",
+      "meta_badge": "1210 分 · 487 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50965083"
     },
     {
@@ -451,14 +506,17 @@
       "id": "8026f638183c",
       "title": "The Wastefulness of Tech",
       "url": "https://tadaima.bearblog.dev/buy-buy-buy-consume-consume-consume/",
-      "summary": "来源域名：tadaima.bearblog.dev",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
+      "summary": "Article URL: https://tadaima.bearblog.dev/buy-buy-buy-consume-consume-consume/ Comments URL: https://news.ycombinator.com/item?id=50964784 Points: 349 # Commen…",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-19T21:30:02+08:00",
-      "meta_badge": "337 分 · 218 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50964784"
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "14c67f680ed0",
@@ -502,7 +560,7 @@
       "category": "v2ex",
       "tag": "Local LLM",
       "published_at": "2026-12-19T19:56:02+08:00",
-      "meta_badge": "23 回复",
+      "meta_badge": "26 回复",
       "discussion_url": "https://www.v2ex.com/t/1265956"
     },
     {
@@ -560,7 +618,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-19T16:04:59+08:00",
-      "meta_badge": "828 分 · 255 评论",
+      "meta_badge": "896 分 · 274 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50962809"
     },
     {
@@ -651,7 +709,7 @@
       "id": "f1f0337748ff",
       "title": "“Reject all” didn’t stop tracking on popular websites where the click worked",
       "url": "https://opendingo.com/research/2026-11-popular-websites",
-      "summary": "Article URL: https://opendingo.com/research/2026-11-popular-websites Comments URL: https://news.ycombinator.com/item?id=50961743 Points: 344 # Comments: 176",
+      "summary": "Article URL: https://opendingo.com/research/2026-11-popular-websites Comments URL: https://news.ycombinator.com/item?id=50961743 Points: 348 # Comments: 180",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -728,7 +786,7 @@
       "category": "v2ex",
       "tag": "分享创造",
       "published_at": "2026-12-19T10:25:17+08:00",
-      "meta_badge": "39 回复",
+      "meta_badge": "40 回复",
       "discussion_url": "https://www.v2ex.com/t/1265858"
     },
     {
@@ -751,7 +809,7 @@
       "id": "0b4aefa6a236",
       "title": "Expanding our safeguards on AI research",
       "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-      "summary": "Article URL: https://www.anthropic.com/news/expanding-safeguards-ai-research Comments URL: https://news.ycombinator.com/item?id=50960304 Points: 645 # Comments…",
+      "summary": "Article URL: https://www.anthropic.com/news/expanding-safeguards-ai-research Comments URL: https://news.ycombinator.com/item?id=50960304 Points: 654 # Comments…",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -767,7 +825,7 @@
       "id": "05d4c50fb22f",
       "title": "Cyberpunk 2077 playable at 70fps on Linux on M5 Max MacBook",
       "url": "https://weirdware.io/aurora/cyberpunk-performance.html",
-      "summary": "Article URL: https://weirdware.io/aurora/cyberpunk-performance.html Comments URL: https://news.ycombinator.com/item?id=50960211 Points: 379 # Comments: 230",
+      "summary": "Article URL: https://weirdware.io/aurora/cyberpunk-performance.html Comments URL: https://news.ycombinator.com/item?id=50960211 Points: 393 # Comments: 237",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -831,7 +889,7 @@
       "id": "90296cb4eaf6",
       "title": "GTA VI Now Playable at 30 FPS on Linux",
       "url": "https://portwatch-vi.xyz/",
-      "summary": "Article URL: https://portwatch-vi.xyz/ Comments URL: https://news.ycombinator.com/item?id=50957790 Points: 647 # Comments: 598",
+      "summary": "Article URL: https://portwatch-vi.xyz/ Comments URL: https://news.ycombinator.com/item?id=50957790 Points: 661 # Comments: 618",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -863,7 +921,7 @@
       "id": "620fa622f24e",
       "title": "Muse Glimmer 1.5",
       "url": "https://dev.meta.ai/models/muse-glimmer",
-      "summary": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B Comments URL: https://news.ycombinator.com/item?id=50957517 Points: 693 # Comments: 203",
+      "summary": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B Comments URL: https://news.ycombinator.com/item?id=50957517 Points: 704 # Comments: 207",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -879,28 +937,12 @@
       "id": "a62ae5e074a0",
       "title": "New versions of CockroachDB are going to be closed source",
       "url": "https://www.cockroachlabs.com/blog/source-code-protection/",
-      "summary": "Article URL: https://www.cockroachlabs.com/blog/source-code-protection/ Comments URL: https://news.ycombinator.com/item?id=50957123 Points: 436 # Comments: 263",
+      "summary": "Article URL: https://www.cockroachlabs.com/blog/source-code-protection/ Comments URL: https://news.ycombinator.com/item?id=50957123 Points: 438 # Comments: 266",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
       "tag": "英文精选",
       "published_at": "2026-12-19T04:50:26+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
-      "id": "62b3ccbc7429",
-      "title": "Bongo Cat",
-      "url": "https://bongo.cat/",
-      "summary": "Article URL: https://bongo.cat/ Comments URL: https://news.ycombinator.com/item?id=50956647 Points: 383 # Comments: 72",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-19T04:06:49+08:00",
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
@@ -938,19 +980,6 @@
       "audio_url": "",
       "duration": "",
       "image_url": ""
-    },
-    {
-      "id": "e58ef89e593c",
-      "title": "Anna's Archive Torrent Swarm Triage",
-      "url": "https://project-elyx.github.io/ATor/",
-      "summary": "来源域名：project-elyx.github.io",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
-      "published_at": "2026-12-19T02:06:01+08:00",
-      "meta_badge": "1399 分 · 367 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50955002"
     },
     {
       "id": "50a4b585f835",
@@ -1058,7 +1087,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-18T23:05:23+08:00",
-      "meta_badge": "71 分 · 9 评论",
+      "meta_badge": "82 分 · 13 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50952429"
     },
     {
@@ -1478,22 +1507,6 @@
       "image_url": ""
     },
     {
-      "id": "b13d7a138a07",
-      "title": "Magnolia, a free post-quantum CA operated in Europe",
-      "url": "https://blog.magnolia-ca.eu/hello/",
-      "summary": "Comments",
-      "source_id": "lobsters",
-      "source_name": "Lobsters",
-      "category": "rss",
-      "tag": "工程",
-      "published_at": "2026-12-18T04:21:14+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
       "id": "f761365bb49c",
       "title": "XCD 1,7/65E 评测：从哈苏新一代「镜皇」，看到中画幅摄影的未来",
       "url": "https://www.ifanr.com/1701692?utm_source=rss&utm_medium=rss&utm_campaign",
@@ -1558,19 +1571,6 @@
       "image_url": ""
     },
     {
-      "id": "65f89d881a97",
-      "title": "Disassembling a ThinkPad 220 from Japan",
-      "url": "https://justanotherelectronicsblog.com/?p=1331",
-      "summary": "来源域名：justanotherelectronicsblog.com",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
-      "published_at": "2026-12-17T09:11:05+08:00",
-      "meta_badge": "32 分 · 2 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50928980"
-    },
-    {
       "id": "979051f70254",
       "title": "datasette-enrichments-re2 0.2a0",
       "url": "https://simonwillison.net/2026/Dec/17/datasette-enrichments-re2/",
@@ -1603,17 +1603,17 @@
       "image_url": ""
     },
     {
-      "id": "4ceda6863569",
-      "title": "UWS Woman Still Lives with 2 Turtles She Saved from Soup in 1975",
-      "url": "https://www.westsiderag.com/2026/12/07/uws-woman-saved-2-turtles-from-becoming-soup-at-citarella-in-1975-51-years-later-they-still-live-with-her",
-      "summary": "来源域名：westsiderag.com",
+      "id": "0f6aac1dc451",
+      "title": "The Law of Leaky Abstractions (2002)",
+      "url": "https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/",
+      "summary": "来源域名：joelonsoftware.com",
       "source_id": "hacker_news",
       "source_name": "Hacker News",
       "category": "hn",
       "tag": "HN 热榜",
-      "published_at": "2026-12-17T08:35:08+08:00",
-      "meta_badge": "222 分 · 122 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50928555"
+      "published_at": "2026-12-16T02:30:12+08:00",
+      "meta_badge": "20 分 · 2 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50908720"
     },
     {
       "id": "447400a491eb",
