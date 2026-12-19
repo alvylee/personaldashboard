@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-20T04:05:20+08:00",
+  "updated_at": "2026-12-20T07:09:41+08:00",
   "is_seed": false,
-  "total_items": 103,
+  "total_items": 102,
   "sources_status": [
     {
       "id": "github_trending",
@@ -110,7 +110,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T04:05:18+08:00",
+      "published_at": "2026-12-20T07:09:39+08:00",
       "meta_badge": "Python · 329 stars today",
       "discussion_url": ""
     },
@@ -123,7 +123,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-20T04:05:18+08:00",
+      "published_at": "2026-12-20T07:09:39+08:00",
       "meta_badge": "TypeScript · 1,319 stars today",
       "discussion_url": ""
     },
@@ -136,7 +136,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T04:05:18+08:00",
+      "published_at": "2026-12-20T07:09:39+08:00",
       "meta_badge": "Python · 83 stars today",
       "discussion_url": ""
     },
@@ -149,7 +149,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-20T04:05:18+08:00",
+      "published_at": "2026-12-20T07:09:39+08:00",
       "meta_badge": "JavaScript · 12 stars today",
       "discussion_url": ""
     },
@@ -162,7 +162,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Shell",
-      "published_at": "2026-12-20T04:05:18+08:00",
+      "published_at": "2026-12-20T07:09:39+08:00",
       "meta_badge": "Shell · 1,170 stars today",
       "discussion_url": ""
     },
@@ -175,7 +175,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T04:05:18+08:00",
+      "published_at": "2026-12-20T07:09:39+08:00",
       "meta_badge": "Python · 383 stars today",
       "discussion_url": ""
     },
@@ -188,7 +188,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Rust",
-      "published_at": "2026-12-20T04:05:18+08:00",
+      "published_at": "2026-12-20T07:09:39+08:00",
       "meta_badge": "Rust · 598 stars today",
       "discussion_url": ""
     },
@@ -201,7 +201,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T04:05:18+08:00",
+      "published_at": "2026-12-20T07:09:39+08:00",
       "meta_badge": "Python · 305 stars today",
       "discussion_url": ""
     },
@@ -214,7 +214,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "C",
-      "published_at": "2026-12-20T04:05:18+08:00",
+      "published_at": "2026-12-20T07:09:39+08:00",
       "meta_badge": "C · 95 stars today",
       "discussion_url": ""
     },
@@ -227,7 +227,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T04:05:18+08:00",
+      "published_at": "2026-12-20T07:09:39+08:00",
       "meta_badge": "Python · 334 stars today",
       "discussion_url": ""
     },
@@ -240,7 +240,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Swift",
-      "published_at": "2026-12-20T04:05:18+08:00",
+      "published_at": "2026-12-20T07:09:39+08:00",
       "meta_badge": "Swift · 189 stars today",
       "discussion_url": ""
     },
@@ -253,22 +253,51 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-20T04:05:18+08:00",
+      "published_at": "2026-12-20T07:09:39+08:00",
       "meta_badge": "TypeScript · 197 stars today",
       "discussion_url": ""
     },
     {
-      "id": "5d704c74354a",
-      "title": "License plate cameras appear to violate Pennsylvania law against surveillance",
-      "url": "https://www.mcall.com/2026/12/17/get-the-flock-out-license-plate-cameras-appear-to-violate-pa-law-against-surveillance/",
-      "summary": "来源域名：mcall.com",
+      "id": "1f509fdd2962",
+      "title": "Don't Pay Claude API Rates",
+      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+      "summary": "来源域名：lukasschwab.me",
       "source_id": "hacker_news",
       "source_name": "Hacker News",
       "category": "hn",
       "tag": "HN 热榜",
-      "published_at": "2026-12-20T03:26:41+08:00",
-      "meta_badge": "23 分 · 2 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50969015"
+      "published_at": "2026-12-20T06:47:07+08:00",
+      "meta_badge": "73 分 · 8 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50971112"
+    },
+    {
+      "id": "3c033255cb8e",
+      "title": "Quoting Maciej Cegłowski",
+      "url": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/",
+      "summary": "There was a sharp divide between participants who used AI coding assistants in their work, and those who had only interacted with them in text. Anyone who wrot…",
+      "source_id": "simonwillison",
+      "source_name": "Simon Willison's Weblog",
+      "category": "rss",
+      "tag": "AI",
+      "published_at": "2026-12-20T05:53:24+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "db4525e77a8e",
+      "title": "Mateo Flórez, 90-year-old inventor creating paintings with X-ray and a scalpel",
+      "url": "https://en.ara.cat/sunday/mateo-florez-the-ninety-year-old-inventor-who-has-gone-viral-with-an-x-ray-and-scalpel_130_5935510.html",
+      "summary": "来源域名：en.ara.cat",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
+      "published_at": "2026-12-20T04:02:01+08:00",
+      "meta_badge": "44 分 · 0 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50969462"
     },
     {
       "id": "60409511ad0e",
@@ -287,30 +316,20 @@
       "image_url": ""
     },
     {
-      "id": "b7cdf1e9ff7f",
-      "title": "It's Time to Declaude",
-      "url": "https://twitter.com/ylecun/status/2134295429923676256",
-      "summary": "来源域名：twitter.com",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
-      "published_at": "2026-12-20T02:51:14+08:00",
-      "meta_badge": "54 分 · 5 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50968602"
-    },
-    {
       "id": "a98a7f5b8a01",
       "title": "Tell HN: Opus 5.5 refuses to work on any \"biology-adjacent\" code",
       "url": "https://news.ycombinator.com/item?id=50968353",
       "summary": "I'm a postdoc and work in biomedical research. Our group focuses on computational analysis of human blood cells and we routinely train deep learning models on…",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-20T02:29:30+08:00",
-      "meta_badge": "306 分 · 131 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50968353"
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "30eb31d08af0",
@@ -329,8 +348,8 @@
       "image_url": ""
     },
     {
-      "id": "d625155781e0",
-      "title": "Brilliant Computer Chip Diné Weaving",
+      "id": "7eac8de141a8",
+      "title": "Brilliant computer chip Diné weaving",
       "url": "http://www.righto.com/2026/12/navajo-chip-weaving-lm100.html",
       "summary": "来源域名：righto.com",
       "source_id": "hacker_news",
@@ -338,7 +357,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-20T01:58:06+08:00",
-      "meta_badge": "57 分 · 10 评论",
+      "meta_badge": "111 分 · 15 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50967977"
     },
     {
@@ -356,19 +375,6 @@
       "audio_url": "",
       "duration": "",
       "image_url": ""
-    },
-    {
-      "id": "ae0e46fb49ab",
-      "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
-      "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
-      "summary": "来源域名：manifold.security",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
-      "published_at": "2026-12-20T01:41:33+08:00",
-      "meta_badge": "32 分 · 1 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50967788"
     },
     {
       "id": "969740ef7bdf",
@@ -419,23 +425,10 @@
       "image_url": ""
     },
     {
-      "id": "9e5a9de728c1",
-      "title": "Low Tech Webring Directory",
-      "url": "https://emreed.net/LowTech_Directory",
-      "summary": "来源域名：emreed.net",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
-      "published_at": "2026-12-20T00:16:56+08:00",
-      "meta_badge": "62 分 · 21 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50966622"
-    },
-    {
       "id": "9c0273914aac",
       "title": "MIT + NO CLAUDE License (MITNC-1.0)",
       "url": "https://github.com/the-shop/mitnc",
-      "summary": "Article URL: https://github.com/the-shop/mitnc Comments URL: https://news.ycombinator.com/item?id=50966598 Points: 1069 # Comments: 287",
+      "summary": "Article URL: https://github.com/the-shop/mitnc Comments URL: https://news.ycombinator.com/item?id=50966598 Points: 1495 # Comments: 384",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -473,14 +466,27 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-19T23:15:45+08:00",
-      "meta_badge": "98 分 · 98 评论",
+      "meta_badge": "219 分 · 207 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50965782"
+    },
+    {
+      "id": "7f35fdb2e9c3",
+      "title": "What code looks like when you're blind",
+      "url": "https://quin.fyi/posts/what-code-looks-like.html",
+      "summary": "来源域名：quin.fyi",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
+      "published_at": "2026-12-19T22:10:05+08:00",
+      "meta_badge": "131 分 · 17 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50965110"
     },
     {
       "id": "09a157959139",
       "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
       "url": "https://twitter.com/mark_k/status/2134189805395120497",
-      "summary": "Article URL: https://twitter.com/mark_k/status/2134189805395120497 Comments URL: https://news.ycombinator.com/item?id=50965083 Points: 1295 # Comments: 507",
+      "summary": "https://twitter.com/ylecun/status/2134295429923676256 Comments URL: https://news.ycombinator.com/item?id=50965083 Points: 1757 # Comments: 653",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -512,7 +518,7 @@
       "id": "cd9dc1d403ba",
       "title": "The wastefulness of tech",
       "url": "https://tadaima.bearblog.dev/buy-buy-buy-consume-consume-consume/",
-      "summary": "Article URL: https://tadaima.bearblog.dev/buy-buy-buy-consume-consume-consume/ Comments URL: https://news.ycombinator.com/item?id=50964784 Points: 371 # Commen…",
+      "summary": "Article URL: https://tadaima.bearblog.dev/buy-buy-buy-consume-consume-consume/ Comments URL: https://news.ycombinator.com/item?id=50964784 Points: 403 # Commen…",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -566,7 +572,7 @@
       "category": "v2ex",
       "tag": "Local LLM",
       "published_at": "2026-12-19T19:56:02+08:00",
-      "meta_badge": "26 回复",
+      "meta_badge": "27 回复",
       "discussion_url": "https://www.v2ex.com/t/1265956"
     },
     {
@@ -718,7 +724,7 @@
       "id": "f1f0337748ff",
       "title": "“Reject all” didn’t stop tracking on popular websites where the click worked",
       "url": "https://opendingo.com/research/2026-11-popular-websites",
-      "summary": "Article URL: https://opendingo.com/research/2026-11-popular-websites Comments URL: https://news.ycombinator.com/item?id=50961743 Points: 350 # Comments: 181",
+      "summary": "Article URL: https://opendingo.com/research/2026-11-popular-websites Comments URL: https://news.ycombinator.com/item?id=50961743 Points: 354 # Comments: 184",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -729,6 +735,19 @@
       "audio_url": "",
       "duration": "",
       "image_url": ""
+    },
+    {
+      "id": "3d3c16d48a49",
+      "title": "Woman experienced 'hibernation-like' state in winter for more than 30 years",
+      "url": "https://www.theguardian.com/science/2026/dec/18/woman-hibernation-syndrome-winter",
+      "summary": "来源域名：theguardian.com",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
+      "published_at": "2026-12-19T11:48:35+08:00",
+      "meta_badge": "111 分 · 51 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50961166"
     },
     {
       "id": "a6ae92ef5ca5",
@@ -818,7 +837,7 @@
       "id": "0b4aefa6a236",
       "title": "Expanding our safeguards on AI research",
       "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-      "summary": "Article URL: https://www.anthropic.com/news/expanding-safeguards-ai-research Comments URL: https://news.ycombinator.com/item?id=50960304 Points: 679 # Comments…",
+      "summary": "Article URL: https://www.anthropic.com/news/expanding-safeguards-ai-research Comments URL: https://news.ycombinator.com/item?id=50960304 Points: 743 # Comments…",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -834,7 +853,7 @@
       "id": "05d4c50fb22f",
       "title": "Cyberpunk 2077 playable at 70fps on Linux on M5 Max MacBook",
       "url": "https://weirdware.io/aurora/cyberpunk-performance.html",
-      "summary": "Article URL: https://weirdware.io/aurora/cyberpunk-performance.html Comments URL: https://news.ycombinator.com/item?id=50960211 Points: 402 # Comments: 243",
+      "summary": "Article URL: https://weirdware.io/aurora/cyberpunk-performance.html Comments URL: https://news.ycombinator.com/item?id=50960211 Points: 417 # Comments: 262",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -879,26 +898,10 @@
       "image_url": ""
     },
     {
-      "id": "7f35fdb2e9c3",
-      "title": "What code looks like when you're blind",
-      "url": "https://quin.fyi/posts/what-code-looks-like.html",
-      "summary": "Comments",
-      "source_id": "lobsters",
-      "source_name": "Lobsters",
-      "category": "rss",
-      "tag": "工程",
-      "published_at": "2026-12-19T07:15:58+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
       "id": "90296cb4eaf6",
       "title": "GTA VI Now Playable at 30 FPS on Linux",
       "url": "https://portwatch-vi.xyz/",
-      "summary": "Article URL: https://portwatch-vi.xyz/ Comments URL: https://news.ycombinator.com/item?id=50957790 Points: 670 # Comments: 631",
+      "summary": "Article URL: https://portwatch-vi.xyz/ Comments URL: https://news.ycombinator.com/item?id=50957790 Points: 683 # Comments: 658",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -930,28 +933,12 @@
       "id": "620fa622f24e",
       "title": "Muse Glimmer 1.5",
       "url": "https://dev.meta.ai/models/muse-glimmer",
-      "summary": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B Comments URL: https://news.ycombinator.com/item?id=50957517 Points: 722 # Comments: 213",
+      "summary": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B Comments URL: https://news.ycombinator.com/item?id=50957517 Points: 736 # Comments: 226",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
       "tag": "英文精选",
       "published_at": "2026-12-19T05:24:54+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
-      "id": "bc171fdc63b7",
-      "title": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
-      "url": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
-      "summary": "Article URL: https://knoxcall.com/blog/article/redis-github-breach-package-signing-key Comments URL: https://news.ycombinator.com/item?id=50957204 Points: 348…",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-19T04:56:56+08:00",
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
@@ -989,6 +976,19 @@
       "audio_url": "",
       "duration": "",
       "image_url": ""
+    },
+    {
+      "id": "6e0ef7630109",
+      "title": "City Wikis could make the internet kinda fun again",
+      "url": "https://weirdgloop.org/blog/i-think-city-wikis-could-make-the-internet-kinda-fun-again",
+      "summary": "来源域名：weirdgloop.org",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
+      "published_at": "2026-12-19T02:47:10+08:00",
+      "meta_badge": "93 分 · 27 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50955613"
     },
     {
       "id": "50a4b585f835",
@@ -1117,6 +1117,19 @@
       "audio_url": "",
       "duration": "",
       "image_url": ""
+    },
+    {
+      "id": "72800f8e6cda",
+      "title": "Notes from atop the A.I. summit",
+      "url": "https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm",
+      "summary": "来源域名：idlewords.com",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
+      "published_at": "2026-12-18T21:52:39+08:00",
+      "meta_badge": "69 分 · 30 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50951469"
     },
     {
       "id": "c7c043152723",
@@ -1407,6 +1420,19 @@
       "image_url": ""
     },
     {
+      "id": "1bc189217cee",
+      "title": "FLAME: Modified LAME MP3 encoder",
+      "url": "https://github.com/marcoarment/flame",
+      "summary": "https://mastodon.social/@marcoarment/117804529493248057",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
+      "published_at": "2026-12-18T09:47:45+08:00",
+      "meta_badge": "69 分 · 20 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50945868"
+    },
+    {
       "id": "e6af12064636",
       "title": "派早报：富士 X-T6 相机正式开售、大疆发布 Osmo Mobile 9 手机云台等",
       "url": "https://sspai.com/post/120954",
@@ -1581,48 +1607,6 @@
       "audio_url": "",
       "duration": "",
       "image_url": ""
-    },
-    {
-      "id": "2c8063fd5fc5",
-      "title": "re2-pyodide v1.1.20261208",
-      "url": "https://simonwillison.net/2026/Dec/17/re2-pyodide/",
-      "summary": "Release: re2-pyodide v1.1.20261208 Google's re2 library provides a fast and safe regular expression implementation, designed to handle regular expressions from…",
-      "source_id": "simonwillison",
-      "source_name": "Simon Willison's Weblog",
-      "category": "rss",
-      "tag": "AI",
-      "published_at": "2026-12-17T08:42:42+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
-      "id": "e992619c99c5",
-      "title": "The Shoebox Mindset",
-      "url": "https://brennan.day/the-shoebox-mindset/",
-      "summary": "来源域名：brennan.day",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
-      "published_at": "2026-12-16T22:20:15+08:00",
-      "meta_badge": "9 分 · 0 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50920046"
-    },
-    {
-      "id": "0f6aac1dc451",
-      "title": "The Law of Leaky Abstractions (2002)",
-      "url": "https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/",
-      "summary": "来源域名：joelonsoftware.com",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
-      "published_at": "2026-12-16T02:30:12+08:00",
-      "meta_badge": "37 分 · 4 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50908720"
     },
     {
       "id": "447400a491eb",
