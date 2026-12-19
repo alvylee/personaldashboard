@@ -7,17 +7,17 @@ import {
   saveGitHubConfig,
   setupPrivateGistAndActionsSecrets,
   testConnection
-} from "./github_api.js?v=32";
-import { createFeedsModule } from "./feeds.js?v=32";
-import { createPodcastsModule } from "./podcasts.js?v=32";
+} from "./github_api.js?v=33";
+import { createFeedsModule } from "./feeds.js?v=33";
+import { createPodcastsModule } from "./podcasts.js?v=33";
 import { createTodosModule } from "./todos.js";
-import { createCheckinsModule } from "./checkins.js?v=32";
+import { createCheckinsModule } from "./checkins.js?v=33";
 import { createCredentialsModule } from "./credentials.js";
-import { createPodcastManagerModule } from "./podcast_manager.js?v=32";
-import { createWeatherModule } from "./weather.js?v=32";
-import { createQuickLinksModule } from "./quick_links.js?v=32";
-import { createScratchpadModule } from "./scratchpad.js?v=32";
-import { createFrenchModule } from "./french.js?v=32";
+import { createPodcastManagerModule } from "./podcast_manager.js?v=33";
+import { createWeatherModule } from "./weather.js?v=33";
+import { createQuickLinksModule } from "./quick_links.js?v=33";
+import { createScratchpadModule } from "./scratchpad.js?v=33";
+import { createFrenchModule } from "./french.js?v=33";
 
 const THEME_STORAGE_KEY = "daily_hub_theme_v1";
 

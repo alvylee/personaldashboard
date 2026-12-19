@@ -3,8 +3,8 @@ import {
   listWorkflowRuns,
   pullPrivatePodcastBundle,
   triggerWorkflow
-} from "./github_api.js?v=32";
-import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=32";
+} from "./github_api.js?v=33";
+import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=33";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const PLAYER_COLLAPSED_KEY = "daily_hub_player_collapsed_v1";
@@ -113,6 +113,8 @@ export function createPodcastsModule({
   let pendingSeekTime = null;
   let lastLocalSaveMs = 0;
   let lastGistSaveMs = 0;
+  let lastCompletedId = "";
+  let lastCompletedAt = 0;
   let heroNotesExpanded = false;
   const expandedNoteIds = new Set();
   let state = loadLocalState();
@@ -832,6 +834,10 @@ export function createPodcastsModule({
     const duration = Number.isFinite(els.audio.duration) ? els.audio.duration : Infinity;
     const next = Math.max(0, Math.min(duration, base + delta));
     pendingSeekTime = null;
+    if (Number.isFinite(duration) && duration > 5 && next >= duration - 0.5 && currentEpisode?.id) {
+      handleEpisodeCompleted(currentEpisode.id);
+      return;
+    }
     els.audio.currentTime = next;
     recordCurrentPosition({ notifyGist: true });
   }
@@ -887,6 +893,62 @@ export function createPodcastsModule({
     };
   }
 
+  function isAnotherEpisodePlaying(excludeId = "") {
+    return Boolean(
+      currentEpisode &&
+        currentEpisode.id !== excludeId &&
+        els.audio &&
+        !els.audio.paused &&
+        !els.audio.ended &&
+        els.audio.src
+    );
+  }
+
+  function handleEpisodeCompleted(finishedId) {
+    if (!finishedId) return;
+    const now = Date.now();
+    if (finishedId === lastCompletedId && now - lastCompletedAt < 1500) {
+      return;
+    }
+    lastCompletedId = finishedId;
+    lastCompletedAt = now;
+
+    let nextEp = null;
+    if (state.autoNext) {
+      const seq = getPlayableSequence();
+      const curIdx = seq.findIndex((e) => e.id === finishedId);
+      if (curIdx >= 0 && curIdx + 1 < seq.length) {
+        nextEp = seq[curIdx + 1];
+      }
+    }
+
+    state.playlist = state.playlist.filter((p) => p.id !== finishedId);
+    if (state.positions?.[finishedId]) {
+      delete state.positions[finishedId];
+    }
+    if (!state.playedIds.includes(finishedId)) {
+      state.playedIds.push(finishedId);
+    }
+
+    currentEpisode = null;
+    state.currentEpisode = null;
+    pendingSeekTime = null;
+    state.updatedAt = now;
+    saveState(true);
+
+    if (nextEp) {
+      playEpisode(nextEp);
+      return;
+    }
+
+    els.audio?.pause();
+    if (els.audio) els.audio.removeAttribute("src");
+    resetMiniPlayerMeta();
+    syncPlayButtonsUI();
+    renderAll();
+    showToast(state.autoNext ? "已播完列表中最后一期节目" : "已播完并移出播放列表");
+  }
+
   function addToPlaylist(epId, playNow = false) {
     const ep = findEpisodeById(epId);
     if (!ep) return;
@@ -895,13 +957,19 @@ export function createPodcastsModule({
       return;
     }
     if (!state.playlist.some((p) => p.id === ep.id)) {
-      state.playlist.push(snapshotEpisode(ep));
+      const insertAtSecond = !playNow && isAnotherEpisodePlaying(ep.id) && state.playlist.length > 0;
+      const insertIdx = insertAtSecond ? 1 : 0;
+      state.playlist.splice(insertIdx, 0, snapshotEpisode(ep));
       state.updatedAt = Date.now();
       saveState(true);
       renderPlaylist();
       renderEpisodes();
       if (!playNow) {
-        showToast(`已加入播放列表：${ep.title}`);
+        showToast(
+          insertAtSecond
+            ? `已加入下一首（播放列表第 2 位）：${ep.title}`
+            : `已置顶加入播放列表：${ep.title}`
+        );
       }
     } else if (!playNow) {
       showToast("该单集已在播放列表中");
@@ -1450,7 +1518,13 @@ export function createPodcastsModule({
       const dur = Number.isFinite(els.audio?.duration) ? els.audio.duration : 0;
       if (dur > 0 && els.audio) {
         pendingSeekTime = null;
-        els.audio.currentTime = dur * (Number(slider.value) / 100);
+        const target = dur * (Number(slider.value) / 100);
+        if (dur > 5 && target >= dur - 0.5 && currentEpisode?.id) {
+          isSeeking = false;
+          handleEpisodeCompleted(currentEpisode.id);
+          return;
+        }
+        els.audio.currentTime = target;
         recordCurrentPosition({ notifyGist: true });
       }
       isSeeking = false;
@@ -1500,42 +1574,23 @@ export function createPodcastsModule({
   });
 
   els.audio?.addEventListener("pause", () => {
-    recordCurrentPosition({ notifyGist: true });
+    const nearEnd =
+      els.audio.ended ||
+      (Number.isFinite(els.audio.duration) &&
+        els.audio.duration > 5 &&
+        els.audio.currentTime >= els.audio.duration - 0.5);
+    if (!nearEnd) {
+      recordCurrentPosition({ notifyGist: true });
+    }
     syncPlayButtonsUI();
     renderEpisodes();
     renderPlaylist();
   });
 
   els.audio?.addEventListener("ended", () => {
-    const finishedId = currentEpisode?.id || "";
-    let nextEp = null;
-    if (state.autoNext && finishedId) {
-      const seq = getPlayableSequence();
-      const curIdx = seq.findIndex((e) => e.id === finishedId);
-      if (curIdx >= 0 && curIdx + 1 < seq.length) {
-        nextEp = seq[curIdx + 1];
-      }
+    if (currentEpisode?.id) {
+      handleEpisodeCompleted(currentEpisode.id);
     }
-
-    if (finishedId) {
-      if (state.positions?.[finishedId]) {
-        delete state.positions[finishedId];
-      }
-      state.playlist = state.playlist.filter((p) => p.id !== finishedId);
-      state.updatedAt = Date.now();
-      saveState(true);
-    }
-
-    if (nextEp) {
-      playEpisode(nextEp);
-      return;
-    }
-
-    if (state.autoNext && finishedId) {
-      showToast("已播放完列表中最后一期节目");
-    }
-    syncPlayButtonsUI();
-    renderAll();
   });
 
   document.addEventListener("visibilitychange", () => {
