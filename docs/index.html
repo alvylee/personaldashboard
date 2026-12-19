@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="styles.css?v=33" />
+  <link rel="stylesheet" href="styles.css?v=34" />
 </head>
 <body>
   <div class="app-shell">
@@ -27,6 +27,7 @@
       <div class="header-right">
         <div class="status-pills">
           <span id="pill-feeds" class="status-pill" title="信息流最近更新">信息流：加载中</span>
+          <button id="pill-games" class="status-pill status-pill-btn" type="button" title="点击查看当前可领免费游戏">🎁 喜加一：加载中</button>
           <span id="pill-checkins" class="status-pill" title="自动打卡今日状态">打卡：已锁定 🔒</span>
           <span id="pill-sync" class="status-pill" title="GitHub Gist 云同步状态">本地存储</span>
         </div>
@@ -44,6 +45,7 @@
       <button class="nav-tab" data-tab="feeds" type="button">信息流</button>
       <button class="nav-tab" data-tab="todos" type="button">每日待办</button>
       <button class="nav-tab" data-tab="french" type="button">🇫🇷 法语</button>
+      <button class="nav-tab" data-tab="games" type="button">🎁 免费游戏</button>
       <button class="nav-tab" data-tab="checkins" type="button">打卡与凭据</button>
       <button class="nav-tab" data-tab="guide" type="button">部署指南</button>
     </nav>
@@ -145,6 +147,17 @@
                 <button class="btn btn-link" data-goto-tab="french" type="button">进入法语复习 →</button>
               </div>
               <div id="overview-french-body"></div>
+            </section>
+
+            <section id="overview-games-card" class="card">
+              <div class="card-header">
+                <div>
+                  <h2>🎁 免费游戏喜加一</h2>
+                  <p id="overview-games-meta" class="muted-text">Epic / Steam / GOG · 每 4 小时自动搜索</p>
+                </div>
+                <button class="btn btn-link" data-goto-tab="games" type="button">查看全部 →</button>
+              </div>
+              <div id="overview-games-list" class="games-overview-list"></div>
             </section>
 
             <section class="card card-secondary">
@@ -386,6 +399,45 @@
           <div id="french-cards-view" class="hidden"></div>
           <div id="french-notes-view" class="hidden"></div>
         </div>
+      </section>
+
+      <!-- 免费游戏喜加一 -->
+      <section id="view-games" class="view-panel">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>🎁 免费游戏领取通知（喜加一）</h2>
+              <p class="muted-text">GitHub Actions 每 4 小时自动搜索 Epic Games、Steam、GOG 与 GamerPower 限时免费入库游戏</p>
+            </div>
+            <div class="toolbar-actions">
+              <button id="btn-games-notify" class="btn btn-ghost btn-sm" type="button">🔕 开启新游戏通知</button>
+              <button id="btn-trigger-games" class="btn btn-primary btn-sm" type="button">⚡ 立即搜索刷新</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div id="games-filter-chips" class="chip-group"></div>
+            <div class="toolbar-actions">
+              <input id="games-search" class="input search-input" type="search" placeholder="搜索游戏名称、平台或简介..." />
+            </div>
+          </div>
+
+          <div id="games-refresh-status" class="notice-banner hidden"></div>
+          <div id="games-sources-strip" class="sources-strip"></div>
+          <div id="games-list" class="games-grid"></div>
+
+          <details class="fr-quiz-details" style="margin-top:16px;">
+            <summary>📱 配置手机 / 微信 / Telegram 后台主动推送（可选）</summary>
+            <div class="fr-quiz-answer" style="font-size:0.86rem;">
+              <p style="margin:0 0 8px;">目前 GitHub Actions 已会自动更新本页并支持浏览器弹窗提醒。若希望在<strong>不打开网页</strong>时也收到手机推送，只需在你的 GitHub 仓库 → <strong>Settings → Secrets and variables → Actions</strong> 添加以下任一 Secret：</p>
+              <ul style="margin:0 0 8px;padding-left:20px;">
+                <li><code>FREE_GAMES_NOTIFY_WEBHOOK</code>：支持 <strong>Bark</strong>（iPhone）、<strong>Server酱</strong>（微信）、<strong>ntfy.sh</strong>、<strong>飞书 / 钉钉 / 企业微信 / Discord Webhook</strong>，脚本会自动识别格式。</li>
+                <li><code>FREE_GAMES_TG_BOT_TOKEN</code> + <code>FREE_GAMES_TG_CHAT_ID</code>：Telegram 机器人私聊推送。</li>
+              </ul>
+              <p class="muted-text" style="margin:0;">只有发现相比上次抓取新增的可领免费游戏时才会推送，不会重复打扰。</p>
+            </div>
+          </details>
+        </section>
       </section>
 
       <!-- 打卡与凭据 -->
@@ -1043,6 +1095,6 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=33"></script>
+  <script type="module" src="js/app.js?v=34"></script>
 </body>
 </html>

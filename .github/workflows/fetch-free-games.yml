@@ -1,0 +1,58 @@
+name: Fetch Free Games
+
+on:
+  schedule:
+    - cron: '25 */4 * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/fetch_free_games.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: free-games-update
+  cancel-in-progress: false
+
+jobs:
+  update-free-games:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install requests
+
+      - name: Search free games across Epic, Steam, and GamerPower
+        env:
+          FREE_GAMES_NOTIFY_WEBHOOK: ${{ secrets.FREE_GAMES_NOTIFY_WEBHOOK }}
+          FREE_GAMES_TG_BOT_TOKEN: ${{ secrets.FREE_GAMES_TG_BOT_TOKEN }}
+          FREE_GAMES_TG_CHAT_ID: ${{ secrets.FREE_GAMES_TG_CHAT_ID }}
+        run: python scripts/fetch_free_games.py
+
+      - name: Commit and push updated free games
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet docs/data/free_games.json; then
+            git pull --rebase --autostash origin "${{ github.ref_name }}"
+            git add docs/data/free_games.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(data): update free games [skip ci]"
+              git push origin "HEAD:${{ github.ref_name }}"
+            else
+              echo "No staged free game changes after rebase."
+            fi
+          else
+            echo "No free game changes to commit."
+          fi

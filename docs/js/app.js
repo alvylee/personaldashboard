@@ -7,17 +7,18 @@ import {
   saveGitHubConfig,
   setupPrivateGistAndActionsSecrets,
   testConnection
-} from "./github_api.js?v=33";
-import { createFeedsModule } from "./feeds.js?v=33";
-import { createPodcastsModule } from "./podcasts.js?v=33";
+} from "./github_api.js?v=34";
+import { createFeedsModule } from "./feeds.js?v=34";
+import { createPodcastsModule } from "./podcasts.js?v=34";
 import { createTodosModule } from "./todos.js";
-import { createCheckinsModule } from "./checkins.js?v=33";
+import { createCheckinsModule } from "./checkins.js?v=34";
 import { createCredentialsModule } from "./credentials.js";
-import { createPodcastManagerModule } from "./podcast_manager.js?v=33";
-import { createWeatherModule } from "./weather.js?v=33";
-import { createQuickLinksModule } from "./quick_links.js?v=33";
-import { createScratchpadModule } from "./scratchpad.js?v=33";
-import { createFrenchModule } from "./french.js?v=33";
+import { createPodcastManagerModule } from "./podcast_manager.js?v=34";
+import { createWeatherModule } from "./weather.js?v=34";
+import { createQuickLinksModule } from "./quick_links.js?v=34";
+import { createScratchpadModule } from "./scratchpad.js?v=34";
+import { createFrenchModule } from "./french.js?v=34";
+import { createFreeGamesModule } from "./free_games.js?v=34";
 
 const THEME_STORAGE_KEY = "daily_hub_theme_v1";
 
@@ -187,6 +188,13 @@ function initApp() {
   let nav = null;
   let podcastsModule = null;
 
+  const gamesModule = createFreeGamesModule({
+    showToast,
+    onPrefsChange: () => scheduleGistPush(),
+    onOpenSettings: () => openSettingsModal(),
+    onSwitchToGames: () => nav?.switchTab("games")
+  });
+
   const feedsModule = createFeedsModule({
     showToast,
     onPrefsChange: () => scheduleGistPush(),
@@ -235,6 +243,7 @@ function initApp() {
     const weather = weatherModule.getState();
     const quickLinks = quickLinksModule.getState();
     const scratchpad = scratchpadModule.getState();
+    const games = gamesModule.getPrefs();
     return {
       updatedAt: Math.max(
         todos.updatedAt || 0,
@@ -243,6 +252,7 @@ function initApp() {
         weather.updatedAt || 0,
         quickLinks.updatedAt || 0,
         scratchpad.updatedAt || 0,
+        games.updatedAt || 0,
         Date.now()
       ),
       todos,
@@ -250,7 +260,8 @@ function initApp() {
       podcasts,
       weather,
       quickLinks,
-      scratchpad
+      scratchpad,
+      games
     };
   }
 
@@ -269,6 +280,7 @@ function initApp() {
         const localWeather = weatherModule.getState();
         const localQuickLinks = quickLinksModule.getState();
         const localScratchpad = scratchpadModule.getState();
+        const localGames = gamesModule.getPrefs();
         if (remote.todos && Number(remote.todos.updatedAt || 0) > Number(localTodos.updatedAt || 0)) {
           todosModule.applyRemoteState(remote.todos);
         }
@@ -301,6 +313,12 @@ function initApp() {
           Number(remote.scratchpad.updatedAt || 0) > Number(localScratchpad.updatedAt || 0)
         ) {
           scratchpadModule.applyRemoteState(remote.scratchpad);
+        }
+        if (
+          remote.games &&
+          Number(remote.games.updatedAt || 0) > Number(localGames.updatedAt || 0)
+        ) {
+          gamesModule.applyRemotePrefs(remote.games);
         }
       }
       setSyncPill("Gist 已同步", "ok");
@@ -388,6 +406,7 @@ function initApp() {
     quickLinksModule.render();
     scratchpadModule.render();
     frenchModule.load();
+    gamesModule.load();
   });
 
   document.getElementById("btn-clear-gh-pat").addEventListener("click", () => {
@@ -401,6 +420,7 @@ function initApp() {
     quickLinksModule.render();
     scratchpadModule.render();
     frenchModule.load();
+    gamesModule.load();
   });
 
   document.getElementById("btn-test-gh").addEventListener("click", async () => {
@@ -449,6 +469,7 @@ function initApp() {
     quickLinksModule.render();
     scratchpadModule.render();
     frenchModule.load();
+    gamesModule.load();
   });
 
   document.getElementById("btn-push-gist").addEventListener("click", async () => {
@@ -483,6 +504,7 @@ function initApp() {
   quickLinksModule.render();
   scratchpadModule.render();
   frenchModule.load();
+  gamesModule.load();
   weatherModule.load();
   feedsModule.load();
   checkinsModule.load();
