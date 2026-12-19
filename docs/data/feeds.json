@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-19T18:11:12+08:00",
+  "updated_at": "2026-12-19T18:19:33+08:00",
   "is_seed": false,
-  "total_items": 99,
+  "total_items": 100,
   "sources_status": [
     {
       "id": "github_trending",
@@ -110,7 +110,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Shell",
-      "published_at": "2026-12-19T18:11:11+08:00",
+      "published_at": "2026-12-19T18:19:32+08:00",
       "meta_badge": "Shell · 1,243 stars today",
       "discussion_url": ""
     },
@@ -123,7 +123,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-19T18:11:11+08:00",
+      "published_at": "2026-12-19T18:19:32+08:00",
       "meta_badge": "TypeScript · 677 stars today",
       "discussion_url": ""
     },
@@ -136,7 +136,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-19T18:11:11+08:00",
+      "published_at": "2026-12-19T18:19:32+08:00",
       "meta_badge": "JavaScript · 1,136 stars today",
       "discussion_url": ""
     },
@@ -149,7 +149,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "C",
-      "published_at": "2026-12-19T18:11:11+08:00",
+      "published_at": "2026-12-19T18:19:32+08:00",
       "meta_badge": "C · 24 stars today",
       "discussion_url": ""
     },
@@ -162,7 +162,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-19T18:11:11+08:00",
+      "published_at": "2026-12-19T18:19:32+08:00",
       "meta_badge": "Python · 718 stars today",
       "discussion_url": ""
     },
@@ -175,7 +175,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-19T18:11:11+08:00",
+      "published_at": "2026-12-19T18:19:32+08:00",
       "meta_badge": "Python · 719 stars today",
       "discussion_url": ""
     },
@@ -188,7 +188,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "HTML",
-      "published_at": "2026-12-19T18:11:11+08:00",
+      "published_at": "2026-12-19T18:19:32+08:00",
       "meta_badge": "HTML · 1,184 stars today",
       "discussion_url": ""
     },
@@ -201,7 +201,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Shell",
-      "published_at": "2026-12-19T18:11:11+08:00",
+      "published_at": "2026-12-19T18:19:32+08:00",
       "meta_badge": "Shell · 712 stars today",
       "discussion_url": ""
     },
@@ -214,7 +214,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Java",
-      "published_at": "2026-12-19T18:11:11+08:00",
+      "published_at": "2026-12-19T18:19:32+08:00",
       "meta_badge": "Java · 68 stars today",
       "discussion_url": ""
     },
@@ -227,7 +227,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Rust",
-      "published_at": "2026-12-19T18:11:11+08:00",
+      "published_at": "2026-12-19T18:19:32+08:00",
       "meta_badge": "Rust · 24 stars today",
       "discussion_url": ""
     },
@@ -240,7 +240,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Go",
-      "published_at": "2026-12-19T18:11:11+08:00",
+      "published_at": "2026-12-19T18:19:32+08:00",
       "meta_badge": "Go · 323 stars today",
       "discussion_url": ""
     },
@@ -253,7 +253,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-19T18:11:11+08:00",
+      "published_at": "2026-12-19T18:19:32+08:00",
       "meta_badge": "Python · 22 stars today",
       "discussion_url": ""
     },
@@ -316,6 +316,19 @@
       "discussion_url": "https://www.v2ex.com/t/1265888"
     },
     {
+      "id": "279d0b806ade",
+      "title": "Gitlab.com now supports post-quantum SSH keys",
+      "url": "https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/",
+      "summary": "来源域名：about.gitlab.com",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
+      "published_at": "2026-12-19T11:32:27+08:00",
+      "meta_badge": "79 分 · 7 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50961089"
+    },
+    {
       "id": "a6ae92ef5ca5",
       "title": "工作困境，该何去何从(二)",
       "url": "https://www.v2ex.com/t/1265869",
@@ -338,7 +351,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-19T11:07:18+08:00",
-      "meta_badge": "236 分 · 75 评论",
+      "meta_badge": "239 分 · 75 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50960937"
     },
     {
@@ -355,6 +368,19 @@
       "discussion_url": "https://www.v2ex.com/t/1265867"
     },
     {
+      "id": "7f0f69434228",
+      "title": "购买美区礼品卡不用的时候不要兑换在 apple 账号中，因为账号被封，钱就没了",
+      "url": "https://www.v2ex.com/t/1265865",
+      "summary": "前几周要搞 claude 订阅，买了美区静态住宅 ip，又买了 50 刀礼品卡，想着开 claude 和 gpt，gemini 都要用钱，所以多买点，接着就兑换到账号里了。 后面开通 claude，用了 1 小时就被封了，于是就申请了退款，过了几天美区 apple 账号就被封了，现在钱没了，心态被搞的难受 ![图 1…",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "分享发现",
+      "published_at": "2026-12-19T10:51:13+08:00",
+      "meta_badge": "16 回复",
+      "discussion_url": "https://www.v2ex.com/t/1265865"
+    },
+    {
       "id": "c02bf2636e5a",
       "title": "你们的 Claude 日常够用嘛",
       "url": "https://www.v2ex.com/t/1265863",
@@ -364,7 +390,7 @@
       "category": "v2ex",
       "tag": "Claude",
       "published_at": "2026-12-19T10:45:14+08:00",
-      "meta_badge": "19 回复",
+      "meta_badge": "20 回复",
       "discussion_url": "https://www.v2ex.com/t/1265863"
     },
     {
@@ -422,7 +448,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-19T09:31:44+08:00",
-      "meta_badge": "237 分 · 131 评论",
+      "meta_badge": "240 分 · 131 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50960211"
     },
     {
@@ -547,7 +573,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-19T04:56:56+08:00",
-      "meta_badge": "274 分 · 106 评论",
+      "meta_badge": "275 分 · 109 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50957204"
     },
     {
@@ -592,7 +618,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-19T03:57:18+08:00",
-      "meta_badge": "305 分 · 93 评论",
+      "meta_badge": "305 分 · 94 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50956530"
     },
     {
@@ -674,19 +700,6 @@
       "audio_url": "",
       "duration": "",
       "image_url": ""
-    },
-    {
-      "id": "1c741b5c4555",
-      "title": "agent 开发就跟最开始的提示词工程一样搞笑",
-      "url": "https://www.v2ex.com/t/1265837",
-      "summary": "RT,大模型发展这么快这种快餐职业真的能长久吗",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "程序员",
-      "published_at": "2026-12-19T00:59:58+08:00",
-      "meta_badge": "15 回复",
-      "discussion_url": "https://www.v2ex.com/t/1265837"
     },
     {
       "id": "11bc3a254c78",
@@ -1553,7 +1566,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-17T03:22:23+08:00",
-      "meta_badge": "41 分 · 3 评论",
+      "meta_badge": "42 分 · 3 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50924597"
     },
     {
@@ -1566,7 +1579,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-16T22:06:04+08:00",
-      "meta_badge": "23 分 · 2 评论",
+      "meta_badge": "31 分 · 2 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50919853"
     },
     {
