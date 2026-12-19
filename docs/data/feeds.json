@@ -1,5 +1,9 @@
 {
+<<<<<<< Updated upstream
   "updated_at": "2026-12-20T03:37:52+08:00",
+=======
+  "updated_at": "2026-12-20T03:38:34+08:00",
+>>>>>>> Stashed changes
   "is_seed": false,
   "total_items": 103,
   "sources_status": [
@@ -110,7 +114,11 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
+<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:37:49+08:00",
+=======
+      "published_at": "2026-12-20T03:38:33+08:00",
+>>>>>>> Stashed changes
       "meta_badge": "Python · 329 stars today",
       "discussion_url": ""
     },
@@ -123,7 +131,11 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
+<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:37:49+08:00",
+=======
+      "published_at": "2026-12-20T03:38:33+08:00",
+>>>>>>> Stashed changes
       "meta_badge": "TypeScript · 1,319 stars today",
       "discussion_url": ""
     },
@@ -136,7 +148,11 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
+<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:37:49+08:00",
+=======
+      "published_at": "2026-12-20T03:38:33+08:00",
+>>>>>>> Stashed changes
       "meta_badge": "Python · 83 stars today",
       "discussion_url": ""
     },
@@ -149,7 +165,11 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
+<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:37:49+08:00",
+=======
+      "published_at": "2026-12-20T03:38:33+08:00",
+>>>>>>> Stashed changes
       "meta_badge": "JavaScript · 12 stars today",
       "discussion_url": ""
     },
@@ -162,7 +182,11 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Shell",
+<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:37:49+08:00",
+=======
+      "published_at": "2026-12-20T03:38:33+08:00",
+>>>>>>> Stashed changes
       "meta_badge": "Shell · 1,170 stars today",
       "discussion_url": ""
     },
@@ -175,7 +199,11 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
+<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:37:49+08:00",
+=======
+      "published_at": "2026-12-20T03:38:33+08:00",
+>>>>>>> Stashed changes
       "meta_badge": "Python · 383 stars today",
       "discussion_url": ""
     },
@@ -188,7 +216,11 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Rust",
+<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:37:49+08:00",
+=======
+      "published_at": "2026-12-20T03:38:33+08:00",
+>>>>>>> Stashed changes
       "meta_badge": "Rust · 598 stars today",
       "discussion_url": ""
     },
@@ -201,7 +233,11 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
+<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:37:49+08:00",
+=======
+      "published_at": "2026-12-20T03:38:33+08:00",
+>>>>>>> Stashed changes
       "meta_badge": "Python · 305 stars today",
       "discussion_url": ""
     },
@@ -214,7 +250,11 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "C",
+<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:37:49+08:00",
+=======
+      "published_at": "2026-12-20T03:38:33+08:00",
+>>>>>>> Stashed changes
       "meta_badge": "C · 95 stars today",
       "discussion_url": ""
     },
@@ -227,7 +267,11 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
+<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:37:49+08:00",
+=======
+      "published_at": "2026-12-20T03:38:33+08:00",
+>>>>>>> Stashed changes
       "meta_badge": "Python · 334 stars today",
       "discussion_url": ""
     },
@@ -240,7 +284,11 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Swift",
+<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:37:49+08:00",
+=======
+      "published_at": "2026-12-20T03:38:33+08:00",
+>>>>>>> Stashed changes
       "meta_badge": "Swift · 189 stars today",
       "discussion_url": ""
     },
@@ -253,7 +301,11 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
+<<<<<<< Updated upstream
       "published_at": "2026-12-20T03:37:49+08:00",
+=======
+      "published_at": "2026-12-20T03:38:33+08:00",
+>>>>>>> Stashed changes
       "meta_badge": "TypeScript · 197 stars today",
       "discussion_url": ""
     },
@@ -283,7 +335,11 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-20T02:29:30+08:00",
+<<<<<<< Updated upstream
       "meta_badge": "209 分 · 73 评论",
+=======
+      "meta_badge": "210 分 · 76 评论",
+>>>>>>> Stashed changes
       "discussion_url": "https://news.ycombinator.com/item?id=50968353"
     },
     {
@@ -354,7 +410,11 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-20T01:41:33+08:00",
+<<<<<<< Updated upstream
       "meta_badge": "27 分 · 1 评论",
+=======
+      "meta_badge": "28 分 · 1 评论",
+>>>>>>> Stashed changes
       "discussion_url": "https://news.ycombinator.com/item?id=50967788"
     },
     {
@@ -422,14 +482,22 @@
       "id": "9c0273914aac",
       "title": "MIT + NO CLAUDE License (MITNC-1.0)",
       "url": "https://github.com/the-shop/mitnc",
-      "summary": "来源域名：github.com",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
+      "summary": "Article URL: https://github.com/the-shop/mitnc Comments URL: https://news.ycombinator.com/item?id=50966598 Points: 787 # Comments: 239",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-20T00:14:51+08:00",
+<<<<<<< Updated upstream
       "meta_badge": "959 分 · 273 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50966598"
+=======
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+>>>>>>> Stashed changes
     },
     {
       "id": "7c0e0e217d0d",
@@ -465,6 +533,7 @@
       "title": "1Password to stop using Linux devices after fake job interview led to breach",
       "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
       "summary": "来源域名：theregister.com",
+<<<<<<< Updated upstream
       "source_id": "hacker_news",
       "source_name": "Hacker News",
       "category": "hn",
@@ -478,13 +547,36 @@
       "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
       "url": "https://twitter.com/mark_k/status/2134189805395120497",
       "summary": "来源域名：twitter.com",
+=======
+>>>>>>> Stashed changes
       "source_id": "hacker_news",
       "source_name": "Hacker News",
       "category": "hn",
       "tag": "HN 热榜",
+      "published_at": "2026-12-19T23:15:45+08:00",
+      "meta_badge": "75 分 · 70 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50965782"
+    },
+    {
+      "id": "09a157959139",
+      "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+      "url": "https://twitter.com/mark_k/status/2134189805395120497",
+      "summary": "Article URL: https://twitter.com/mark_k/status/2134189805395120497 Comments URL: https://news.ycombinator.com/item?id=50965083 Points: 1092 # Comments: 437",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-19T22:06:24+08:00",
+<<<<<<< Updated upstream
       "meta_badge": "1210 分 · 487 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50965083"
+=======
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+>>>>>>> Stashed changes
     },
     {
       "id": "30aa0dd91218",
@@ -613,13 +705,21 @@
       "title": "Wix refunded my com domain transfer, locked my account, and now claims ownership",
       "url": "https://news.ycombinator.com/item?id=50962809",
       "summary": "I transferred a domain I have owned for many years from another registrar to Wix. After the transfer, Wix refunded the transaction and blocked my new and only…",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-19T16:04:59+08:00",
+<<<<<<< Updated upstream
       "meta_badge": "896 分 · 274 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50962809"
+=======
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+>>>>>>> Stashed changes
     },
     {
       "id": "561662906ba4",
@@ -1087,7 +1187,11 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-18T23:05:23+08:00",
+<<<<<<< Updated upstream
       "meta_badge": "82 分 · 13 评论",
+=======
+      "meta_badge": "83 分 · 13 评论",
+>>>>>>> Stashed changes
       "discussion_url": "https://news.ycombinator.com/item?id=50952429"
     },
     {
@@ -1612,7 +1716,11 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-16T02:30:12+08:00",
+<<<<<<< Updated upstream
       "meta_badge": "20 分 · 2 评论",
+=======
+      "meta_badge": "22 分 · 2 评论",
+>>>>>>> Stashed changes
       "discussion_url": "https://news.ycombinator.com/item?id=50908720"
     },
     {
