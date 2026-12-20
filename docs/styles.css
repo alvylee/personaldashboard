@@ -2555,6 +2555,11 @@ body.is-dragging-sort * {
 }
 
 .transcript-mismatch-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   padding: 8px 10px;
   margin-bottom: 8px;
   border-radius: var(--radius-sm);
@@ -2562,6 +2567,11 @@ body.is-dragging-sort * {
   background: rgba(217, 119, 6, 0.08);
   font-size: 0.78rem;
   line-height: 1.45;
+}
+
+.ts-apply-suggest-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .transcript-align-banner {

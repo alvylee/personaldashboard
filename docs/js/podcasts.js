@@ -6,8 +6,8 @@ import {
   pullPrivatePodcastTranscripts,
   savePrivatePodcastTranscripts,
   triggerWorkflow
-} from "./github_api.js?v=41";
-import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=41";
+} from "./github_api.js?v=42";
+import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=42";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const PODCAST_TRANSCRIPTS_KEY = "daily_hub_pod_transcripts_v1";
@@ -98,6 +98,60 @@ function findActiveTranscriptIndex(segments, curSec) {
     }
   }
   return ans;
+}
+
+function suggestTranscriptOffset(ep, rec, browserDur) {
+  const segments = rec && Array.isArray(rec.segments) ? rec.segments : [];
+  if (segments.length === 0) return null;
+  const cloudDur = Number(rec?.audioDuration || segments[segments.length - 1]?.e || 0);
+  const bDur = Number(browserDur) || 0;
+
+  // Case 1: Opening English sponsor ad inside the first 150s of the transcript
+  const sponsorRe =
+    /\b(brought to you by|sponsored by|use code|promo code|free trial|learn more at|go to [a-z0-9-]+\.(com|co|org|io)|visit [a-z0-9-]+\.(com|co|org|io)|auraring\.com|shipstation\.com)\b/i;
+  let adEnd = 0;
+  let lastMatchedStart = -1;
+  for (const seg of segments) {
+    const s = Number(seg.s || 0);
+    if (s >= 150) break;
+    if (sponsorRe.test(String(seg.t || ""))) {
+      if (lastMatchedStart < 0 || s - lastMatchedStart <= 45) {
+        adEnd = Math.max(adEnd, Number(seg.e || s));
+        lastMatchedStart = s;
+      }
+    }
+  }
+  if (adEnd >= 15) {
+    const est =
+      bDur > 60 && cloudDur > 60 && cloudDur - bDur >= 10
+        ? -Math.round(Math.min(adEnd, cloudDur - bDur))
+        : -Math.round(adEnd);
+    if (Math.abs(est) >= 10) {
+      return {
+        offsetSec: Math.max(-600, est),
+        reason: `检测到逐字稿片头含约 ${Math.round(adEnd)} 秒英文赞助广告`
+      };
+    }
+  }
+
+  // Case 2: Duration difference between browser audio and cloud/official transcript
+  if (bDur > 60 && cloudDur > 60) {
+    const diff = Math.round(bDur - cloudDur);
+    if (diff >= 15 && diff <= 240 && Number(segments[0].s || 0) <= 20) {
+      return {
+        offsetSec: diff,
+        reason: `本机音频比逐字稿长 ${diff} 秒（可能含动态片头广告）`
+      };
+    }
+    if (diff <= -15 && diff >= -240) {
+      return {
+        offsetSec: diff,
+        reason: `云端逐字稿比本机音频长 ${Math.abs(diff)} 秒（可能含动态片头广告）`
+      };
+    }
+  }
+
+  return null;
 }
 
 function escapeHtml(str) {
@@ -863,6 +917,7 @@ export function createPodcastsModule({
 
     const browserDur = getEpisodeDurationSeconds(ep);
     const cloudDur = Number(rec?.audioDuration || segments[segments.length - 1]?.e || 0);
+    const suggestion = offsetSec === 0 ? suggestTranscriptOffset(ep, rec, browserDur) : null;
     const hasDurationMismatch =
       segments.length > 0 &&
       offsetSec === 0 &&
@@ -870,13 +925,23 @@ export function createPodcastsModule({
       cloudDur > 60 &&
       Math.abs(cloudDur - browserDur) >= 15;
 
-    const mismatchBannerHtml = hasDurationMismatch
-      ? `
+    const mismatchBannerHtml =
+      suggestion || hasDurationMismatch
+        ? `
         <div class="transcript-mismatch-banner">
-          ⚠️ 检测到本机音频（${formatSeconds(browserDur)}）与云端转写音频（${formatSeconds(cloudDur)}）相差约 <strong>${Math.round(Math.abs(cloudDur - browserDur))} 秒</strong>（通常因海外播客对美国服务器动态插播广告）。播放正片时点「<strong>🎯 点句对齐</strong>」，再点你耳边听到的那一句，即可 1 秒校准！
+          <span>⚠️ ${
+            suggestion
+              ? escapeHtml(suggestion.reason)
+              : `检测到本机音频（${formatSeconds(browserDur)}）与云端逐字稿（${formatSeconds(cloudDur)}）相差约 ${Math.round(Math.abs(cloudDur - browserDur))} 秒`
+          }；如有片中广告差异，也可随时点「<strong>🎯 点句对齐</strong>」。</span>
+          ${
+            suggestion
+              ? `<button class="btn btn-secondary btn-sm ts-apply-suggest-btn" type="button" data-ts-apply-offset="${suggestion.offsetSec}" data-ts-ep="${escapeHtml(ep.id)}">⚡ 一键应用建议偏移（${suggestion.offsetSec >= 0 ? "+" : ""}${suggestion.offsetSec}s）</button>`
+              : ""
+          }
         </div>
       `
-      : "";
+        : "";
 
     const alignBannerHtml = transcriptAlignMode
       ? `<div class="transcript-align-banner">🎯 对齐模式已开启：请直接点击下方你耳边正在听到的那一句，系统会自动将时间轴对齐到当前播放位置。</div>`
@@ -1226,6 +1291,18 @@ export function createPodcastsModule({
       loadPrivateTranscripts({ force: true }).then(() => {
         showToast("已从 Private Gist 刷新逐字稿");
       });
+      return;
+    }
+    const applyOffsetBtn = e.target.closest("[data-ts-apply-offset]");
+    if (applyOffsetBtn) {
+      const epId = applyOffsetBtn.dataset.tsEp;
+      const rec = transcriptStore.transcripts?.[epId];
+      if (!rec || !Array.isArray(rec.segments)) return;
+      const nextOffset = Math.max(-900, Math.min(900, Number(applyOffsetBtn.dataset.tsApplyOffset || 0)));
+      const updatedRec = { ...rec, offsetSec: nextOffset, updatedAt: Date.now() };
+      persistTranscriptRecord(epId, updatedRec);
+      syncActiveTranscriptLine(Number(els.audio?.currentTime || getSavedResumeSeconds(epId) || 0), true);
+      showToast(`⚡ 已应用建议偏移 ${nextOffset >= 0 ? "+" : ""}${nextOffset}s（不准可随时点「🎯 点句对齐」微调）`);
       return;
     }
     const offsetBtn = e.target.closest("[data-ts-offset-delta]");

@@ -250,20 +250,35 @@ class TestTranscribePodcast(unittest.TestCase):
         self.assertEqual(transcribe_podcast.title_similarity("Completely different topic", "Apple pie recipe"), 0.0)
 
     def test_parse_bracketed_timestamp_html(self) -> None:
-        filler = "这是一段足够长的节目正片逐字稿内容，用来验证解析器能够准确提取时间戳和说话人姓名并自动切分长段落。" * 3
+        filler = "这是一段足够长的节目正片逐字稿内容，用来验证解析器能够准确提取时间戳和说话人姓名并自动切分长段落。" * 4
         html_doc = (
+            "<header><p>Site Header</p></header>"
+            "<article>"
             "<p>时间轴</p><p>00:00 Intro</p>"
             f"<p>[00:00:04]</p><p>主持人A：</p><p>{filler}</p>"
             f"<p>[00:01:20]</p><p>嘉宾B：</p><p>{filler}</p>"
             f"<p>[00:02:50]</p><p>主持人A：</p><p>{filler}</p>"
             f"<p>[00:03:40]</p><p>嘉宾B：</p><p>{filler}</p>"
             f"<p>[00:04:55]</p><p>主持人A：</p><p>{filler}</p>"
+            "<p>Copyright © 2026 Example Podcast</p>"
+            "<p>往期推荐文章标题不应该混入逐字稿</p>"
+            "</article>"
+            "<footer><p>Footer links</p></footer>"
         )
         segs = transcribe_podcast.parse_bracketed_timestamp_html(html_doc)
         self.assertGreaterEqual(len(segs), 5)
         self.assertAlmostEqual(segs[0]["s"], 4.0, places=1)
         self.assertTrue(segs[0]["t"].startswith("主持人A："))
         self.assertGreater(segs[-1]["s"], 280.0)
+        joined = "\n".join(s["t"] for s in segs)
+        self.assertNotIn("Copyright", joined)
+        self.assertNotIn("往期推荐", joined)
+        self.assertNotIn("Footer links", joined)
+
+    def test_rejects_short_chapter_toc_without_brackets(self) -> None:
+        toc_lines = [f"<p>{i:02d}:25 章节标题示例内容第{i}节讨论</p>" for i in range(1, 21)]
+        html_doc = "<p>时间轴</p>" + "".join(toc_lines)
+        self.assertEqual(transcribe_podcast.parse_bracketed_timestamp_html(html_doc), [])
 
     def test_parse_podscripts_html(self) -> None:
         spans = []

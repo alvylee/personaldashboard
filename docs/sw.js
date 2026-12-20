@@ -1,4 +1,4 @@
-const CACHE_NAME = "daily-hub-shell-v41";
+const CACHE_NAME = "daily-hub-shell-v42";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(self.skipWaiting());

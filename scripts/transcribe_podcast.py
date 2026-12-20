@@ -380,7 +380,10 @@ def parse_bracketed_timestamp_html(raw_html: str) -> list[dict[str, Any]]:
     """Parse human-edited web transcripts containing [HH:MM:SS] or [MM:SS] markers."""
     text = str(raw_html or "")
     text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
-    text = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", text, flags=re.I | re.S)
+    text = re.sub(r"<(script|style|noscript|footer|aside|nav|header)[^>]*>.*?</\1>", " ", text, flags=re.I | re.S)
+    article_match = re.search(r"<article\b[^>]*>(.*)</article>", text, flags=re.I | re.S)
+    if article_match and len(article_match.group(1)) >= 800:
+        text = article_match.group(1)
     text = re.sub(r"<br\s*/?>", "\n", text, flags=re.I)
     text = re.sub(r"</(p|div|li|h[1-6]|tr|blockquote)>", "\n", text, flags=re.I)
     text = _TAG_RE.sub("", text)
@@ -392,6 +395,8 @@ def parse_bracketed_timestamp_html(raw_html: str) -> list[dict[str, Any]]:
     # Prefer bracketed timestamps like [00:00:04] if present (ignores TOC lines like 00:00 Intro)
     bracket_re = re.compile(r"^\[(\d{1,2}:\d{2}(?::\d{2})?)\]\s*(.*)$")
     bare_re = re.compile(r"^(\d{1,2}:\d{2}(?::\d{2})?)\s+(.{8,})$")
+    stop_footer_re = re.compile(r"^(copyright\s*©|©\s*\d{4}|all rights reserved|相关推荐|近期文章|往期节目)", re.I)
+    skip_line_re = re.compile(r"^(https?://\S+$|点击加入|点击捐赠|相关阅读|猜你喜欢|上一篇|下一篇)", re.I)
 
     has_bracket = any(bracket_re.match(ln) for ln in lines)
     marker_re = bracket_re if has_bracket else bare_re
@@ -402,6 +407,8 @@ def parse_bracketed_timestamp_html(raw_html: str) -> list[dict[str, Any]]:
     pending_speaker = ""
 
     for ln in lines:
+        if cur_sec is not None and stop_footer_re.match(ln):
+            break
         m = marker_re.match(ln)
         if m:
             if cur_sec is not None and cur_paras:
@@ -413,10 +420,12 @@ def parse_bracketed_timestamp_html(raw_html: str) -> list[dict[str, Any]]:
             if rest:
                 if re.match(r"^.{1,16}[：:]$", rest):
                     pending_speaker = rest
-                else:
+                elif not skip_line_re.match(rest):
                     cur_paras.append(rest)
             continue
         if cur_sec is None:
+            continue
+        if skip_line_re.match(ln):
             continue
         if re.match(r"^.{1,16}[：:]$", ln) and not pending_speaker:
             pending_speaker = ln
@@ -451,8 +460,12 @@ def parse_bracketed_timestamp_html(raw_html: str) -> list[dict[str, Any]]:
 
     norm = normalize_segments(segments)
     total_chars = sum(len(s["t"]) for s in norm)
-    if len(norm) < 5 or total_chars < 400:
-        return []
+    if has_bracket:
+        if len(norm) < 5 or total_chars < 800:
+            return []
+    else:
+        if len(norm) < 15 or total_chars < 2500 or (total_chars / max(1, len(norm))) < 40:
+            return []
     return norm
 
 
