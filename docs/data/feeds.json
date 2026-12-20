@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T12:53:28+08:00",
+  "updated_at": "2026-12-20T13:14:57+08:00",
   "is_seed": false,
   "total_items": 102,
   "sources_status": [
@@ -110,7 +110,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T12:53:28+08:00",
+      "published_at": "2026-12-20T13:14:56+08:00",
       "meta_badge": "Python · 351 stars today",
       "discussion_url": ""
     },
@@ -123,7 +123,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-20T12:53:28+08:00",
+      "published_at": "2026-12-20T13:14:56+08:00",
       "meta_badge": "TypeScript · 1,319 stars today",
       "discussion_url": ""
     },
@@ -136,7 +136,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T12:53:28+08:00",
+      "published_at": "2026-12-20T13:14:56+08:00",
       "meta_badge": "Python · 91 stars today",
       "discussion_url": ""
     },
@@ -149,7 +149,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-20T12:53:28+08:00",
+      "published_at": "2026-12-20T13:14:56+08:00",
       "meta_badge": "JavaScript · 21 stars today",
       "discussion_url": ""
     },
@@ -162,7 +162,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Shell",
-      "published_at": "2026-12-20T12:53:28+08:00",
+      "published_at": "2026-12-20T13:14:56+08:00",
       "meta_badge": "Shell · 1,170 stars today",
       "discussion_url": ""
     },
@@ -175,7 +175,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T12:53:28+08:00",
+      "published_at": "2026-12-20T13:14:56+08:00",
       "meta_badge": "Python · 382 stars today",
       "discussion_url": ""
     },
@@ -188,7 +188,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Rust",
-      "published_at": "2026-12-20T12:53:28+08:00",
+      "published_at": "2026-12-20T13:14:56+08:00",
       "meta_badge": "Rust · 595 stars today",
       "discussion_url": ""
     },
@@ -201,7 +201,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T12:53:28+08:00",
+      "published_at": "2026-12-20T13:14:56+08:00",
       "meta_badge": "Python · 304 stars today",
       "discussion_url": ""
     },
@@ -214,7 +214,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "C",
-      "published_at": "2026-12-20T12:53:28+08:00",
+      "published_at": "2026-12-20T13:14:56+08:00",
       "meta_badge": "C · 77 stars today",
       "discussion_url": ""
     },
@@ -227,7 +227,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T12:53:28+08:00",
+      "published_at": "2026-12-20T13:14:56+08:00",
       "meta_badge": "Python · 299 stars today",
       "discussion_url": ""
     },
@@ -240,7 +240,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Swift",
-      "published_at": "2026-12-20T12:53:28+08:00",
+      "published_at": "2026-12-20T13:14:56+08:00",
       "meta_badge": "Swift · 128 stars today",
       "discussion_url": ""
     },
@@ -253,7 +253,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-20T12:53:28+08:00",
+      "published_at": "2026-12-20T13:14:56+08:00",
       "meta_badge": "TypeScript · 165 stars today",
       "discussion_url": ""
     },
@@ -283,7 +283,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-20T11:36:13+08:00",
-      "meta_badge": "16 分 · 0 评论",
+      "meta_badge": "19 分 · 0 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50973175"
     },
     {
@@ -312,7 +312,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-20T10:44:21+08:00",
-      "meta_badge": "92 分 · 35 评论",
+      "meta_badge": "125 分 · 52 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50972876"
     },
     {
@@ -325,7 +325,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-20T10:43:03+08:00",
-      "meta_badge": "19 分 · 1 评论",
+      "meta_badge": "23 分 · 1 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50972864"
     },
     {
@@ -354,7 +354,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-20T10:16:33+08:00",
-      "meta_badge": "178 分 · 33 评论",
+      "meta_badge": "195 分 · 36 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50972693"
     },
     {
@@ -380,7 +380,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-20T08:59:15+08:00",
-      "meta_badge": "145 分 · 125 评论",
+      "meta_badge": "160 分 · 134 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50972208"
     },
     {
@@ -419,14 +419,17 @@
       "id": "4ea67ea86903",
       "title": "Don't pay Claude API rates",
       "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
-      "summary": "来源域名：lukasschwab.me",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
+      "summary": "Article URL: https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html Comments URL: https://news.ycombinator.com/item?id=50971112 Points: 587 # Comments:…",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-20T06:47:07+08:00",
-      "meta_badge": "573 分 · 274 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50971112"
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "3c033255cb8e",
@@ -497,13 +500,16 @@
       "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
       "url": "https://news.ycombinator.com/item?id=50968353",
       "summary": "I'm a postdoc and work in biomedical research. Our group focuses on computational analysis of human blood cells and we routinely train deep learning models on…",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-20T02:29:30+08:00",
-      "meta_badge": "1245 分 · 407 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=50968353"
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "30eb31d08af0",
@@ -589,7 +595,7 @@
       "id": "9c0273914aac",
       "title": "MIT + NO CLAUDE License (MITNC-1.0)",
       "url": "https://github.com/the-shop/mitnc",
-      "summary": "Article URL: https://github.com/the-shop/mitnc Comments URL: https://news.ycombinator.com/item?id=50966598 Points: 1762 # Comments: 420",
+      "summary": "Article URL: https://github.com/the-shop/mitnc Comments URL: https://news.ycombinator.com/item?id=50966598 Points: 1776 # Comments: 425",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -627,14 +633,14 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-19T22:10:05+08:00",
-      "meta_badge": "276 分 · 38 评论",
+      "meta_badge": "279 分 · 38 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50965110"
     },
     {
       "id": "09a157959139",
       "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
       "url": "https://twitter.com/mark_k/status/2134189805395120497",
-      "summary": "See also https://twitter.com/ylecun/status/2134295429923676256 Comments URL: https://news.ycombinator.com/item?id=50965083 Points: 2163 # Comments: 752",
+      "summary": "See also https://twitter.com/ylecun/status/2134295429923676256 Comments URL: https://news.ycombinator.com/item?id=50965083 Points: 2199 # Comments: 760",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -650,7 +656,7 @@
       "id": "cd9dc1d403ba",
       "title": "The wastefulness of tech",
       "url": "https://tadaima.bearblog.dev/buy-buy-buy-consume-consume-consume/",
-      "summary": "Article URL: https://tadaima.bearblog.dev/buy-buy-buy-consume-consume-consume/ Comments URL: https://news.ycombinator.com/item?id=50964784 Points: 420 # Commen…",
+      "summary": "Article URL: https://tadaima.bearblog.dev/buy-buy-buy-consume-consume-consume/ Comments URL: https://news.ycombinator.com/item?id=50964784 Points: 423 # Commen…",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -748,6 +754,19 @@
       "published_at": "2026-12-19T16:34:03+08:00",
       "meta_badge": "20 回复",
       "discussion_url": "https://www.v2ex.com/t/1265919"
+    },
+    {
+      "id": "9f65181c5e57",
+      "title": "自建低倍率 AI 中转站 Loomex + 自研桌面 Coding Agent（客户端享 88 折，每日签到/臻享礼遇抽奖）",
+      "url": "https://www.v2ex.com/t/1265915",
+      "summary": "大家好，来 V 站简单推广一下自己折腾的一套工具：**Loomex 中转站** + 配套自研的跨平台桌面端 **Loomex Agent**。 平时写代码重度用各家模型，嫌来回切 API Key、折腾不同客户端配置太麻烦，索性把中转站和桌面 Coding Agent 一起做了。 --- ### 一、Loomex 中转…",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "推广",
+      "published_at": "2026-12-19T16:17:37+08:00",
+      "meta_badge": "18 回复",
+      "discussion_url": "https://www.v2ex.com/t/1265915"
     },
     {
       "id": "e78df45aaed9",
@@ -853,7 +872,7 @@
       "id": "f1f0337748ff",
       "title": "“Reject all” didn’t stop tracking on popular websites where the click worked",
       "url": "https://opendingo.com/research/2026-11-popular-websites",
-      "summary": "Article URL: https://opendingo.com/research/2026-11-popular-websites Comments URL: https://news.ycombinator.com/item?id=50961743 Points: 365 # Comments: 185",
+      "summary": "Article URL: https://opendingo.com/research/2026-11-popular-websites Comments URL: https://news.ycombinator.com/item?id=50961743 Points: 365 # Comments: 186",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -866,19 +885,6 @@
       "image_url": ""
     },
     {
-      "id": "8c6e36d15c9e",
-      "title": "2026 年度总结",
-      "url": "https://www.v2ex.com/t/1265885",
-      "summary": "基本延续前几年操作方式： - 只买卖 7 仙女的股票 - 一年只操作三次 目前收益 139% https://i.imgur.com/KukLHBW.jpeg 随着资金越来越多，感觉到我现在的操作方式越来越有问题： - 一次性下单太多，券商会自动拆单。虽然还没遇到过成交不了的情况，但是期间股价跌了，也没自动降低价格。…",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "投资",
-      "published_at": "2026-12-19T13:05:55+08:00",
-      "meta_badge": "20 回复",
-      "discussion_url": "https://www.v2ex.com/t/1265885"
-    },
-    {
       "id": "3d3c16d48a49",
       "title": "Woman experienced 'hibernation-like' state in winter for more than 30 years",
       "url": "https://www.theguardian.com/science/2026/dec/18/woman-hibernation-syndrome-winter",
@@ -888,7 +894,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-19T11:48:35+08:00",
-      "meta_badge": "246 分 · 125 评论",
+      "meta_badge": "252 分 · 126 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50961166"
     },
     {
@@ -927,7 +933,7 @@
       "id": "0b4aefa6a236",
       "title": "Expanding our safeguards on AI research",
       "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-      "summary": "Article URL: https://www.anthropic.com/news/expanding-safeguards-ai-research Comments URL: https://news.ycombinator.com/item?id=50960304 Points: 766 # Comments…",
+      "summary": "Article URL: https://www.anthropic.com/news/expanding-safeguards-ai-research Comments URL: https://news.ycombinator.com/item?id=50960304 Points: 769 # Comments…",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -943,7 +949,7 @@
       "id": "05d4c50fb22f",
       "title": "Cyberpunk 2077 playable at 70fps on Linux on M5 Max MacBook",
       "url": "https://weirdware.io/aurora/cyberpunk-performance.html",
-      "summary": "Article URL: https://weirdware.io/aurora/cyberpunk-performance.html Comments URL: https://news.ycombinator.com/item?id=50960211 Points: 427 # Comments: 266",
+      "summary": "Article URL: https://weirdware.io/aurora/cyberpunk-performance.html Comments URL: https://news.ycombinator.com/item?id=50960211 Points: 428 # Comments: 266",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -1045,7 +1051,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-19T02:47:10+08:00",
-      "meta_badge": "225 分 · 64 评论",
+      "meta_badge": "227 分 · 67 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50955613"
     },
     {
@@ -1170,7 +1176,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-18T21:52:39+08:00",
-      "meta_badge": "206 分 · 113 评论",
+      "meta_badge": "213 分 · 115 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50951469"
     },
     {
@@ -1551,7 +1557,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-17T21:20:14+08:00",
-      "meta_badge": "47 分 · 4 评论",
+      "meta_badge": "53 分 · 5 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50935372"
     },
     {
