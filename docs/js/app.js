@@ -1,5 +1,7 @@
 import {
   clearGitHubPat,
+  getRateLimitStatus,
+  invalidateSyncGistCache,
   isGitHubConnected,
   loadGitHubConfig,
   pullGistState,
@@ -7,18 +9,18 @@ import {
   saveGitHubConfig,
   setupPrivateGistAndActionsSecrets,
   testConnection
-} from "./github_api.js?v=36";
-import { createFeedsModule } from "./feeds.js?v=36";
-import { createPodcastsModule } from "./podcasts.js?v=36";
+} from "./github_api.js?v=37";
+import { createFeedsModule } from "./feeds.js?v=37";
+import { createPodcastsModule } from "./podcasts.js?v=37";
 import { createTodosModule } from "./todos.js";
-import { createCheckinsModule } from "./checkins.js?v=36";
+import { createCheckinsModule } from "./checkins.js?v=37";
 import { createCredentialsModule } from "./credentials.js";
-import { createPodcastManagerModule } from "./podcast_manager.js?v=36";
-import { createWeatherModule } from "./weather.js?v=36";
-import { createQuickLinksModule } from "./quick_links.js?v=36";
-import { createScratchpadModule } from "./scratchpad.js?v=36";
-import { createFrenchModule } from "./french.js?v=36";
-import { createFreeGamesModule } from "./free_games.js?v=36";
+import { createPodcastManagerModule } from "./podcast_manager.js?v=37";
+import { createWeatherModule } from "./weather.js?v=37";
+import { createQuickLinksModule } from "./quick_links.js?v=37";
+import { createScratchpadModule } from "./scratchpad.js?v=37";
+import { createFrenchModule } from "./french.js?v=37";
+import { createFreeGamesModule } from "./free_games.js?v=37";
 
 const THEME_STORAGE_KEY = "daily_hub_theme_v1";
 
@@ -150,9 +152,40 @@ function initApp() {
   initPwa(showToast);
 
   const pillSync = document.getElementById("pill-sync");
+  const PUSH_DEBOUNCE_MS = 2500;
+  const MIN_PUSH_INTERVAL_MS = 10000;
+  const AUTO_PULL_COOLDOWN_MS = 60000;
   let syncTimer = null;
   let lastPullMs = 0;
+  let isPulling = false;
   let isPushing = false;
+  let lastPushMs = 0;
+  let pendingPushAfterCurrent = false;
+  let lastPushedFingerprint = "";
+  let lastRateLimitToastUntil = 0;
+
+  function formatClockHHMM(ms) {
+    const d = new Date(ms);
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mm = String(d.getMinutes()).padStart(2, "0");
+    return `${hh}:${mm}`;
+  }
+
+  function computeSyncFingerprint(combined) {
+    try {
+      return JSON.stringify({
+        todos: combined.todos,
+        feedPrefs: combined.feedPrefs,
+        podcasts: combined.podcasts,
+        weather: combined.weather,
+        quickLinks: combined.quickLinks,
+        scratchpad: combined.scratchpad,
+        games: combined.games
+      });
+    } catch {
+      return String(Date.now());
+    }
+  }
 
   function setSyncPill(text, cls = "") {
     pillSync.textContent = text;
@@ -268,14 +301,25 @@ function initApp() {
     };
   }
 
-  async function syncPullFromGist(silent = true) {
+  async function syncPullFromGist(silent = true, { force = false } = {}) {
     if (!isGitHubConnected()) {
       setSyncPill("本地存储");
       return;
     }
+    if (isPulling) return;
+    const rl = getRateLimitStatus();
+    if (rl.blocked) {
+      setSyncPill(`限流至 ${formatClockHHMM(rl.untilMs)}`, "warn");
+      if (!silent) {
+        showToast(`GitHub API 限流冷却中，将于 ${formatClockHHMM(rl.untilMs)} 后恢复`, true);
+      }
+      return;
+    }
+    isPulling = true;
+    lastPullMs = Date.now();
     try {
       setSyncPill("同步中…");
-      const remote = await pullGistState();
+      const remote = await pullGistState({ force });
       if (remote) {
         const localTodos = todosModule.getState();
         const localFeeds = feedsModule.getPrefs();
@@ -320,33 +364,84 @@ function initApp() {
           gamesModule.applyRemotePrefs(remote.games);
         }
       }
-      lastPullMs = Date.now();
+      lastPushedFingerprint = computeSyncFingerprint(buildCombinedSyncState());
       setSyncPill("Gist 已同步", "ok");
       if (!silent) showToast("已从私密 Gist 拉取最新数据");
     } catch (err) {
-      setSyncPill("同步异常", "warn");
+      if (err?.isRateLimit) {
+        setSyncPill(`限流至 ${formatClockHHMM(err.retryAt)}`, "warn");
+      } else {
+        setSyncPill("同步异常", "warn");
+      }
       if (!silent) showToast(err.message, true);
+    } finally {
+      isPulling = false;
     }
   }
 
-  async function flushGistPush({ keepalive = false } = {}) {
+  async function flushGistPush({ keepalive = false, force = false } = {}) {
     clearTimeout(syncTimer);
     if (!isGitHubConnected()) {
       setSyncPill("本地存储");
       return;
     }
+    const rl = getRateLimitStatus();
+    if (rl.blocked) {
+      setSyncPill(`限流至 ${formatClockHHMM(rl.untilMs)}`, "warn");
+      if (!keepalive && rl.untilMs !== lastRateLimitToastUntil) {
+        lastRateLimitToastUntil = rl.untilMs;
+        showToast(`GitHub API 暂时限流，将于 ${formatClockHHMM(rl.untilMs)} 后自动恢复（本地已保存）`, true);
+      }
+      return;
+    }
+
+    const combined = buildCombinedSyncState();
+    const fp = computeSyncFingerprint(combined);
+    if (!force && fp === lastPushedFingerprint) {
+      setSyncPill("Gist 已同步", "ok");
+      return;
+    }
+    if (!keepalive && isPushing) {
+      pendingPushAfterCurrent = true;
+      return;
+    }
+    if (!keepalive && !force && lastPushMs > 0) {
+      const elapsed = Date.now() - lastPushMs;
+      if (elapsed < MIN_PUSH_INTERVAL_MS) {
+        setSyncPill("待同步…");
+        syncTimer = setTimeout(() => {
+          flushGistPush({ keepalive: false });
+        }, MIN_PUSH_INTERVAL_MS - elapsed);
+        return;
+      }
+    }
+
     setSyncPill("同步中…");
     isPushing = true;
     try {
-      await pushGistState(buildCombinedSyncState(), { keepalive });
+      await pushGistState(combined, { keepalive });
+      lastPushMs = Date.now();
+      lastPushedFingerprint = fp;
       setSyncPill("Gist 已同步", "ok");
     } catch (err) {
-      setSyncPill("同步失败", "err");
-      if (!keepalive) {
-        showToast(`Gist 同步失败：${err.message}`, true);
+      if (err?.isRateLimit) {
+        setSyncPill(`限流至 ${formatClockHHMM(err.retryAt)}`, "warn");
+        if (!keepalive && err.retryAt !== lastRateLimitToastUntil) {
+          lastRateLimitToastUntil = err.retryAt;
+          showToast(err.message, true);
+        }
+      } else {
+        setSyncPill("同步失败", "err");
+        if (!keepalive) {
+          showToast(`Gist 同步失败：${err.message}`, true);
+        }
       }
     } finally {
       isPushing = false;
+      if (pendingPushAfterCurrent) {
+        pendingPushAfterCurrent = false;
+        scheduleGistPush();
+      }
     }
   }
 
@@ -359,7 +454,7 @@ function initApp() {
     clearTimeout(syncTimer);
     syncTimer = setTimeout(() => {
       flushGistPush({ keepalive: false });
-    }, 900);
+    }, PUSH_DEBOUNCE_MS);
   }
 
   // Modal & Settings
@@ -412,9 +507,10 @@ function initApp() {
 
   document.getElementById("btn-save-gh-settings").addEventListener("click", () => {
     persistModalInputs();
+    invalidateSyncGistCache();
     closeSettingsModal();
     showToast("GitHub 连接配置已保存");
-    syncPullFromGist(true);
+    syncPullFromGist(true, { force: true });
     checkinsModule.load();
     podcastsModule.loadPrivatePodcasts();
     weatherModule.load();
@@ -477,7 +573,8 @@ function initApp() {
 
   document.getElementById("btn-pull-gist").addEventListener("click", async () => {
     persistModalInputs();
-    await syncPullFromGist(false);
+    invalidateSyncGistCache();
+    await syncPullFromGist(false, { force: true });
     await checkinsModule.load();
     await podcastsModule.loadPrivatePodcasts();
     weatherModule.load();
@@ -490,7 +587,10 @@ function initApp() {
   document.getElementById("btn-push-gist").addEventListener("click", async () => {
     persistModalInputs();
     try {
-      const gistId = await pushGistState(buildCombinedSyncState());
+      const combined = buildCombinedSyncState();
+      const gistId = await pushGistState(combined);
+      lastPushMs = Date.now();
+      lastPushedFingerprint = computeSyncFingerprint(combined);
       gistInput.value = gistId;
       setModalStatus("已立即上传当前待办与已读状态到私密 Gist");
       setSyncPill("Gist 已同步", "ok");
@@ -515,13 +615,13 @@ function initApp() {
   });
 
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && !isPushing && Date.now() - lastPullMs >= 15000) {
+    if (!document.hidden && !isPushing && !isPulling && Date.now() - lastPullMs >= AUTO_PULL_COOLDOWN_MS) {
       syncPullFromGist(true);
     }
   });
 
   window.addEventListener("focus", () => {
-    if (!isPushing && Date.now() - lastPullMs >= 15000) {
+    if (!isPushing && !isPulling && Date.now() - lastPullMs >= AUTO_PULL_COOLDOWN_MS) {
       syncPullFromGist(true);
     }
   });

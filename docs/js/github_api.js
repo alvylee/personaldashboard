@@ -9,6 +9,74 @@ const GIST_PODCAST_DATA_FILENAME = "daily_hub_podcasts_data.json";
 const GIST_PODCAST_TRANSCRIPTS_FILENAME = "daily_hub_podcast_transcripts.json";
 const GIST_FRENCH_FILENAME = "daily_hub_french.json";
 const GIST_DESCRIPTION = "Personal Daily Hub Cloud Sync State (Private)";
+const RATE_LIMIT_UNTIL_KEY = "daily_hub_gh_rl_until_v1";
+const GIST_CACHE_TTL_MS = 10000;
+const KEEPALIVE_MAX_BYTES = 55000;
+
+let gistCache = { gistId: "", data: null, etag: "", fetchedAt: 0 };
+let gistFetchInFlight = null;
+let findGistInFlight = null;
+let gistPatchQueue = Promise.resolve();
+
+function formatClockHHMM(ms) {
+  const d = new Date(ms);
+  const hh = String(d.getHours()).padStart(2, "0");
+  const mm = String(d.getMinutes()).padStart(2, "0");
+  return `${hh}:${mm}`;
+}
+
+function getRateLimitUntilMs() {
+  try {
+    const raw = localStorage.getItem(RATE_LIMIT_UNTIL_KEY);
+    const val = Number(raw || 0);
+    if (!Number.isFinite(val) || val <= Date.now()) {
+      return 0;
+    }
+    return val;
+  } catch {
+    return 0;
+  }
+}
+
+function setRateLimitUntilMs(untilMs) {
+  try {
+    if (!untilMs || untilMs <= Date.now()) {
+      localStorage.removeItem(RATE_LIMIT_UNTIL_KEY);
+    } else {
+      localStorage.setItem(RATE_LIMIT_UNTIL_KEY, String(Math.floor(untilMs)));
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function getRateLimitStatus() {
+  const untilMs = getRateLimitUntilMs();
+  const now = Date.now();
+  return {
+    blocked: untilMs > now,
+    untilMs,
+    remainingSec: untilMs > now ? Math.max(0, Math.ceil((untilMs - now) / 1000)) : 0
+  };
+}
+
+export function invalidateSyncGistCache() {
+  gistCache.fetchedAt = 0;
+}
+
+function resetGistCacheAndBackoff() {
+  gistCache = { gistId: "", data: null, etag: "", fetchedAt: 0 };
+  gistFetchInFlight = null;
+  findGistInFlight = null;
+  setRateLimitUntilMs(0);
+}
+
+function buildRateLimitError(message, untilMs) {
+  const err = new Error(message);
+  err.isRateLimit = true;
+  err.retryAt = untilMs;
+  return err;
+}
 
 export function inferRepoFromLocation() {
   try {
@@ -49,6 +117,7 @@ export function loadGitHubConfig() {
 }
 
 export function saveGitHubConfig(cfg) {
+  const prev = loadGitHubConfig();
   const clean = {
     owner: (cfg.owner || "").trim(),
     repo: (cfg.repo || "").trim(),
@@ -57,12 +126,16 @@ export function saveGitHubConfig(cfg) {
     pat: (cfg.pat || "").trim()
   };
   localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(clean));
+  if (clean.pat !== prev.pat || clean.gistId !== prev.gistId) {
+    resetGistCacheAndBackoff();
+  }
   return clean;
 }
 
 export function clearGitHubPat() {
   const current = loadGitHubConfig();
   current.pat = "";
+  resetGistCacheAndBackoff();
   return saveGitHubConfig(current);
 }
 
@@ -71,26 +144,35 @@ export function isGitHubConnected() {
   return Boolean(cfg.owner && cfg.repo && cfg.pat);
 }
 
-async function ghFetch(path, options = {}) {
+async function ghFetchWithMeta(path, options = {}) {
   const cfg = loadGitHubConfig();
   if (!cfg.pat) {
     throw new Error("请先在右上角「GitHub 连接」中填写 Personal Access Token");
   }
 
+  const rl = getRateLimitStatus();
+  if (rl.blocked && !options.bypassRateLimit) {
+    throw buildRateLimitError(
+      `GitHub API 暂时限流，将于 ${formatClockHHMM(rl.untilMs)} 后自动恢复（本地保存不受影响）`,
+      rl.untilMs
+    );
+  }
+
+  const { bypassRateLimit: _ignored, ...fetchOptions } = options;
   const headers = {
     Accept: "application/vnd.github+json",
     Authorization: `Bearer ${cfg.pat}`,
     "X-GitHub-Api-Version": "2022-11-28",
-    ...(options.headers || {})
+    ...(fetchOptions.headers || {})
   };
 
   const resp = await fetch(`https://api.github.com${path}`, {
-    ...options,
+    ...fetchOptions,
     headers
   });
 
-  if (resp.status === 204) {
-    return null;
+  if (resp.status === 204 || resp.status === 304) {
+    return { status: resp.status, data: null, headers: resp.headers };
   }
 
   const text = await resp.text();
@@ -103,9 +185,37 @@ async function ghFetch(path, options = {}) {
 
   if (!resp.ok) {
     const msg = data?.message || `HTTP ${resp.status}`;
+    const remaining = resp.headers?.get?.("X-RateLimit-Remaining");
+    const retryAfter = resp.headers?.get?.("Retry-After");
+    const resetHeader = resp.headers?.get?.("X-RateLimit-Reset");
+    const isRateLimited =
+      resp.status === 429 ||
+      (resp.status === 403 &&
+        (/rate limit/i.test(msg) || remaining === "0" || Boolean(retryAfter)));
+    if (isRateLimited) {
+      const now = Date.now();
+      let untilMs = now + 120 * 1000;
+      const retrySec = Number(retryAfter);
+      const resetEpoch = Number(resetHeader);
+      if (Number.isFinite(retrySec) && retrySec > 0) {
+        untilMs = now + Math.min(3660, Math.max(30, retrySec)) * 1000;
+      } else if (remaining === "0" && Number.isFinite(resetEpoch) && resetEpoch * 1000 > now) {
+        untilMs = Math.min(now + 3660 * 1000, resetEpoch * 1000 + 2000);
+      }
+      setRateLimitUntilMs(untilMs);
+      throw buildRateLimitError(
+        `GitHub API 限流 (${resp.status})，将于 ${formatClockHHMM(untilMs)} 后自动恢复：${msg}`,
+        untilMs
+      );
+    }
     throw new Error(`GitHub API 错误 (${resp.status}): ${msg}`);
   }
-  return data;
+  return { status: resp.status, data, headers: resp.headers };
+}
+
+async function ghFetch(path, options = {}) {
+  const res = await ghFetchWithMeta(path, options);
+  return res.data;
 }
 
 function assertRepoConfigured() {
@@ -128,54 +238,161 @@ export async function testConnection() {
 }
 
 export async function findOrCreateSyncGist(initialState = {}) {
-  const cfg = loadGitHubConfig();
-  if (cfg.gistId) {
-    try {
-      const existing = await ghFetch(`/gists/${encodeURIComponent(cfg.gistId)}`);
-      if (existing && existing.id) {
-        return existing.id;
-      }
-    } catch {
-      // Fall through to search/create
-    }
+  if (findGistInFlight) {
+    return findGistInFlight;
   }
-
-  const gists = await ghFetch("/gists?per_page=50");
-  const matched = (gists || []).find(
-    (g) =>
-      g.files &&
-      (Object.prototype.hasOwnProperty.call(g.files, GIST_FILENAME) ||
-        Object.prototype.hasOwnProperty.call(g.files, GIST_CHECKINS_FILENAME))
-  );
-  if (matched) {
-    saveGitHubConfig({ ...cfg, gistId: matched.id });
-    return matched.id;
-  }
-
-  const created = await ghFetch("/gists", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      description: GIST_DESCRIPTION,
-      public: false,
-      files: {
-        [GIST_FILENAME]: {
-          content: JSON.stringify(initialState, null, 2)
+  findGistInFlight = (async () => {
+    const cfg = loadGitHubConfig();
+    if (cfg.gistId) {
+      try {
+        const res = await ghFetchWithMeta(`/gists/${encodeURIComponent(cfg.gistId)}`);
+        if (res.data && res.data.id) {
+          gistCache = {
+            gistId: res.data.id,
+            data: res.data,
+            etag: res.headers?.get?.("ETag") || res.headers?.get?.("etag") || "",
+            fetchedAt: Date.now()
+          };
+          return res.data.id;
         }
+      } catch (err) {
+        if (err?.isRateLimit) throw err;
+        // Fall through to search/create
       }
-    })
-  });
-  saveGitHubConfig({ ...cfg, gistId: created.id });
-  return created.id;
+    }
+
+    const gists = await ghFetch("/gists?per_page=50");
+    const matched = (gists || []).find(
+      (g) =>
+        g.files &&
+        (Object.prototype.hasOwnProperty.call(g.files, GIST_FILENAME) ||
+          Object.prototype.hasOwnProperty.call(g.files, GIST_CHECKINS_FILENAME))
+    );
+    if (matched) {
+      saveGitHubConfig({ ...cfg, gistId: matched.id });
+      return matched.id;
+    }
+
+    const created = await ghFetch("/gists", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        description: GIST_DESCRIPTION,
+        public: false,
+        files: {
+          [GIST_FILENAME]: {
+            content: JSON.stringify(initialState)
+          }
+        }
+      })
+    });
+    saveGitHubConfig({ ...cfg, gistId: created.id });
+    gistCache = { gistId: created.id, data: created, etag: "", fetchedAt: Date.now() };
+    return created.id;
+  })();
+
+  try {
+    return await findGistInFlight;
+  } finally {
+    findGistInFlight = null;
+  }
 }
 
-export async function pullGistState() {
+async function resolveSyncGistId(initialState = { updatedAt: 0 }) {
+  const cfg = loadGitHubConfig();
+  if (cfg.gistId) {
+    return cfg.gistId;
+  }
+  return findOrCreateSyncGist(initialState);
+}
+
+async function fetchSyncGist({ force = false, maxAgeMs = GIST_CACHE_TTL_MS } = {}) {
+  const gistId = await resolveSyncGistId({ updatedAt: 0 });
+  if (
+    !force &&
+    gistCache.data &&
+    gistCache.gistId === gistId &&
+    Date.now() - gistCache.fetchedAt < maxAgeMs
+  ) {
+    return gistCache.data;
+  }
+  if (gistFetchInFlight && gistFetchInFlight.gistId === gistId) {
+    return gistFetchInFlight.promise;
+  }
+
+  const headers = {};
+  if (gistCache.gistId === gistId && gistCache.etag && gistCache.data) {
+    headers["If-None-Match"] = gistCache.etag;
+  }
+
+  const promise = (async () => {
+    const res = await ghFetchWithMeta(`/gists/${encodeURIComponent(gistId)}`, { headers });
+    if (res.status === 304 && gistCache.data && gistCache.gistId === gistId) {
+      gistCache.fetchedAt = Date.now();
+      return gistCache.data;
+    }
+    gistCache = {
+      gistId,
+      data: res.data,
+      etag: res.headers?.get?.("ETag") || res.headers?.get?.("etag") || "",
+      fetchedAt: Date.now()
+    };
+    return res.data;
+  })();
+
+  gistFetchInFlight = { gistId, promise };
+  try {
+    return await promise;
+  } finally {
+    if (gistFetchInFlight && gistFetchInFlight.promise === promise) {
+      gistFetchInFlight = null;
+    }
+  }
+}
+
+async function patchSyncGist(filesPayload, { keepalive = false } = {}) {
+  const gistId = await resolveSyncGistId({ updatedAt: Date.now() });
+  const bodyStr = JSON.stringify({
+    description: GIST_DESCRIPTION,
+    files: filesPayload
+  });
+
+  const runPatch = async () => {
+    const fetchOpts = {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: bodyStr
+    };
+    if (keepalive && bodyStr.length <= KEEPALIVE_MAX_BYTES) {
+      fetchOpts.keepalive = true;
+    }
+    const res = await ghFetchWithMeta(`/gists/${encodeURIComponent(gistId)}`, fetchOpts);
+    if (res.data) {
+      gistCache = {
+        gistId,
+        data: res.data,
+        etag: res.headers?.get?.("ETag") || res.headers?.get?.("etag") || gistCache.etag,
+        fetchedAt: Date.now()
+      };
+    }
+    return gistId;
+  };
+
+  if (keepalive) {
+    return runPatch();
+  }
+
+  const queued = gistPatchQueue.catch(() => {}).then(runPatch);
+  gistPatchQueue = queued;
+  return queued;
+}
+
+export async function pullGistState({ force = false } = {}) {
   const cfg = loadGitHubConfig();
   if (!cfg.pat) {
     return null;
   }
-  const gistId = cfg.gistId || (await findOrCreateSyncGist({ updatedAt: 0 }));
-  const gist = await ghFetch(`/gists/${encodeURIComponent(gistId)}`);
+  const gist = await fetchSyncGist({ force });
   const file = gist?.files?.[GIST_FILENAME];
   if (!file || !file.content) {
     return null;
@@ -187,13 +404,12 @@ export async function pullGistState() {
   }
 }
 
-export async function pullPrivateCheckinBundle() {
+export async function pullPrivateCheckinBundle({ force = false } = {}) {
   const cfg = loadGitHubConfig();
   if (!cfg.pat) {
     return { checkins: null, checkinConfig: {} };
   }
-  const gistId = cfg.gistId || (await findOrCreateSyncGist({ updatedAt: 0 }));
-  const gist = await ghFetch(`/gists/${encodeURIComponent(gistId)}`);
+  const gist = await fetchSyncGist({ force });
 
   let checkins = null;
   const checkinsFile = gist?.files?.[GIST_CHECKINS_FILENAME];
@@ -221,8 +437,8 @@ export async function pullPrivateCheckinBundle() {
   return { checkins, checkinConfig };
 }
 
-export async function pullPrivateCheckins() {
-  const bundle = await pullPrivateCheckinBundle();
+export async function pullPrivateCheckins({ force = false } = {}) {
+  const bundle = await pullPrivateCheckinBundle({ force });
   return bundle.checkins;
 }
 
@@ -231,7 +447,6 @@ export async function savePrivateCheckinFiles({ checkins, checkinConfig } = {}) 
   if (!cfg.pat) {
     throw new Error("未配置 PAT，无法同步到 Private Gist");
   }
-  const gistId = cfg.gistId || (await findOrCreateSyncGist({ updatedAt: Date.now() }));
   const files = {};
   if (checkins !== undefined) {
     files[GIST_CHECKINS_FILENAME] = {
@@ -244,27 +459,17 @@ export async function savePrivateCheckinFiles({ checkins, checkinConfig } = {}) 
     };
   }
   if (Object.keys(files).length === 0) {
-    return gistId;
+    return resolveSyncGistId({ updatedAt: Date.now() });
   }
-
-  await ghFetch(`/gists/${encodeURIComponent(gistId)}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      description: GIST_DESCRIPTION,
-      files
-    })
-  });
-  return gistId;
+  return patchSyncGist(files);
 }
 
-export async function pullPrivatePodcastBundle() {
+export async function pullPrivatePodcastBundle({ force = false } = {}) {
   const cfg = loadGitHubConfig();
   if (!cfg.pat) {
     return { podcastData: null, podcastConfig: null };
   }
-  const gistId = cfg.gistId || (await findOrCreateSyncGist({ updatedAt: 0 }));
-  const gist = await ghFetch(`/gists/${encodeURIComponent(gistId)}`);
+  const gist = await fetchSyncGist({ force });
 
   let podcastData = null;
   const dataFile = gist?.files?.[GIST_PODCAST_DATA_FILENAME];
@@ -294,35 +499,24 @@ export async function savePrivatePodcastConfig(podcasts) {
   if (!cfg.pat) {
     throw new Error("未配置 PAT，无法保存到 Private Gist");
   }
-  const gistId = cfg.gistId || (await findOrCreateSyncGist({ updatedAt: Date.now() }));
   const payload = {
     updated_at: new Date().toISOString(),
     private_mode: true,
     podcasts: Array.isArray(podcasts) ? podcasts : []
   };
-
-  await ghFetch(`/gists/${encodeURIComponent(gistId)}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      description: GIST_DESCRIPTION,
-      files: {
-        [GIST_PODCAST_CONFIG_FILENAME]: {
-          content: JSON.stringify(payload, null, 2)
-        }
-      }
-    })
+  return patchSyncGist({
+    [GIST_PODCAST_CONFIG_FILENAME]: {
+      content: JSON.stringify(payload, null, 2)
+    }
   });
-  return gistId;
 }
 
-export async function pullPrivatePodcastTranscripts() {
+export async function pullPrivatePodcastTranscripts({ force = false } = {}) {
   const cfg = loadGitHubConfig();
   if (!cfg.pat) {
     return null;
   }
-  const gistId = cfg.gistId || (await findOrCreateSyncGist({ updatedAt: 0 }));
-  const gist = await ghFetch(`/gists/${encodeURIComponent(gistId)}`);
+  const gist = await fetchSyncGist({ force });
   const file = gist?.files?.[GIST_PODCAST_TRANSCRIPTS_FILENAME];
   if (!file || !file.content) {
     return { transcripts: {}, updatedAt: 0 };
@@ -343,7 +537,6 @@ export async function savePrivatePodcastTranscripts(transcriptState) {
   if (!cfg.pat) {
     throw new Error("未配置 PAT，无法保存到 Private Gist");
   }
-  const gistId = cfg.gistId || (await findOrCreateSyncGist({ updatedAt: Date.now() }));
   const payload = {
     updatedAt: Number(transcriptState?.updatedAt || Date.now()),
     private_mode: true,
@@ -352,28 +545,19 @@ export async function savePrivatePodcastTranscripts(transcriptState) {
         ? transcriptState.transcripts
         : {}
   };
-  await ghFetch(`/gists/${encodeURIComponent(gistId)}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      description: GIST_DESCRIPTION,
-      files: {
-        [GIST_PODCAST_TRANSCRIPTS_FILENAME]: {
-          content: JSON.stringify(payload)
-        }
-      }
-    })
+  return patchSyncGist({
+    [GIST_PODCAST_TRANSCRIPTS_FILENAME]: {
+      content: JSON.stringify(payload)
+    }
   });
-  return gistId;
 }
 
-export async function pullPrivateFrenchNotes() {
+export async function pullPrivateFrenchNotes({ force = false } = {}) {
   const cfg = loadGitHubConfig();
   if (!cfg.pat) {
     return null;
   }
-  const gistId = cfg.gistId || (await findOrCreateSyncGist({ updatedAt: 0 }));
-  const gist = await ghFetch(`/gists/${encodeURIComponent(gistId)}`);
+  const gist = await fetchSyncGist({ force });
   const file = gist?.files?.[GIST_FRENCH_FILENAME];
   if (!file || !file.content) {
     return { notes: [], updatedAt: 0 };
@@ -395,27 +579,17 @@ export async function savePrivateFrenchNotes(frenchState) {
   if (!cfg.pat) {
     throw new Error("未配置 PAT，无法保存到 Private Gist");
   }
-  const gistId = cfg.gistId || (await findOrCreateSyncGist({ updatedAt: Date.now() }));
   const payload = {
     updatedAt: Number(frenchState?.updatedAt || Date.now()),
     private_mode: true,
     notes: Array.isArray(frenchState?.notes) ? frenchState.notes : [],
     practice: frenchState?.practice && typeof frenchState.practice === "object" ? frenchState.practice : {}
   };
-
-  await ghFetch(`/gists/${encodeURIComponent(gistId)}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      description: GIST_DESCRIPTION,
-      files: {
-        [GIST_FRENCH_FILENAME]: {
-          content: JSON.stringify(payload, null, 2)
-        }
-      }
-    })
+  return patchSyncGist({
+    [GIST_FRENCH_FILENAME]: {
+      content: JSON.stringify(payload, null, 2)
+    }
   });
-  return gistId;
 }
 
 export async function pushGistState(stateObj, { keepalive = false } = {}) {
@@ -423,24 +597,14 @@ export async function pushGistState(stateObj, { keepalive = false } = {}) {
   if (!cfg.pat) {
     throw new Error("未配置 PAT，无法同步到 Gist");
   }
-  const gistId = cfg.gistId || (await findOrCreateSyncGist(stateObj));
-  const fetchOpts = {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      description: GIST_DESCRIPTION,
-      files: {
-        [GIST_FILENAME]: {
-          content: JSON.stringify(stateObj, null, 2)
-        }
+  return patchSyncGist(
+    {
+      [GIST_FILENAME]: {
+        content: JSON.stringify(stateObj)
       }
-    })
-  };
-  if (keepalive) {
-    fetchOpts.keepalive = true;
-  }
-  await ghFetch(`/gists/${encodeURIComponent(gistId)}`, fetchOpts);
-  return gistId;
+    },
+    { keepalive }
+  );
 }
 
 export async function updateRepoSecret(secretName, secretPlaintext) {

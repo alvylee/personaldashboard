@@ -5,8 +5,8 @@ import {
   pullPrivatePodcastTranscripts,
   savePrivatePodcastTranscripts,
   triggerWorkflow
-} from "./github_api.js?v=36";
-import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=36";
+} from "./github_api.js?v=37";
+import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=37";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const PODCAST_TRANSCRIPTS_KEY = "daily_hub_pod_transcripts_v1";
@@ -203,6 +203,9 @@ export function createPodcastsModule({
   let pendingSeekTime = null;
   let lastLocalSaveMs = 0;
   let lastGistSaveMs = 0;
+  let lastSyncedEpId = "";
+  let lastSyncedSec = -1;
+  let suppressNextSeekedSync = false;
   let lastCompletedId = "";
   let lastCompletedAt = 0;
   let heroNotesExpanded = false;
@@ -455,6 +458,10 @@ export function createPodcastsModule({
     if (els.autoNextCheck) els.autoNextCheck.checked = state.autoNext;
     if ((!els.audio || els.audio.paused || !els.audio.src) && (remoteIsNewer || remoteCurrentChanged || currentPosUpdated)) {
       restoreSavedEpisode();
+    }
+    if (currentEpisode) {
+      lastSyncedEpId = currentEpisode.id;
+      lastSyncedSec = Math.floor(getSavedResumeSeconds(currentEpisode.id));
     }
     renderAll();
   }
@@ -1244,36 +1251,46 @@ export function createPodcastsModule({
     const dur = Number.isFinite(els.audio.duration) ? els.audio.duration : 0;
     const target = dur > 0 ? Math.min(pendingSeekTime, Math.max(0, dur - 2)) : pendingSeekTime;
     try {
+      suppressNextSeekedSync = true;
       els.audio.currentTime = target;
       syncSeekDisplays(target, dur);
     } catch {
+      suppressNextSeekedSync = false;
       // ignore if media not yet seekable
     }
     pendingSeekTime = null;
   }
 
-  function recordCurrentPosition({ notifyGist = false, immediate = false } = {}) {
+  function recordCurrentPosition({ notifyGist = false, immediate = false, keepalive = false } = {}) {
     if (!currentEpisode || !els.audio || !els.audio.src) return;
     const cur = els.audio.currentTime || 0;
     const dur = Number.isFinite(els.audio.duration) ? els.audio.duration : (state.positions?.[currentEpisode.id]?.duration || 0);
     if (cur <= 0) return;
 
     const now = Date.now();
+    const secInt = Math.floor(cur);
+    const posChangedForCloud =
+      currentEpisode.id !== lastSyncedEpId || Math.abs(secInt - lastSyncedSec) >= 3;
+    const shouldNotifyCloud = (notifyGist || immediate) && posChangedForCloud;
+
     state.currentEpisode = snapshotEpisode(currentEpisode);
     state.positions[currentEpisode.id] = {
-      time: Math.floor(cur),
+      time: secInt,
       duration: Math.floor(dur),
       updatedAt: now
     };
-    if (notifyGist || immediate) {
+    if (shouldNotifyCloud) {
       state.updatedAt = now;
+      lastSyncedEpId = currentEpisode.id;
+      lastSyncedSec = secInt;
+      lastGistSaveMs = now;
     }
-    if (immediate && typeof onImmediateSync === "function") {
+    if (immediate && shouldNotifyCloud && typeof onImmediateSync === "function") {
       saveState(false);
-      onImmediateSync({ keepalive: true });
+      onImmediateSync({ keepalive });
       return;
     }
-    saveState(notifyGist);
+    saveState(shouldNotifyCloud);
   }
 
   function restoreSavedEpisode() {
@@ -1418,7 +1435,7 @@ export function createPodcastsModule({
       return;
     }
     els.audio.currentTime = next;
-    recordCurrentPosition({ notifyGist: true, immediate: true });
+    recordCurrentPosition({ notifyGist: true, immediate: false });
   }
 
   function getPlayableSequence() {
@@ -2160,7 +2177,7 @@ export function createPodcastsModule({
           return;
         }
         els.audio.currentTime = target;
-        recordCurrentPosition({ notifyGist: true, immediate: true });
+        recordCurrentPosition({ notifyGist: true, immediate: false });
       }
       isSeeking = false;
     });
@@ -2178,10 +2195,9 @@ export function createPodcastsModule({
     }
     syncActiveTranscriptLine(cur, false);
     const now = Date.now();
-    if (cur > 0 && now - lastLocalSaveMs >= 3000) {
+    if (cur > 0 && now - lastLocalSaveMs >= 5000) {
       lastLocalSaveMs = now;
-      const shouldSyncGist = now - lastGistSaveMs >= 15000;
-      if (shouldSyncGist) lastGistSaveMs = now;
+      const shouldSyncGist = now - lastGistSaveMs >= 60000;
       recordCurrentPosition({ notifyGist: shouldSyncGist });
     }
   });
@@ -2203,7 +2219,11 @@ export function createPodcastsModule({
 
   els.audio?.addEventListener("seeked", () => {
     syncActiveTranscriptLine(els.audio.currentTime || 0, true);
-    recordCurrentPosition({ notifyGist: true, immediate: true });
+    if (suppressNextSeekedSync) {
+      suppressNextSeekedSync = false;
+      return;
+    }
+    recordCurrentPosition({ notifyGist: true, immediate: false });
   });
 
   els.audio?.addEventListener("play", () => {
@@ -2224,7 +2244,7 @@ export function createPodcastsModule({
         els.audio.duration > 5 &&
         els.audio.currentTime >= els.audio.duration - 0.5);
     if (!nearEnd) {
-      recordCurrentPosition({ notifyGist: true, immediate: true });
+      recordCurrentPosition({ notifyGist: true, immediate: false });
     }
     syncPlayButtonsUI();
     renderEpisodes();
@@ -2239,12 +2259,12 @@ export function createPodcastsModule({
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
-      recordCurrentPosition({ notifyGist: true, immediate: true });
+      recordCurrentPosition({ notifyGist: true, immediate: true, keepalive: true });
     }
   });
 
   window.addEventListener("pagehide", () => {
-    recordCurrentPosition({ notifyGist: true, immediate: true });
+    recordCurrentPosition({ notifyGist: true, immediate: true, keepalive: true });
   });
 
   window.addEventListener("beforeunload", () => {
