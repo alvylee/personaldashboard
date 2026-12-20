@@ -2,7 +2,7 @@ import {
   isGitHubConnected,
   pullPrivateFrenchNotes,
   savePrivateFrenchNotes
-} from "./github_api.js?v=35";
+} from "./github_api.js?v=36";
 
 const FRENCH_STORAGE_KEY = "daily_hub_french_v1";
 const ACCENT_CHARS = ["é", "è", "ê", "ë", "à", "â", "ç", "ù", "û", "î", "ô", "œ", "'"];

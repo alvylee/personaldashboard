@@ -7,18 +7,18 @@ import {
   saveGitHubConfig,
   setupPrivateGistAndActionsSecrets,
   testConnection
-} from "./github_api.js?v=35";
-import { createFeedsModule } from "./feeds.js?v=35";
-import { createPodcastsModule } from "./podcasts.js?v=35";
+} from "./github_api.js?v=36";
+import { createFeedsModule } from "./feeds.js?v=36";
+import { createPodcastsModule } from "./podcasts.js?v=36";
 import { createTodosModule } from "./todos.js";
-import { createCheckinsModule } from "./checkins.js?v=35";
+import { createCheckinsModule } from "./checkins.js?v=36";
 import { createCredentialsModule } from "./credentials.js";
-import { createPodcastManagerModule } from "./podcast_manager.js?v=35";
-import { createWeatherModule } from "./weather.js?v=35";
-import { createQuickLinksModule } from "./quick_links.js?v=35";
-import { createScratchpadModule } from "./scratchpad.js?v=35";
-import { createFrenchModule } from "./french.js?v=35";
-import { createFreeGamesModule } from "./free_games.js?v=35";
+import { createPodcastManagerModule } from "./podcast_manager.js?v=36";
+import { createWeatherModule } from "./weather.js?v=36";
+import { createQuickLinksModule } from "./quick_links.js?v=36";
+import { createScratchpadModule } from "./scratchpad.js?v=36";
+import { createFrenchModule } from "./french.js?v=36";
+import { createFreeGamesModule } from "./free_games.js?v=36";
 
 const THEME_STORAGE_KEY = "daily_hub_theme_v1";
 

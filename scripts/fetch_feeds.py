@@ -330,13 +330,23 @@ def _parse_xml_stdlib(xml_text: str) -> list[dict[str, str]]:
 
     for item in items:
         audio_url = ""
+        transcript_url = ""
+        transcript_rank = 99
         for child in item:
-            if _local_name(child.tag) == "enclosure":
+            tag_name = _local_name(child.tag)
+            if tag_name == "enclosure" and not audio_url:
                 enc_url = child.attrib.get("url", "").strip()
                 enc_type = child.attrib.get("type", "").lower()
                 if enc_url and ("audio" in enc_type or not enc_type or enc_url.lower().endswith((".mp3", ".m4a", ".ogg", ".wav"))):
                     audio_url = enc_url
-                    break
+            elif tag_name == "transcript":
+                t_url = _safe_http_url(child.attrib.get("url"))
+                t_type = child.attrib.get("type", "").lower()
+                if t_url:
+                    rank = 0 if "vtt" in t_type else 1 if "srt" in t_type else 2 if "json" in t_type else 3 if "text" in t_type else 4
+                    if rank < transcript_rank:
+                        transcript_rank = rank
+                        transcript_url = t_url
         desc_text = _child_text(item, "description", "summary")
         encoded_text = _child_text(item, "encoded")
         shownotes_text = encoded_text if len(encoded_text) > len(desc_text) else desc_text
@@ -350,6 +360,7 @@ def _parse_xml_stdlib(xml_text: str) -> list[dict[str, str]]:
                 "audio_url": audio_url,
                 "duration": _child_text(item, "duration"),
                 "image_url": _extract_image_from_xml_elem(item) or channel_image,
+                "transcript_url": transcript_url,
             }
         )
     return entries
@@ -447,6 +458,21 @@ def parse_rss_or_atom(
                 if href and ("audio" in enc_type or not enc_type):
                     audio_url = href
                     break
+            transcript_url = ""
+            t_raw = entry.get("podcast_transcript")
+            if isinstance(t_raw, dict):
+                transcript_url = _safe_http_url(t_raw.get("url"))
+            elif isinstance(t_raw, list):
+                best_rank = 99
+                for tc in t_raw:
+                    if isinstance(tc, dict):
+                        tu = _safe_http_url(tc.get("url"))
+                        tt = str(tc.get("type") or "").lower()
+                        if tu:
+                            r = 0 if "vtt" in tt else 1 if "srt" in tt else 2 if "json" in tt else 3
+                            if r < best_rank:
+                                best_rank = r
+                                transcript_url = tu
             raw_entries.append(
                 {
                     "title": entry.get("title", ""),
@@ -462,6 +488,7 @@ def parse_rss_or_atom(
                     "audio_url": audio_url,
                     "duration": str(entry.get("itunes_duration") or ""),
                     "image_url": _feedparser_image_url(entry) or channel_image,
+                    "transcript_url": transcript_url,
                 }
             )
 
@@ -500,6 +527,7 @@ def parse_rss_or_atom(
             item_dict["shownotes"] = clean_shownotes(
                 entry.get("shownotes") or entry.get("summary"), max_len=4000
             )
+            item_dict["transcript_url"] = _safe_http_url(entry.get("transcript_url"))
         items.append(item_dict)
     return items
 

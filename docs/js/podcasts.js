@@ -2,13 +2,102 @@ import {
   isGitHubConnected,
   listWorkflowRuns,
   pullPrivatePodcastBundle,
+  pullPrivatePodcastTranscripts,
+  savePrivatePodcastTranscripts,
   triggerWorkflow
-} from "./github_api.js?v=35";
-import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=35";
+} from "./github_api.js?v=36";
+import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=36";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
+const PODCAST_TRANSCRIPTS_KEY = "daily_hub_pod_transcripts_v1";
 const PLAYER_COLLAPSED_KEY = "daily_hub_player_collapsed_v1";
 const SPEED_OPTIONS = [0.75, 1, 1.25, 1.5, 1.75, 2];
+
+function parseTsToSeconds(raw) {
+  const clean = String(raw || "").trim().replace(",", ".");
+  if (!clean) return 0;
+  const parts = clean.split(":");
+  if (parts.length === 3) {
+    return (Number(parts[0]) || 0) * 3600 + (Number(parts[1]) || 0) * 60 + (Number(parts[2]) || 0);
+  }
+  if (parts.length === 2) {
+    return (Number(parts[0]) || 0) * 60 + (Number(parts[1]) || 0);
+  }
+  return Number(parts[0]) || 0;
+}
+
+function parseTranscriptText(rawText) {
+  const text = String(rawText || "").replace(/\ufeff/g, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
+  if (!text) return [];
+
+  const segments = [];
+  const blocks = text.split(/\n{2,}/);
+  const arrowRe = /^\s*((?:\d{1,2}:)?\d{2}:\d{2}(?:[.,]\d{1,3})?)\s*-->\s*((?:\d{1,2}:)?\d{2}:\d{2}(?:[.,]\d{1,3})?)/;
+  for (const block of blocks) {
+    const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+    if (!lines.length || /^WEBVTT/i.test(lines[0]) || /^NOTE/i.test(lines[0])) continue;
+    let arrowIdx = -1;
+    let match = null;
+    for (let i = 0; i < Math.min(3, lines.length); i += 1) {
+      const m = lines[i].match(arrowRe);
+      if (m) {
+        arrowIdx = i;
+        match = m;
+        break;
+      }
+    }
+    if (arrowIdx >= 0 && match) {
+      const s = parseTsToSeconds(match[1]);
+      const e = Math.max(s, parseTsToSeconds(match[2]));
+      const body = lines.slice(arrowIdx + 1).join(" ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+      if (body) segments.push({ s: Math.round(s * 100) / 100, e: Math.round(e * 100) / 100, t: body });
+    }
+  }
+
+  if (segments.length === 0) {
+    const lrcRe = /^\[(\d{1,2}:\d{2}(?:[.:]\d{1,3})?)\]\s*(.+)$/;
+    const plainTsRe = /^(\d{1,2}:\d{2}(?::\d{2})?)\s+(.+)$/;
+    for (const line of text.split("\n")) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+      const ml = trimmed.match(lrcRe);
+      const mp = ml ? null : trimmed.match(plainTsRe);
+      const m = ml || mp;
+      if (m) {
+        const s = parseTsToSeconds(m[1]);
+        const body = m[2].replace(/\s+/g, " ").trim();
+        if (body) segments.push({ s: Math.round(s * 100) / 100, e: Math.round((s + 4) * 100) / 100, t: body });
+      }
+    }
+    segments.sort((a, b) => a.s - b.s);
+    for (let i = 0; i < segments.length - 1; i += 1) {
+      if (segments[i + 1].s > segments[i].s) {
+        segments[i].e = segments[i + 1].s;
+      }
+    }
+  } else {
+    segments.sort((a, b) => a.s - b.s);
+  }
+  return segments;
+}
+
+function findActiveTranscriptIndex(segments, curSec) {
+  if (!Array.isArray(segments) || segments.length === 0) return -1;
+  const t = Number(curSec) || 0;
+  let lo = 0;
+  let hi = segments.length - 1;
+  let ans = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (Number(segments[mid].s) <= t + 0.15) {
+      ans = mid;
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  return ans;
+}
 
 function escapeHtml(str) {
   return String(str || "")
@@ -117,6 +206,26 @@ export function createPodcastsModule({
   let lastCompletedId = "";
   let lastCompletedAt = 0;
   let heroNotesExpanded = false;
+  let heroTranscriptExpanded = false;
+  let transcriptModalEpId = "";
+  let transcriptSearch = "";
+  let transcriptAutoFollow = true;
+  let transcriptImportOpen = false;
+  let transcribingEpId = "";
+  let manualScrollPauseUntil = 0;
+  const lastActiveTsIdx = { hero: -1, modal: -1 };
+  let transcriptStore = (() => {
+    try {
+      const raw = localStorage.getItem(PODCAST_TRANSCRIPTS_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return {
+        transcripts: parsed.transcripts && typeof parsed.transcripts === "object" ? parsed.transcripts : {},
+        updatedAt: Number(parsed.updatedAt || 0)
+      };
+    } catch {
+      return { transcripts: {}, updatedAt: 0 };
+    }
+  })();
   const expandedNoteIds = new Set();
   let state = loadLocalState();
   let currentEpisode = state.currentEpisode || null;
@@ -185,14 +294,23 @@ export function createPodcastsModule({
     miniVolume: document.getElementById("mini-volume"),
     miniVolumeVal: document.getElementById("mini-volume-val"),
     btnHeroNotes: document.getElementById("btn-hero-notes"),
+    btnHeroTranscript: document.getElementById("btn-hero-transcript"),
     heroShownotes: document.getElementById("pod-hero-shownotes"),
+    heroTranscript: document.getElementById("pod-hero-transcript"),
     btnMiniNotes: document.getElementById("btn-mini-notes"),
+    btnMiniTranscript: document.getElementById("btn-mini-transcript"),
     shownotesModal: document.getElementById("shownotes-modal"),
     shownotesClose: document.getElementById("btn-close-shownotes"),
     shownotesDone: document.getElementById("btn-shownotes-done"),
     shownotesTitle: document.getElementById("shownotes-modal-title"),
     shownotesMeta: document.getElementById("shownotes-modal-meta"),
-    shownotesBody: document.getElementById("shownotes-modal-body")
+    shownotesBody: document.getElementById("shownotes-modal-body"),
+    transcriptModal: document.getElementById("transcript-modal"),
+    transcriptClose: document.getElementById("btn-close-transcript"),
+    transcriptDone: document.getElementById("btn-transcript-done"),
+    transcriptTitle: document.getElementById("transcript-modal-title"),
+    transcriptMeta: document.getElementById("transcript-modal-meta"),
+    transcriptBody: document.getElementById("transcript-modal-body")
   };
 
   function clampVolume(raw) {
@@ -527,6 +645,7 @@ export function createPodcastsModule({
         renderHeroShownotes();
       }
       renderAll();
+      loadPrivateTranscripts();
     } catch (err) {
       privateLoadError = err.message;
       renderAll();
@@ -616,6 +735,391 @@ export function createPodcastsModule({
     return htmlOut;
   }
 
+  function saveLocalTranscripts() {
+    try {
+      localStorage.setItem(PODCAST_TRANSCRIPTS_KEY, JSON.stringify(transcriptStore));
+    } catch {
+      // ignore storage quota errors
+    }
+  }
+
+  async function loadPrivateTranscripts() {
+    if (!isGitHubConnected()) return;
+    try {
+      const remote = await pullPrivatePodcastTranscripts();
+      if (remote && remote.transcripts && typeof remote.transcripts === "object") {
+        const merged = { ...transcriptStore.transcripts };
+        for (const [epId, rec] of Object.entries(remote.transcripts)) {
+          if (rec && Array.isArray(rec.segments)) {
+            if (!merged[epId] || Number(rec.updatedAt || 0) >= Number(merged[epId].updatedAt || 0)) {
+              merged[epId] = rec;
+            }
+          }
+        }
+        transcriptStore = {
+          transcripts: merged,
+          updatedAt: Math.max(Number(remote.updatedAt || 0), transcriptStore.updatedAt)
+        };
+        saveLocalTranscripts();
+        renderActiveTranscriptViews();
+        renderEpisodes();
+      }
+    } catch {
+      // Keep local transcripts cache on transient errors
+    }
+  }
+
+  async function persistTranscriptRecord(epId, record) {
+    transcriptStore.transcripts[epId] = record;
+    transcriptStore.updatedAt = Date.now();
+    saveLocalTranscripts();
+    renderActiveTranscriptViews();
+    renderEpisodes();
+    if (!isGitHubConnected()) return;
+    try {
+      await savePrivatePodcastTranscripts(transcriptStore);
+    } catch (err) {
+      showToast(`逐字稿已存本地，云端同步失败：${err.message}`, true);
+    }
+  }
+
+  function highlightQueryHtml(text, q) {
+    const safe = escapeHtml(text);
+    if (!q) return safe;
+    const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return safe.replace(new RegExp(`(${escapedQ})`, "gi"), '<mark class="ts-mark">$1</mark>');
+  }
+
+  function buildTranscriptInnerHtml(ep) {
+    if (!ep) {
+      return `<div class="transcript-empty">请选择一期播客单集查看或生成逐字稿。</div>`;
+    }
+    const rec = transcriptStore.transcripts?.[ep.id];
+    const segments = rec && Array.isArray(rec.segments) ? rec.segments : [];
+    const q = transcriptSearch.trim();
+    const qLower = q.toLowerCase();
+    const isGenerating = transcribingEpId === ep.id;
+
+    const statusText = rec
+      ? `共 ${segments.length} 句${rec.engine ? ` · ${escapeHtml(rec.engine)}` : ""}`
+      : ep.transcript_url
+        ? "RSS 自带官方字幕，可一键拉取"
+        : "暂无逐字稿";
+
+    const importBoxHtml = transcriptImportOpen
+      ? `
+        <div class="transcript-import-box">
+          <div class="transcript-import-head">
+            <span class="muted-text">支持导入 <code>.srt</code> / <code>.vtt</code> / <code>.lrc</code> 或带时间戳（如 <code>01:23 ...</code>）的文本</span>
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              选择字幕文件
+              <input type="file" accept=".srt,.vtt,.lrc,.txt" class="hidden" data-ts-file="${escapeHtml(ep.id)}" />
+            </label>
+          </div>
+          <textarea class="textarea" rows="4" data-ts-paste="${escapeHtml(ep.id)}" placeholder="在此粘贴字幕或带时间戳的逐字稿内容…"></textarea>
+          <div class="toolbar-actions" style="justify-content:flex-end;">
+            <button class="btn btn-ghost btn-sm" type="button" data-ts-import-cancel="1">取消</button>
+            <button class="btn btn-primary btn-sm" type="button" data-ts-import-save="${escapeHtml(ep.id)}">解析并保存</button>
+          </div>
+        </div>
+      `
+      : "";
+
+    let listHtml = "";
+    if (segments.length === 0) {
+      listHtml = `
+        <div class="transcript-empty">
+          <p style="margin:0 0 8px;">${
+            isGenerating
+              ? "⏳ GitHub Actions 正在云端下载音频并生成逐字稿（约 1~3 分钟），完成后会自动刷新显示…"
+              : "这期播客还没有逐字稿。点击上方「✨ 云端生成逐字稿」自动转写（免费），或直接导入字幕文件。"
+          }</p>
+        </div>
+      `;
+    } else {
+      const visible = [];
+      for (let idx = 0; idx < segments.length; idx += 1) {
+        const seg = segments[idx];
+        if (qLower && !String(seg.t || "").toLowerCase().includes(qLower)) continue;
+        visible.push(
+          `<button class="transcript-line" type="button" data-ts-idx="${idx}" data-ts-start="${seg.s}" data-ts-ep="${escapeHtml(ep.id)}">
+            <span class="ts-time">${formatSeconds(seg.s)}</span>
+            <span class="ts-text">${highlightQueryHtml(seg.t, q)}</span>
+          </button>`
+        );
+      }
+      listHtml = visible.length
+        ? `<div class="transcript-scroll-list">${visible.join("")}</div>`
+        : `<div class="transcript-empty">未找到包含「${escapeHtml(q)}」的句子。</div>`;
+    }
+
+    return `
+      <div class="transcript-toolbar">
+        <input class="input transcript-search-input" type="search" data-ts-search="1" value="${escapeHtml(transcriptSearch)}" placeholder="搜索逐字稿关键词…" />
+        <div class="toolbar-actions">
+          <button class="btn ${transcriptAutoFollow ? "btn-secondary" : "btn-ghost"} btn-sm" type="button" data-ts-follow="1" title="播放时自动滚动高亮当前句">${transcriptAutoFollow ? "🎯 跟随中" : "⏸ 已暂停跟随"}</button>
+          <button class="btn btn-primary btn-sm" type="button" data-ts-generate="${escapeHtml(ep.id)}" ${isGenerating ? "disabled" : ""}>${isGenerating ? "⏳ 生成中…" : "✨ 云端生成逐字稿"}</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-ts-import="1">📥 导入字幕</button>
+          ${segments.length ? `<button class="btn btn-ghost btn-sm" type="button" data-ts-copy="${escapeHtml(ep.id)}">📋 复制</button>` : ""}
+        </div>
+      </div>
+      <div class="transcript-status-row muted-text">${statusText}</div>
+      ${importBoxHtml}
+      ${listHtml}
+    `;
+  }
+
+  function renderTranscriptContainer(containerEl, ep, slotKey) {
+    if (!containerEl) return;
+    lastActiveTsIdx[slotKey] = -1;
+    containerEl.innerHTML = buildTranscriptInnerHtml(ep);
+    const listEl = containerEl.querySelector(".transcript-scroll-list");
+    if (listEl) {
+      const pauseAuto = () => {
+        manualScrollPauseUntil = Date.now() + 4500;
+      };
+      listEl.addEventListener("wheel", pauseAuto, { passive: true });
+      listEl.addEventListener("touchmove", pauseAuto, { passive: true });
+    }
+    if (ep && currentEpisode?.id === ep.id) {
+      const cur = Number(els.audio?.currentTime || getSavedResumeSeconds(ep.id) || 0);
+      syncActiveTranscriptLine(cur, true);
+    }
+  }
+
+  function renderActiveTranscriptViews() {
+    if (heroTranscriptExpanded && els.heroTranscript) {
+      els.heroTranscript.classList.remove("hidden");
+      renderTranscriptContainer(els.heroTranscript, currentEpisode, "hero");
+    } else if (els.heroTranscript) {
+      els.heroTranscript.classList.add("hidden");
+    }
+    if (els.btnHeroTranscript) {
+      els.btnHeroTranscript.textContent = heroTranscriptExpanded ? "📝 收起逐字稿" : "📝 逐字稿";
+    }
+    if (els.transcriptModal && !els.transcriptModal.classList.contains("hidden")) {
+      const ep = findEpisodeById(transcriptModalEpId) || currentEpisode || episodes[0];
+      if (ep) {
+        transcriptModalEpId = ep.id;
+        if (els.transcriptTitle) els.transcriptTitle.textContent = ep.title || "同步逐字稿";
+        if (els.transcriptMeta) {
+          els.transcriptMeta.textContent = [
+            ep.source_name || "",
+            ep.duration ? `时长 ${ep.duration}` : "",
+            "点击任意一句即可跳转播放"
+          ]
+            .filter(Boolean)
+            .join(" · ");
+        }
+        renderTranscriptContainer(els.transcriptBody, ep, "modal");
+      }
+    }
+  }
+
+  function syncActiveTranscriptLine(curSec, forceScroll = false) {
+    const slots = [];
+    if (heroTranscriptExpanded && els.heroTranscript && currentEpisode) {
+      slots.push({ key: "hero", el: els.heroTranscript, ep: currentEpisode });
+    }
+    if (
+      els.transcriptModal &&
+      !els.transcriptModal.classList.contains("hidden") &&
+      els.transcriptBody &&
+      currentEpisode &&
+      (!transcriptModalEpId || transcriptModalEpId === currentEpisode.id)
+    ) {
+      slots.push({ key: "modal", el: els.transcriptBody, ep: currentEpisode });
+    }
+    if (slots.length === 0) return;
+
+    for (const slot of slots) {
+      const rec = transcriptStore.transcripts?.[slot.ep.id];
+      const segments = rec && Array.isArray(rec.segments) ? rec.segments : [];
+      if (segments.length === 0) continue;
+      const activeIdx = findActiveTranscriptIndex(segments, curSec);
+      if (!forceScroll && activeIdx === lastActiveTsIdx[slot.key]) continue;
+      lastActiveTsIdx[slot.key] = activeIdx;
+
+      const listEl = slot.el.querySelector(".transcript-scroll-list");
+      if (!listEl) continue;
+      listEl.querySelectorAll(".transcript-line.is-active").forEach((node) => {
+        node.classList.remove("is-active");
+      });
+      if (activeIdx < 0) continue;
+      const targetBtn = listEl.querySelector(`[data-ts-idx="${activeIdx}"]`);
+      if (!targetBtn) continue;
+      targetBtn.classList.add("is-active");
+
+      const canScroll = forceScroll || (transcriptAutoFollow && Date.now() > manualScrollPauseUntil);
+      if (canScroll) {
+        const targetTop = Math.max(0, targetBtn.offsetTop - listEl.clientHeight / 2 + targetBtn.offsetHeight / 2);
+        listEl.scrollTo({ top: targetTop, behavior: forceScroll ? "auto" : "smooth" });
+      }
+    }
+  }
+
+  function openTranscriptModal(epId = "") {
+    const ep = (epId ? findEpisodeById(epId) : null) || currentEpisode || episodes[0];
+    if (!ep) {
+      showToast("暂无可查看逐字稿的单集", true);
+      return;
+    }
+    transcriptModalEpId = ep.id;
+    transcriptImportOpen = false;
+    els.transcriptModal?.classList.remove("hidden");
+    renderActiveTranscriptViews();
+  }
+
+  async function pollTranscribeRun(epId, triggeredAt = 0) {
+    for (let i = 0; i < 40; i += 1) {
+      await new Promise((r) => setTimeout(r, 6000));
+      try {
+        const runs = await listWorkflowRuns("transcribe-podcast.yml");
+        const latest = runs[0];
+        if (!latest) continue;
+        const createdMs = Date.parse(latest.created_at || "");
+        if (triggeredAt && Number.isFinite(createdMs) && createdMs < triggeredAt) continue;
+        if (latest.status === "completed") {
+          transcribingEpId = "";
+          if (latest.conclusion === "success") {
+            await loadPrivateTranscripts();
+            showToast("✨ 逐字稿已生成并同步到 Private Gist！");
+          } else {
+            showToast(`逐字稿生成任务结束：${latest.conclusion || "失败"}`, true);
+            renderActiveTranscriptViews();
+          }
+          return;
+        }
+      } catch {
+        break;
+      }
+    }
+    transcribingEpId = "";
+    renderActiveTranscriptViews();
+  }
+
+  async function triggerCloudTranscript(epId) {
+    if (!isGitHubConnected()) {
+      showToast("请先在右上角「GitHub 连接」中配置仓库与 Token", true);
+      onOpenSettings?.();
+      return;
+    }
+    const ep = findEpisodeById(epId);
+    if (!ep) return;
+    transcribingEpId = ep.id;
+    renderActiveTranscriptViews();
+    try {
+      const triggeredAt = Date.now() - 10000;
+      await triggerWorkflow("transcribe-podcast.yml", {
+        episode_id: ep.id,
+        language: "auto",
+        model: "small"
+      });
+      showToast("已触发 GitHub Actions 生成逐字稿，约 1~3 分钟后自动显示");
+      pollTranscribeRun(ep.id, triggeredAt);
+    } catch (err) {
+      transcribingEpId = "";
+      renderActiveTranscriptViews();
+      showToast(`触发逐字稿生成失败：${err.message}`, true);
+    }
+  }
+
+  function handleTranscriptContainerClick(e) {
+    const lineBtn = e.target.closest("[data-ts-start]");
+    if (lineBtn) {
+      seekEpisodeTo(lineBtn.dataset.tsEp, Number(lineBtn.dataset.tsStart));
+      return;
+    }
+    if (e.target.closest("[data-ts-follow]")) {
+      transcriptAutoFollow = !transcriptAutoFollow;
+      manualScrollPauseUntil = 0;
+      renderActiveTranscriptViews();
+      return;
+    }
+    const genBtn = e.target.closest("[data-ts-generate]");
+    if (genBtn) {
+      triggerCloudTranscript(genBtn.dataset.tsGenerate);
+      return;
+    }
+    if (e.target.closest("[data-ts-import]")) {
+      transcriptImportOpen = !transcriptImportOpen;
+      renderActiveTranscriptViews();
+      return;
+    }
+    if (e.target.closest("[data-ts-import-cancel]")) {
+      transcriptImportOpen = false;
+      renderActiveTranscriptViews();
+      return;
+    }
+    const saveBtn = e.target.closest("[data-ts-import-save]");
+    if (saveBtn) {
+      const epId = saveBtn.dataset.tsImportSave;
+      const container = saveBtn.closest(".hero-transcript-box, .transcript-modal-body");
+      const textarea = container?.querySelector(`[data-ts-paste="${epId}"]`);
+      const raw = textarea?.value || "";
+      const segs = parseTranscriptText(raw);
+      if (segs.length === 0) {
+        showToast("未识别到带时间戳的内容，请粘贴 SRT/VTT/LRC 或 '01:23 文本' 格式", true);
+        return;
+      }
+      transcriptImportOpen = false;
+      persistTranscriptRecord(epId, {
+        segments: segs,
+        language: "auto",
+        engine: "manual_import",
+        updatedAt: Date.now()
+      });
+      showToast(`已导入 ${segs.length} 句逐字稿并同步至 Private Gist`);
+      return;
+    }
+    const copyBtn = e.target.closest("[data-ts-copy]");
+    if (copyBtn) {
+      const rec = transcriptStore.transcripts?.[copyBtn.dataset.tsCopy];
+      const text = (rec?.segments || []).map((s) => `[${formatSeconds(s.s)}] ${s.t}`).join("\n");
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(
+        () => showToast("已复制带时间戳的完整逐字稿"),
+        () => showToast("复制失败，请手动选中复制", true)
+      );
+    }
+  }
+
+  function handleTranscriptContainerInput(e) {
+    const searchEl = e.target.closest("[data-ts-search]");
+    if (!searchEl) return;
+    transcriptSearch = searchEl.value;
+    const container = searchEl.closest(".hero-transcript-box, .transcript-modal-body");
+    const pos = searchEl.selectionStart ?? searchEl.value.length;
+    renderActiveTranscriptViews();
+    const nextSearch = container?.querySelector("[data-ts-search]");
+    if (nextSearch) {
+      nextSearch.focus();
+      nextSearch.setSelectionRange(pos, pos);
+    }
+  }
+
+  function handleTranscriptContainerChange(e) {
+    const fileInput = e.target.closest("[data-ts-file]");
+    if (!fileInput || !fileInput.files?.[0]) return;
+    const epId = fileInput.dataset.tsFile;
+    const file = fileInput.files[0];
+    file.text().then((raw) => {
+      const segs = parseTranscriptText(raw);
+      if (segs.length === 0) {
+        showToast("无法从该文件解析出时间戳字幕", true);
+        return;
+      }
+      transcriptImportOpen = false;
+      persistTranscriptRecord(epId, {
+        segments: segs,
+        language: "auto",
+        engine: "file_import",
+        updatedAt: Date.now()
+      });
+      showToast(`已从「${file.name}」导入 ${segs.length} 句逐字稿`);
+    });
+  }
+
   function renderHeroShownotes() {
     if (!els.heroShownotes || !els.btnHeroNotes) return;
     if (!currentEpisode) {
@@ -701,6 +1205,7 @@ export function createPodcastsModule({
     }
     if (els.pillLabel) els.pillLabel.textContent = ep.source_name || "播客";
     renderHeroShownotes();
+    renderActiveTranscriptViews();
   }
 
   function resetMiniPlayerMeta() {
@@ -724,6 +1229,7 @@ export function createPodcastsModule({
     syncSeekDisplays(0, 0);
     if (els.miniTimeTotal) els.miniTimeTotal.textContent = "00:00";
     renderHeroShownotes();
+    renderActiveTranscriptViews();
   }
 
   function getSavedResumeSeconds(epId) {
@@ -1319,6 +1825,7 @@ export function createPodcastsModule({
                     <div class="feed-actions">
                       <button class="btn btn-primary btn-sm" data-pod-action="play" data-id="${escapeHtml(ep.id)}" type="button">${isPlaying ? "🔊 播放中" : resumeBadge ? "▶ 继续" : "▶ 播放"}</button>
                       <button class="btn btn-secondary btn-sm" data-pod-action="queue" data-id="${escapeHtml(ep.id)}" type="button">${inQueue ? "✓ 已在列表" : "+ 列表"}</button>
+                      <button class="btn ${transcriptStore.transcripts?.[ep.id]?.segments?.length ? "btn-secondary" : "btn-ghost"} btn-sm" data-pod-action="transcript" data-id="${escapeHtml(ep.id)}" type="button">${transcriptStore.transcripts?.[ep.id]?.segments?.length ? "📝 逐字稿" : "📝 字幕"}</button>
                       <button class="btn btn-ghost btn-sm" data-pod-action="notes" data-id="${escapeHtml(ep.id)}" type="button">${isNotesOpen ? "📖 收起" : "📖 简介"}</button>
                       <button class="btn btn-ghost btn-sm" data-pod-action="save" data-id="${escapeHtml(ep.id)}" type="button">${isSaved ? "★" : "☆"}</button>
                     </div>
@@ -1469,6 +1976,7 @@ export function createPodcastsModule({
     if (!id) return;
     if (action === "play") playEpisode(findEpisodeById(id));
     else if (action === "queue") addToPlaylist(id, false);
+    else if (action === "transcript") openTranscriptModal(id);
     else if (action === "notes") {
       if (expandedNoteIds.has(id)) expandedNoteIds.delete(id);
       else expandedNoteIds.add(id);
@@ -1489,7 +1997,34 @@ export function createPodcastsModule({
 
   els.btnHeroNotes?.addEventListener("click", () => {
     heroNotesExpanded = !heroNotesExpanded;
+    if (heroNotesExpanded) heroTranscriptExpanded = false;
     renderHeroShownotes();
+    renderActiveTranscriptViews();
+  });
+
+  els.btnHeroTranscript?.addEventListener("click", () => {
+    if (!currentEpisode && episodes[0]) {
+      openTranscriptModal(episodes[0].id);
+      return;
+    }
+    heroTranscriptExpanded = !heroTranscriptExpanded;
+    if (heroTranscriptExpanded) heroNotesExpanded = false;
+    renderHeroShownotes();
+    renderActiveTranscriptViews();
+  });
+
+  els.heroTranscript?.addEventListener("click", handleTranscriptContainerClick);
+  els.heroTranscript?.addEventListener("input", handleTranscriptContainerInput);
+  els.heroTranscript?.addEventListener("change", handleTranscriptContainerChange);
+  els.transcriptBody?.addEventListener("click", handleTranscriptContainerClick);
+  els.transcriptBody?.addEventListener("input", handleTranscriptContainerInput);
+  els.transcriptBody?.addEventListener("change", handleTranscriptContainerChange);
+
+  els.btnMiniTranscript?.addEventListener("click", () => openTranscriptModal(currentEpisode?.id || ""));
+  els.transcriptClose?.addEventListener("click", () => els.transcriptModal?.classList.add("hidden"));
+  els.transcriptDone?.addEventListener("click", () => els.transcriptModal?.classList.add("hidden"));
+  els.transcriptModal?.addEventListener("click", (e) => {
+    if (e.target === els.transcriptModal) els.transcriptModal.classList.add("hidden");
   });
 
   els.btnMiniNotes?.addEventListener("click", openShownotesModal);
@@ -1641,6 +2176,7 @@ export function createPodcastsModule({
     if (pendingSeekTime === null) {
       syncSeekDisplays(cur, dur);
     }
+    syncActiveTranscriptLine(cur, false);
     const now = Date.now();
     if (cur > 0 && now - lastLocalSaveMs >= 3000) {
       lastLocalSaveMs = now;
@@ -1656,6 +2192,7 @@ export function createPodcastsModule({
     applyPendingSeek();
     if (pendingSeekTime === null && Number.isFinite(els.audio.duration)) {
       syncSeekDisplays(els.audio.currentTime || 0, els.audio.duration);
+      syncActiveTranscriptLine(els.audio.currentTime || 0, true);
     }
   });
 
@@ -1665,6 +2202,7 @@ export function createPodcastsModule({
   });
 
   els.audio?.addEventListener("seeked", () => {
+    syncActiveTranscriptLine(els.audio.currentTime || 0, true);
     recordCurrentPosition({ notifyGist: true, immediate: true });
   });
 

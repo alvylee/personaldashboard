@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="styles.css?v=35" />
+  <link rel="stylesheet" href="styles.css?v=36" />
 </head>
 <body>
   <div class="app-shell">
@@ -206,11 +206,15 @@
                   <div class="player-hero-head">
                     <span id="pod-now-show" class="feed-source-tag">🎙️ 内置播放器</span>
                     <span id="pod-now-meta" class="muted-text">选择任意一期节目，点击「▶ 播放」开始收听</span>
-                    <button id="btn-hero-notes" class="btn btn-ghost btn-sm" type="button" style="margin-left:auto;">📖 展开 Shownotes</button>
+                    <div class="hero-head-actions">
+                      <button id="btn-hero-transcript" class="btn btn-secondary btn-sm" type="button">📝 逐字稿</button>
+                      <button id="btn-hero-notes" class="btn btn-ghost btn-sm" type="button">📖 展开 Shownotes</button>
+                    </div>
                   </div>
                   <h2 id="pod-now-title" class="player-hero-title">尚未选择播客单集</h2>
                   <p id="pod-now-summary" class="muted-text player-hero-summary">支持一键播放、播放列表连播、快进/快退以及 0.75x～2.0x 多档调速。</p>
                   <div id="pod-hero-shownotes" class="hero-shownotes-box hidden"></div>
+                  <div id="pod-hero-transcript" class="hero-transcript-box hidden"></div>
                 </div>
               </div>
 
@@ -928,6 +932,23 @@
     </div>
   </div>
 
+  <!-- 单集同步逐字稿弹窗 -->
+  <div id="transcript-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="transcript-modal-title">
+    <div class="modal-card modal-card-lg">
+      <div class="card-header shownotes-modal-head">
+        <div>
+          <h2 id="transcript-modal-title">同步逐字稿</h2>
+          <p id="transcript-modal-meta" class="muted-text"></p>
+        </div>
+        <button id="btn-close-transcript" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+      <div id="transcript-modal-body" class="transcript-modal-body"></div>
+      <div class="modal-actions">
+        <button id="btn-transcript-done" class="btn btn-primary" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
   <!-- PWA 安装指引弹窗 -->
   <div id="pwa-install-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pwa-install-modal-title">
     <div class="modal-card">
@@ -1048,6 +1069,9 @@
             <button id="btn-mini-notes" class="glass-icon-btn" type="button" title="查看单集 Shownotes" aria-label="查看单集 Shownotes">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
             </button>
+            <button id="btn-mini-transcript" class="glass-icon-btn" type="button" title="同步逐字稿" aria-label="同步逐字稿">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h12M4 18h16"/></svg>
+            </button>
             <button id="btn-player-speed" class="glass-pill-btn" type="button" title="切换播放倍速">1.0x</button>
             <div id="mini-volume-wrap" class="glass-volume-wrap">
               <button id="btn-mini-mute" class="glass-icon-btn" type="button" title="音量调节" aria-label="音量调节" aria-expanded="false">
@@ -1095,6 +1119,6 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=35"></script>
+  <script type="module" src="js/app.js?v=36"></script>
 </body>
 </html>

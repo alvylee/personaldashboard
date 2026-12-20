@@ -6,6 +6,7 @@ const GIST_CHECKINS_FILENAME = "daily_hub_checkins.json";
 const GIST_CONFIG_FILENAME = "daily_hub_checkin_config.json";
 const GIST_PODCAST_CONFIG_FILENAME = "daily_hub_podcast_config.json";
 const GIST_PODCAST_DATA_FILENAME = "daily_hub_podcasts_data.json";
+const GIST_PODCAST_TRANSCRIPTS_FILENAME = "daily_hub_podcast_transcripts.json";
 const GIST_FRENCH_FILENAME = "daily_hub_french.json";
 const GIST_DESCRIPTION = "Personal Daily Hub Cloud Sync State (Private)";
 
@@ -308,6 +309,57 @@ export async function savePrivatePodcastConfig(podcasts) {
       files: {
         [GIST_PODCAST_CONFIG_FILENAME]: {
           content: JSON.stringify(payload, null, 2)
+        }
+      }
+    })
+  });
+  return gistId;
+}
+
+export async function pullPrivatePodcastTranscripts() {
+  const cfg = loadGitHubConfig();
+  if (!cfg.pat) {
+    return null;
+  }
+  const gistId = cfg.gistId || (await findOrCreateSyncGist({ updatedAt: 0 }));
+  const gist = await ghFetch(`/gists/${encodeURIComponent(gistId)}`);
+  const file = gist?.files?.[GIST_PODCAST_TRANSCRIPTS_FILENAME];
+  if (!file || !file.content) {
+    return { transcripts: {}, updatedAt: 0 };
+  }
+  try {
+    const parsed = JSON.parse(file.content);
+    return {
+      transcripts: parsed.transcripts && typeof parsed.transcripts === "object" ? parsed.transcripts : {},
+      updatedAt: Number(parsed.updatedAt || 0)
+    };
+  } catch {
+    return { transcripts: {}, updatedAt: 0 };
+  }
+}
+
+export async function savePrivatePodcastTranscripts(transcriptState) {
+  const cfg = loadGitHubConfig();
+  if (!cfg.pat) {
+    throw new Error("未配置 PAT，无法保存到 Private Gist");
+  }
+  const gistId = cfg.gistId || (await findOrCreateSyncGist({ updatedAt: Date.now() }));
+  const payload = {
+    updatedAt: Number(transcriptState?.updatedAt || Date.now()),
+    private_mode: true,
+    transcripts:
+      transcriptState?.transcripts && typeof transcriptState.transcripts === "object"
+        ? transcriptState.transcripts
+        : {}
+  };
+  await ghFetch(`/gists/${encodeURIComponent(gistId)}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      description: GIST_DESCRIPTION,
+      files: {
+        [GIST_PODCAST_TRANSCRIPTS_FILENAME]: {
+          content: JSON.stringify(payload)
         }
       }
     })
