@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-20T22:40:12+08:00",
+  "generated_at": "2026-12-21T01:41:02+08:00",
   "is_seed": false,
   "counts": {
-    "active": 28,
+    "active": 26,
     "upcoming": 1,
-    "total": 29
+    "total": 27
   },
   "sources": [
     {
@@ -18,30 +18,30 @@
       "id": "gamerpower",
       "name": "GamerPower",
       "status": "ok",
-      "count": 24,
+      "count": 22,
       "error": ""
     },
     {
       "id": "steam",
       "name": "Steam",
       "status": "ok",
-      "count": 5,
+      "count": 4,
       "error": ""
     }
   ],
   "items": [
     {
-      "id": "3e721eacf48d",
-      "title": "1000xRESIST",
+      "id": "23415ea74785",
+      "title": "Graveyard Keeper",
       "platform": "epic",
       "platform_label": "Epic Games",
       "status": "active",
       "original_price": "$19.99",
-      "url": "https://store.epicgames.com/zh-CN/p/1000xresist-fd0537",
-      "image_url": "https://cdn1.epicgames.com/spt-assets/5c9efe4c33014823b7975b59edc59d5d/1000xresist-1igwe.jpg",
-      "description": "1000xRESIST is today's Epic mystery game, and it's free to keep for the next 24 hours. You play Watcher, serving the immortal ALLMOTHER in an underground society built after an alien disease wiped out humanity.",
-      "start_at": "2026-12-20T00:00:00+08:00",
-      "end_at": "2026-12-21T00:00:00+08:00",
+      "url": "https://store.epicgames.com/zh-CN/p/graveyard-keeper-fa5116",
+      "image_url": "https://cdn1.epicgames.com/spt-assets/63b9c2996a694b0f8e0d5c6809437352/graveyard-keeper-1edcw.png",
+      "description": "Running a medieval graveyard sounds peaceful until the bodies start piling up. Graveyard Keeper is free on the Epic Games Store for 24 hours, and it's a management sim where you build up your cemetery, gather resources, ",
+      "start_at": "2026-12-21T00:00:00+08:00",
+      "end_at": "2026-12-22T00:00:00+08:00",
       "source": "Epic Games 官方"
     },
     {
@@ -113,20 +113,6 @@
       "start_at": "2026-12-10T04:50:37+08:00",
       "end_at": "2027-01-10T07:59:00+08:00",
       "source": "GamerPower"
-    },
-    {
-      "id": "5f7d653eb8a2",
-      "title": "Vampire Party",
-      "platform": "steam",
-      "platform_label": "Steam",
-      "status": "active",
-      "original_price": "$1.99",
-      "url": "https://store.steampowered.com/app/5711280/",
-      "image_url": "https://www.gamerpower.com/offers/1b/6b256a77eb1bf.jpg",
-      "description": "The Vampire Survivors folks are throwing a party! Vampire Party is free to keep on Steam for 48 hours, until December 20. Up to 4 players throw rocks at each other in this surreal party game from poncle, with online and ",
-      "start_at": "2026-12-18T20:18:18+08:00",
-      "end_at": "2026-12-21T07:59:00+08:00",
-      "source": "Steam 官方"
     },
     {
       "id": "ac20333b429c",
@@ -210,20 +196,6 @@
       "description": "Build an empire one circle at a time! Circle Empires is free to keep on GOG for a limited time as part of their holiday giveaway. Expand across interconnected circles, plunder loot, recruit creatures and heroes, and crus",
       "start_at": "2026-12-18T17:14:15+08:00",
       "end_at": "2026-12-22T07:59:00+08:00",
-      "source": "GamerPower"
-    },
-    {
-      "id": "2e2c3342b8bf",
-      "title": "MOLOKAUST",
-      "platform": "other",
-      "platform_label": "PC / 其他",
-      "status": "active",
-      "original_price": "$10.00",
-      "url": "https://www.gamerpower.com/open/molokaust-itch-io-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/6ae25ef1a9917.jpg",
-      "description": "Download MOLOKAUST for free via itch.io! MOLOKAUST is a 3d first-person survival game with realistic graphics and unforgiving gameplay.",
-      "start_at": "2026-10-29T00:45:37+08:00",
-      "end_at": "2026-12-21T07:59:00+08:00",
       "source": "GamerPower"
     },
     {
@@ -423,8 +395,8 @@
       "source": "GamerPower"
     },
     {
-      "id": "c9777916f08e",
-      "title": "Mystery Game 5 - Holiday Sale 2026",
+      "id": "8d0bff0b5514",
+      "title": "Mystery Game 6 - Holiday Sale 2026",
       "platform": "epic",
       "platform_label": "Epic Games",
       "status": "upcoming",
@@ -432,8 +404,8 @@
       "url": "https://store.epicgames.com/zh-CN/free-games",
       "image_url": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
       "description": "即将限时免费（敬请期待）",
-      "start_at": "2026-12-21T00:00:00+08:00",
-      "end_at": "2026-12-22T00:00:00+08:00",
+      "start_at": "2026-12-22T00:00:00+08:00",
+      "end_at": "2026-12-23T00:00:00+08:00",
       "source": "Epic Games 官方"
     }
   ]
