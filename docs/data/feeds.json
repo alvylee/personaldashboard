@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-20T20:03:12+08:00",
+  "updated_at": "2026-12-20T20:33:56+08:00",
   "is_seed": false,
-  "total_items": 102,
+  "total_items": 93,
   "sources_status": [
     {
       "id": "github_trending",
@@ -15,14 +15,6 @@
       "id": "hacker_news",
       "name": "Hacker News",
       "category": "hn",
-      "ok": true,
-      "count": 12,
-      "error": ""
-    },
-    {
-      "id": "hn_best",
-      "name": "Hacker News Best",
-      "category": "rss",
       "ok": true,
       "count": 12,
       "error": ""
@@ -98,6 +90,14 @@
       "ok": false,
       "count": 0,
       "error": "404 Client Error: Not Found for url: https://www.reddit.com/r/programming/.rss"
+    },
+    {
+      "id": "hn_best",
+      "name": "Hacker News Best",
+      "category": "rss",
+      "ok": false,
+      "count": 0,
+      "error": "HTTPSConnectionPool(host='hnrss.org', port=443): Max retries exceeded with url: /best (Caused by ConnectTimeoutError(<HTTPSConnection(host='hnrss.org', port=443) at 0x7f82dec1bf50>"
     }
   ],
   "items": [
@@ -110,7 +110,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T20:03:12+08:00",
+      "published_at": "2026-12-20T20:33:44+08:00",
       "meta_badge": "Python · 1,241 stars today",
       "discussion_url": ""
     },
@@ -123,7 +123,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-20T20:03:12+08:00",
+      "published_at": "2026-12-20T20:33:44+08:00",
       "meta_badge": "TypeScript · 1,368 stars today",
       "discussion_url": ""
     },
@@ -136,7 +136,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T20:03:12+08:00",
+      "published_at": "2026-12-20T20:33:44+08:00",
       "meta_badge": "Python · 613 stars today",
       "discussion_url": ""
     },
@@ -149,7 +149,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-20T20:03:12+08:00",
+      "published_at": "2026-12-20T20:33:44+08:00",
       "meta_badge": "JavaScript · 326 stars today",
       "discussion_url": ""
     },
@@ -162,7 +162,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Shell",
-      "published_at": "2026-12-20T20:03:12+08:00",
+      "published_at": "2026-12-20T20:33:44+08:00",
       "meta_badge": "Shell · 937 stars today",
       "discussion_url": ""
     },
@@ -175,7 +175,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T20:03:12+08:00",
+      "published_at": "2026-12-20T20:33:44+08:00",
       "meta_badge": "Python · 340 stars today",
       "discussion_url": ""
     },
@@ -188,7 +188,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Rust",
-      "published_at": "2026-12-20T20:03:12+08:00",
+      "published_at": "2026-12-20T20:33:44+08:00",
       "meta_badge": "Rust · 532 stars today",
       "discussion_url": ""
     },
@@ -201,7 +201,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T20:03:12+08:00",
+      "published_at": "2026-12-20T20:33:44+08:00",
       "meta_badge": "Python · 326 stars today",
       "discussion_url": ""
     },
@@ -214,7 +214,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "C",
-      "published_at": "2026-12-20T20:03:12+08:00",
+      "published_at": "2026-12-20T20:33:44+08:00",
       "meta_badge": "C · 202 stars today",
       "discussion_url": ""
     },
@@ -227,7 +227,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-20T20:03:12+08:00",
+      "published_at": "2026-12-20T20:33:44+08:00",
       "meta_badge": "Python · 632 stars today",
       "discussion_url": ""
     },
@@ -240,7 +240,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Swift",
-      "published_at": "2026-12-20T20:03:12+08:00",
+      "published_at": "2026-12-20T20:33:44+08:00",
       "meta_badge": "Swift · 445 stars today",
       "discussion_url": ""
     },
@@ -253,7 +253,7 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-20T20:03:12+08:00",
+      "published_at": "2026-12-20T20:33:44+08:00",
       "meta_badge": "TypeScript · 684 stars today",
       "discussion_url": ""
     },
@@ -267,7 +267,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-20T19:13:15+08:00",
-      "meta_badge": "36 分 · 9 评论",
+      "meta_badge": "74 分 · 32 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50975635"
     },
     {
@@ -280,7 +280,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-20T17:50:06+08:00",
-      "meta_badge": "79 分 · 41 评论",
+      "meta_badge": "103 分 · 58 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50975131"
     },
     {
@@ -309,7 +309,7 @@
       "category": "v2ex",
       "tag": "OpenAI",
       "published_at": "2026-12-20T16:48:37+08:00",
-      "meta_badge": "14 回复",
+      "meta_badge": "15 回复",
       "discussion_url": "https://www.v2ex.com/t/1266069"
     },
     {
@@ -322,7 +322,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-20T15:48:49+08:00",
-      "meta_badge": "217 分 · 53 评论",
+      "meta_badge": "229 分 · 57 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50974454"
     },
     {
@@ -364,7 +364,7 @@
       "category": "v2ex",
       "tag": "Claude",
       "published_at": "2026-12-20T13:37:12+08:00",
-      "meta_badge": "55 回复",
+      "meta_badge": "56 回复",
       "discussion_url": "https://www.v2ex.com/t/1266041"
     },
     {
@@ -413,22 +413,6 @@
       "image_url": ""
     },
     {
-      "id": "cc987722817a",
-      "title": "Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s",
-      "url": "https://compute.cheap/models/deepseek-v4-1-flash",
-      "summary": "Article URL: https://compute.cheap/models/deepseek-v4-1-flash Comments URL: https://news.ycombinator.com/item?id=50972876 Points: 443 # Comments: 202",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-20T10:44:21+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
       "id": "cd910237c392",
       "title": "Is this a pigeon? (×300)",
       "url": "https://johnlian.net/posts/wingdex/",
@@ -454,7 +438,7 @@
       "category": "v2ex",
       "tag": "Vim",
       "published_at": "2026-12-20T10:14:30+08:00",
-      "meta_badge": "30 回复",
+      "meta_badge": "32 回复",
       "discussion_url": "https://www.v2ex.com/t/1266006"
     },
     {
@@ -467,7 +451,7 @@
       "category": "v2ex",
       "tag": "Claude",
       "published_at": "2026-12-20T09:38:41+08:00",
-      "meta_badge": "14 回复",
+      "meta_badge": "15 回复",
       "discussion_url": "https://www.v2ex.com/t/1266000"
     },
     {
@@ -480,7 +464,7 @@
       "category": "v2ex",
       "tag": "职场话题",
       "published_at": "2026-12-20T09:06:57+08:00",
-      "meta_badge": "29 回复",
+      "meta_badge": "30 回复",
       "discussion_url": "https://www.v2ex.com/t/1265999"
     },
     {
@@ -493,7 +477,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-20T08:59:15+08:00",
-      "meta_badge": "282 分 · 229 评论",
+      "meta_badge": "287 分 · 233 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50972208"
     },
     {
@@ -522,22 +506,6 @@
       "category": "rss",
       "tag": "AI",
       "published_at": "2026-12-20T07:56:01+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
-      "id": "4ea67ea86903",
-      "title": "Don't pay Claude API rates",
-      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
-      "summary": "Article URL: https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html Comments URL: https://news.ycombinator.com/item?id=50971112 Points: 809 # Comments:…",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-20T06:47:07+08:00",
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
@@ -577,36 +545,17 @@
       "image_url": ""
     },
     {
-      "id": "8d52d73e9b55",
-      "title": "Tell HN: LinkedIn is resorting to fraud to sell premium",
-      "url": "https://news.ycombinator.com/item?id=50968901",
-      "summary": "I offer \"services\" - a feature offered by LinkedIn to showcase the services on your profile that people can connect with you for, Eg. Consulting, Development,…",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-20T03:18:21+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
       "id": "94897282cadc",
       "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
       "url": "https://news.ycombinator.com/item?id=50968353",
       "summary": "I'm a postdoc and work in biomedical research. Our group focuses on computational analysis of human blood cells and we routinely train deep learning models on…",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
       "published_at": "2026-12-20T02:29:30+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
+      "meta_badge": "1543 分 · 476 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50968353"
     },
     {
       "id": "699b0854b356",
@@ -673,22 +622,6 @@
       "image_url": ""
     },
     {
-      "id": "9c0273914aac",
-      "title": "MIT + NO CLAUDE License (MITNC-1.0)",
-      "url": "https://github.com/the-shop/mitnc",
-      "summary": "Article URL: https://github.com/the-shop/mitnc Comments URL: https://news.ycombinator.com/item?id=50966598 Points: 1944 # Comments: 451",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-20T00:14:51+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
       "id": "e03cf075170b",
       "title": "Semantic Versioning is Dead",
       "url": "https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html",
@@ -714,24 +647,8 @@
       "category": "v2ex",
       "tag": "Apple",
       "published_at": "2026-12-19T23:20:30+08:00",
-      "meta_badge": "17 回复",
+      "meta_badge": "18 回复",
       "discussion_url": "https://www.v2ex.com/t/1265981"
-    },
-    {
-      "id": "bd409acc9006",
-      "title": "1Password to stop using Linux devices after fake job interview led to breach",
-      "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
-      "summary": "Article URL: https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662 Comment…",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-19T23:15:45+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
     },
     {
       "id": "37cfb4dfd223",
@@ -750,49 +667,14 @@
       "id": "7f35fdb2e9c3",
       "title": "What code looks like when you're blind",
       "url": "https://quin.fyi/posts/what-code-looks-like.html",
-      "summary": "Article URL: https://quin.fyi/posts/what-code-looks-like.html Comments URL: https://news.ycombinator.com/item?id=50965110 Points: 393 # Comments: 44",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
+      "summary": "来源域名：quin.fyi",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
       "published_at": "2026-12-19T22:10:05+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
-      "id": "09a157959139",
-      "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
-      "url": "https://twitter.com/mark_k/status/2134189805395120497",
-      "summary": "See also https://twitter.com/ylecun/status/2134295429923676256 Comments URL: https://news.ycombinator.com/item?id=50965083 Points: 2509 # Comments: 852",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-19T22:06:24+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
-      "id": "cd9dc1d403ba",
-      "title": "The wastefulness of tech",
-      "url": "https://tadaima.bearblog.dev/buy-buy-buy-consume-consume-consume/",
-      "summary": "Article URL: https://tadaima.bearblog.dev/buy-buy-buy-consume-consume-consume/ Comments URL: https://news.ycombinator.com/item?id=50964784 Points: 439 # Commen…",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-19T21:30:02+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
+      "meta_badge": "399 分 · 46 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50965110"
     },
     {
       "id": "14c67f680ed0",
@@ -843,22 +725,6 @@
       "image_url": ""
     },
     {
-      "id": "e78df45aaed9",
-      "title": "Wix refunded my com domain transfer, locked my account, and now claims ownership",
-      "url": "https://news.ycombinator.com/item?id=50962809",
-      "summary": "I transferred a domain I have owned for many years from another registrar to Wix. After the transfer, Wix refunded the transaction and blocked my new and only…",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-19T16:04:59+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
       "id": "561662906ba4",
       "title": "装了啥：少数派编辑部的年度应用",
       "url": "https://sspai.com/prime/story/zhuanglesha-261219",
@@ -891,22 +757,6 @@
       "image_url": ""
     },
     {
-      "id": "f1f0337748ff",
-      "title": "“Reject all” didn’t stop tracking on popular websites where the click worked",
-      "url": "https://opendingo.com/research/2026-11-popular-websites",
-      "summary": "Article URL: https://opendingo.com/research/2026-11-popular-websites Comments URL: https://news.ycombinator.com/item?id=50961743 Points: 369 # Comments: 189",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-19T13:17:10+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
       "id": "3d3c16d48a49",
       "title": "Woman experienced 'hibernation-like' state in winter for more than 30 years",
       "url": "https://www.theguardian.com/science/2026/dec/18/woman-hibernation-syndrome-winter",
@@ -916,24 +766,8 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-19T11:48:35+08:00",
-      "meta_badge": "358 分 · 181 评论",
+      "meta_badge": "361 分 · 187 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50961166"
-    },
-    {
-      "id": "b599b4bf99d0",
-      "title": "Ask HN: How can one help improve open models?",
-      "url": "https://news.ycombinator.com/item?id=50960937",
-      "summary": "in the wake of anthropic's restrictions on pretraining research, i am curious, how can one help improve open models? Comments URL: https://news.ycombinator.com…",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-19T11:07:18+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
     },
     {
       "id": "d6dadc9f3541",
@@ -1169,7 +1003,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-18T21:13:40+08:00",
-      "meta_badge": "55 分 · 17 评论",
+      "meta_badge": "65 分 · 18 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50950997"
     },
     {
@@ -1187,6 +1021,19 @@
       "audio_url": "",
       "duration": "",
       "image_url": ""
+    },
+    {
+      "id": "1597501aab3c",
+      "title": "Great Stalacpipe Organ",
+      "url": "https://en.wikipedia.org/wiki/Great_Stalacpipe_Organ",
+      "summary": "来源域名：en.wikipedia.org",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
+      "published_at": "2026-12-18T19:46:35+08:00",
+      "meta_badge": "4 分 · 1 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=50950128"
     },
     {
       "id": "bebba6f5f27d",
@@ -1454,7 +1301,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-18T08:31:00+08:00",
-      "meta_badge": "47 分 · 16 评论",
+      "meta_badge": "59 分 · 24 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50945257"
     },
     {
@@ -1547,7 +1394,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-18T01:41:40+08:00",
-      "meta_badge": "13 分 · 3 评论",
+      "meta_badge": "25 分 · 3 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50939404"
     },
     {
@@ -1608,7 +1455,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-17T10:15:52+08:00",
-      "meta_badge": "87 分 · 5 评论",
+      "meta_badge": "93 分 · 5 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=50929628"
     },
     {
