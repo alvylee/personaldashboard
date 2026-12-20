@@ -6,8 +6,8 @@ import {
   pullPrivatePodcastTranscripts,
   savePrivatePodcastTranscripts,
   triggerWorkflow
-} from "./github_api.js?v=39";
-import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=39";
+} from "./github_api.js?v=40";
+import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=40";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const PODCAST_TRANSCRIPTS_KEY = "daily_hub_pod_transcripts_v1";
@@ -219,7 +219,22 @@ export function createPodcastsModule({
   let transcribingRunUrl = "";
   let transcribingStatusText = "";
   let transcriptLangByEp = {};
+  let transcriptAlignMode = false;
   let manualScrollPauseUntil = 0;
+
+  function getEpisodeDurationSeconds(ep) {
+    if (!ep) return 0;
+    if (currentEpisode?.id === ep.id && Number.isFinite(els.audio?.duration) && els.audio.duration > 0) {
+      return els.audio.duration;
+    }
+    const savedDur = Number(state.positions?.[ep.id]?.duration || 0);
+    if (savedDur > 0) return savedDur;
+    if (ep.duration) {
+      const parsed = parseTsToSeconds(ep.duration);
+      if (parsed > 0) return parsed;
+    }
+    return 0;
+  }
 
   function inferDefaultTranscriptLang(ep) {
     const text = `${ep?.source_name || ""} ${ep?.title || ""}`;
@@ -846,13 +861,37 @@ export function createPodcastsModule({
       `
       : "";
 
+    const browserDur = getEpisodeDurationSeconds(ep);
+    const cloudDur = Number(rec?.audioDuration || segments[segments.length - 1]?.e || 0);
+    const hasDurationMismatch =
+      segments.length > 0 &&
+      offsetSec === 0 &&
+      browserDur > 60 &&
+      cloudDur > 60 &&
+      Math.abs(cloudDur - browserDur) >= 15;
+
+    const mismatchBannerHtml = hasDurationMismatch
+      ? `
+        <div class="transcript-mismatch-banner">
+          ⚠️ 检测到本机音频（${formatSeconds(browserDur)}）与云端转写音频（${formatSeconds(cloudDur)}）相差约 <strong>${Math.round(Math.abs(cloudDur - browserDur))} 秒</strong>（通常因海外播客对美国服务器动态插播广告）。播放正片时点「<strong>🎯 点句对齐</strong>」，再点你耳边听到的那一句，即可 1 秒校准！
+        </div>
+      `
+      : "";
+
+    const alignBannerHtml = transcriptAlignMode
+      ? `<div class="transcript-align-banner">🎯 对齐模式已开启：请直接点击下方你耳边正在听到的那一句，系统会自动将时间轴对齐到当前播放位置。</div>`
+      : "";
+
     const offsetBarHtml = segments.length
       ? `
         <div class="transcript-offset-bar">
+          <button class="ts-offset-btn ${transcriptAlignMode ? "is-active" : ""}" type="button" data-ts-align-mode="1" title="点击你正听到的句子一键对齐时间轴">${transcriptAlignMode ? "🎯 取消对齐" : "🎯 点句对齐"}</button>
           <span class="muted-text">⏱ 偏移 ${offsetSec >= 0 ? "+" : ""}${offsetSec}s</span>
           <button class="ts-offset-btn" type="button" data-ts-offset-delta="-30" data-ts-ep="${escapeHtml(ep.id)}" title="字幕提前 30 秒">-30s</button>
           <button class="ts-offset-btn" type="button" data-ts-offset-delta="-5" data-ts-ep="${escapeHtml(ep.id)}" title="字幕提前 5 秒">-5s</button>
+          <button class="ts-offset-btn" type="button" data-ts-offset-delta="-1" data-ts-ep="${escapeHtml(ep.id)}" title="字幕提前 1 秒">-1s</button>
           ${offsetSec !== 0 ? `<button class="ts-offset-btn" type="button" data-ts-offset-delta="reset" data-ts-ep="${escapeHtml(ep.id)}" title="重置偏移">归零</button>` : ""}
+          <button class="ts-offset-btn" type="button" data-ts-offset-delta="1" data-ts-ep="${escapeHtml(ep.id)}" title="字幕延后 1 秒">+1s</button>
           <button class="ts-offset-btn" type="button" data-ts-offset-delta="5" data-ts-ep="${escapeHtml(ep.id)}" title="字幕延后 5 秒">+5s</button>
           <button class="ts-offset-btn" type="button" data-ts-offset-delta="30" data-ts-ep="${escapeHtml(ep.id)}" title="字幕延后 30 秒">+30s</button>
         </div>
@@ -892,16 +931,19 @@ export function createPodcastsModule({
       for (let idx = 0; idx < segments.length; idx += 1) {
         const seg = segments[idx];
         if (qLower && !String(seg.t || "").toLowerCase().includes(qLower)) continue;
-        const displaySec = Math.max(0, Number(seg.s) + offsetSec);
+        const rawStart = Number(seg.s);
+        const adjusted = rawStart + offsetSec;
+        const isPreroll = offsetSec < 0 && adjusted < -0.5;
+        const displaySec = Math.max(0, adjusted);
         visible.push(
-          `<button class="transcript-line" type="button" data-ts-idx="${idx}" data-ts-start="${displaySec}" data-ts-ep="${escapeHtml(ep.id)}">
-            <span class="ts-time">${formatSeconds(displaySec)}</span>
+          `<button class="transcript-line ${isPreroll ? "is-preroll" : ""}" type="button" data-ts-idx="${idx}" data-ts-raw="${rawStart}" data-ts-start="${displaySec}" data-ts-ep="${escapeHtml(ep.id)}">
+            <span class="ts-time">${isPreroll ? "--:--" : formatSeconds(displaySec)}</span>
             <span class="ts-text">${highlightQueryHtml(seg.t, q)}</span>
           </button>`
         );
       }
       listHtml = visible.length
-        ? `<div class="transcript-scroll-list">${visible.join("")}</div>`
+        ? `<div class="transcript-scroll-list ${transcriptAlignMode ? "is-align-mode" : ""}">${visible.join("")}</div>`
         : `<div class="transcript-empty">未找到包含「${escapeHtml(q)}」的句子。</div>`;
     }
 
@@ -927,6 +969,8 @@ export function createPodcastsModule({
         <span>${statusText}</span>
         ${offsetBarHtml}
       </div>
+      ${mismatchBannerHtml}
+      ${alignBannerHtml}
       ${progressBannerHtml}
       ${importBoxHtml}
       ${listHtml}
@@ -1031,6 +1075,7 @@ export function createPodcastsModule({
     }
     transcriptModalEpId = ep.id;
     transcriptImportOpen = false;
+    transcriptAlignMode = false;
     els.transcriptModal?.classList.remove("hidden");
     renderActiveTranscriptViews();
   }
@@ -1122,8 +1167,30 @@ export function createPodcastsModule({
   }
 
   function handleTranscriptContainerClick(e) {
+    if (e.target.closest("[data-ts-align-mode]")) {
+      transcriptAlignMode = !transcriptAlignMode;
+      renderActiveTranscriptViews();
+      return;
+    }
     const lineBtn = e.target.closest("[data-ts-start]");
     if (lineBtn) {
+      if (transcriptAlignMode) {
+        const epId = lineBtn.dataset.tsEp;
+        const rawStart = Number(lineBtn.dataset.tsRaw);
+        const rec = transcriptStore.transcripts?.[epId];
+        if (!rec || !Array.isArray(rec.segments)) return;
+        const curAudioSec =
+          currentEpisode?.id === epId && els.audio?.src
+            ? Number(els.audio.currentTime || 0)
+            : Number(getSavedResumeSeconds(epId) || 0);
+        const newOffset = Math.max(-900, Math.min(900, Math.round(curAudioSec - rawStart)));
+        transcriptAlignMode = false;
+        const updatedRec = { ...rec, offsetSec: newOffset, updatedAt: Date.now() };
+        persistTranscriptRecord(epId, updatedRec);
+        syncActiveTranscriptLine(curAudioSec, true);
+        showToast(`🎯 已对齐到 ${formatSeconds(curAudioSec)}（时间偏移 ${newOffset >= 0 ? "+" : ""}${newOffset}s）`);
+        return;
+      }
       seekEpisodeTo(lineBtn.dataset.tsEp, Number(lineBtn.dataset.tsStart));
       return;
     }
@@ -1148,7 +1215,7 @@ export function createPodcastsModule({
       const nextOffset =
         deltaRaw === "reset"
           ? 0
-          : Math.max(-600, Math.min(600, Number(rec.offsetSec || 0) + Number(deltaRaw || 0)));
+          : Math.max(-900, Math.min(900, Number(rec.offsetSec || 0) + Number(deltaRaw || 0)));
       const updatedRec = { ...rec, offsetSec: nextOffset, updatedAt: Date.now() };
       persistTranscriptRecord(epId, updatedRec);
       syncActiveTranscriptLine(Number(els.audio?.currentTime || getSavedResumeSeconds(epId) || 0), true);
@@ -1329,6 +1396,7 @@ export function createPodcastsModule({
     }
     if (els.pillLabel) els.pillLabel.textContent = ep.source_name || "播客";
     renderHeroShownotes();
+    transcriptAlignMode = false;
     renderActiveTranscriptViews();
   }
 
@@ -1353,6 +1421,7 @@ export function createPodcastsModule({
     syncSeekDisplays(0, 0);
     if (els.miniTimeTotal) els.miniTimeTotal.textContent = "00:00";
     renderHeroShownotes();
+    transcriptAlignMode = false;
     renderActiveTranscriptViews();
   }
 
@@ -2133,6 +2202,7 @@ export function createPodcastsModule({
     heroNotesExpanded = !heroNotesExpanded;
     if (heroNotesExpanded) heroTranscriptExpanded = false;
     renderHeroShownotes();
+    transcriptAlignMode = false;
     renderActiveTranscriptViews();
   });
 
@@ -2144,6 +2214,7 @@ export function createPodcastsModule({
     heroTranscriptExpanded = !heroTranscriptExpanded;
     if (heroTranscriptExpanded) heroNotesExpanded = false;
     renderHeroShownotes();
+    transcriptAlignMode = false;
     renderActiveTranscriptViews();
   });
 
@@ -2155,10 +2226,19 @@ export function createPodcastsModule({
   els.transcriptBody?.addEventListener("change", handleTranscriptContainerChange);
 
   els.btnMiniTranscript?.addEventListener("click", () => openTranscriptModal(currentEpisode?.id || ""));
-  els.transcriptClose?.addEventListener("click", () => els.transcriptModal?.classList.add("hidden"));
-  els.transcriptDone?.addEventListener("click", () => els.transcriptModal?.classList.add("hidden"));
+  els.transcriptClose?.addEventListener("click", () => {
+    transcriptAlignMode = false;
+    els.transcriptModal?.classList.add("hidden");
+  });
+  els.transcriptDone?.addEventListener("click", () => {
+    transcriptAlignMode = false;
+    els.transcriptModal?.classList.add("hidden");
+  });
   els.transcriptModal?.addEventListener("click", (e) => {
-    if (e.target === els.transcriptModal) els.transcriptModal.classList.add("hidden");
+    if (e.target === els.transcriptModal) {
+      transcriptAlignMode = false;
+      els.transcriptModal.classList.add("hidden");
+    }
   });
 
   els.btnMiniNotes?.addEventListener("click", openShownotesModal);
@@ -2325,7 +2405,14 @@ export function createPodcastsModule({
     applyPendingSeek();
     if (pendingSeekTime === null && Number.isFinite(els.audio.duration)) {
       syncSeekDisplays(els.audio.currentTime || 0, els.audio.duration);
-      syncActiveTranscriptLine(els.audio.currentTime || 0, true);
+      if (
+        heroTranscriptExpanded ||
+        (els.transcriptModal && !els.transcriptModal.classList.contains("hidden"))
+      ) {
+        renderActiveTranscriptViews();
+      } else {
+        syncActiveTranscriptLine(els.audio.currentTime || 0, true);
+      }
     }
   });
 

@@ -385,7 +385,7 @@ def _transcribe_via_whisper_api(
     model_name: str,
     language: str,
     engine_label: str,
-) -> tuple[list[dict[str, Any]], str, str]:
+) -> tuple[list[dict[str, Any]], str, str, float]:
     if requests is None:
         raise RuntimeError("requests is required for Whisper API transcription")
 
@@ -455,14 +455,14 @@ def _transcribe_via_whisper_api(
         if temp_dir and temp_dir.exists():
             shutil.rmtree(temp_dir, ignore_errors=True)
 
-    return normalize_segments(all_segments), detected_lang, engine_label
+    return normalize_segments(all_segments), detected_lang, engine_label, round(float(offset), 1)
 
 
 def _transcribe_via_faster_whisper(
     audio_path: Path,
     model_size: str = "small",
     language: str = "auto",
-) -> tuple[list[dict[str, Any]], str, str]:
+) -> tuple[list[dict[str, Any]], str, str, float]:
     from faster_whisper import WhisperModel  # type: ignore
 
     model = WhisperModel(model_size, device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4)
@@ -478,7 +478,8 @@ def _transcribe_via_faster_whisper(
     )
     raw = [{"s": seg.start, "e": seg.end, "t": seg.text} for seg in segments_iter]
     detected_lang = getattr(info, "language", None) or (language if language != "auto" else "auto")
-    return normalize_segments(raw), str(detected_lang), f"faster_whisper:{model_size}"
+    audio_dur = round(float(getattr(info, "duration", 0.0) or (raw[-1]["e"] if raw else 0.0)), 1)
+    return normalize_segments(raw), str(detected_lang), f"faster_whisper:{model_size}", audio_dur
 
 
 def transcribe_episode(
@@ -496,6 +497,7 @@ def transcribe_episode(
                     "segments": segs,
                     "language": language,
                     "engine": "rss_transcript",
+                    "audioDuration": round(float(segs[-1]["e"]), 1),
                     "updatedAt": now_ms(),
                 }
         except Exception as exc:
@@ -519,7 +521,7 @@ def transcribe_episode(
         print(f"[transcribe] Resolved language: {resolved_lang} (requested={language or 'auto'})")
 
         if groq_key:
-            segs, lang, engine = _transcribe_via_whisper_api(
+            segs, lang, engine, audio_dur = _transcribe_via_whisper_api(
                 audio_path,
                 "https://api.groq.com/openai/v1/audio/transcriptions",
                 groq_key,
@@ -528,7 +530,7 @@ def transcribe_episode(
                 "groq_whisper",
             )
         elif openai_key:
-            segs, lang, engine = _transcribe_via_whisper_api(
+            segs, lang, engine, audio_dur = _transcribe_via_whisper_api(
                 audio_path,
                 "https://api.openai.com/v1/audio/transcriptions",
                 openai_key,
@@ -537,7 +539,7 @@ def transcribe_episode(
                 "openai_whisper",
             )
         else:
-            segs, lang, engine = _transcribe_via_faster_whisper(
+            segs, lang, engine, audio_dur = _transcribe_via_faster_whisper(
                 audio_path,
                 model_size=model_size or "small",
                 language=resolved_lang,
@@ -549,6 +551,7 @@ def transcribe_episode(
         "segments": segs,
         "language": lang,
         "engine": engine,
+        "audioDuration": audio_dur,
         "updatedAt": now_ms(),
     }
 

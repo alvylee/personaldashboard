@@ -2548,6 +2548,42 @@ body.is-dragging-sort * {
   color: var(--primary);
 }
 
+.ts-offset-btn.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.transcript-mismatch-banner {
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  background: rgba(217, 119, 6, 0.08);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.transcript-align-banner {
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(37, 99, 235, 0.4);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.transcript-scroll-list.is-align-mode .transcript-line:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.transcript-line.is-preroll {
+  opacity: 0.48;
+}
+
 .transcript-progress-banner {
   display: flex;
   flex-direction: column;
