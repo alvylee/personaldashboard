@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import io
 import json
 import unittest
+import urllib.error
 
 from scripts import fetch_feeds, transcribe_podcast
 
@@ -153,6 +155,71 @@ class TestTranscribePodcast(unittest.TestCase):
         items = fetch_feeds.parse_rss_or_atom(rss_xml, source)
         self.assertEqual(len(items), 1)
         self.assertEqual(items[0].get("transcript_url"), "https://example.com/ep1.vtt")
+
+    def test_save_transcript_retries_on_403_with_user_agent(self) -> None:
+        calls: list[dict[str, object]] = []
+        sleeps: list[float] = []
+
+        class _FakeResp:
+            status = 200
+
+            def __enter__(self) -> "_FakeResp":
+                return self
+
+            def __exit__(self, *args: object) -> None:
+                return None
+
+        def fake_opener(req, timeout: int = 30):
+            calls.append({"url": req.full_url, "ua": req.get_header("User-agent")})
+            if len(calls) == 1:
+                body = io.BytesIO(json.dumps({"message": "secondary rate limit"}).encode("utf-8"))
+                raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, body)
+            return _FakeResp()
+
+        ok = transcribe_podcast.save_transcript_to_gist(
+            "tok",
+            "gid123",
+            "ep-1",
+            {"segments": [{"s": 0.0, "e": 1.0, "t": "hi"}], "updatedAt": 123},
+            opener=fake_opener,
+            max_retries=3,
+            sleep_fn=sleeps.append,
+        )
+        self.assertTrue(ok)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[0]["ua"], "personal-daily-hub/1.0")
+        self.assertEqual(sleeps, [15.0])
+
+    def test_read_transcripts_fetches_raw_url_when_truncated(self) -> None:
+        seen_urls: list[str] = []
+
+        class _FakeRawResp:
+            def read(self) -> bytes:
+                return json.dumps(
+                    {"transcripts": {"ep-9": {"segments": [{"s": 0, "e": 2, "t": "big"}], "updatedAt": 999}}}
+                ).encode("utf-8")
+
+            def __enter__(self) -> "_FakeRawResp":
+                return self
+
+            def __exit__(self, *args: object) -> None:
+                return None
+
+        def fake_opener(req, timeout: int = 25):
+            seen_urls.append(req.full_url)
+            return _FakeRawResp()
+
+        files = {
+            transcribe_podcast.GIST_TRANSCRIPTS_FILENAME: {
+                "truncated": True,
+                "raw_url": "https://gist.githubusercontent.com/u/id/raw/daily_hub_podcast_transcripts.json",
+                "content": "",
+            }
+        }
+        tmap = transcribe_podcast.read_transcripts_from_files(files, token="tok", opener=fake_opener)
+        self.assertEqual(len(seen_urls), 1)
+        self.assertIn("ep-9", tmap)
+        self.assertEqual(tmap["ep-9"]["segments"][0]["t"], "big")
 
 
 if __name__ == "__main__":

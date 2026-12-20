@@ -8,6 +8,8 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -164,6 +166,7 @@ def _gist_get_files(
         headers={
             "Accept": "application/vnd.github+json",
             "Authorization": f"Bearer {token}",
+            "User-Agent": "personal-daily-hub/1.0",
             "X-GitHub-Api-Version": "2022-11-28",
         },
         method="GET",
@@ -217,16 +220,44 @@ def prune_transcripts_map(transcripts: dict[str, Any], max_items: int = MAX_STOR
     return {k: v for k, v in entries[:max_items]}
 
 
-def read_transcripts_from_files(files: dict[str, Any]) -> dict[str, Any]:
+def read_transcripts_from_files(
+    files: dict[str, Any],
+    token: str = "",
+    opener: Callable[..., Any] = urllib.request.urlopen,
+) -> dict[str, Any]:
     file_obj = files.get(GIST_TRANSCRIPTS_FILENAME) or {}
-    if not file_obj.get("content"):
+    raw_content = ""
+    if file_obj.get("truncated") and file_obj.get("raw_url"):
+        headers = {"User-Agent": "personal-daily-hub/1.0"}
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+        req = urllib.request.Request(str(file_obj["raw_url"]), headers=headers, method="GET")
+        try:
+            with opener(req, timeout=25) as resp:
+                raw_content = resp.read().decode("utf-8")
+        except Exception:
+            raw_content = str(file_obj.get("content") or "")
+    else:
+        raw_content = str(file_obj.get("content") or "")
+    if not raw_content:
         return {}
     try:
-        parsed = json.loads(file_obj["content"])
+        parsed = json.loads(raw_content)
         tmap = parsed.get("transcripts")
         return tmap if isinstance(tmap, dict) else {}
     except Exception:
         return {}
+
+
+def _extract_http_error_message(exc: urllib.error.HTTPError) -> str:
+    try:
+        raw = exc.read().decode("utf-8", errors="replace")
+        parsed = json.loads(raw)
+        if isinstance(parsed, dict) and parsed.get("message"):
+            return str(parsed["message"])[:200]
+        return raw.strip()[:200] or str(exc.reason or "")
+    except Exception:
+        return str(exc.reason or "")
 
 
 def save_transcript_to_gist(
@@ -236,6 +267,8 @@ def save_transcript_to_gist(
     record: dict[str, Any],
     existing_transcripts: dict[str, Any] | None = None,
     opener: Callable[..., Any] = urllib.request.urlopen,
+    max_retries: int = 4,
+    sleep_fn: Callable[[float], None] = time.sleep,
 ) -> bool:
     """Merge a transcript record into Private Gist and prune to MAX_STORED_TRANSCRIPTS."""
     tmap = dict(existing_transcripts or {})
@@ -258,19 +291,39 @@ def save_transcript_to_gist(
         ensure_ascii=False,
     ).encode("utf-8")
 
-    req = urllib.request.Request(
-        f"https://api.github.com/gists/{urllib.parse.quote(gist_id)}",
-        data=body,
-        headers={
-            "Accept": "application/vnd.github+json",
-            "Authorization": f"Bearer {token}",
-            "Content-Type": "application/json",
-            "X-GitHub-Api-Version": "2022-11-28",
-        },
-        method="PATCH",
-    )
-    with opener(req, timeout=30) as resp:
-        return 200 <= getattr(resp, "status", 200) < 300
+    attempts = max(1, int(max_retries))
+    for attempt in range(1, attempts + 1):
+        req = urllib.request.Request(
+            f"https://api.github.com/gists/{urllib.parse.quote(gist_id)}",
+            data=body,
+            headers={
+                "Accept": "application/vnd.github+json",
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "User-Agent": "personal-daily-hub/1.0",
+                "X-GitHub-Api-Version": "2022-11-28",
+            },
+            method="PATCH",
+        )
+        try:
+            with opener(req, timeout=30) as resp:
+                return 200 <= getattr(resp, "status", 200) < 300
+        except urllib.error.HTTPError as exc:
+            msg = _extract_http_error_message(exc)
+            print(f"[transcribe] Gist PATCH failed (HTTP {exc.code}: {msg}); attempt {attempt}/{attempts}")
+            if exc.code in (403, 429, 500, 502, 503, 504) and attempt < attempts:
+                retry_after = None
+                try:
+                    raw_ra = exc.headers.get("Retry-After") if exc.headers else None
+                    if raw_ra:
+                        retry_after = max(5.0, min(120.0, float(raw_ra)))
+                except Exception:
+                    retry_after = None
+                delay = retry_after if retry_after is not None else min(60.0, 15.0 * attempt)
+                sleep_fn(delay)
+                continue
+            raise RuntimeError(f"Failed to save transcript to Gist (HTTP {exc.code}: {msg})") from exc
+    return False
 
 
 def fetch_official_transcript(transcript_url: str) -> list[dict[str, Any]]:
@@ -397,12 +450,13 @@ def _transcribe_via_faster_whisper(
 ) -> tuple[list[dict[str, Any]], str, str]:
     from faster_whisper import WhisperModel  # type: ignore
 
-    model = WhisperModel(model_size, device="cpu", compute_type="int8")
+    model = WhisperModel(model_size, device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4)
     lang_arg = None if not language or language == "auto" else language
     segments_iter, info = model.transcribe(
         str(audio_path),
         beam_size=1,
         vad_filter=True,
+        condition_on_previous_text=False,
         language=lang_arg,
         initial_prompt="以下是中英文播客逐字稿，请使用简体中文和规范标点。",
     )
@@ -498,7 +552,7 @@ def main() -> int:
     if not episode:
         raise SystemExit(f"Episode ID not found in Private Gist: {episode_id}")
 
-    existing_map = read_transcripts_from_files(files)
+    existing_map = read_transcripts_from_files(files, token=token)
     record = transcribe_episode(episode, language=language, model_size=model_size)
     ok = save_transcript_to_gist(token, gist_id, episode_id, record, existing_transcripts=existing_map)
     if not ok:

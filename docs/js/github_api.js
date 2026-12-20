@@ -518,11 +518,25 @@ export async function pullPrivatePodcastTranscripts({ force = false } = {}) {
   }
   const gist = await fetchSyncGist({ force });
   const file = gist?.files?.[GIST_PODCAST_TRANSCRIPTS_FILENAME];
-  if (!file || !file.content) {
+  if (!file) {
+    return { transcripts: {}, updatedAt: 0 };
+  }
+  let rawText = file.content || "";
+  if (file.truncated && file.raw_url) {
+    try {
+      const resp = await fetch(file.raw_url);
+      if (resp.ok) {
+        rawText = await resp.text();
+      }
+    } catch {
+      // fall back to inline content if raw_url fails
+    }
+  }
+  if (!rawText) {
     return { transcripts: {}, updatedAt: 0 };
   }
   try {
-    const parsed = JSON.parse(file.content);
+    const parsed = JSON.parse(rawText);
     return {
       transcripts: parsed.transcripts && typeof parsed.transcripts === "object" ? parsed.transcripts : {},
       updatedAt: Number(parsed.updatedAt || 0)

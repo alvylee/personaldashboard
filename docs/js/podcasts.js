@@ -1,12 +1,13 @@
 import {
+  invalidateSyncGistCache,
   isGitHubConnected,
   listWorkflowRuns,
   pullPrivatePodcastBundle,
   pullPrivatePodcastTranscripts,
   savePrivatePodcastTranscripts,
   triggerWorkflow
-} from "./github_api.js?v=37";
-import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=37";
+} from "./github_api.js?v=38";
+import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=38";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const PODCAST_TRANSCRIPTS_KEY = "daily_hub_pod_transcripts_v1";
@@ -215,6 +216,8 @@ export function createPodcastsModule({
   let transcriptAutoFollow = true;
   let transcriptImportOpen = false;
   let transcribingEpId = "";
+  let transcribingRunUrl = "";
+  let transcribingStatusText = "";
   let manualScrollPauseUntil = 0;
   const lastActiveTsIdx = { hero: -1, modal: -1 };
   let transcriptStore = (() => {
@@ -750,10 +753,13 @@ export function createPodcastsModule({
     }
   }
 
-  async function loadPrivateTranscripts() {
+  async function loadPrivateTranscripts({ force = false } = {}) {
     if (!isGitHubConnected()) return;
     try {
-      const remote = await pullPrivatePodcastTranscripts();
+      if (force) {
+        invalidateSyncGistCache();
+      }
+      const remote = await pullPrivatePodcastTranscripts({ force });
       if (remote && remote.transcripts && typeof remote.transcripts === "object") {
         const merged = { ...transcriptStore.transcripts };
         for (const [epId, rec] of Object.entries(remote.transcripts)) {
@@ -834,13 +840,21 @@ export function createPodcastsModule({
 
     let listHtml = "";
     if (segments.length === 0) {
+      const runLinkHtml =
+        isGenerating && transcribingRunUrl
+          ? `<p style="margin:6px 0 0;"><a href="${escapeHtml(transcribingRunUrl)}" target="_blank" rel="noopener noreferrer">查看 GitHub Actions 进度 ↗</a></p>`
+          : "";
       listHtml = `
         <div class="transcript-empty">
           <p style="margin:0 0 8px;">${
             isGenerating
-              ? "⏳ GitHub Actions 正在云端下载音频并生成逐字稿（约 1~3 分钟），完成后会自动刷新显示…"
+              ? escapeHtml(
+                  transcribingStatusText ||
+                    "⏳ GitHub Actions 正在云端下载音频并生成逐字稿（15 分钟节目约 1~2 分钟，1 小时节目约 5~8 分钟），完成后会自动刷新显示…"
+                )
               : "这期播客还没有逐字稿。点击上方「✨ 云端生成逐字稿」自动转写（免费），或直接导入字幕文件。"
           }</p>
+          ${runLinkHtml}
         </div>
       `;
     } else {
@@ -866,6 +880,7 @@ export function createPodcastsModule({
         <div class="toolbar-actions">
           <button class="btn ${transcriptAutoFollow ? "btn-secondary" : "btn-ghost"} btn-sm" type="button" data-ts-follow="1" title="播放时自动滚动高亮当前句">${transcriptAutoFollow ? "🎯 跟随中" : "⏸ 已暂停跟随"}</button>
           <button class="btn btn-primary btn-sm" type="button" data-ts-generate="${escapeHtml(ep.id)}" ${isGenerating ? "disabled" : ""}>${isGenerating ? "⏳ 生成中…" : "✨ 云端生成逐字稿"}</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-ts-refresh="1" title="从 Private Gist 刷新逐字稿">🔄 刷新</button>
           <button class="btn btn-secondary btn-sm" type="button" data-ts-import="1">📥 导入字幕</button>
           ${segments.length ? `<button class="btn btn-ghost btn-sm" type="button" data-ts-copy="${escapeHtml(ep.id)}">📋 复制</button>` : ""}
         </div>
@@ -978,18 +993,42 @@ export function createPodcastsModule({
   }
 
   async function pollTranscribeRun(epId, triggeredAt = 0) {
-    for (let i = 0; i < 40; i += 1) {
-      await new Promise((r) => setTimeout(r, 6000));
+    const startMs = Date.now();
+    let lastRenderedKey = "";
+    for (let i = 0; i < 75; i += 1) {
+      await new Promise((r) => setTimeout(r, 10000));
       try {
         const runs = await listWorkflowRuns("transcribe-podcast.yml");
         const latest = runs[0];
         if (!latest) continue;
         const createdMs = Date.parse(latest.created_at || "");
         if (triggeredAt && Number.isFinite(createdMs) && createdMs < triggeredAt) continue;
+
+        const nextUrl = latest.html_url || "";
+        const elapsedSec = Math.max(10, Math.round((Date.now() - startMs) / 1000));
+        const mm = Math.floor(elapsedSec / 60);
+        const ss = String(elapsedSec % 60).padStart(2, "0");
+        const statusLabel =
+          latest.status === "queued"
+            ? "排队中"
+            : latest.status === "in_progress"
+              ? "云端转写中"
+              : latest.status;
+        const nextText = `⏳ ${statusLabel}（已等待 ${mm}:${ss}）· 15 分钟节目约 1~2 分钟，1 小时节目约 5~8 分钟，完成后会自动刷新显示…`;
+        const stateKey = `${latest.status}|${nextUrl}`;
+        if (stateKey !== lastRenderedKey || i % 3 === 0) {
+          transcribingRunUrl = nextUrl;
+          transcribingStatusText = nextText;
+          lastRenderedKey = stateKey;
+          renderActiveTranscriptViews();
+        }
+
         if (latest.status === "completed") {
           transcribingEpId = "";
+          transcribingRunUrl = "";
+          transcribingStatusText = "";
           if (latest.conclusion === "success") {
-            await loadPrivateTranscripts();
+            await loadPrivateTranscripts({ force: true });
             showToast("✨ 逐字稿已生成并同步到 Private Gist！");
           } else {
             showToast(`逐字稿生成任务结束：${latest.conclusion || "失败"}`, true);
@@ -1002,7 +1041,10 @@ export function createPodcastsModule({
       }
     }
     transcribingEpId = "";
+    transcribingRunUrl = "";
+    transcribingStatusText = "";
     renderActiveTranscriptViews();
+    showToast("后台仍在转写长播客，稍后点击「🔄 刷新」即可拉取结果");
   }
 
   async function triggerCloudTranscript(epId) {
@@ -1014,6 +1056,8 @@ export function createPodcastsModule({
     const ep = findEpisodeById(epId);
     if (!ep) return;
     transcribingEpId = ep.id;
+    transcribingRunUrl = "";
+    transcribingStatusText = "⏳ 已触发 GitHub Actions，正在排队启动（1 小时节目约需 5~8 分钟）…";
     renderActiveTranscriptViews();
     try {
       const triggeredAt = Date.now() - 10000;
@@ -1022,10 +1066,12 @@ export function createPodcastsModule({
         language: "auto",
         model: "small"
       });
-      showToast("已触发 GitHub Actions 生成逐字稿，约 1~3 分钟后自动显示");
+      showToast("已触发云端生成逐字稿，可点击面板内链接查看实时进度");
       pollTranscribeRun(ep.id, triggeredAt);
     } catch (err) {
       transcribingEpId = "";
+      transcribingRunUrl = "";
+      transcribingStatusText = "";
       renderActiveTranscriptViews();
       showToast(`触发逐字稿生成失败：${err.message}`, true);
     }
@@ -1041,6 +1087,12 @@ export function createPodcastsModule({
       transcriptAutoFollow = !transcriptAutoFollow;
       manualScrollPauseUntil = 0;
       renderActiveTranscriptViews();
+      return;
+    }
+    if (e.target.closest("[data-ts-refresh]")) {
+      loadPrivateTranscripts({ force: true }).then(() => {
+        showToast("已从 Private Gist 刷新逐字稿");
+      });
       return;
     }
     const genBtn = e.target.closest("[data-ts-generate]");
