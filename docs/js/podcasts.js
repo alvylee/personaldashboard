@@ -6,8 +6,8 @@ import {
   pullPrivatePodcastTranscripts,
   savePrivatePodcastTranscripts,
   triggerWorkflow
-} from "./github_api.js?v=38";
-import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=38";
+} from "./github_api.js?v=39";
+import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=39";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const PODCAST_TRANSCRIPTS_KEY = "daily_hub_pod_transcripts_v1";
@@ -218,7 +218,16 @@ export function createPodcastsModule({
   let transcribingEpId = "";
   let transcribingRunUrl = "";
   let transcribingStatusText = "";
+  let transcriptLangByEp = {};
   let manualScrollPauseUntil = 0;
+
+  function inferDefaultTranscriptLang(ep) {
+    const text = `${ep?.source_name || ""} ${ep?.title || ""}`;
+    if (/[\u3040-\u30ff]{3,}/.test(text)) return "ja";
+    const hanMatches = text.match(/[\u4e00-\u9fff]/g);
+    if (hanMatches && hanMatches.length >= 2) return "zh";
+    return "auto";
+  }
   const lastActiveTsIdx = { hero: -1, modal: -1 };
   let transcriptStore = (() => {
     try {
@@ -809,15 +818,46 @@ export function createPodcastsModule({
     }
     const rec = transcriptStore.transcripts?.[ep.id];
     const segments = rec && Array.isArray(rec.segments) ? rec.segments : [];
+    const offsetSec = Number(rec?.offsetSec || 0);
     const q = transcriptSearch.trim();
     const qLower = q.toLowerCase();
     const isGenerating = transcribingEpId === ep.id;
+    const selectedLang = transcriptLangByEp[ep.id] || inferDefaultTranscriptLang(ep);
 
     const statusText = rec
-      ? `共 ${segments.length} 句${rec.engine ? ` · ${escapeHtml(rec.engine)}` : ""}`
+      ? `共 ${segments.length} 句${rec.language ? ` · ${escapeHtml(rec.language)}` : ""}${rec.engine ? ` · ${escapeHtml(rec.engine)}` : ""}`
       : ep.transcript_url
         ? "RSS 自带官方字幕，可一键拉取"
         : "暂无逐字稿";
+
+    const progressBannerHtml = isGenerating
+      ? `
+        <div class="transcript-progress-banner">
+          <span>${escapeHtml(
+            transcribingStatusText ||
+              "⏳ GitHub Actions 正在云端下载音频并生成逐字稿（15 分钟节目约 1~2 分钟，1 小时节目约 5~8 分钟），完成后会自动刷新显示…"
+          )}</span>
+          ${
+            transcribingRunUrl
+              ? `<a href="${escapeHtml(transcribingRunUrl)}" target="_blank" rel="noopener noreferrer">查看 GitHub Actions 进度 ↗</a>`
+              : ""
+          }
+        </div>
+      `
+      : "";
+
+    const offsetBarHtml = segments.length
+      ? `
+        <div class="transcript-offset-bar">
+          <span class="muted-text">⏱ 偏移 ${offsetSec >= 0 ? "+" : ""}${offsetSec}s</span>
+          <button class="ts-offset-btn" type="button" data-ts-offset-delta="-30" data-ts-ep="${escapeHtml(ep.id)}" title="字幕提前 30 秒">-30s</button>
+          <button class="ts-offset-btn" type="button" data-ts-offset-delta="-5" data-ts-ep="${escapeHtml(ep.id)}" title="字幕提前 5 秒">-5s</button>
+          ${offsetSec !== 0 ? `<button class="ts-offset-btn" type="button" data-ts-offset-delta="reset" data-ts-ep="${escapeHtml(ep.id)}" title="重置偏移">归零</button>` : ""}
+          <button class="ts-offset-btn" type="button" data-ts-offset-delta="5" data-ts-ep="${escapeHtml(ep.id)}" title="字幕延后 5 秒">+5s</button>
+          <button class="ts-offset-btn" type="button" data-ts-offset-delta="30" data-ts-ep="${escapeHtml(ep.id)}" title="字幕延后 30 秒">+30s</button>
+        </div>
+      `
+      : "";
 
     const importBoxHtml = transcriptImportOpen
       ? `
@@ -840,21 +880,11 @@ export function createPodcastsModule({
 
     let listHtml = "";
     if (segments.length === 0) {
-      const runLinkHtml =
-        isGenerating && transcribingRunUrl
-          ? `<p style="margin:6px 0 0;"><a href="${escapeHtml(transcribingRunUrl)}" target="_blank" rel="noopener noreferrer">查看 GitHub Actions 进度 ↗</a></p>`
-          : "";
-      listHtml = `
+      listHtml = isGenerating
+        ? ""
+        : `
         <div class="transcript-empty">
-          <p style="margin:0 0 8px;">${
-            isGenerating
-              ? escapeHtml(
-                  transcribingStatusText ||
-                    "⏳ GitHub Actions 正在云端下载音频并生成逐字稿（15 分钟节目约 1~2 分钟，1 小时节目约 5~8 分钟），完成后会自动刷新显示…"
-                )
-              : "这期播客还没有逐字稿。点击上方「✨ 云端生成逐字稿」自动转写（免费），或直接导入字幕文件。"
-          }</p>
-          ${runLinkHtml}
+          <p style="margin:0;">这期播客还没有逐字稿。确认上方语言后点击「✨ 云端生成逐字稿」自动转写（免费），或直接导入字幕文件。</p>
         </div>
       `;
     } else {
@@ -862,9 +892,10 @@ export function createPodcastsModule({
       for (let idx = 0; idx < segments.length; idx += 1) {
         const seg = segments[idx];
         if (qLower && !String(seg.t || "").toLowerCase().includes(qLower)) continue;
+        const displaySec = Math.max(0, Number(seg.s) + offsetSec);
         visible.push(
-          `<button class="transcript-line" type="button" data-ts-idx="${idx}" data-ts-start="${seg.s}" data-ts-ep="${escapeHtml(ep.id)}">
-            <span class="ts-time">${formatSeconds(seg.s)}</span>
+          `<button class="transcript-line" type="button" data-ts-idx="${idx}" data-ts-start="${displaySec}" data-ts-ep="${escapeHtml(ep.id)}">
+            <span class="ts-time">${formatSeconds(displaySec)}</span>
             <span class="ts-text">${highlightQueryHtml(seg.t, q)}</span>
           </button>`
         );
@@ -878,14 +909,25 @@ export function createPodcastsModule({
       <div class="transcript-toolbar">
         <input class="input transcript-search-input" type="search" data-ts-search="1" value="${escapeHtml(transcriptSearch)}" placeholder="搜索逐字稿关键词…" />
         <div class="toolbar-actions">
+          <select class="input transcript-lang-select" data-ts-lang="${escapeHtml(ep.id)}" title="选择转写语言">
+            <option value="zh" ${selectedLang === "zh" ? "selected" : ""}>中文 (zh)</option>
+            <option value="en" ${selectedLang === "en" ? "selected" : ""}>English (en)</option>
+            <option value="fr" ${selectedLang === "fr" ? "selected" : ""}>Français (fr)</option>
+            <option value="ja" ${selectedLang === "ja" ? "selected" : ""}>日本語 (ja)</option>
+            <option value="auto" ${selectedLang === "auto" ? "selected" : ""}>自动检测</option>
+          </select>
           <button class="btn ${transcriptAutoFollow ? "btn-secondary" : "btn-ghost"} btn-sm" type="button" data-ts-follow="1" title="播放时自动滚动高亮当前句">${transcriptAutoFollow ? "🎯 跟随中" : "⏸ 已暂停跟随"}</button>
-          <button class="btn btn-primary btn-sm" type="button" data-ts-generate="${escapeHtml(ep.id)}" ${isGenerating ? "disabled" : ""}>${isGenerating ? "⏳ 生成中…" : "✨ 云端生成逐字稿"}</button>
+          <button class="btn btn-primary btn-sm" type="button" data-ts-generate="${escapeHtml(ep.id)}" ${isGenerating ? "disabled" : ""}>${isGenerating ? "⏳ 生成中…" : segments.length ? "🔄 重新生成" : "✨ 云端生成逐字稿"}</button>
           <button class="btn btn-ghost btn-sm" type="button" data-ts-refresh="1" title="从 Private Gist 刷新逐字稿">🔄 刷新</button>
           <button class="btn btn-secondary btn-sm" type="button" data-ts-import="1">📥 导入字幕</button>
           ${segments.length ? `<button class="btn btn-ghost btn-sm" type="button" data-ts-copy="${escapeHtml(ep.id)}">📋 复制</button>` : ""}
         </div>
       </div>
-      <div class="transcript-status-row muted-text">${statusText}</div>
+      <div class="transcript-status-row muted-text">
+        <span>${statusText}</span>
+        ${offsetBarHtml}
+      </div>
+      ${progressBannerHtml}
       ${importBoxHtml}
       ${listHtml}
     `;
@@ -958,7 +1000,8 @@ export function createPodcastsModule({
       const rec = transcriptStore.transcripts?.[slot.ep.id];
       const segments = rec && Array.isArray(rec.segments) ? rec.segments : [];
       if (segments.length === 0) continue;
-      const activeIdx = findActiveTranscriptIndex(segments, curSec);
+      const offsetSec = Number(rec?.offsetSec || 0);
+      const activeIdx = findActiveTranscriptIndex(segments, curSec - offsetSec);
       if (!forceScroll && activeIdx === lastActiveTsIdx[slot.key]) continue;
       lastActiveTsIdx[slot.key] = activeIdx;
 
@@ -1061,9 +1104,10 @@ export function createPodcastsModule({
     renderActiveTranscriptViews();
     try {
       const triggeredAt = Date.now() - 10000;
+      const chosenLang = transcriptLangByEp[ep.id] || inferDefaultTranscriptLang(ep);
       await triggerWorkflow("transcribe-podcast.yml", {
         episode_id: ep.id,
-        language: "auto",
+        language: chosenLang,
         model: "small"
       });
       showToast("已触发云端生成逐字稿，可点击面板内链接查看实时进度");
@@ -1093,6 +1137,22 @@ export function createPodcastsModule({
       loadPrivateTranscripts({ force: true }).then(() => {
         showToast("已从 Private Gist 刷新逐字稿");
       });
+      return;
+    }
+    const offsetBtn = e.target.closest("[data-ts-offset-delta]");
+    if (offsetBtn) {
+      const epId = offsetBtn.dataset.tsEp;
+      const rec = transcriptStore.transcripts?.[epId];
+      if (!rec || !Array.isArray(rec.segments)) return;
+      const deltaRaw = offsetBtn.dataset.tsOffsetDelta;
+      const nextOffset =
+        deltaRaw === "reset"
+          ? 0
+          : Math.max(-600, Math.min(600, Number(rec.offsetSec || 0) + Number(deltaRaw || 0)));
+      const updatedRec = { ...rec, offsetSec: nextOffset, updatedAt: Date.now() };
+      persistTranscriptRecord(epId, updatedRec);
+      syncActiveTranscriptLine(Number(els.audio?.currentTime || getSavedResumeSeconds(epId) || 0), true);
+      showToast(`字幕偏移已调整为 ${nextOffset >= 0 ? "+" : ""}${nextOffset}s`);
       return;
     }
     const genBtn = e.target.closest("[data-ts-generate]");
@@ -1158,6 +1218,11 @@ export function createPodcastsModule({
   }
 
   function handleTranscriptContainerChange(e) {
+    const langSel = e.target.closest("[data-ts-lang]");
+    if (langSel) {
+      transcriptLangByEp[langSel.dataset.tsLang] = langSel.value;
+      return;
+    }
     const fileInput = e.target.closest("[data-ts-file]");
     if (!fileInput || !fileInput.files?.[0]) return;
     const epId = fileInput.dataset.tsFile;

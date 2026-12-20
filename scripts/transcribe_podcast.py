@@ -36,6 +36,21 @@ _TS_ARROW_RE = re.compile(
 )
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
+_CJK_HAN_RE = re.compile(r"[\u4e00-\u9fff]")
+_JP_KANA_RE = re.compile(r"[\u3040-\u30ff]")
+
+
+def infer_episode_language(episode: dict[str, Any], requested_lang: str = "auto") -> str:
+    """Infer transcription language from episode metadata when auto is requested."""
+    req = str(requested_lang or "").strip().lower()
+    if req and req != "auto":
+        return req
+    meta_text = f"{episode.get('source_name') or ''} {episode.get('title') or ''} {episode.get('summary') or ''}"
+    if len(_JP_KANA_RE.findall(meta_text)) >= 3:
+        return "ja"
+    if len(_CJK_HAN_RE.findall(meta_text)) >= 2:
+        return "zh"
+    return "auto"
 
 
 def now_ms() -> int:
@@ -452,13 +467,14 @@ def _transcribe_via_faster_whisper(
 
     model = WhisperModel(model_size, device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4)
     lang_arg = None if not language or language == "auto" else language
+    prompt = "以下是中文播客逐字稿，请使用简体中文和规范标点。" if lang_arg == "zh" else None
     segments_iter, info = model.transcribe(
         str(audio_path),
         beam_size=1,
         vad_filter=True,
         condition_on_previous_text=False,
         language=lang_arg,
-        initial_prompt="以下是中英文播客逐字稿，请使用简体中文和规范标点。",
+        initial_prompt=prompt,
     )
     raw = [{"s": seg.start, "e": seg.end, "t": seg.text} for seg in segments_iter]
     detected_lang = getattr(info, "language", None) or (language if language != "auto" else "auto")
@@ -499,6 +515,8 @@ def transcribe_episode(
 
         groq_key = os.environ.get("GROQ_API_KEY", "").strip()
         openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
+        resolved_lang = infer_episode_language(episode, language)
+        print(f"[transcribe] Resolved language: {resolved_lang} (requested={language or 'auto'})")
 
         if groq_key:
             segs, lang, engine = _transcribe_via_whisper_api(
@@ -506,7 +524,7 @@ def transcribe_episode(
                 "https://api.groq.com/openai/v1/audio/transcriptions",
                 groq_key,
                 "whisper-large-v3-turbo",
-                language,
+                resolved_lang,
                 "groq_whisper",
             )
         elif openai_key:
@@ -515,14 +533,14 @@ def transcribe_episode(
                 "https://api.openai.com/v1/audio/transcriptions",
                 openai_key,
                 "whisper-1",
-                language,
+                resolved_lang,
                 "openai_whisper",
             )
         else:
             segs, lang, engine = _transcribe_via_faster_whisper(
                 audio_path,
                 model_size=model_size or "small",
-                language=language or "auto",
+                language=resolved_lang,
             )
 
     if not segs:

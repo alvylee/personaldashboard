@@ -2507,9 +2507,58 @@ body.is-dragging-sort * {
   font-size: 0.84rem;
 }
 
+.transcript-lang-select {
+  width: auto;
+  min-width: 96px;
+  padding: 5px 8px;
+  font-size: 0.78rem;
+  height: 30px;
+}
+
 .transcript-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   font-size: 0.76rem;
   margin-bottom: 8px;
+}
+
+.transcript-offset-bar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ts-offset-btn {
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ts-offset-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.transcript-progress-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 11px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(37, 99, 235, 0.3);
+  background: var(--primary-soft);
+  font-size: 0.82rem;
+  line-height: 1.45;
 }
 
 .transcript-import-box {

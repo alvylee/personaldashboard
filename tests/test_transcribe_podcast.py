@@ -221,6 +221,15 @@ class TestTranscribePodcast(unittest.TestCase):
         self.assertIn("ep-9", tmap)
         self.assertEqual(tmap["ep-9"]["segments"][0]["t"], "big")
 
+    def test_infer_episode_language(self) -> None:
+        zh_ep = {"source_name": "某中文播客", "title": "聊聊人工智能与社会", "summary": ""}
+        en_ep = {"source_name": "Hard Fork", "title": "AI Agents and the Web", "summary": ""}
+        ja_ep = {"source_name": "テック", "title": "最近のニュースについて", "summary": ""}
+        self.assertEqual(transcribe_podcast.infer_episode_language(zh_ep, "auto"), "zh")
+        self.assertEqual(transcribe_podcast.infer_episode_language(en_ep, "auto"), "auto")
+        self.assertEqual(transcribe_podcast.infer_episode_language(ja_ep, "auto"), "ja")
+        self.assertEqual(transcribe_podcast.infer_episode_language(zh_ep, "fr"), "fr")
+
 
 if __name__ == "__main__":
     unittest.main()
