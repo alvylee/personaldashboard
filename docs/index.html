@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="styles.css?v=42" />
+  <link rel="stylesheet" href="styles.css?v=43" />
 </head>
 <body>
   <div class="app-shell">
@@ -375,13 +375,17 @@
 
           <section id="fr-quick-dropzone" class="card fr-quick-upload-bar">
             <div class="fr-quick-upload-copy">
-              <strong>📤 直接上传 `.md` 总结（自动解析并同步至 GitHub Private Gist）</strong>
-              <span class="muted-text">拖入或选择 `.md` 文件后立即清洗格式、生成刷题与翻翻卡并云端保存，无需等待部署。</span>
+              <strong>📤 上传 `.md` 总结或粘贴 Gemini 分享链接（自动解析并同步至 Private Gist）</strong>
+              <span class="muted-text">支持拖入/选择 `.md` 文件，或直接粘贴 `https://share.gemini.google/...` 公开分享链接，立即清洗格式、生成刷题与翻翻卡。</span>
             </div>
             <div class="toolbar-actions">
               <input id="fr-quick-file-input" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple class="hidden" />
               <button id="btn-fr-quick-upload" class="btn btn-primary btn-sm" type="button">选择 .md 文件一键上传</button>
               <button id="btn-french-open-paste" class="btn btn-secondary btn-sm" type="button">✏️ 粘贴 / 手动编辑</button>
+            </div>
+            <div class="fr-url-import-row">
+              <input id="fr-quick-url-input" class="input" type="url" placeholder="或粘贴 Gemini 分享链接（如 https://share.gemini.google/...）或 .md 直链" />
+              <button id="btn-fr-quick-url-import" class="btn btn-secondary btn-sm" type="button">🔗 抓取链接导入</button>
             </div>
           </section>
 
@@ -1005,6 +1009,11 @@
         <button id="btn-fr-choose-file" class="btn btn-secondary btn-sm" type="button">选择 .md 文件</button>
       </div>
 
+      <div class="fr-url-import-row" style="margin-top:10px;">
+        <input id="fr-modal-url-input" class="input" type="url" placeholder="粘贴 Gemini 分享链接（share.gemini.google / gemini.google.com/share）或 .md 链接…" />
+        <button id="btn-fr-modal-url-fetch" class="btn btn-secondary btn-sm" type="button">🔗 从链接抓取</button>
+      </div>
+
       <div class="form-row-2" style="margin-top:12px;">
         <div class="field" style="margin-bottom:0;">
           <label for="fr-note-title">总结标题（留空则自动从 # 标题提取）</label>
@@ -1119,6 +1128,6 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=42"></script>
+  <script type="module" src="js/app.js?v=43"></script>
 </body>
 </html>

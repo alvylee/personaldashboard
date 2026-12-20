@@ -2,7 +2,7 @@ import {
   isGitHubConnected,
   pullPrivateFrenchNotes,
   savePrivateFrenchNotes
-} from "./github_api.js?v=42";
+} from "./github_api.js?v=43";
 
 const FRENCH_STORAGE_KEY = "daily_hub_french_v1";
 const ACCENT_CHARS = ["é", "è", "ê", "ë", "à", "â", "ç", "ù", "û", "î", "ô", "œ", "'"];
@@ -321,9 +321,109 @@ function matchSectionToSkill(sectionTitle, skills) {
   return { key: normSec || "general", label: cleaned || "综合练习" };
 }
 
+function isGeminiShareUrl(rawUrl) {
+  try {
+    const parsed = new URL(String(rawUrl || "").trim());
+    const host = parsed.hostname.toLowerCase();
+    const path = parsed.pathname.toLowerCase();
+    return (
+      host === "share.gemini.google" ||
+      (host === "gemini.google.com" && path.startsWith("/share/")) ||
+      (host === "g.co" && path.startsWith("/gemini/share/"))
+    );
+  } catch {
+    return false;
+  }
+}
+
+function extractJinaMarkdownBody(rawText) {
+  let text = String(rawText || "").replace(/\r\n/g, "\n");
+  const marker = "Markdown Content:";
+  const idx = text.indexOf(marker);
+  if (idx >= 0) {
+    text = text.slice(idx + marker.length);
+  }
+  const lines = text.split("\n");
+  const cleaned = [];
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (
+      /^\[Sign in\]\(https:\/\/accounts\.google\.com/i.test(trimmed) ||
+      /^\[\]\(https:\/\/www\.google\.com\/intl\//i.test(trimmed) ||
+      /^Google apps$/i.test(trimmed) ||
+      /^Opens in a new window$/i.test(trimmed) ||
+      /^Gemini can make mistakes/i.test(trimmed) ||
+      /^Try Gemini$/i.test(trimmed) ||
+      /^Created with Gemini/i.test(trimmed)
+    ) {
+      continue;
+    }
+    cleaned.push(line);
+  }
+  return cleaned
+    .join("\n")
+    .replace(/^(\s*\d+\.)\s{2,}/gm, "$1 ")
+    .replace(/^(\s*)[*+-]\s{2,}/gm, "$1- ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+async function fetchMarkdownFromShareUrl(rawUrl) {
+  const cleanUrl = String(rawUrl || "").trim();
+  let parsed;
+  try {
+    parsed = new URL(cleanUrl);
+  } catch {
+    throw new Error("请输入完整的链接（以 https:// 开头）");
+  }
+  if (!/^https?:$/i.test(parsed.protocol)) {
+    throw new Error("仅支持 http:// 或 https:// 链接");
+  }
+
+  const host = parsed.hostname.toLowerCase();
+  const path = parsed.pathname.toLowerCase();
+  const isRawTextUrl =
+    host === "raw.githubusercontent.com" ||
+    host === "gist.githubusercontent.com" ||
+    /\.(md|markdown|txt)$/i.test(path);
+
+  if (isRawTextUrl) {
+    try {
+      const resp = await fetch(cleanUrl);
+      if (resp.ok) {
+        const directText = (await resp.text()).replace(/\r\n/g, "\n").trim();
+        if (directText.length >= 20) {
+          return { markdown: directText, sourceUrl: cleanUrl };
+        }
+      }
+    } catch {
+      // fall through to Jina Reader proxy
+    }
+  }
+
+  const gemini = isGeminiShareUrl(cleanUrl);
+  const headers = gemini
+    ? {
+        "X-Timeout": "20",
+        "X-Wait-For-Selector": "message-content, .markdown, model-response, .response-content"
+      }
+    : { "X-Timeout": "15" };
+
+  const resp = await fetch(`https://r.jina.ai/${cleanUrl}`, { headers });
+  if (!resp.ok) {
+    throw new Error(`抓取链接失败（HTTP ${resp.status}），请确认链接可公开访问后重试`);
+  }
+  const rawBody = await resp.text();
+  const markdown = extractJinaMarkdownBody(rawBody);
+  if (markdown.length < 60) {
+    throw new Error("未能从该链接提取到有效 Markdown 正文，请确认该 Gemini 链接已开启公开分享，或稍后重试");
+  }
+  return { markdown, sourceUrl: cleanUrl };
+}
+
 function extractMetaFromMarkdown(markdown, fallbackDate = "") {
   const md = String(markdown || "");
-  const h1Match = md.match(/^#\s+(.+)$/m);
+  const h1Match = md.match(/^#{1,2}\s+(.+)$/m);
   const rawTitle = h1Match ? stripInlineSyntax(h1Match[1]) : "";
   const goalMatch = rawTitle.match(/[（(]([^）)]+)[）)]\s*$/);
   const goalBadge = goalMatch ? goalMatch[1].trim() : "";
@@ -331,10 +431,10 @@ function extractMetaFromMarkdown(markdown, fallbackDate = "") {
     ? rawTitle.replace(/[（(][^）)]+[）)]\s*$/, "").trim()
     : rawTitle;
 
-  const dateMatch = md.match(/(?:整理日期|日期|更新日期)\s*[:：]\s*(\d{4}-\d{2}-\d{2})/);
+  const dateMatch = md.match(/(?:整理日期|日期|更新日期)\*{0,2}\s*[:：]\s*\*{0,2}(\d{4}-\d{2}-\d{2})/);
   const date = dateMatch ? dateMatch[1] : fallbackDate;
 
-  const pctMatch = md.match(/(?:当前总进度|总进度)\s*[:：]\s*\*?\*?(\d{1,3})\s*%\*?\*?/);
+  const pctMatch = md.match(/(?:当前总进度|总进度)\*{0,2}\s*[:：]\s*\*{0,2}(\d{1,3})\s*%\*{0,2}/);
   const explicitPercent = pctMatch ? Math.min(100, Math.max(0, Number(pctMatch[1]))) : null;
 
   return { title, goalBadge, date, explicitPercent };
@@ -564,11 +664,12 @@ function extractQuizFromNote(note, skills) {
       const aRaw = aMap.get(num);
       if (!aRaw) continue;
 
-      // Extract answer preferring code span if present
-      const codeAnsMatch = aRaw.match(/`([^`]+)`/);
-      const primaryAnswer = codeAnsMatch
-        ? stripInlineSyntax(codeAnsMatch[1])
-        : stripInlineSyntax(aRaw);
+      // Extract answer preferring code span(s) if present
+      const codeSpans = [...aRaw.matchAll(/`([^`]+)`/g)]
+        .map((m) => stripInlineSyntax(m[1]))
+        .filter(Boolean);
+      const primaryAnswer =
+        codeSpans.length === 1 ? codeSpans[0] : stripInlineSyntax(aRaw);
       if (!primaryAnswer) continue;
 
       // Parse optional question prefix before colon and trailing Chinese hint in parentheses
@@ -586,6 +687,14 @@ function extractQuizFromNote(note, skills) {
       const promptPlain = stripInlineSyntax(promptMd);
 
       const expectedAnswers = [primaryAnswer];
+      if (codeSpans.length > 1) {
+        for (const sep of [" / ", ", ", " "]) {
+          const joined = codeSpans.join(sep);
+          if (joined && !expectedAnswers.includes(joined)) {
+            expectedAnswers.push(joined);
+          }
+        }
+      }
       if (/_{3,}/.test(promptPlain)) {
         const filled = promptPlain
           .replace(/_{3,}\s*(?:[（(][^）)]*[）)])?/, primaryAnswer)
@@ -936,6 +1045,8 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     quickDropzone: document.getElementById("fr-quick-dropzone"),
     quickFileInput: document.getElementById("fr-quick-file-input"),
     quickUploadBtn: document.getElementById("btn-fr-quick-upload"),
+    quickUrlInput: document.getElementById("fr-quick-url-input"),
+    quickUrlBtn: document.getElementById("btn-fr-quick-url-import"),
     pasteBtn: document.getElementById("btn-french-open-paste"),
     subtabs: document.getElementById("french-subtabs"),
     searchInput: document.getElementById("french-search-input"),
@@ -951,6 +1062,8 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     dropzone: document.getElementById("fr-dropzone"),
     fileInput: document.getElementById("fr-file-input"),
     chooseFileBtn: document.getElementById("btn-fr-choose-file"),
+    modalUrlInput: document.getElementById("fr-modal-url-input"),
+    modalUrlBtn: document.getElementById("btn-fr-modal-url-fetch"),
     titleInput: document.getElementById("fr-note-title"),
     dateInput: document.getElementById("fr-note-date"),
     markdownInput: document.getElementById("fr-note-markdown")
@@ -1563,6 +1676,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     if (els.dateInput) els.dateInput.value = existing?.date || new Date().toISOString().slice(0, 10);
     if (els.markdownInput) els.markdownInput.value = existing?.markdown || "";
     if (els.fileInput) els.fileInput.value = "";
+    if (els.modalUrlInput) els.modalUrlInput.value = "";
     els.modal?.classList.remove("hidden");
   }
 
@@ -1653,10 +1767,120 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     );
   }
 
+  async function quickImportFromUrl(rawUrl) {
+    if (!isGitHubConnected()) {
+      showToast("请先连接右上角 GitHub Token，导入的笔记将私密同步至 Private Gist", true);
+      onOpenSettings?.();
+      return;
+    }
+    const cleanUrl = String(rawUrl || "").trim();
+    if (!cleanUrl) {
+      showToast("请先粘贴 Gemini 分享链接或 .md 链接", true);
+      els.quickUrlInput?.focus();
+      return;
+    }
+    const origText = els.quickUrlBtn?.textContent || "🔗 抓取链接导入";
+    if (els.quickUrlBtn) {
+      els.quickUrlBtn.disabled = true;
+      els.quickUrlBtn.textContent = "⏳ 抓取中…";
+    }
+    try {
+      const { markdown, sourceUrl } = await fetchMarkdownFromShareUrl(cleanUrl);
+      const meta = extractMetaFromMarkdown(markdown);
+      const title = meta.title || "法语阶段学习总结";
+      const date = meta.date || new Date().toISOString().slice(0, 10);
+      const existing = state.notes.find(
+        (n) => n && ((n.sourceUrl && n.sourceUrl === sourceUrl) || (n.date === date && n.title === title))
+      );
+      let targetNote;
+      let actionLabel = "新增";
+      if (existing) {
+        existing.title = title;
+        existing.date = date;
+        existing.markdown = markdown;
+        existing.sourceUrl = sourceUrl;
+        existing.updatedAt = Date.now();
+        targetNote = existing;
+        actionLabel = "更新";
+      } else {
+        targetNote = {
+          id: `fr_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+          title,
+          date,
+          sourceUrl,
+          markdown,
+          updatedAt: Date.now()
+        };
+        state.notes.unshift(targetNote);
+      }
+      selectedNoteId = targetNote.id;
+      randomQuizQuestions = [];
+      const parsed = parseFrenchNote(targetNote);
+      if (els.quickUrlInput) els.quickUrlInput.value = "";
+      await persistFrenchState(
+        `已从链接${actionLabel}并同步 Private Gist（解析 ${parsed.skills.length} 项技能 · ${parsed.cards.length} 张翻翻卡 · ${parsed.quizItems.length} 道自检题）`
+      );
+    } catch (err) {
+      showToast(err.message || "抓取链接失败", true);
+    } finally {
+      if (els.quickUrlBtn) {
+        els.quickUrlBtn.disabled = false;
+        els.quickUrlBtn.textContent = origText;
+      }
+    }
+  }
+
+  async function modalImportFromUrl(rawUrl) {
+    const cleanUrl = String(rawUrl || "").trim();
+    if (!cleanUrl) {
+      showToast("请先粘贴 Gemini 分享链接或 .md 链接", true);
+      els.modalUrlInput?.focus();
+      return;
+    }
+    const origText = els.modalUrlBtn?.textContent || "🔗 从链接抓取";
+    if (els.modalUrlBtn) {
+      els.modalUrlBtn.disabled = true;
+      els.modalUrlBtn.textContent = "⏳ 抓取中…";
+    }
+    try {
+      const { markdown } = await fetchMarkdownFromShareUrl(cleanUrl);
+      const meta = extractMetaFromMarkdown(markdown);
+      if (els.markdownInput) els.markdownInput.value = markdown;
+      if (els.titleInput && !els.titleInput.value.trim() && meta.title) {
+        els.titleInput.value = meta.title;
+      }
+      if (els.dateInput && meta.date) {
+        els.dateInput.value = meta.date;
+      }
+      showToast("已从链接抓取 Markdown 正文，确认后点击保存即可同步");
+    } catch (err) {
+      showToast(err.message || "抓取链接失败", true);
+    } finally {
+      if (els.modalUrlBtn) {
+        els.modalUrlBtn.disabled = false;
+        els.modalUrlBtn.textContent = origText;
+      }
+    }
+  }
+
   els.unlockBtn?.addEventListener("click", () => onOpenSettings?.());
   els.uploadBtn?.addEventListener("click", () => openEditor());
   els.pasteBtn?.addEventListener("click", () => openEditor());
   els.quickUploadBtn?.addEventListener("click", () => els.quickFileInput?.click());
+  els.quickUrlBtn?.addEventListener("click", () => quickImportFromUrl(els.quickUrlInput?.value));
+  els.quickUrlInput?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      quickImportFromUrl(els.quickUrlInput?.value);
+    }
+  });
+  els.modalUrlBtn?.addEventListener("click", () => modalImportFromUrl(els.modalUrlInput?.value));
+  els.modalUrlInput?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      modalImportFromUrl(els.modalUrlInput?.value);
+    }
+  });
   els.quickFileInput?.addEventListener("change", async (e) => {
     const files = e.target.files;
     if (files?.length) {

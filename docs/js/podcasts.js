@@ -6,8 +6,8 @@ import {
   pullPrivatePodcastTranscripts,
   savePrivatePodcastTranscripts,
   triggerWorkflow
-} from "./github_api.js?v=42";
-import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=42";
+} from "./github_api.js?v=43";
+import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=43";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const PODCAST_TRANSCRIPTS_KEY = "daily_hub_pod_transcripts_v1";
