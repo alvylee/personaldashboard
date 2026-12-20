@@ -3,8 +3,8 @@ import {
   listWorkflowRuns,
   pullPrivatePodcastBundle,
   triggerWorkflow
-} from "./github_api.js?v=34";
-import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=34";
+} from "./github_api.js?v=35";
+import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=35";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const PLAYER_COLLAPSED_KEY = "daily_hub_player_collapsed_v1";
@@ -97,6 +97,7 @@ function renderCoverInnerHtml(imageUrl, showName, sizeClass) {
 export function createPodcastsModule({
   showToast,
   onPrefsChange,
+  onImmediateSync,
   onOpenSettings,
   onOpenManager,
   onReloadFeeds,
@@ -264,25 +265,77 @@ export function createPodcastsModule({
     return state;
   }
 
+  function pinEpisodeToTop(ep) {
+    if (!ep || !ep.id || !ep.audio_url) return;
+    const snap = snapshotEpisode(ep);
+    snap.audio_url = normalizePlayableAudioUrl(snap.audio_url);
+    state.playlist = [snap, ...state.playlist.filter((p) => p.id !== snap.id)];
+  }
+
+  function isPlayingAtTop() {
+    return Boolean(
+      currentEpisode &&
+        els.audio &&
+        !els.audio.paused &&
+        !els.audio.ended &&
+        els.audio.src &&
+        state.playlist[0]?.id === currentEpisode.id
+    );
+  }
+
   function applyRemoteState(remote) {
     if (!remote || typeof remote !== "object") return;
-    state = {
-      playlist: Array.isArray(remote.playlist) ? remote.playlist : [],
-      speed: SPEED_OPTIONS.includes(Number(remote.speed)) ? Number(remote.speed) : 1,
-      volume: clampVolume(remote.volume),
-      muted: remote.muted === true,
-      autoNext: remote.autoNext !== false,
-      playedIds: Array.isArray(remote.playedIds) ? remote.playedIds : [],
-      savedIds: Array.isArray(remote.savedIds) ? remote.savedIds : [],
-      currentEpisode: remote.currentEpisode && remote.currentEpisode.audio_url ? remote.currentEpisode : null,
-      positions: sanitizePositions(remote.positions),
-      updatedAt: Number(remote.updatedAt || Date.now())
-    };
+    const remoteUpdatedAt = Number(remote.updatedAt || 0);
+    const localUpdatedAt = Number(state.updatedAt || 0);
+    const remoteIsNewer = remoteUpdatedAt > localUpdatedAt;
+
+    // Merge per-episode playback positions by timestamp so newer remote progress is never blocked
+    const mergedPositions = { ...sanitizePositions(state.positions) };
+    const remotePositions = sanitizePositions(remote.positions);
+    let currentPosUpdated = false;
+    for (const [epId, rPos] of Object.entries(remotePositions)) {
+      const lPos = mergedPositions[epId];
+      if (!lPos || Number(rPos.updatedAt || 0) > Number(lPos.updatedAt || 0)) {
+        mergedPositions[epId] = rPos;
+        if (currentEpisode?.id === epId) {
+          currentPosUpdated = true;
+        }
+      }
+    }
+
+    const remoteCurrentEp =
+      remote.currentEpisode && remote.currentEpisode.audio_url ? remote.currentEpisode : null;
+    const remoteCurrentChanged = Boolean(
+      remoteIsNewer && remoteCurrentEp && remoteCurrentEp.id !== currentEpisode?.id
+    );
+
+    if (remoteIsNewer) {
+      state = {
+        playlist: Array.isArray(remote.playlist) ? remote.playlist : state.playlist,
+        speed: SPEED_OPTIONS.includes(Number(remote.speed)) ? Number(remote.speed) : state.speed,
+        volume: remote.volume !== undefined ? clampVolume(remote.volume) : state.volume,
+        muted: remote.muted === true,
+        autoNext: remote.autoNext !== false,
+        playedIds: Array.from(
+          new Set([...(state.playedIds || []), ...(Array.isArray(remote.playedIds) ? remote.playedIds : [])])
+        ),
+        savedIds: Array.isArray(remote.savedIds) ? remote.savedIds : state.savedIds,
+        currentEpisode: remoteCurrentEp,
+        positions: sanitizePositions(mergedPositions),
+        updatedAt: remoteUpdatedAt
+      };
+    } else {
+      state.positions = sanitizePositions(mergedPositions);
+      if (Array.isArray(remote.playedIds) && remote.playedIds.length > 0) {
+        state.playedIds = Array.from(new Set([...(state.playedIds || []), ...remote.playedIds]));
+      }
+    }
+
     saveState(false);
     applySpeedUI();
     applyVolumeUI();
     if (els.autoNextCheck) els.autoNextCheck.checked = state.autoNext;
-    if (!els.audio || els.audio.paused || !els.audio.src) {
+    if ((!els.audio || els.audio.paused || !els.audio.src) && (remoteIsNewer || remoteCurrentChanged || currentPosUpdated)) {
       restoreSavedEpisode();
     }
     renderAll();
@@ -693,19 +746,27 @@ export function createPodcastsModule({
     pendingSeekTime = null;
   }
 
-  function recordCurrentPosition({ notifyGist = false } = {}) {
+  function recordCurrentPosition({ notifyGist = false, immediate = false } = {}) {
     if (!currentEpisode || !els.audio || !els.audio.src) return;
     const cur = els.audio.currentTime || 0;
     const dur = Number.isFinite(els.audio.duration) ? els.audio.duration : (state.positions?.[currentEpisode.id]?.duration || 0);
     if (cur <= 0) return;
 
+    const now = Date.now();
     state.currentEpisode = snapshotEpisode(currentEpisode);
     state.positions[currentEpisode.id] = {
       time: Math.floor(cur),
       duration: Math.floor(dur),
-      updatedAt: Date.now()
+      updatedAt: now
     };
-    state.updatedAt = Date.now();
+    if (notifyGist || immediate) {
+      state.updatedAt = now;
+    }
+    if (immediate && typeof onImmediateSync === "function") {
+      saveState(false);
+      onImmediateSync({ keepalive: true });
+      return;
+    }
     saveState(notifyGist);
   }
 
@@ -720,7 +781,8 @@ export function createPodcastsModule({
     currentEpisode = savedEp;
     updateHeroPlayerMeta(savedEp);
     const playableUrl = normalizePlayableAudioUrl(savedEp.audio_url);
-    if (els.audio.src !== playableUrl) {
+    const sameSrc = els.audio.src === playableUrl;
+    if (!sameSrc) {
       els.audio.src = playableUrl;
     }
     els.audio.playbackRate = state.speed;
@@ -729,10 +791,17 @@ export function createPodcastsModule({
     const savedDur = Number(state.positions?.[savedEp.id]?.duration || 0);
     pendingSeekTime = savedSec > 0 ? savedSec : null;
 
-    syncSeekDisplays(savedSec, savedDur);
-    if (savedDur <= 0 && savedEp.duration) {
-      if (els.timeTotal) els.timeTotal.textContent = savedEp.duration;
-      if (els.miniTimeTotal) els.miniTimeTotal.textContent = savedEp.duration;
+    if (sameSrc && els.audio.readyState >= 1 && pendingSeekTime !== null) {
+      applyPendingSeek();
+    } else {
+      syncSeekDisplays(savedSec, savedDur);
+      if (savedDur <= 0 && savedEp.duration) {
+        if (els.timeTotal) els.timeTotal.textContent = savedEp.duration;
+        if (els.miniTimeTotal) els.miniTimeTotal.textContent = savedEp.duration;
+      }
+    }
+    if (els.audio && !els.audio.paused && state.playlist.some((p) => p.id === savedEp.id)) {
+      pinEpisodeToTop(savedEp);
     }
     syncPlayButtonsUI();
   }
@@ -753,9 +822,7 @@ export function createPodcastsModule({
     snap.audio_url = normalizePlayableAudioUrl(snap.audio_url);
     currentEpisode = snap;
     state.currentEpisode = snap;
-    if (!state.playlist.some((p) => p.id === snap.id)) {
-      state.playlist.unshift(snap);
-    }
+    pinEpisodeToTop(snap);
     updateHeroPlayerMeta(snap);
 
     const isDifferentSource = els.audio.src !== snap.audio_url;
@@ -813,6 +880,12 @@ export function createPodcastsModule({
       return;
     }
     if (els.audio.paused) {
+      if (currentEpisode && state.playlist[0]?.id !== currentEpisode.id) {
+        pinEpisodeToTop(currentEpisode);
+        state.updatedAt = Date.now();
+        saveState(true);
+        renderPlaylist();
+      }
       els.audio.playbackRate = state.speed;
       els.audio
         .play()
@@ -839,7 +912,7 @@ export function createPodcastsModule({
       return;
     }
     els.audio.currentTime = next;
-    recordCurrentPosition({ notifyGist: true });
+    recordCurrentPosition({ notifyGist: true, immediate: true });
   }
 
   function getPlayableSequence() {
@@ -857,6 +930,23 @@ export function createPodcastsModule({
   }
 
   function playStep(offset) {
+    if (
+      currentEpisode &&
+      state.playlist.some((p) => p.id === currentEpisode.id) &&
+      state.playlist.length > 1
+    ) {
+      if (offset > 0) {
+        const [first, ...rest] = state.playlist;
+        state.playlist = [...rest, first];
+        playEpisode(state.playlist[0]);
+      } else if (offset < 0) {
+        const last = state.playlist[state.playlist.length - 1];
+        state.playlist = [last, ...state.playlist.slice(0, -1)];
+        playEpisode(last);
+      }
+      return;
+    }
+
     const seq = getPlayableSequence();
     if (seq.length === 0) {
       showToast("播放列表和节目列表中暂无可播放单集", true);
@@ -996,6 +1086,16 @@ export function createPodcastsModule({
       toIdx >= state.playlist.length
     ) {
       return;
+    }
+    if (isPlayingAtTop()) {
+      if (fromIdx === 0) {
+        showToast("正在播放的播客固定在播放列表顶端");
+        return;
+      }
+      if (toIdx === 0) {
+        toIdx = 1;
+      }
+      if (fromIdx === toIdx) return;
     }
     const copy = [...state.playlist];
     const [item] = copy.splice(fromIdx, 1);
@@ -1525,7 +1625,7 @@ export function createPodcastsModule({
           return;
         }
         els.audio.currentTime = target;
-        recordCurrentPosition({ notifyGist: true });
+        recordCurrentPosition({ notifyGist: true, immediate: true });
       }
       isSeeking = false;
     });
@@ -1544,7 +1644,7 @@ export function createPodcastsModule({
     const now = Date.now();
     if (cur > 0 && now - lastLocalSaveMs >= 3000) {
       lastLocalSaveMs = now;
-      const shouldSyncGist = now - lastGistSaveMs >= 30000;
+      const shouldSyncGist = now - lastGistSaveMs >= 15000;
       if (shouldSyncGist) lastGistSaveMs = now;
       recordCurrentPosition({ notifyGist: shouldSyncGist });
     }
@@ -1565,11 +1665,17 @@ export function createPodcastsModule({
   });
 
   els.audio?.addEventListener("seeked", () => {
-    recordCurrentPosition({ notifyGist: true });
+    recordCurrentPosition({ notifyGist: true, immediate: true });
   });
 
   els.audio?.addEventListener("play", () => {
     if (els.audio) els.audio.playbackRate = state.speed;
+    if (currentEpisode && state.playlist[0]?.id !== currentEpisode.id) {
+      pinEpisodeToTop(currentEpisode);
+      state.updatedAt = Date.now();
+      saveState(true);
+      renderPlaylist();
+    }
     syncPlayButtonsUI();
   });
 
@@ -1580,7 +1686,7 @@ export function createPodcastsModule({
         els.audio.duration > 5 &&
         els.audio.currentTime >= els.audio.duration - 0.5);
     if (!nearEnd) {
-      recordCurrentPosition({ notifyGist: true });
+      recordCurrentPosition({ notifyGist: true, immediate: true });
     }
     syncPlayButtonsUI();
     renderEpisodes();
@@ -1595,12 +1701,12 @@ export function createPodcastsModule({
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
-      recordCurrentPosition({ notifyGist: true });
+      recordCurrentPosition({ notifyGist: true, immediate: true });
     }
   });
 
   window.addEventListener("pagehide", () => {
-    recordCurrentPosition({ notifyGist: false });
+    recordCurrentPosition({ notifyGist: true, immediate: true });
   });
 
   window.addEventListener("beforeunload", () => {

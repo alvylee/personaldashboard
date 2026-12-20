@@ -7,18 +7,18 @@ import {
   saveGitHubConfig,
   setupPrivateGistAndActionsSecrets,
   testConnection
-} from "./github_api.js?v=34";
-import { createFeedsModule } from "./feeds.js?v=34";
-import { createPodcastsModule } from "./podcasts.js?v=34";
+} from "./github_api.js?v=35";
+import { createFeedsModule } from "./feeds.js?v=35";
+import { createPodcastsModule } from "./podcasts.js?v=35";
 import { createTodosModule } from "./todos.js";
-import { createCheckinsModule } from "./checkins.js?v=34";
+import { createCheckinsModule } from "./checkins.js?v=35";
 import { createCredentialsModule } from "./credentials.js";
-import { createPodcastManagerModule } from "./podcast_manager.js?v=34";
-import { createWeatherModule } from "./weather.js?v=34";
-import { createQuickLinksModule } from "./quick_links.js?v=34";
-import { createScratchpadModule } from "./scratchpad.js?v=34";
-import { createFrenchModule } from "./french.js?v=34";
-import { createFreeGamesModule } from "./free_games.js?v=34";
+import { createPodcastManagerModule } from "./podcast_manager.js?v=35";
+import { createWeatherModule } from "./weather.js?v=35";
+import { createQuickLinksModule } from "./quick_links.js?v=35";
+import { createScratchpadModule } from "./scratchpad.js?v=35";
+import { createFrenchModule } from "./french.js?v=35";
+import { createFreeGamesModule } from "./free_games.js?v=35";
 
 const THEME_STORAGE_KEY = "daily_hub_theme_v1";
 
@@ -151,6 +151,8 @@ function initApp() {
 
   const pillSync = document.getElementById("pill-sync");
   let syncTimer = null;
+  let lastPullMs = 0;
+  let isPushing = false;
 
   function setSyncPill(text, cls = "") {
     pillSync.textContent = text;
@@ -204,6 +206,7 @@ function initApp() {
   podcastsModule = createPodcastsModule({
     showToast,
     onPrefsChange: () => scheduleGistPush(),
+    onImmediateSync: (opts) => flushGistPush(opts),
     onOpenSettings: () => openSettingsModal(),
     onOpenManager: () => podcastManager?.open(),
     onReloadFeeds: () => feedsModule.load(),
@@ -276,7 +279,6 @@ function initApp() {
       if (remote) {
         const localTodos = todosModule.getState();
         const localFeeds = feedsModule.getPrefs();
-        const localPodcasts = podcastsModule.getState();
         const localWeather = weatherModule.getState();
         const localQuickLinks = quickLinksModule.getState();
         const localScratchpad = scratchpadModule.getState();
@@ -290,10 +292,7 @@ function initApp() {
         ) {
           feedsModule.applyRemotePrefs(remote.feedPrefs);
         }
-        if (
-          remote.podcasts &&
-          Number(remote.podcasts.updatedAt || 0) > Number(localPodcasts.updatedAt || 0)
-        ) {
+        if (remote.podcasts && typeof remote.podcasts === "object") {
           podcastsModule.applyRemoteState(remote.podcasts);
         }
         if (
@@ -321,11 +320,33 @@ function initApp() {
           gamesModule.applyRemotePrefs(remote.games);
         }
       }
+      lastPullMs = Date.now();
       setSyncPill("Gist 已同步", "ok");
       if (!silent) showToast("已从私密 Gist 拉取最新数据");
     } catch (err) {
       setSyncPill("同步异常", "warn");
       if (!silent) showToast(err.message, true);
+    }
+  }
+
+  async function flushGistPush({ keepalive = false } = {}) {
+    clearTimeout(syncTimer);
+    if (!isGitHubConnected()) {
+      setSyncPill("本地存储");
+      return;
+    }
+    setSyncPill("同步中…");
+    isPushing = true;
+    try {
+      await pushGistState(buildCombinedSyncState(), { keepalive });
+      setSyncPill("Gist 已同步", "ok");
+    } catch (err) {
+      setSyncPill("同步失败", "err");
+      if (!keepalive) {
+        showToast(`Gist 同步失败：${err.message}`, true);
+      }
+    } finally {
+      isPushing = false;
     }
   }
 
@@ -336,14 +357,8 @@ function initApp() {
     }
     setSyncPill("待同步…");
     clearTimeout(syncTimer);
-    syncTimer = setTimeout(async () => {
-      try {
-        await pushGistState(buildCombinedSyncState());
-        setSyncPill("Gist 已同步", "ok");
-      } catch (err) {
-        setSyncPill("同步失败", "err");
-        showToast(`Gist 同步失败：${err.message}`, true);
-      }
+    syncTimer = setTimeout(() => {
+      flushGistPush({ keepalive: false });
     }, 900);
   }
 
@@ -496,6 +511,18 @@ function initApp() {
       e.preventDefault();
       nav.switchTab("feeds");
       feedsModule.focusSearch();
+    }
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !isPushing && Date.now() - lastPullMs >= 15000) {
+      syncPullFromGist(true);
+    }
+  });
+
+  window.addEventListener("focus", () => {
+    if (!isPushing && Date.now() - lastPullMs >= 15000) {
+      syncPullFromGist(true);
     }
   });
 

@@ -366,13 +366,13 @@ export async function savePrivateFrenchNotes(frenchState) {
   return gistId;
 }
 
-export async function pushGistState(stateObj) {
+export async function pushGistState(stateObj, { keepalive = false } = {}) {
   const cfg = loadGitHubConfig();
   if (!cfg.pat) {
     throw new Error("未配置 PAT，无法同步到 Gist");
   }
   const gistId = cfg.gistId || (await findOrCreateSyncGist(stateObj));
-  await ghFetch(`/gists/${encodeURIComponent(gistId)}`, {
+  const fetchOpts = {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -383,7 +383,11 @@ export async function pushGistState(stateObj) {
         }
       }
     })
-  });
+  };
+  if (keepalive) {
+    fetchOpts.keepalive = true;
+  }
+  await ghFetch(`/gists/${encodeURIComponent(gistId)}`, fetchOpts);
   return gistId;
 }
 
