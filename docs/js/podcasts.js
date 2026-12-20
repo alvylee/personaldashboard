@@ -6,8 +6,8 @@ import {
   pullPrivatePodcastTranscripts,
   savePrivatePodcastTranscripts,
   triggerWorkflow
-} from "./github_api.js?v=40";
-import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=40";
+} from "./github_api.js?v=41";
+import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=41";
 
 const PODCAST_PREFS_KEY = "daily_hub_podcasts_v1";
 const PODCAST_TRANSCRIPTS_KEY = "daily_hub_pod_transcripts_v1";
@@ -850,7 +850,7 @@ export function createPodcastsModule({
         <div class="transcript-progress-banner">
           <span>${escapeHtml(
             transcribingStatusText ||
-              "⏳ GitHub Actions 正在云端下载音频并生成逐字稿（15 分钟节目约 1~2 分钟，1 小时节目约 5~8 分钟），完成后会自动刷新显示…"
+              "⏳ 正在从官网与公开逐字稿库抓取（通常 15~30 秒），完成后会自动刷新显示…"
           )}</span>
           ${
             transcribingRunUrl
@@ -923,7 +923,7 @@ export function createPodcastsModule({
         ? ""
         : `
         <div class="transcript-empty">
-          <p style="margin:0;">这期播客还没有逐字稿。确认上方语言后点击「✨ 云端生成逐字稿」自动转写（免费），或直接导入字幕文件。</p>
+          <p style="margin:0;">这期播客还没有逐字稿。点击上方「🌐 抓取逐字稿」从官网/公开字幕库秒速拉取（约 15 秒），也可直接导入字幕文件。</p>
         </div>
       `;
     } else {
@@ -959,7 +959,8 @@ export function createPodcastsModule({
             <option value="auto" ${selectedLang === "auto" ? "selected" : ""}>自动检测</option>
           </select>
           <button class="btn ${transcriptAutoFollow ? "btn-secondary" : "btn-ghost"} btn-sm" type="button" data-ts-follow="1" title="播放时自动滚动高亮当前句">${transcriptAutoFollow ? "🎯 跟随中" : "⏸ 已暂停跟随"}</button>
-          <button class="btn btn-primary btn-sm" type="button" data-ts-generate="${escapeHtml(ep.id)}" ${isGenerating ? "disabled" : ""}>${isGenerating ? "⏳ 生成中…" : segments.length ? "🔄 重新生成" : "✨ 云端生成逐字稿"}</button>
+          <button class="btn btn-primary btn-sm" type="button" data-ts-generate="${escapeHtml(ep.id)}" ${isGenerating ? "disabled" : ""}>${isGenerating ? "⏳ 获取中…" : segments.length ? "🌐 重新抓取" : "🌐 抓取逐字稿"}</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-ts-ai="${escapeHtml(ep.id)}" ${isGenerating ? "disabled" : ""} title="仅在公开库未收录时使用 AI 语音转写">🤖 AI转写</button>
           <button class="btn btn-ghost btn-sm" type="button" data-ts-refresh="1" title="从 Private Gist 刷新逐字稿">🔄 刷新</button>
           <button class="btn btn-secondary btn-sm" type="button" data-ts-import="1">📥 导入字幕</button>
           ${segments.length ? `<button class="btn btn-ghost btn-sm" type="button" data-ts-copy="${escapeHtml(ep.id)}">📋 复制</button>` : ""}
@@ -1080,11 +1081,15 @@ export function createPodcastsModule({
     renderActiveTranscriptViews();
   }
 
-  async function pollTranscribeRun(epId, triggeredAt = 0) {
+  async function pollTranscribeRun(epId, triggeredAt = 0, mode = "scrape") {
     const startMs = Date.now();
+    const isAi = mode === "ai";
+    const intervalMs = isAi ? 10000 : 4000;
+    const maxLoops = isAi ? 75 : 36;
+    const prevUpdatedAt = Number(transcriptStore.transcripts?.[epId]?.updatedAt || 0);
     let lastRenderedKey = "";
-    for (let i = 0; i < 75; i += 1) {
-      await new Promise((r) => setTimeout(r, 10000));
+    for (let i = 0; i < maxLoops; i += 1) {
+      await new Promise((r) => setTimeout(r, intervalMs));
       try {
         const runs = await listWorkflowRuns("transcribe-podcast.yml");
         const latest = runs[0];
@@ -1093,16 +1098,21 @@ export function createPodcastsModule({
         if (triggeredAt && Number.isFinite(createdMs) && createdMs < triggeredAt) continue;
 
         const nextUrl = latest.html_url || "";
-        const elapsedSec = Math.max(10, Math.round((Date.now() - startMs) / 1000));
+        const elapsedSec = Math.max(Math.round(intervalMs / 1000), Math.round((Date.now() - startMs) / 1000));
         const mm = Math.floor(elapsedSec / 60);
         const ss = String(elapsedSec % 60).padStart(2, "0");
         const statusLabel =
           latest.status === "queued"
             ? "排队中"
             : latest.status === "in_progress"
-              ? "云端转写中"
+              ? isAi
+                ? "AI 转写中"
+                : "正在抓取网页逐字稿"
               : latest.status;
-        const nextText = `⏳ ${statusLabel}（已等待 ${mm}:${ss}）· 15 分钟节目约 1~2 分钟，1 小时节目约 5~8 分钟，完成后会自动刷新显示…`;
+        const hintText = isAi
+          ? "15 分钟节目约 1~2 分钟，1 小时节目约 5~8 分钟，完成后会自动刷新显示…"
+          : "通常 15~30 秒完成，完成后会自动刷新显示…";
+        const nextText = `⏳ ${statusLabel}（已等待 ${mm}:${ss}）· ${hintText}`;
         const stateKey = `${latest.status}|${nextUrl}`;
         if (stateKey !== lastRenderedKey || i % 3 === 0) {
           transcribingRunUrl = nextUrl;
@@ -1117,9 +1127,17 @@ export function createPodcastsModule({
           transcribingStatusText = "";
           if (latest.conclusion === "success") {
             await loadPrivateTranscripts({ force: true });
-            showToast("✨ 逐字稿已生成并同步到 Private Gist！");
+            const nextUpdatedAt = Number(transcriptStore.transcripts?.[epId]?.updatedAt || 0);
+            if (nextUpdatedAt > prevUpdatedAt) {
+              showToast(isAi ? "✨ AI 逐字稿已生成并同步到 Private Gist！" : "✨ 逐字稿已抓取并同步到 Private Gist！");
+            } else if (!isAi) {
+              showToast("未在官网/公开库找到该期逐字稿，可点「📥 导入字幕」或改用「🤖 AI转写」", true);
+              renderActiveTranscriptViews();
+            } else {
+              showToast("✨ 任务已完成，已刷新逐字稿");
+            }
           } else {
-            showToast(`逐字稿生成任务结束：${latest.conclusion || "失败"}`, true);
+            showToast(`逐字稿任务结束：${latest.conclusion || "失败"}`, true);
             renderActiveTranscriptViews();
           }
           return;
@@ -1132,10 +1150,10 @@ export function createPodcastsModule({
     transcribingRunUrl = "";
     transcribingStatusText = "";
     renderActiveTranscriptViews();
-    showToast("后台仍在转写长播客，稍后点击「🔄 刷新」即可拉取结果");
+    showToast(isAi ? "后台仍在转写长播客，稍后点击「🔄 刷新」即可拉取结果" : "抓取超时，稍后可点击「🔄 刷新」查看结果");
   }
 
-  async function triggerCloudTranscript(epId) {
+  async function triggerCloudTranscript(epId, mode = "scrape") {
     if (!isGitHubConnected()) {
       showToast("请先在右上角「GitHub 连接」中配置仓库与 Token", true);
       onOpenSettings?.();
@@ -1143,9 +1161,12 @@ export function createPodcastsModule({
     }
     const ep = findEpisodeById(epId);
     if (!ep) return;
+    const isAi = mode === "ai";
     transcribingEpId = ep.id;
     transcribingRunUrl = "";
-    transcribingStatusText = "⏳ 已触发 GitHub Actions，正在排队启动（1 小时节目约需 5~8 分钟）…";
+    transcribingStatusText = isAi
+      ? "⏳ 已触发 AI 语音转写，正在排队启动（1 小时节目约需 5~8 分钟）…"
+      : "⏳ 已触发网页逐字稿抓取，正在排队启动（通常 15~30 秒）…";
     renderActiveTranscriptViews();
     try {
       const triggeredAt = Date.now() - 10000;
@@ -1153,16 +1174,17 @@ export function createPodcastsModule({
       await triggerWorkflow("transcribe-podcast.yml", {
         episode_id: ep.id,
         language: chosenLang,
-        model: "small"
+        model: "small",
+        mode: isAi ? "ai" : "scrape"
       });
-      showToast("已触发云端生成逐字稿，可点击面板内链接查看实时进度");
-      pollTranscribeRun(ep.id, triggeredAt);
+      showToast(isAi ? "已触发 AI 转写，可点击面板内链接查看实时进度" : "正在从官网/公开库抓取逐字稿（约 15 秒）");
+      pollTranscribeRun(ep.id, triggeredAt, isAi ? "ai" : "scrape");
     } catch (err) {
       transcribingEpId = "";
       transcribingRunUrl = "";
       transcribingStatusText = "";
       renderActiveTranscriptViews();
-      showToast(`触发逐字稿生成失败：${err.message}`, true);
+      showToast(`触发逐字稿任务失败：${err.message}`, true);
     }
   }
 
@@ -1224,7 +1246,12 @@ export function createPodcastsModule({
     }
     const genBtn = e.target.closest("[data-ts-generate]");
     if (genBtn) {
-      triggerCloudTranscript(genBtn.dataset.tsGenerate);
+      triggerCloudTranscript(genBtn.dataset.tsGenerate, "scrape");
+      return;
+    }
+    const aiBtn = e.target.closest("[data-ts-ai]");
+    if (aiBtn) {
+      triggerCloudTranscript(aiBtn.dataset.tsAi, "ai");
       return;
     }
     if (e.target.closest("[data-ts-import]")) {

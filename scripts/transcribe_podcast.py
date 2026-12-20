@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -15,6 +16,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
+from urllib.parse import urljoin, urlsplit
 
 try:
     import requests
@@ -275,6 +277,430 @@ def _extract_http_error_message(exc: urllib.error.HTTPError) -> str:
         return str(exc.reason or "")
 
 
+_EXCLUDED_WP_HOSTS = {
+    "youtube.com",
+    "www.youtube.com",
+    "youtu.be",
+    "twitter.com",
+    "x.com",
+    "bit.ly",
+    "t.co",
+    "apple.com",
+    "podcasts.apple.com",
+    "spotify.com",
+    "open.spotify.com",
+    "xiaoyuzhoufm.com",
+    "www.xiaoyuzhoufm.com",
+    "ximalaya.com",
+    "www.ximalaya.com",
+    "acast.com",
+    "shows.acast.com",
+    "fireside.fm",
+    "audioboom.com",
+    "siriusxm.com",
+    "www.siriusxm.com",
+    "nytimes.com",
+    "www.nytimes.com",
+    "cn.nytimes.com",
+    "douban.com",
+    "book.douban.com",
+    "movie.douban.com",
+    "feishu.cn",
+    "mp.weixin.qq.com",
+    "sourl.co",
+    "instagram.com",
+    "www.instagram.com",
+    "facebook.com",
+    "www.facebook.com",
+    "patreon.com",
+    "www.patreon.com",
+}
+
+_STOP_WORDS = {
+    "the", "a", "an", "of", "to", "in", "on", "for", "and", "or", "is", "are",
+    "with", "from", "at", "by", "as", "be", "this", "that", "it", "episode",
+    "ep", "podcast", "transcript", "txt", "文字版", "逐字稿", "全文", "精剪", "直播",
+}
+
+
+def slugify_show_name(name: str) -> str:
+    clean = str(name or "").lower().strip()
+    clean = clean.replace("%", "").replace("&", " ")
+    clean = re.sub(r"[^a-z0-9\s-]", " ", clean)
+    clean = re.sub(r"[\s-]+", "-", clean).strip("-")
+    return clean
+
+
+def _title_tokens(text: str) -> set[str]:
+    clean = re.sub(r"[｜|：:·\-—_（）()\[\]【】「」『』\"'.,!?，。！？/\\]+", " ", str(text or "").lower())
+    tokens: set[str] = set()
+    for word in re.findall(r"[a-z0-9]{2,}", clean):
+        if word not in _STOP_WORDS:
+            tokens.add(word)
+    han = "".join(_CJK_HAN_RE.findall(clean))
+    if len(han) >= 2:
+        for i in range(len(han) - 1):
+            bg = han[i : i + 2]
+            if bg not in ("文字", "字版", "逐字", "字稿", "全文", "直播", "精剪", "播客"):
+                tokens.add(bg)
+    elif len(han) == 1:
+        tokens.add(han)
+    return tokens
+
+
+def title_similarity(a: str, b: str) -> float:
+    ta = _title_tokens(a)
+    tb = _title_tokens(b)
+    if not ta or not tb:
+        return 0.0
+    common = ta & tb
+    if not common:
+        return 0.0
+    # Require at least 2 overlapping tokens unless a single long token matches identically
+    if len(common) == 1 and max(len(t) for t in common) < 5:
+        return 0.0
+    return len(common) / max(1, min(len(ta), len(tb)))
+
+
+def _http_get_text(url: str, timeout: int = 18) -> tuple[str, str]:
+    headers = {"User-Agent": DEFAULT_USER_AGENT}
+    if requests is not None:
+        resp = requests.get(url, headers=headers, timeout=timeout, allow_redirects=True)
+        resp.raise_for_status()
+        if not resp.encoding or resp.encoding.lower() == "iso-8859-1":
+            resp.encoding = resp.apparent_encoding or "utf-8"
+        return str(resp.url), resp.text.lstrip("\ufeff")
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read().decode("utf-8", errors="replace").lstrip("\ufeff")
+        return str(resp.geturl()), raw
+
+
+def parse_bracketed_timestamp_html(raw_html: str) -> list[dict[str, Any]]:
+    """Parse human-edited web transcripts containing [HH:MM:SS] or [MM:SS] markers."""
+    text = str(raw_html or "")
+    text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
+    text = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", text, flags=re.I | re.S)
+    text = re.sub(r"<br\s*/?>", "\n", text, flags=re.I)
+    text = re.sub(r"</(p|div|li|h[1-6]|tr|blockquote)>", "\n", text, flags=re.I)
+    text = _TAG_RE.sub("", text)
+    text = html.unescape(text).replace("\xa0", " ").replace("\r\n", "\n").replace("\r", "\n")
+
+    lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in text.split("\n")]
+    lines = [ln for ln in lines if ln]
+
+    # Prefer bracketed timestamps like [00:00:04] if present (ignores TOC lines like 00:00 Intro)
+    bracket_re = re.compile(r"^\[(\d{1,2}:\d{2}(?::\d{2})?)\]\s*(.*)$")
+    bare_re = re.compile(r"^(\d{1,2}:\d{2}(?::\d{2})?)\s+(.{8,})$")
+
+    has_bracket = any(bracket_re.match(ln) for ln in lines)
+    marker_re = bracket_re if has_bracket else bare_re
+
+    blocks: list[tuple[float, list[str]]] = []
+    cur_sec: float | None = None
+    cur_paras: list[str] = []
+    pending_speaker = ""
+
+    for ln in lines:
+        m = marker_re.match(ln)
+        if m:
+            if cur_sec is not None and cur_paras:
+                blocks.append((cur_sec, cur_paras))
+            cur_sec = parse_timestamp_seconds(m.group(1))
+            cur_paras = []
+            pending_speaker = ""
+            rest = m.group(2).strip()
+            if rest:
+                if re.match(r"^.{1,16}[：:]$", rest):
+                    pending_speaker = rest
+                else:
+                    cur_paras.append(rest)
+            continue
+        if cur_sec is None:
+            continue
+        if re.match(r"^.{1,16}[：:]$", ln) and not pending_speaker:
+            pending_speaker = ln
+            continue
+        if pending_speaker:
+            cur_paras.append(f"{pending_speaker}{ln}")
+            pending_speaker = ""
+        else:
+            cur_paras.append(ln)
+
+    if cur_sec is not None and cur_paras:
+        blocks.append((cur_sec, cur_paras))
+
+    if len(blocks) < 3:
+        return []
+
+    segments: list[dict[str, Any]] = []
+    for idx, (sec, paras) in enumerate(blocks):
+        next_sec = blocks[idx + 1][0] if idx + 1 < len(blocks) else sec + max(10.0, sum(len(p) for p in paras) / 6.0)
+        if next_sec <= sec:
+            next_sec = sec + max(5.0, len(paras) * 3.0)
+        total_len = max(1, sum(len(p) for p in paras))
+        elapsed = 0
+        for p in paras:
+            # Split very long paragraphs into ~120-char readable chunks for smooth tracking
+            chunks = [p] if len(p) <= 180 else [c.strip() for c in re.split(r"(?<=[。！？!?])\s*", p) if c.strip()]
+            for ch in chunks:
+                ch_start = sec + (next_sec - sec) * (elapsed / total_len)
+                elapsed += len(ch)
+                ch_end = sec + (next_sec - sec) * (elapsed / total_len)
+                segments.append({"s": ch_start, "e": max(ch_start + 0.5, ch_end), "t": ch})
+
+    norm = normalize_segments(segments)
+    total_chars = sum(len(s["t"]) for s in norm)
+    if len(norm) < 5 or total_chars < 400:
+        return []
+    return norm
+
+
+def parse_podscripts_html(raw_html: str) -> list[dict[str, Any]]:
+    """Parse Podscripts sentence-level HTML spans with data-seconds attributes."""
+    pattern = re.compile(
+        r'<span[^>]*class="[^"]*psb-ep__sentence[^"]*"[^>]*data-seconds="([0-9.]+)"[^>]*>(.*?)</span>',
+        re.I | re.S,
+    )
+    raw_items: list[tuple[float, str]] = []
+    for m in pattern.finditer(str(raw_html or "")):
+        sec = float(m.group(1))
+        body = re.sub(r"<!--.*?-->", "", m.group(2), flags=re.S)
+        body = _TAG_RE.sub(" ", body)
+        body = _WS_RE.sub(" ", html.unescape(body)).strip()
+        if body:
+            raw_items.append((sec, body))
+    if len(raw_items) < 10:
+        return []
+
+    grouped: list[dict[str, Any]] = []
+    buf_start = raw_items[0][0]
+    buf_parts: list[str] = []
+    last_sec = raw_items[0][0]
+    for sec, txt in raw_items:
+        if buf_parts and (sec - last_sec > 4.0 or len(" ".join(buf_parts)) >= 130):
+            grouped.append({"s": buf_start, "e": max(buf_start + 0.5, sec), "t": " ".join(buf_parts)})
+            buf_start = sec
+            buf_parts = []
+        if not buf_parts:
+            buf_start = sec
+        buf_parts.append(txt)
+        last_sec = sec
+        if txt.endswith((".", "?", "!", "。", "？", "！")) and len(" ".join(buf_parts)) >= 40:
+            grouped.append({"s": buf_start, "e": max(buf_start + 0.5, sec + 2.5), "t": " ".join(buf_parts)})
+            buf_parts = []
+    if buf_parts:
+        grouped.append({"s": buf_start, "e": buf_start + 4.0, "t": " ".join(buf_parts)})
+
+    # Ensure end timestamps match next segment start
+    for i in range(len(grouped) - 1):
+        grouped[i]["e"] = max(grouped[i]["s"] + 0.5, grouped[i + 1]["s"])
+    return normalize_segments(grouped)
+
+
+def parse_unmarked_transcript_html(raw_html: str, duration_sec: float = 0.0) -> list[dict[str, Any]]:
+    """Extract paragraph transcript from a /transcript page and distribute timestamps proportionally."""
+    cleaned = re.sub(r"<(script|style|nav|header|footer|noscript)[^>]*>.*?</\1>", " ", str(raw_html or ""), flags=re.I | re.S)
+    paras = re.findall(r"<p[^>]*>(.*?)</p>", cleaned, flags=re.I | re.S)
+    lines: list[str] = []
+    for p in paras:
+        txt = _WS_RE.sub(" ", html.unescape(_TAG_RE.sub(" ", p))).strip()
+        if len(txt) < 25:
+            continue
+        low = txt.lower()
+        if any(bad in low for bad in ("submit search", "privacy policy", "cookie policy", "all rights reserved", "subscribe to")):
+            continue
+        lines.append(txt)
+
+    total_chars = sum(len(ln) for ln in lines)
+    if len(lines) < 25 or total_chars < 3000:
+        return []
+    total_dur = float(duration_sec) if duration_sec and duration_sec > 60 else max(600.0, total_chars / 15.0)
+    elapsed = 0
+    segs: list[dict[str, Any]] = []
+    for ln in lines:
+        s = total_dur * (elapsed / total_chars)
+        elapsed += len(ln)
+        e = total_dur * (elapsed / total_chars)
+        segs.append({"s": s, "e": max(s + 0.5, e), "t": ln})
+    return normalize_segments(segs)
+
+
+def _extract_urls_from_episode(episode: dict[str, Any]) -> list[str]:
+    blob = " ".join(
+        [
+            str(episode.get("url") or ""),
+            str(episode.get("shownotes") or ""),
+            str(episode.get("summary") or ""),
+        ]
+    )
+    found = re.findall(r"https?://[^\s<>\"'）)]+", blob)
+    out: list[str] = []
+    seen: set[str] = set()
+    for u in found:
+        u = u.rstrip(".,;!?。，；！？")
+        if u and u not in seen:
+            seen.add(u)
+            out.append(u)
+    return out
+
+
+def fetch_shownotes_or_wp_transcript(episode: dict[str, Any]) -> tuple[list[dict[str, Any]], str]:
+    """Pass A: direct transcript links in shownotes; Pass B: generic WordPress REST API lookup."""
+    ep_title = str(episode.get("title") or "")
+    ep_dur = parse_timestamp_seconds(str(episode.get("duration") or ""))
+    urls = _extract_urls_from_episode(episode)
+
+    # Pass A: Direct transcript links in shownotes
+    direct_candidates = [
+        u for u in urls
+        if any(k in u.lower() for k in ("-txt", "_txt", "transcript", "文字", "逐字稿"))
+        and not any(bad in u.lower() for bad in ("donation", "donate", "subscribe", "yt-sub", "patreon"))
+    ]
+    for cand in direct_candidates[:3]:
+        try:
+            final_url, body = _http_get_text(cand, timeout=18)
+            low = final_url.lower()
+            if low.endswith((".vtt", ".srt")):
+                segs = parse_srt_or_vtt(body)
+            else:
+                segs = parse_bracketed_timestamp_html(body)
+                if not segs:
+                    segs = parse_unmarked_transcript_html(body, duration_sec=ep_dur)
+            if segs:
+                print(f"[transcribe] Direct web transcript matched ({len(segs)} segments).")
+                return segs, "web_direct_transcript"
+        except Exception:
+            continue
+
+    # Pass B: Generic WordPress REST API discovery from episode / shownotes origins
+    origins: list[str] = []
+    for u in urls:
+        try:
+            sp = urlsplit(u)
+            host = (sp.netloc or "").lower()
+            if not host or host in _EXCLUDED_WP_HOSTS:
+                continue
+            origin = f"{sp.scheme}://{sp.netloc}"
+            if origin not in origins:
+                origins.append(origin)
+        except Exception:
+            continue
+
+    # Pick a clean search query from the episode title
+    parts = [p.strip() for p in re.split(r"[｜|：:]", ep_title) if len(p.strip()) >= 3]
+    query = max(parts, key=len)[:24] if parts else ep_title[:20].strip()
+
+    for origin in origins[:2]:
+        try:
+            api_url = f"{origin}/wp-json/wp/v2/posts?search={urllib.parse.quote(query)}&per_page=8"
+            _, raw_json = _http_get_text(api_url, timeout=15)
+            posts = json.loads(raw_json)
+            if not isinstance(posts, list):
+                continue
+            best_score = 0.0
+            best_html = ""
+            for post in posts:
+                if not isinstance(post, dict):
+                    continue
+                p_title = html.unescape(_TAG_RE.sub("", str((post.get("title") or {}).get("rendered") or "")))
+                p_slug = str(post.get("slug") or "")
+                p_html = str((post.get("content") or {}).get("rendered") or "")
+                if len(p_html) < 2000:
+                    continue
+                sim = title_similarity(p_title, ep_title)
+                if sim < 0.4:
+                    continue
+                is_txt = any(k in (p_title + " " + p_slug).lower() for k in ("文字版", "逐字稿", "transcript", "-txt"))
+                score = sim + (0.6 if is_txt else 0.0) + min(0.2, len(p_html) / 50000.0)
+                if score > best_score:
+                    best_score = score
+                    best_html = p_html
+            if best_html:
+                segs = parse_bracketed_timestamp_html(best_html)
+                if not segs:
+                    segs = parse_unmarked_transcript_html(best_html, duration_sec=ep_dur)
+                if segs:
+                    print(f"[transcribe] Companion WP transcript matched ({len(segs)} segments).")
+                    return segs, "web_wp_transcript"
+        except Exception:
+            continue
+
+    return [], ""
+
+
+def fetch_podscripts_transcript(episode: dict[str, Any]) -> tuple[list[dict[str, Any]], str]:
+    """Search podscripts.co by slugified show name and match episode title."""
+    slug = slugify_show_name(str(episode.get("source_name") or ""))
+    if not slug or len(slug) < 2:
+        return [], ""
+    ep_title = str(episode.get("title") or "")
+    try:
+        _, show_html = _http_get_text(f"https://podscripts.co/podcasts/{slug}", timeout=16)
+    except Exception:
+        return [], ""
+
+    link_re = re.compile(rf'<a[^>]+href="(/podcasts/{re.escape(slug)}/[^"?#]+)"[^>]*>(.*?)</a>', re.I | re.S)
+    by_href: dict[str, str] = {}
+    for m in link_re.finditer(show_html):
+        href = m.group(1)
+        txt = _WS_RE.sub(" ", html.unescape(_TAG_RE.sub(" ", m.group(2)))).strip()
+        if len(txt) > len(by_href.get(href, "")):
+            by_href[href] = txt
+
+    best_href = ""
+    best_sim = 0.0
+    for href, anchor_text in by_href.items():
+        slug_hint = href.rsplit("/", 1)[-1].replace("-", " ")
+        sim = max(title_similarity(anchor_text, ep_title), title_similarity(slug_hint, ep_title))
+        if sim > best_sim:
+            best_sim = sim
+            best_href = href
+
+    if not best_href or best_sim < 0.45:
+        return [], ""
+
+    try:
+        _, ep_html = _http_get_text(f"https://podscripts.co{best_href}", timeout=20)
+        segs = parse_podscripts_html(ep_html)
+        if segs:
+            print(f"[transcribe] Podscripts transcript matched ({len(segs)} segments, sim={best_sim:.2f}).")
+            return segs, "podscripts"
+    except Exception:
+        return [], ""
+    return [], ""
+
+
+def fetch_episode_page_transcript(episode: dict[str, Any]) -> tuple[list[dict[str, Any]], str]:
+    """Follow an official /transcript link on the episode's own webpage if available."""
+    ep_url = str(episode.get("url") or "").strip()
+    if not ep_url.startswith(("http://", "https://")):
+        return [], ""
+    ep_dur = parse_timestamp_seconds(str(episode.get("duration") or ""))
+    try:
+        final_url, page_html = _http_get_text(ep_url, timeout=16)
+    except Exception:
+        return [], ""
+
+    if "transcript" in final_url.lower():
+        segs = parse_bracketed_timestamp_html(page_html) or parse_unmarked_transcript_html(page_html, ep_dur)
+        if segs:
+            return segs, "web_page_transcript"
+
+    t_links = re.findall(r'href="([^"]*transcript[^"]*)"', page_html, flags=re.I)
+    for raw_href in t_links[:3]:
+        target = urljoin(final_url, raw_href)
+        try:
+            _, t_html = _http_get_text(target, timeout=16)
+            segs = parse_bracketed_timestamp_html(t_html) or parse_unmarked_transcript_html(t_html, ep_dur)
+            if segs:
+                print(f"[transcribe] Official page transcript matched ({len(segs)} segments).")
+                return segs, "web_page_transcript"
+        except Exception:
+            continue
+    return [], ""
+
+
 def save_transcript_to_gist(
     token: str,
     gist_id: str,
@@ -287,27 +713,27 @@ def save_transcript_to_gist(
 ) -> bool:
     """Merge a transcript record into Private Gist and prune to MAX_STORED_TRANSCRIPTS."""
     tmap = dict(existing_transcripts or {})
-    tmap[episode_id] = record
-    tmap = prune_transcripts_map(tmap, MAX_STORED_TRANSCRIPTS)
-
-    payload = {
-        "updatedAt": now_ms(),
-        "private_mode": True,
-        "transcripts": tmap,
-    }
-    body = json.dumps(
-        {
-            "files": {
-                GIST_TRANSCRIPTS_FILENAME: {
-                    "content": json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-                }
-            }
-        },
-        ensure_ascii=False,
-    ).encode("utf-8")
-
     attempts = max(1, int(max_retries))
     for attempt in range(1, attempts + 1):
+        tmap[episode_id] = record
+        pruned = prune_transcripts_map(tmap, MAX_STORED_TRANSCRIPTS)
+
+        payload = {
+            "updatedAt": now_ms(),
+            "private_mode": True,
+            "transcripts": pruned,
+        }
+        body = json.dumps(
+            {
+                "files": {
+                    GIST_TRANSCRIPTS_FILENAME: {
+                        "content": json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+                    }
+                }
+            },
+            ensure_ascii=False,
+        ).encode("utf-8")
+
         req = urllib.request.Request(
             f"https://api.github.com/gists/{urllib.parse.quote(gist_id)}",
             data=body,
@@ -326,7 +752,7 @@ def save_transcript_to_gist(
         except urllib.error.HTTPError as exc:
             msg = _extract_http_error_message(exc)
             print(f"[transcribe] Gist PATCH failed (HTTP {exc.code}: {msg}); attempt {attempt}/{attempts}")
-            if exc.code in (403, 429, 500, 502, 503, 504) and attempt < attempts:
+            if exc.code in (403, 409, 429, 500, 502, 503, 504) and attempt < attempts:
                 retry_after = None
                 try:
                     raw_ra = exc.headers.get("Retry-After") if exc.headers else None
@@ -334,8 +760,17 @@ def save_transcript_to_gist(
                         retry_after = max(5.0, min(120.0, float(raw_ra)))
                 except Exception:
                     retry_after = None
-                delay = retry_after if retry_after is not None else min(60.0, 15.0 * attempt)
+                if exc.code == 409:
+                    delay = min(15.0, 3.0 * attempt)
+                else:
+                    delay = retry_after if retry_after is not None else min(60.0, 15.0 * attempt)
                 sleep_fn(delay)
+                if exc.code == 409:
+                    try:
+                        latest_files = _gist_get_files(token, gist_id, opener=opener)
+                        tmap = read_transcripts_from_files(latest_files, token=token, opener=opener)
+                    except Exception:
+                        pass
                 continue
             raise RuntimeError(f"Failed to save transcript to Gist (HTTP {exc.code}: {msg})") from exc
     return False
@@ -486,8 +921,12 @@ def transcribe_episode(
     episode: dict[str, Any],
     language: str = "auto",
     model_size: str = "small",
-) -> dict[str, Any]:
-    """Fetch official transcript if available, otherwise transcribe audio in cloud."""
+    mode: str = "scrape",
+) -> dict[str, Any] | None:
+    """Fetch official/public web transcript first; run cloud AI only when mode == 'ai'."""
+    resolved_lang = infer_episode_language(episode, language)
+
+    # 1. Official RSS <podcast:transcript>
     transcript_url = str(episode.get("transcript_url") or "").strip()
     if transcript_url:
         try:
@@ -495,14 +934,38 @@ def transcribe_episode(
             if segs:
                 return {
                     "segments": segs,
-                    "language": language,
+                    "language": resolved_lang,
                     "engine": "rss_transcript",
                     "audioDuration": round(float(segs[-1]["e"]), 1),
                     "updatedAt": now_ms(),
                 }
         except Exception as exc:
-            print(f"[transcribe] Official transcript fetch failed ({type(exc).__name__}); falling back to AI.")
+            print(f"[transcribe] Official transcript fetch failed ({type(exc).__name__}); trying web sources.")
 
+    # 2. Direct shownotes links & generic WordPress companion sites
+    for fetcher in (
+        fetch_shownotes_or_wp_transcript,
+        fetch_podscripts_transcript,
+        fetch_episode_page_transcript,
+    ):
+        try:
+            segs, engine = fetcher(episode)
+            if segs:
+                return {
+                    "segments": segs,
+                    "language": resolved_lang,
+                    "engine": engine,
+                    "audioDuration": round(float(segs[-1]["e"]), 1),
+                    "updatedAt": now_ms(),
+                }
+        except Exception as exc:
+            print(f"[transcribe] Web fetcher {fetcher.__name__} failed ({type(exc).__name__}).")
+
+    if mode != "ai":
+        print("[transcribe] No public web transcript found (mode=scrape).")
+        return None
+
+    # 3. Optional AI fallback (only when explicitly requested with mode='ai')
     audio_url = str(episode.get("audio_url") or "").strip()
     if not audio_url:
         raise RuntimeError("Episode does not contain an audio_url.")
@@ -517,7 +980,6 @@ def transcribe_episode(
 
         groq_key = os.environ.get("GROQ_API_KEY", "").strip()
         openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
-        resolved_lang = infer_episode_language(episode, language)
         print(f"[transcribe] Resolved language: {resolved_lang} (requested={language or 'auto'})")
 
         if groq_key:
@@ -562,6 +1024,7 @@ def main() -> int:
     episode_id = os.environ.get("EPISODE_ID", "").strip()
     language = os.environ.get("TRANSCRIBE_LANG", "auto").strip() or "auto"
     model_size = os.environ.get("TRANSCRIBE_MODEL", "small").strip() or "small"
+    mode = os.environ.get("TRANSCRIBE_MODE", "scrape").strip().lower() or "scrape"
 
     if not token or not gist_id:
         raise SystemExit("Missing SYNC_GIST_TOKEN or SYNC_GIST_ID.")
@@ -574,7 +1037,10 @@ def main() -> int:
         raise SystemExit(f"Episode ID not found in Private Gist: {episode_id}")
 
     existing_map = read_transcripts_from_files(files, token=token)
-    record = transcribe_episode(episode, language=language, model_size=model_size)
+    record = transcribe_episode(episode, language=language, model_size=model_size, mode=mode)
+    if record is None:
+        print("[transcribe] Finished cleanly with no public transcript found.")
+        return 0
     ok = save_transcript_to_gist(token, gist_id, episode_id, record, existing_transcripts=existing_map)
     if not ok:
         raise SystemExit("Failed to persist transcript to Private Gist.")

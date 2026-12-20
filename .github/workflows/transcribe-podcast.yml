@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       language:
-        description: 'Language (auto / zh / en)'
+        description: 'Language (auto / zh / en / fr / ja)'
         required: false
         default: 'auto'
         type: choice
@@ -16,8 +16,10 @@ on:
           - auto
           - zh
           - en
+          - fr
+          - ja
       model:
-        description: 'faster-whisper model size (used when no API key secret is set)'
+        description: 'faster-whisper model size (used only in ai mode without API key)'
         required: false
         default: 'small'
         type: choice
@@ -25,6 +27,14 @@ on:
           - small
           - base
           - medium
+      mode:
+        description: 'scrape (fast web transcript fetch) or ai (Whisper fallback)'
+        required: false
+        default: 'scrape'
+        type: choice
+        options:
+          - scrape
+          - ai
 
 concurrency:
   group: podcast-transcribe
@@ -43,21 +53,28 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Install scrape dependencies
+        if: (inputs.mode || 'scrape') != 'ai'
+        run: pip install --quiet requests
+
       - name: Cache HuggingFace Whisper model
+        if: inputs.mode == 'ai'
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
           key: faster-whisper-${{ inputs.model || 'small' }}-v1
 
       - name: Install transcription dependencies
+        if: inputs.mode == 'ai'
         run: |
           python -m pip install --upgrade pip
           pip install requests faster-whisper
 
       - name: Check ffmpeg availability
+        if: inputs.mode == 'ai'
         run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
 
-      - name: Transcribe episode and save to Private Gist
+      - name: Fetch or transcribe episode transcript and save to Private Gist
         env:
           SYNC_GIST_TOKEN: ${{ secrets.SYNC_GIST_TOKEN }}
           SYNC_GIST_ID: ${{ secrets.SYNC_GIST_ID }}
@@ -66,4 +83,5 @@ jobs:
           EPISODE_ID: ${{ inputs.episode_id }}
           TRANSCRIBE_LANG: ${{ inputs.language || 'auto' }}
           TRANSCRIBE_MODEL: ${{ inputs.model || 'small' }}
+          TRANSCRIBE_MODE: ${{ inputs.mode || 'scrape' }}
         run: python scripts/transcribe_podcast.py
