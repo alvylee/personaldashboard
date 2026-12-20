@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T07:12:00+08:00",
+  "generated_at": "2026-12-20T13:19:23+08:00",
   "is_seed": false,
   "counts": {
     "active": 28,
@@ -227,20 +227,6 @@
       "source": "GamerPower"
     },
     {
-      "id": "4a3056bf4c27",
-      "title": "Town of illustive",
-      "platform": "other",
-      "platform_label": "PC / 其他",
-      "status": "active",
-      "original_price": "$9.99",
-      "url": "https://www.gamerpower.com/open/town-of-illustive-stove-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/6b26a318536cc.jpg",
-      "description": "A town that only appears on Halloween night is waiting. Town of illustive is free to keep on STOVE until December 20. Play as Jenet, a transfer student who takes a dare and gets pulled into the town's legends in this mys",
-      "start_at": "2026-12-19T19:00:47+08:00",
-      "end_at": "2026-12-21T07:59:00+08:00",
-      "source": "GamerPower"
-    },
-    {
       "id": "6a21ecfb9f0f",
       "title": "TTPK",
       "platform": "other",
@@ -307,6 +293,20 @@
       "image_url": "https://www.gamerpower.com/offers/1b/68efabd65f913.jpg",
       "description": "Become the battle lamb you were born to be! Battle Ram is free this week on IndieGala, download it now! Battle Ram is a 2d action-packed game with lambs and battling robots.",
       "start_at": "2026-09-02T17:51:31+08:00",
+      "end_at": "",
+      "source": "GamerPower"
+    },
+    {
+      "id": "62760c120a12",
+      "title": "Bebok Invasion (Xbox)",
+      "platform": "other",
+      "platform_label": "PC / 其他",
+      "status": "active",
+      "original_price": "$4.49",
+      "url": "https://www.gamerpower.com/open/bebok-invasion-xbox-giveaway",
+      "image_url": "https://www.gamerpower.com/offers/1b/6b27162120ac1.jpg",
+      "description": "The beboks are invading, and you're humanity's last hope. Bebok Invasion is free to keep on the Xbox store right now. Blast through 54 levels of this fast-paced retro shooter, wall-jumping and dashing past waves of misch",
+      "start_at": "2026-12-20T02:55:28+08:00",
       "end_at": "",
       "source": "GamerPower"
     },
