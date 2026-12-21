@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-21T13:54:41+08:00",
+  "generated_at": "2026-12-22T01:59:23+08:00",
   "is_seed": false,
   "counts": {
-    "active": 26,
+    "active": 27,
     "upcoming": 1,
-    "total": 27
+    "total": 28
   },
   "sources": [
     {
@@ -25,23 +25,23 @@
       "id": "steam",
       "name": "Steam",
       "status": "ok",
-      "count": 4,
+      "count": 5,
       "error": ""
     }
   ],
   "items": [
     {
-      "id": "23415ea74785",
-      "title": "Graveyard Keeper",
+      "id": "1a9fab5db6c3",
+      "title": "Demonic Mahjong",
       "platform": "epic",
       "platform_label": "Epic Games",
       "status": "active",
-      "original_price": "$19.99",
-      "url": "https://store.epicgames.com/zh-CN/p/graveyard-keeper-fa5116",
-      "image_url": "https://cdn1.epicgames.com/spt-assets/63b9c2996a694b0f8e0d5c6809437352/graveyard-keeper-1edcw.png",
-      "description": "Running a medieval graveyard sounds peaceful until the bodies start piling up. Graveyard Keeper is free on the Epic Games Store for 24 hours, and it's a management sim where you build up your cemetery, gather resources, ",
-      "start_at": "2026-12-21T00:00:00+08:00",
-      "end_at": "2026-12-22T00:00:00+08:00",
+      "original_price": "$16.99",
+      "url": "https://store.epicgames.com/zh-CN/p/demonic-mahjong-b2778d",
+      "image_url": "https://cdn1.epicgames.com/spt-assets/deab0f327953498eadab2da419bd91f6/demonic-mahjong-185x7.png",
+      "description": "Mahjong, but make it roguelike! Demonic Mahjong is free on the Epic Games Store for 24 hours, so grab it before tomorrow. Build your hand tile by tile, stack spirit allies and relics and try to outscore the bosses waitin",
+      "start_at": "2026-12-22T00:00:00+08:00",
+      "end_at": "2026-12-23T00:00:00+08:00",
       "source": "Epic Games 官方"
     },
     {
@@ -113,6 +113,20 @@
       "start_at": "2026-12-10T04:50:37+08:00",
       "end_at": "2027-01-10T07:59:00+08:00",
       "source": "GamerPower"
+    },
+    {
+      "id": "2150cf7a933a",
+      "title": "Avatar Legends: The Fighting Game - Tagah Character Pack",
+      "platform": "steam",
+      "platform_label": "Steam",
+      "status": "active",
+      "original_price": "",
+      "url": "https://store.steampowered.com/app/5557680/",
+      "image_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5557680/header.jpg",
+      "description": "Steam 商店限时免费（100% Off）",
+      "start_at": "",
+      "end_at": "",
+      "source": "Steam 官方"
     },
     {
       "id": "ac20333b429c",
@@ -395,8 +409,8 @@
       "source": "GamerPower"
     },
     {
-      "id": "8d0bff0b5514",
-      "title": "Mystery Game 6 - Holiday Sale 2026",
+      "id": "0822297350e0",
+      "title": "Mystery Game 7 - Holiday Sale 2026",
       "platform": "epic",
       "platform_label": "Epic Games",
       "status": "upcoming",
@@ -404,8 +418,8 @@
       "url": "https://store.epicgames.com/zh-CN/free-games",
       "image_url": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
       "description": "即将限时免费（敬请期待）",
-      "start_at": "2026-12-22T00:00:00+08:00",
-      "end_at": "2026-12-23T00:00:00+08:00",
+      "start_at": "2026-12-23T00:00:00+08:00",
+      "end_at": "2026-12-24T00:00:00+08:00",
       "source": "Epic Games 官方"
     }
   ]
