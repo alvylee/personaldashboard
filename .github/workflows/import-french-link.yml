@@ -1,0 +1,55 @@
+name: Import French Link
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: french-link-import
+  cancel-in-progress: false
+
+jobs:
+  import-link:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install fast fetch dependency
+        run: pip install --quiet requests
+
+      - name: Try fast Markdown fetch
+        id: fast
+        env:
+          SYNC_GIST_TOKEN: ${{ secrets.SYNC_GIST_TOKEN }}
+          SYNC_GIST_ID: ${{ secrets.SYNC_GIST_ID }}
+        run: |
+          set +e
+          python scripts/import_french_link.py --fast-only
+          rc=$?
+          set -e
+          if [ "$rc" -eq 2 ]; then
+            echo "need_playwright=true" >> "$GITHUB_OUTPUT"
+          elif [ "$rc" -ne 0 ]; then
+            exit "$rc"
+          else
+            echo "need_playwright=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Playwright Chromium fallback
+        if: steps.fast.outputs.need_playwright == 'true'
+        run: |
+          pip install --quiet playwright
+          playwright install chromium
+
+      - name: Render link via headless Chromium
+        if: steps.fast.outputs.need_playwright == 'true'
+        env:
+          SYNC_GIST_TOKEN: ${{ secrets.SYNC_GIST_TOKEN }}
+          SYNC_GIST_ID: ${{ secrets.SYNC_GIST_ID }}
+        run: python scripts/import_french_link.py --playwright-only

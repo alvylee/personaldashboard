@@ -1,8 +1,11 @@
 import {
+  invalidateSyncGistCache,
   isGitHubConnected,
+  listWorkflowRuns,
   pullPrivateFrenchNotes,
-  savePrivateFrenchNotes
-} from "./github_api.js?v=43";
+  savePrivateFrenchNotes,
+  triggerWorkflow
+} from "./github_api.js?v=44";
 
 const FRENCH_STORAGE_KEY = "daily_hub_french_v1";
 const ACCENT_CHARS = ["é", "è", "ê", "ë", "à", "â", "ç", "ù", "û", "î", "ô", "œ", "'"];
@@ -321,6 +324,12 @@ function matchSectionToSkill(sectionTitle, skills) {
   return { key: normSec || "general", label: cleaned || "综合练习" };
 }
 
+function extractUrlFromInput(raw) {
+  const m = String(raw || "").match(/https?:\/\/[^\s<>"'）)]+/i);
+  if (!m) return "";
+  return m[0].replace(/[.,;!?。，；！？]+$/, "");
+}
+
 function isGeminiShareUrl(rawUrl) {
   try {
     const parsed = new URL(String(rawUrl || "").trim());
@@ -369,7 +378,10 @@ function extractJinaMarkdownBody(rawText) {
 }
 
 async function fetchMarkdownFromShareUrl(rawUrl) {
-  const cleanUrl = String(rawUrl || "").trim();
+  const cleanUrl = extractUrlFromInput(rawUrl);
+  if (!cleanUrl) {
+    throw new Error("未识别到有效链接，请粘贴包含 https:// 的 Gemini 分享链接或 .md 链接");
+  }
   let parsed;
   try {
     parsed = new URL(cleanUrl);
@@ -402,23 +414,42 @@ async function fetchMarkdownFromShareUrl(rawUrl) {
   }
 
   const gemini = isGeminiShareUrl(cleanUrl);
-  const headers = gemini
-    ? {
-        "X-Timeout": "20",
-        "X-Wait-For-Selector": "message-content, .markdown, model-response, .response-content"
-      }
-    : { "X-Timeout": "15" };
+  const waitSelector =
+    "message-content, .markdown-main-panel, .markdown, model-response, structured-content-container, response-container";
 
-  const resp = await fetch(`https://r.jina.ai/${cleanUrl}`, { headers });
-  if (!resp.ok) {
-    throw new Error(`抓取链接失败（HTTP ${resp.status}），请确认链接可公开访问后重试`);
+  const timeouts = gemini ? [40, 45] : [20];
+  let lastErr = null;
+  for (const timeoutSec of timeouts) {
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), (timeoutSec + 10) * 1000) : null;
+    try {
+      const headers = gemini
+        ? {
+            "X-Timeout": String(timeoutSec),
+            "X-Wait-For-Selector": waitSelector
+          }
+        : { "X-Timeout": String(timeoutSec) };
+      const resp = await fetch(`https://r.jina.ai/${cleanUrl}`, {
+        headers,
+        signal: controller?.signal
+      });
+      if (!resp.ok) {
+        lastErr = new Error(`浏览器直连抓取返回 HTTP ${resp.status}`);
+        continue;
+      }
+      const rawBody = await resp.text();
+      const markdown = extractJinaMarkdownBody(rawBody);
+      if (markdown.length >= 60) {
+        return { markdown, sourceUrl: cleanUrl };
+      }
+      lastErr = new Error("页面内容尚未完全渲染（正文过短）");
+    } catch (err) {
+      lastErr = err?.name === "AbortError" ? new Error("浏览器直连抓取超时") : err;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
   }
-  const rawBody = await resp.text();
-  const markdown = extractJinaMarkdownBody(rawBody);
-  if (markdown.length < 60) {
-    throw new Error("未能从该链接提取到有效 Markdown 正文，请确认该 Gemini 链接已开启公开分享，或稍后重试");
-  }
-  return { markdown, sourceUrl: cleanUrl };
+  throw lastErr || new Error("未能从该链接提取到有效 Markdown 正文");
 }
 
 function extractMetaFromMarkdown(markdown, fallbackDate = "") {
@@ -1047,6 +1078,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     quickUploadBtn: document.getElementById("btn-fr-quick-upload"),
     quickUrlInput: document.getElementById("fr-quick-url-input"),
     quickUrlBtn: document.getElementById("btn-fr-quick-url-import"),
+    urlStatus: document.getElementById("fr-url-status"),
     pasteBtn: document.getElementById("btn-french-open-paste"),
     subtabs: document.getElementById("french-subtabs"),
     searchInput: document.getElementById("french-search-input"),
@@ -1767,15 +1799,84 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     );
   }
 
-  async function quickImportFromUrl(rawUrl) {
+  function setUrlStatus(msg = "", type = "") {
+    if (!els.urlStatus) return;
+    if (!msg) {
+      els.urlStatus.classList.add("hidden");
+      els.urlStatus.textContent = "";
+      return;
+    }
+    els.urlStatus.textContent = msg;
+    els.urlStatus.classList.remove("hidden", "warn", "err");
+    if (type) els.urlStatus.classList.add(type);
+  }
+
+  async function importUrlViaCloudFallback(cleanUrl) {
+    setUrlStatus("☁️ 浏览器直连超时或未完整渲染，已自动切换 GitHub Actions 私密云端抓取（约 25~60 秒）…");
+    state.updatedAt = Date.now();
+    await savePrivateFrenchNotes({
+      ...state,
+      pendingImportUrl: cleanUrl,
+      lastImportStatus: null
+    });
+    const triggeredAt = Date.now() - 10000;
+    await triggerWorkflow("import-french-link.yml");
+
+    for (let i = 0; i < 36; i += 1) {
+      await new Promise((r) => setTimeout(r, 5000));
+      const runs = await listWorkflowRuns("import-french-link.yml");
+      const latest = runs[0];
+      if (!latest) continue;
+      const createdMs = Date.parse(latest.created_at || "");
+      if (Number.isFinite(createdMs) && createdMs < triggeredAt) continue;
+
+      if (latest.status === "completed") {
+        invalidateSyncGistCache();
+        const remote = await pullPrivateFrenchNotes({ force: true });
+        if (remote) {
+          state = {
+            notes: Array.isArray(remote.notes) ? remote.notes.filter((n) => n && n.markdown) : state.notes,
+            practice: normalizePractice(remote.practice || state.practice),
+            updatedAt: Number(remote.updatedAt || Date.now())
+          };
+          saveLocalState();
+          const st = remote.lastImportStatus;
+          if (st && st.ok) {
+            selectedNoteId = st.noteId || state.notes[0]?.id || "";
+            randomQuizQuestions = [];
+            renderAll();
+            const targetNote = state.notes.find((n) => n.id === selectedNoteId) || state.notes[0];
+            const parsed = targetNote ? parseFrenchNote(targetNote) : { skills: [], cards: [], quizItems: [] };
+            setUrlStatus("");
+            showToast(
+              `☁️ 云端抓取成功并已同步（解析 ${parsed.skills.length} 项技能 · ${parsed.cards.length} 张翻翻卡 · ${parsed.quizItems.length} 道自检题）`
+            );
+            return true;
+          }
+          const errMsg = st?.message || "云端未能提取到有效正文，请确认该分享链接可公开访问。";
+          setUrlStatus(errMsg, "err");
+          showToast(errMsg, true);
+          return false;
+        }
+        break;
+      }
+      const elapsed = (i + 1) * 5;
+      setUrlStatus(`☁️ GitHub 云端正在抓取渲染 Gemini 分享页（已等待 ${elapsed}s）…`);
+    }
+    setUrlStatus("云端抓取耗时较长，请稍后刷新页面查看结果。", "warn");
+    showToast("云端仍在处理，请稍后刷新页面查看", true);
+    return false;
+  }
+
+  async function quickImportFromUrl(rawInput) {
     if (!isGitHubConnected()) {
       showToast("请先连接右上角 GitHub Token，导入的笔记将私密同步至 Private Gist", true);
       onOpenSettings?.();
       return;
     }
-    const cleanUrl = String(rawUrl || "").trim();
+    const cleanUrl = extractUrlFromInput(rawInput);
     if (!cleanUrl) {
-      showToast("请先粘贴 Gemini 分享链接或 .md 链接", true);
+      showToast("请粘贴包含 https:// 的 Gemini 分享链接或 .md 链接", true);
       els.quickUrlInput?.focus();
       return;
     }
@@ -1784,6 +1885,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       els.quickUrlBtn.disabled = true;
       els.quickUrlBtn.textContent = "⏳ 抓取中…";
     }
+    setUrlStatus("⏳ 正在解析 Gemini 分享链接（页面渲染通常需要 15~30 秒，请勿关闭页面）…");
     try {
       const { markdown, sourceUrl } = await fetchMarkdownFromShareUrl(cleanUrl);
       const meta = extractMetaFromMarkdown(markdown);
@@ -1817,11 +1919,19 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       randomQuizQuestions = [];
       const parsed = parseFrenchNote(targetNote);
       if (els.quickUrlInput) els.quickUrlInput.value = "";
+      setUrlStatus("");
       await persistFrenchState(
         `已从链接${actionLabel}并同步 Private Gist（解析 ${parsed.skills.length} 项技能 · ${parsed.cards.length} 张翻翻卡 · ${parsed.quizItems.length} 道自检题）`
       );
-    } catch (err) {
-      showToast(err.message || "抓取链接失败", true);
+    } catch {
+      try {
+        const ok = await importUrlViaCloudFallback(cleanUrl);
+        if (ok && els.quickUrlInput) els.quickUrlInput.value = "";
+      } catch (cloudErr) {
+        const msg = cloudErr?.message || "云端抓取触发失败，请改用「粘贴 Markdown / 上传 .md」导入";
+        setUrlStatus(msg, "err");
+        showToast(msg, true);
+      }
     } finally {
       if (els.quickUrlBtn) {
         els.quickUrlBtn.disabled = false;
@@ -1930,11 +2040,28 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
   });
 
   els.modalSaveBtn?.addEventListener("click", async () => {
-    const markdown = (els.markdownInput?.value || "").trim();
+    let markdown = (els.markdownInput?.value || "").trim();
     if (!markdown) {
       showToast("请先上传 .md 文件或粘贴 Markdown 笔记内容", true);
       els.markdownInput?.focus();
       return;
+    }
+    const onlyUrl = extractUrlFromInput(markdown);
+    if (onlyUrl && markdown.length <= onlyUrl.length + 12 && /^https?:\/\//i.test(onlyUrl)) {
+      const origSave = els.modalSaveBtn.textContent;
+      els.modalSaveBtn.disabled = true;
+      els.modalSaveBtn.textContent = "⏳ 正在抓取链接…";
+      try {
+        const fetched = await fetchMarkdownFromShareUrl(onlyUrl);
+        markdown = fetched.markdown;
+        if (els.markdownInput) els.markdownInput.value = markdown;
+      } catch (err) {
+        showToast(err.message || "未能从该链接抓取正文，可改用主页「🔗 抓取链接导入」走云端通道", true);
+        return;
+      } finally {
+        els.modalSaveBtn.disabled = false;
+        els.modalSaveBtn.textContent = origSave;
+      }
     }
     const meta = extractMetaFromMarkdown(markdown);
     const title = (els.titleInput?.value || "").trim() || meta.title || "法语阶段学习总结";

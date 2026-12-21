@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="styles.css?v=43" />
+  <link rel="stylesheet" href="styles.css?v=44" />
 </head>
 <body>
   <div class="app-shell">
@@ -384,9 +384,10 @@
               <button id="btn-french-open-paste" class="btn btn-secondary btn-sm" type="button">✏️ 粘贴 / 手动编辑</button>
             </div>
             <div class="fr-url-import-row">
-              <input id="fr-quick-url-input" class="input" type="url" placeholder="或粘贴 Gemini 分享链接（如 https://share.gemini.google/...）或 .md 直链" />
+              <input id="fr-quick-url-input" class="input" type="text" placeholder="或粘贴 Gemini 分享链接（如 https://share.gemini.google/...）或 .md 直链" />
               <button id="btn-fr-quick-url-import" class="btn btn-secondary btn-sm" type="button">🔗 抓取链接导入</button>
             </div>
+            <div id="fr-url-status" class="notice-banner hidden" style="margin:6px 0 0;width:100%;"></div>
           </section>
 
           <section class="card" style="padding:12px 16px;">
@@ -1010,7 +1011,7 @@
       </div>
 
       <div class="fr-url-import-row" style="margin-top:10px;">
-        <input id="fr-modal-url-input" class="input" type="url" placeholder="粘贴 Gemini 分享链接（share.gemini.google / gemini.google.com/share）或 .md 链接…" />
+        <input id="fr-modal-url-input" class="input" type="text" placeholder="粘贴 Gemini 分享链接（share.gemini.google / gemini.google.com/share）或 .md 链接…" />
         <button id="btn-fr-modal-url-fetch" class="btn btn-secondary btn-sm" type="button">🔗 从链接抓取</button>
       </div>
 
@@ -1128,6 +1129,6 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=43"></script>
+  <script type="module" src="js/app.js?v=44"></script>
 </body>
 </html>

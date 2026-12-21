@@ -574,17 +574,22 @@ export async function pullPrivateFrenchNotes({ force = false } = {}) {
   const gist = await fetchSyncGist({ force });
   const file = gist?.files?.[GIST_FRENCH_FILENAME];
   if (!file || !file.content) {
-    return { notes: [], updatedAt: 0 };
+    return { notes: [], practice: {}, pendingImportUrl: "", lastImportStatus: null, updatedAt: 0 };
   }
   try {
     const parsed = JSON.parse(file.content);
     return {
       notes: Array.isArray(parsed.notes) ? parsed.notes : [],
       practice: parsed.practice && typeof parsed.practice === "object" ? parsed.practice : {},
+      pendingImportUrl: String(parsed.pendingImportUrl || ""),
+      lastImportStatus:
+        parsed.lastImportStatus && typeof parsed.lastImportStatus === "object"
+          ? parsed.lastImportStatus
+          : null,
       updatedAt: Number(parsed.updatedAt || 0)
     };
   } catch {
-    return { notes: [], practice: {}, updatedAt: 0 };
+    return { notes: [], practice: {}, pendingImportUrl: "", lastImportStatus: null, updatedAt: 0 };
   }
 }
 
@@ -599,6 +604,12 @@ export async function savePrivateFrenchNotes(frenchState) {
     notes: Array.isArray(frenchState?.notes) ? frenchState.notes : [],
     practice: frenchState?.practice && typeof frenchState.practice === "object" ? frenchState.practice : {}
   };
+  if (frenchState?.pendingImportUrl !== undefined) {
+    payload.pendingImportUrl = String(frenchState.pendingImportUrl || "");
+  }
+  if (frenchState?.lastImportStatus !== undefined) {
+    payload.lastImportStatus = frenchState.lastImportStatus;
+  }
   return patchSyncGist({
     [GIST_FRENCH_FILENAME]: {
       content: JSON.stringify(payload, null, 2)
