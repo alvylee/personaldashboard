@@ -5,7 +5,7 @@ import {
   pullPrivateFrenchNotes,
   savePrivateFrenchNotes,
   triggerWorkflow
-} from "./github_api.js?v=44";
+} from "./github_api.js?v=45";
 
 const FRENCH_STORAGE_KEY = "daily_hub_french_v1";
 const ACCENT_CHARS = ["é", "è", "ê", "ë", "à", "â", "ç", "ù", "û", "î", "ô", "œ", "'"];
@@ -1844,7 +1844,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
           if (st && st.ok) {
             selectedNoteId = st.noteId || state.notes[0]?.id || "";
             randomQuizQuestions = [];
-            renderAll();
+            render();
             const targetNote = state.notes.find((n) => n.id === selectedNoteId) || state.notes[0];
             const parsed = targetNote ? parseFrenchNote(targetNote) : { skills: [], cards: [], quizItems: [] };
             setUrlStatus("");

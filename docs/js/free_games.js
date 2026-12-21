@@ -2,7 +2,7 @@ import {
   isGitHubConnected,
   listWorkflowRuns,
   triggerWorkflow
-} from "./github_api.js?v=44";
+} from "./github_api.js?v=45";
 
 const GAMES_STORAGE_KEY = "daily_hub_games_v1";
 

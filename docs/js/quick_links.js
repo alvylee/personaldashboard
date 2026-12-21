@@ -1,5 +1,5 @@
-import { isGitHubConnected } from "./github_api.js?v=44";
-import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=44";
+import { isGitHubConnected } from "./github_api.js?v=45";
+import { DRAG_HANDLE_SVG, enableDragSort } from "./drag_sort.js?v=45";
 
 const QUICK_LINKS_KEY = "daily_hub_quick_links_v1";
 
