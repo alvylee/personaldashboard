@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-22T01:59:23+08:00",
+  "generated_at": "2026-12-22T10:13:19+08:00",
   "is_seed": false,
   "counts": {
-    "active": 27,
+    "active": 26,
     "upcoming": 1,
-    "total": 28
+    "total": 27
   },
   "sources": [
     {
@@ -18,7 +18,7 @@
       "id": "gamerpower",
       "name": "GamerPower",
       "status": "ok",
-      "count": 22,
+      "count": 21,
       "error": ""
     },
     {
@@ -197,20 +197,6 @@
       "start_at": "",
       "end_at": "",
       "source": "Steam 官方"
-    },
-    {
-      "id": "e34df63d28c7",
-      "title": "Circle Empires",
-      "platform": "gog",
-      "platform_label": "GOG",
-      "status": "active",
-      "original_price": "$8.99",
-      "url": "https://www.gamerpower.com/open/circle-empires-gog-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/6b253db08cc1f.jpg",
-      "description": "Build an empire one circle at a time! Circle Empires is free to keep on GOG for a limited time as part of their holiday giveaway. Expand across interconnected circles, plunder loot, recruit creatures and heroes, and crus",
-      "start_at": "2026-12-18T17:14:15+08:00",
-      "end_at": "2026-12-22T07:59:00+08:00",
-      "source": "GamerPower"
     },
     {
       "id": "6a21ecfb9f0f",
