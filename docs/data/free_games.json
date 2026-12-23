@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-23T19:39:33+08:00",
+  "generated_at": "2026-12-23T23:59:01+08:00",
   "is_seed": false,
   "counts": {
     "active": 24,
-    "upcoming": 1,
-    "total": 25
+    "upcoming": 2,
+    "total": 26
   },
   "sources": [
     {
       "id": "epic",
       "name": "Epic Games",
       "status": "ok",
-      "count": 2,
+      "count": 3,
       "error": ""
     },
     {
@@ -367,8 +367,22 @@
       "source": "GamerPower"
     },
     {
-      "id": "0f35f438e492",
-      "title": "Mystery Game 8 - Holiday Sale 2026",
+      "id": "1febeccd4c97",
+      "title": "Fortune Seller",
+      "platform": "epic",
+      "platform_label": "Epic Games",
+      "status": "upcoming",
+      "original_price": "",
+      "url": "https://store.epicgames.com/zh-CN/p/fortune-seller-218103",
+      "image_url": "https://cdn1.epicgames.com/spt-assets/3c0718aa4b08464eb049d8c05afab31b/fortune-seller-dsox8.jpg",
+      "description": "即将限时免费（敬请期待）",
+      "start_at": "2026-12-24T00:00:00+08:00",
+      "end_at": "2026-12-25T00:00:00+08:00",
+      "source": "Epic Games 官方"
+    },
+    {
+      "id": "ac3e4ea1d404",
+      "title": "Mystery Game 9 - Holiday Sale 2026",
       "platform": "epic",
       "platform_label": "Epic Games",
       "status": "upcoming",
@@ -376,8 +390,8 @@
       "url": "https://store.epicgames.com/zh-CN/free-games",
       "image_url": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
       "description": "即将限时免费（敬请期待）",
-      "start_at": "2026-12-24T00:00:00+08:00",
-      "end_at": "2026-12-25T00:00:00+08:00",
+      "start_at": "2026-12-25T00:00:00+08:00",
+      "end_at": "2026-12-26T00:00:00+08:00",
       "source": "Epic Games 官方"
     }
   ]
