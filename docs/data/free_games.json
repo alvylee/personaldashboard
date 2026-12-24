@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-24T03:09:15+08:00",
+  "generated_at": "2026-12-24T08:30:37+08:00",
   "is_seed": false,
   "counts": {
-    "active": 25,
+    "active": 24,
     "upcoming": 1,
-    "total": 26
+    "total": 25
   },
   "sources": [
     {
@@ -18,7 +18,7 @@
       "id": "gamerpower",
       "name": "GamerPower",
       "status": "ok",
-      "count": 20,
+      "count": 19,
       "error": ""
     },
     {
@@ -197,20 +197,6 @@
       "start_at": "",
       "end_at": "",
       "source": "Steam 官方"
-    },
-    {
-      "id": "6a21ecfb9f0f",
-      "title": "TTPK",
-      "platform": "other",
-      "platform_label": "PC / 其他",
-      "status": "active",
-      "original_price": "$2.99",
-      "url": "https://www.gamerpower.com/open/ttpk-stove-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/6b1a0b99b867e.jpg",
-      "description": "Claim TTPK for free via Stove. TTPK is a 2d vertical pixel-art rhythm action game.",
-      "start_at": "2026-12-10T05:16:57+08:00",
-      "end_at": "2026-12-24T07:59:00+08:00",
-      "source": "GamerPower"
     },
     {
       "id": "b1f2e8f7fdb6",
