@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-25T00:17:46+08:00",
+  "generated_at": "2026-12-25T02:57:26+08:00",
   "is_seed": false,
   "counts": {
-    "active": 25,
+    "active": 24,
     "upcoming": 1,
-    "total": 26
+    "total": 25
   },
   "sources": [
     {
@@ -31,43 +31,15 @@
   ],
   "items": [
     {
-      "id": "5dde2211c053",
-      "title": "Fortune Seller",
-      "platform": "epic",
-      "platform_label": "Epic Games",
-      "status": "active",
-      "original_price": "$6.99",
-      "url": "https://www.gamerpower.com/open/fortune-seller-epic-games-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/6b2bf0e2338ad.jpg",
-      "description": "Fortune Seller is Epic's mystery game for today, and it's free to claim for the next 24 hours. You run a dusty antique shop with a mountain of debt and rent that rises every week. Miss a payment and the shop is done, so ",
-      "start_at": "2026-12-23T19:04:56+08:00",
-      "end_at": "2026-12-25T07:59:00+08:00",
-      "source": "GamerPower"
-    },
-    {
-      "id": "e62d7cb94b60",
-      "title": "The Dark Meadow",
-      "platform": "epic",
-      "platform_label": "Epic Games",
-      "status": "active",
-      "original_price": "$5.99",
-      "url": "https://www.gamerpower.com/open/the-dark-meadow-mobile-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/6b24205b9fe59.jpg",
-      "description": "The Dark Meadow is free until December 24 on the Epic Games Store App for Android and iOS. Explore the ruins of Montclair Hospital with a crossbow and sword in this dark fairytale game from Phosphor Games. Note: May not ",
-      "start_at": "2026-12-17T20:48:11+08:00",
-      "end_at": "2026-12-25T07:59:00+08:00",
-      "source": "GamerPower"
-    },
-    {
       "id": "f4b9f9fc28b2",
       "title": "Sea of Stars: Sunset Edition",
       "platform": "epic",
       "platform_label": "Epic Games",
       "status": "active",
-      "original_price": "",
+      "original_price": "$34.99",
       "url": "https://store.epicgames.com/zh-CN/p/sea-of-stars-sunset-edition-c9cf97",
       "image_url": "https://cdn1.epicgames.com/spt-assets/97b217e3fcfc497b8b465e415e100e91/sea-of-stars-sunset-edition-e1dt5.jpg",
-      "description": "Epic Games 限时免费领取",
+      "description": "Sea of Stars: Sunset Edition is free on the Epic Games Store for 24 hours, so grab it and keep it in your library. Sea of Stars: Sunset Edition brings you a turn-based RPG inspired by the classics, following two Children",
       "start_at": "2026-12-25T00:00:00+08:00",
       "end_at": "2026-12-26T00:00:00+08:00",
       "source": "Epic Games 官方"
@@ -83,6 +55,20 @@
       "image_url": "https://www.gamerpower.com/offers/1b/6b207153c5fa5.jpg",
       "description": "Hop into something adorable! Bunnyhop is a cozy little side-scrolling adventure set in Cloverbell Valley, where you'll bounce through all four changing seasons gathering fresh veggies and rescuing your bunny buddies. And",
       "start_at": "2026-12-15T01:50:51+08:00",
+      "end_at": "2027-01-01T07:59:00+08:00",
+      "source": "GamerPower"
+    },
+    {
+      "id": "cf533f2d5e66",
+      "title": "Calico",
+      "platform": "epic",
+      "platform_label": "Epic Games",
+      "status": "active",
+      "original_price": "$11.99",
+      "url": "https://www.gamerpower.com/open/calico-mobile-giveaway",
+      "image_url": "https://www.gamerpower.com/offers/1b/6b2d4400c38b7.jpg",
+      "description": "Calico is a cozy day-in-the-life sim about rebuilding a cat café. It's free on the Epic Games Store mobile app this week, so claim it before the offer ends. Decorate the café, fill it with cute animals and help the towns",
+      "start_at": "2026-12-24T19:13:22+08:00",
       "end_at": "2027-01-01T07:59:00+08:00",
       "source": "GamerPower"
     },
