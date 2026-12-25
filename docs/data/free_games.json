@@ -1,47 +1,47 @@
 {
-  "generated_at": "2026-12-25T23:49:47+08:00",
+  "generated_at": "2026-12-26T05:23:02+08:00",
   "is_seed": false,
   "counts": {
-    "active": 41,
-    "upcoming": 2,
-    "total": 43
+    "active": 39,
+    "upcoming": 1,
+    "total": 40
   },
   "sources": [
     {
       "id": "epic",
       "name": "Epic Games",
       "status": "ok",
-      "count": 3,
+      "count": 2,
       "error": ""
     },
     {
       "id": "gamerpower",
       "name": "GamerPower",
       "status": "ok",
-      "count": 36,
+      "count": 35,
       "error": ""
     },
     {
       "id": "steam",
       "name": "Steam",
       "status": "ok",
-      "count": 5,
+      "count": 4,
       "error": ""
     }
   ],
   "items": [
     {
-      "id": "f4b9f9fc28b2",
-      "title": "Sea of Stars: Sunset Edition",
+      "id": "b83b1668178f",
+      "title": "DEATHLOOP",
       "platform": "epic",
       "platform_label": "Epic Games",
       "status": "active",
-      "original_price": "$34.99",
-      "url": "https://store.epicgames.com/zh-CN/p/sea-of-stars-sunset-edition-c9cf97",
-      "image_url": "https://cdn1.epicgames.com/spt-assets/97b217e3fcfc497b8b465e415e100e91/sea-of-stars-sunset-edition-e1dt5.jpg",
-      "description": "Sea of Stars: Sunset Edition is free on the Epic Games Store for 24 hours, so grab it and keep it in your library. Sea of Stars: Sunset Edition brings you a turn-based RPG inspired by the classics, following two Children",
-      "start_at": "2026-12-25T00:00:00+08:00",
-      "end_at": "2026-12-26T00:00:00+08:00",
+      "original_price": "$59.99",
+      "url": "https://store.epicgames.com/zh-CN/p/deathloop",
+      "image_url": "https://cdn1.epicgames.com/salesEvent/salesEvent/EGS_DEATHLOOP_ArkaneStudios_S1_2560x1440-bf6d342edbd2411ccf24e326852fca93",
+      "description": "Are you ready to brake the loop? Score DEATHLOOP for free on Epic Games Store! DEATHLOOP is a popular first person shooter from Arkane Lyon, the studio behind Dishonored.",
+      "start_at": "2026-12-26T00:00:00+08:00",
+      "end_at": "2026-12-27T00:00:00+08:00",
       "source": "Epic Games 官方"
     },
     {
@@ -179,20 +179,6 @@
       "original_price": "",
       "url": "https://store.steampowered.com/app/24010/",
       "image_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/24010/header.jpg",
-      "description": "Steam 商店限时免费（100% Off）",
-      "start_at": "",
-      "end_at": "",
-      "source": "Steam 官方"
-    },
-    {
-      "id": "fc8d100a1523",
-      "title": "《战舰世界》—入门包：石锤号",
-      "platform": "steam",
-      "platform_label": "Steam",
-      "status": "active",
-      "original_price": "",
-      "url": "https://store.steampowered.com/app/844890/",
-      "image_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/844890/header.jpg",
       "description": "Steam 商店限时免费（100% Off）",
       "start_at": "",
       "end_at": "",
@@ -549,20 +535,6 @@
       "source": "GamerPower"
     },
     {
-      "id": "231cd4151857",
-      "title": "Leaper (IndieGala)",
-      "platform": "other",
-      "platform_label": "PC / 其他",
-      "status": "active",
-      "original_price": "$4.99",
-      "url": "https://www.gamerpower.com/open/leaper-pc-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/68e6513c31514.jpg",
-      "description": "Time to put your reflexes to the test! Download Leaper for free on IndieGala! Leaper is a 2d side-scrolling platformer with colorful pixel graphics and precise jumping mechanics. Check it out!",
-      "start_at": "2026-08-26T15:55:48+08:00",
-      "end_at": "",
-      "source": "GamerPower"
-    },
-    {
       "id": "6fb95821c570",
       "title": "My Darkest Witch (IndieGala)",
       "platform": "other",
@@ -603,20 +575,6 @@
       "start_at": "2025-08-12T11:27:37+08:00",
       "end_at": "",
       "source": "GamerPower"
-    },
-    {
-      "id": "147ef57ecb17",
-      "title": "DEATHLOOP",
-      "platform": "epic",
-      "platform_label": "Epic Games",
-      "status": "upcoming",
-      "original_price": "",
-      "url": "https://store.epicgames.com/zh-CN/p/deathloop",
-      "image_url": "https://cdn1.epicgames.com/salesEvent/salesEvent/EGS_DEATHLOOP_ArkaneStudios_S1_2560x1440-bf6d342edbd2411ccf24e326852fca93",
-      "description": "即将限时免费（敬请期待）",
-      "start_at": "2026-12-26T00:00:00+08:00",
-      "end_at": "2026-12-27T00:00:00+08:00",
-      "source": "Epic Games 官方"
     },
     {
       "id": "aecb966fb75e",
