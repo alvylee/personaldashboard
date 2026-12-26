@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T05:23:02+08:00",
+  "generated_at": "2026-12-26T14:14:53+08:00",
   "is_seed": false,
   "counts": {
     "active": 39,
@@ -45,6 +45,20 @@
       "source": "Epic Games 官方"
     },
     {
+      "id": "99d0f3dd0e4d",
+      "title": "The Seven Enchantments",
+      "platform": "epic",
+      "platform_label": "Epic Games",
+      "status": "active",
+      "original_price": "$9.99",
+      "url": "https://www.gamerpower.com/open/the-seven-enchantments-epic-games-giveaway",
+      "image_url": "https://www.gamerpower.com/offers/1b/6b2ee6f83ade8.jpg",
+      "description": "Explore a cursed village today! The Seven Enchantments is free on the Epic Games Store through a special developer giveaway. The Seven Enchantments is a first-person folk horror adventure from Revolt Entertainment.",
+      "start_at": "2026-12-26T01:02:30+08:00",
+      "end_at": "2026-12-30T07:59:00+08:00",
+      "source": "GamerPower"
+    },
+    {
       "id": "764bfa629156",
       "title": "Bunnyhop",
       "platform": "epic",
@@ -70,6 +84,20 @@
       "description": "Calico is a cozy day-in-the-life sim about rebuilding a cat café. It's free on the Epic Games Store mobile app this week, so claim it before the offer ends. Decorate the café, fill it with cute animals and help the towns",
       "start_at": "2026-12-24T19:13:22+08:00",
       "end_at": "2027-01-01T07:59:00+08:00",
+      "source": "GamerPower"
+    },
+    {
+      "id": "0147fa73a0d1",
+      "title": "Together After Dark",
+      "platform": "epic",
+      "platform_label": "Epic Games",
+      "status": "active",
+      "original_price": "$2.99",
+      "url": "https://www.gamerpower.com/open/together-after-dark-epic-games-giveaway",
+      "image_url": "https://www.gamerpower.com/offers/1b/69cafab460c8e.jpg",
+      "description": "Who does not like to dive deep into a dark and dangerous forest? Together After Dark is free on Epic Games Store until January 2! Together After Dark is a co-op survival game for 1-4 players. Try it out!",
+      "start_at": "2026-12-26T05:16:39+08:00",
+      "end_at": "2027-01-03T07:59:00+08:00",
       "source": "GamerPower"
     },
     {
@@ -196,34 +224,6 @@
       "description": "Memoria is free on GOG right now, DRM-free to keep. Memoria is a point-and-click fantasy adventure set in The Dark Eye universe, following two heroes separated by 500 years.",
       "start_at": "2026-12-25T17:38:18+08:00",
       "end_at": "2026-12-29T07:59:00+08:00",
-      "source": "GamerPower"
-    },
-    {
-      "id": "e8e923e1c0f4",
-      "title": "Poubelle City",
-      "platform": "other",
-      "platform_label": "PC / 其他",
-      "status": "active",
-      "original_price": "$3.99",
-      "url": "https://www.gamerpower.com/open/poubelle-city-itch-io-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/6a9990ba771d1.jpg",
-      "description": "Download Poubelle City for free via Itch.io! Poubelle City is a 2d narrative adventure game with funny characters.",
-      "start_at": "2026-12-23T19:22:34+08:00",
-      "end_at": "2026-12-26T07:59:00+08:00",
-      "source": "GamerPower"
-    },
-    {
-      "id": "4a4c31758a98",
-      "title": "Saga of the Moon Priestess",
-      "platform": "other",
-      "platform_label": "PC / 其他",
-      "status": "active",
-      "original_price": "$5.99",
-      "url": "https://www.gamerpower.com/open/saga-of-the-moon-priestess-itch-io-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/694d5a27e244c.jpg",
-      "description": "Download Saga of the Moon Priestess for free via Itch.io! Saga of the Moon Priestess is a 2d retro top-down adventure game inspired by 16-bit classics.",
-      "start_at": "2026-12-25T17:07:06+08:00",
-      "end_at": "2026-12-26T07:59:00+08:00",
       "source": "GamerPower"
     },
     {
