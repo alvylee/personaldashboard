@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-27T06:00:16+08:00",
+  "updated_at": "2026-12-27T09:39:36+08:00",
   "is_seed": false,
-  "total_items": 82,
+  "total_items": 103,
   "sources_status": [
     {
       "id": "github_trending",
@@ -44,6 +44,22 @@
       "error": ""
     },
     {
+      "id": "solidot",
+      "name": "Solidot",
+      "category": "rss",
+      "ok": true,
+      "count": 12,
+      "error": ""
+    },
+    {
+      "id": "sspai",
+      "name": "少数派",
+      "category": "rss",
+      "ok": true,
+      "count": 10,
+      "error": ""
+    },
+    {
       "id": "ifanr",
       "name": "爱范儿",
       "category": "rss",
@@ -82,22 +98,6 @@
       "ok": false,
       "count": 0,
       "error": "404 Client Error: Not Found for url: https://www.reddit.com/r/programming/.rss"
-    },
-    {
-      "id": "solidot",
-      "name": "Solidot",
-      "category": "rss",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPSConnectionPool(host='www.solidot.org', port=443): Read timed out. (read timeout=12)"
-    },
-    {
-      "id": "sspai",
-      "name": "少数派",
-      "category": "rss",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPSConnectionPool(host='sspai.com', port=443): Read timed out. (read timeout=12)"
     }
   ],
   "items": [
@@ -110,8 +110,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-27T06:00:04+08:00",
-      "meta_badge": "Python · 1,295 stars today",
+      "published_at": "2026-12-27T09:39:36+08:00",
+      "meta_badge": "Python · 1,276 stars today",
       "discussion_url": ""
     },
     {
@@ -123,8 +123,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-27T06:00:04+08:00",
-      "meta_badge": "Python · 519 stars today",
+      "published_at": "2026-12-27T09:39:36+08:00",
+      "meta_badge": "Python · 512 stars today",
       "discussion_url": ""
     },
     {
@@ -136,8 +136,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-27T06:00:04+08:00",
-      "meta_badge": "Python · 1,280 stars today",
+      "published_at": "2026-12-27T09:39:36+08:00",
+      "meta_badge": "Python · 1,299 stars today",
       "discussion_url": ""
     },
     {
@@ -149,8 +149,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "C++",
-      "published_at": "2026-12-27T06:00:04+08:00",
-      "meta_badge": "C++ · 247 stars today",
+      "published_at": "2026-12-27T09:39:36+08:00",
+      "meta_badge": "C++ · 207 stars today",
       "discussion_url": ""
     },
     {
@@ -162,8 +162,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-27T06:00:04+08:00",
-      "meta_badge": "Python · 1,377 stars today",
+      "published_at": "2026-12-27T09:39:36+08:00",
+      "meta_badge": "Python · 1,380 stars today",
       "discussion_url": ""
     },
     {
@@ -175,8 +175,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-27T06:00:04+08:00",
-      "meta_badge": "TypeScript · 251 stars today",
+      "published_at": "2026-12-27T09:39:36+08:00",
+      "meta_badge": "TypeScript · 253 stars today",
       "discussion_url": ""
     },
     {
@@ -188,8 +188,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-27T06:00:04+08:00",
-      "meta_badge": "TypeScript · 910 stars today",
+      "published_at": "2026-12-27T09:39:36+08:00",
+      "meta_badge": "TypeScript · 938 stars today",
       "discussion_url": ""
     },
     {
@@ -201,8 +201,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Go",
-      "published_at": "2026-12-27T06:00:04+08:00",
-      "meta_badge": "Go · 437 stars today",
+      "published_at": "2026-12-27T09:39:36+08:00",
+      "meta_badge": "Go · 433 stars today",
       "discussion_url": ""
     },
     {
@@ -214,8 +214,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "JavaScript",
-      "published_at": "2026-12-27T06:00:04+08:00",
-      "meta_badge": "JavaScript · 736 stars today",
+      "published_at": "2026-12-27T09:39:36+08:00",
+      "meta_badge": "JavaScript · 740 stars today",
       "discussion_url": ""
     },
     {
@@ -227,8 +227,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-27T06:00:04+08:00",
-      "meta_badge": "Python · 698 stars today",
+      "published_at": "2026-12-27T09:39:36+08:00",
+      "meta_badge": "Python · 906 stars today",
       "discussion_url": ""
     },
     {
@@ -240,8 +240,8 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "Python",
-      "published_at": "2026-12-27T06:00:04+08:00",
-      "meta_badge": "Python · 214 stars today",
+      "published_at": "2026-12-27T09:39:36+08:00",
+      "meta_badge": "Python · 71 stars today",
       "discussion_url": ""
     },
     {
@@ -253,13 +253,42 @@
       "source_name": "GitHub Trending",
       "category": "github",
       "tag": "TypeScript",
-      "published_at": "2026-12-27T06:00:04+08:00",
-      "meta_badge": "TypeScript · 230 stars today",
+      "published_at": "2026-12-27T09:39:36+08:00",
+      "meta_badge": "TypeScript · 183 stars today",
       "discussion_url": ""
     },
     {
-      "id": "b4c29f7571f2",
-      "title": "Just 56 neurons drive buffer overflow detection in Qwen3-32B",
+      "id": "2f44d0eeab31",
+      "title": "The Art of the Holzhausen",
+      "url": "https://slate.com/life/2026/01/holzhausen-woodpile-stack-house-german-scandinavian.html",
+      "summary": "来源域名：slate.com",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
+      "published_at": "2026-12-27T07:19:56+08:00",
+      "meta_badge": "26 分 · 5 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=51068052"
+    },
+    {
+      "id": "62ef928b9fc6",
+      "title": "CLF: A Dependent Logical Framework for Concurrent Computations (2004)",
+      "url": "https://www.cs.cmu.edu/~fp/papers/clf04.pdf",
+      "summary": "Comments",
+      "source_id": "lobsters",
+      "source_name": "Lobsters",
+      "category": "rss",
+      "tag": "工程",
+      "published_at": "2026-12-27T06:02:16+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "bf93d100148d",
+      "title": "Is buffer overflow detection already clean in Qwen3-32B?",
       "url": "https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b",
       "summary": "来源域名：lesswrong.com",
       "source_id": "hacker_news",
@@ -267,7 +296,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-27T05:18:28+08:00",
-      "meta_badge": "22 分 · 5 评论",
+      "meta_badge": "116 分 · 22 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=51066798"
     },
     {
@@ -280,7 +309,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-27T04:44:20+08:00",
-      "meta_badge": "55 分 · 6 评论",
+      "meta_badge": "127 分 · 39 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=51066416"
     },
     {
@@ -293,7 +322,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-27T04:23:20+08:00",
-      "meta_badge": "38 分 · 23 评论",
+      "meta_badge": "114 分 · 78 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=51066178"
     },
     {
@@ -338,7 +367,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-27T01:35:31+08:00",
-      "meta_badge": "109 分 · 32 评论",
+      "meta_badge": "143 分 · 67 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=51063954"
     },
     {
@@ -377,14 +406,17 @@
       "id": "222a11cc0a46",
       "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
       "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-      "summary": "来源域名：epoch.ai",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
+      "summary": "Article URL: https://epoch.ai/data-insights/laptop-open-models-eci-gap Comments URL: https://news.ycombinator.com/item?id=51062875 Points: 772 # Comments: 323",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-27T00:19:19+08:00",
-      "meta_badge": "593 分 · 242 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=51062875"
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "f7d32c0129c2",
@@ -419,6 +451,22 @@
       "image_url": ""
     },
     {
+      "id": "71bdb0966cf2",
+      "title": "Superintelligence 1: 72.9M SOTA frontier reasoning language model",
+      "url": "https://github.com/CyberTofue/Superintelligence-1",
+      "summary": "Article URL: https://github.com/CyberTofue/Superintelligence-1 Comments URL: https://news.ycombinator.com/item?id=51062125 Points: 220 # Comments: 134",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
+      "published_at": "2026-12-26T23:29:30+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
       "id": "d81bfb9d702a",
       "title": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
       "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
@@ -439,13 +487,16 @@
       "title": "Tell HN: Everyone is building something and no one is using anything",
       "url": "https://news.ycombinator.com/item?id=51061881",
       "summary": "We have a serious supply and demand problem in software right now. There are thousands of amazing non \"fire and forget slop\" projects being released every sing…",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-26T23:10:46+08:00",
-      "meta_badge": "1022 分 · 750 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=51061881"
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "7c0139b98549",
@@ -467,14 +518,17 @@
       "id": "b116933fad17",
       "title": "The bitter lesson of biology: Compute doesn’t always win",
       "url": "https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology",
-      "summary": "来源域名：aaronfeller.substack.com",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
+      "summary": "Article URL: https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology Comments URL: https://news.ycombinator.com/item?id=51061657 Points: 264 # Comments…",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-26T22:51:39+08:00",
-      "meta_badge": "185 分 · 234 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=51061657"
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "776c411806ca",
@@ -486,6 +540,22 @@
       "category": "rss",
       "tag": "工程",
       "published_at": "2026-12-26T22:38:31+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "01b380dd3223",
+      "title": "仓颉输入法发明人朱邦复去世，享年 89 岁",
+      "url": "https://www.solidot.org/story?sid=86264",
+      "summary": "中文终端、仓颉输入法、汉卡的发明人朱邦复于 12 月 25 日去世，享年 89 岁。他于 1937 年出生于湖北黄冈，1950 年迁台，1961 年毕业于省立农学院农艺系，在出版社工作期间开始关注中文印刷技术，致力于改良中文印刷排版技术，1976 年发明仓颉输入法，1980 年与宏碁共同发表首部具有“中文操作系统、中…",
+      "source_id": "solidot",
+      "source_name": "Solidot",
+      "category": "rss",
+      "tag": "科技资讯",
+      "published_at": "2026-12-26T21:41:55+08:00",
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
@@ -512,20 +582,23 @@
       "id": "65ed568aec46",
       "title": "Simpler, Faster, Alternative to Nix",
       "url": "https://namios.dev/#",
-      "summary": "来源域名：namios.dev",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
+      "summary": "Article URL: https://namios.dev/# Comments URL: https://news.ycombinator.com/item?id=51060641 Points: 321 # Comments: 165",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-26T21:08:10+08:00",
-      "meta_badge": "286 分 · 141 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=51060641"
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "0615f8626722",
       "title": "Lost our home in Georgia to eminent domain for a data center",
       "url": "https://twitter.com/Ansleysgarden/status/2135831753877016946",
-      "summary": "Article URL: https://twitter.com/Ansleysgarden/status/2135831753877016946 Comments URL: https://news.ycombinator.com/item?id=51060623 Points: 297 # Comments: 3…",
+      "summary": "Article URL: https://twitter.com/Ansleysgarden/status/2135831753877016946 Comments URL: https://news.ycombinator.com/item?id=51060623 Points: 309 # Comments: 3…",
       "source_id": "hn_best",
       "source_name": "Hacker News Best",
       "category": "rss",
@@ -538,20 +611,33 @@
       "image_url": ""
     },
     {
-      "id": "05854b371103",
-      "title": "10-411: Compilers for Machine Learning",
-      "url": "https://10-411.com/",
-      "summary": "Instructor: George Hotz Comments",
-      "source_id": "lobsters",
-      "source_name": "Lobsters",
+      "id": "35ba77a9c997",
+      "title": "科学家发现幽门螺杆菌天然抗体",
+      "url": "https://www.solidot.org/story?sid=86263",
+      "summary": "胃癌每年新发病例约 100 万例，且确诊时往往已处于晚期。大多数胃癌与幽门螺杆菌感染有关，其导致的慢性感染可能演变为十二指肠溃疡和癌症。虽然幽门螺杆菌可以用抗生素治疗，但没有严重症状的携带者常常不会采取行动，频繁使用抗生素也会导致耐药性问题。寻找不依赖抗生素的新预防策略，一直是胃肠病学和肿瘤研究的重要方向。发表在《科…",
+      "source_id": "solidot",
+      "source_name": "Solidot",
       "category": "rss",
-      "tag": "工程",
-      "published_at": "2026-12-26T19:55:25+08:00",
+      "tag": "科技资讯",
+      "published_at": "2026-12-26T21:01:41+08:00",
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
       "duration": "",
       "image_url": ""
+    },
+    {
+      "id": "1e61e42d60d3",
+      "title": "提一句远东历史就涉“煽动仇恨”？中国游客海参崴被罚 810 元，差点遭俄罗斯驱逐",
+      "url": "https://www.v2ex.com/t/1267818",
+      "summary": "一位中国游客在俄罗斯海参崴发微信朋友圈视频提起远东历史被判“煽动仇恨”，遭罚款。 [腾讯网🔗](https://news.qq.com/rain/a/20261223A0G5U500) [联合早报🔗](https://www.zaobao.com/news/china/story20261226-10207521?r…",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "旅行",
+      "published_at": "2026-12-26T18:35:34+08:00",
+      "meta_badge": "21 回复",
+      "discussion_url": "https://www.v2ex.com/t/1267818"
     },
     {
       "id": "65e2b0c6319d",
@@ -586,6 +672,22 @@
       "image_url": ""
     },
     {
+      "id": "d5a7e2e4f5ed",
+      "title": "孟加拉国麻疹疫情致 1468 人死亡",
+      "url": "https://www.solidot.org/story?sid=86261",
+      "summary": "麻疹在全球卷土重来，其中孟加拉国的疫情最为严重。根据 WHO 的数据，孟加拉国今年报告了 313,148 例病例，其中 1468 例死亡病例；死亡病例中 5 岁以下儿童占到了 94%。为何孟加拉国麻疹疫情如此严重？《科学》报道，一个重要原因是前政府下台临时政府成立之后疫苗采购和分发系统瘫痪。来自 WHO、孟加拉国卫生…",
+      "source_id": "solidot",
+      "source_name": "Solidot",
+      "category": "rss",
+      "tag": "科技资讯",
+      "published_at": "2026-12-26T17:47:36+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
       "id": "cb992eb22cb2",
       "title": "AI 时代的暴论：大专生+AI > 985",
       "url": "https://www.v2ex.com/t/1267806",
@@ -595,8 +697,24 @@
       "category": "v2ex",
       "tag": "分享发现",
       "published_at": "2026-12-26T16:38:22+08:00",
-      "meta_badge": "50 回复",
+      "meta_badge": "53 回复",
       "discussion_url": "https://www.v2ex.com/t/1267806"
+    },
+    {
+      "id": "bafa649dd728",
+      "title": "Freenet 1.0 释出",
+      "url": "https://www.solidot.org/story?sid=86260",
+      "summary": "诞生于 1999 年的 Freenet 是世界第一个可扩展、去中心化的 P2P 网络。它在某种程度上就像是一个共享硬盘。20 多年后的今天，互联网日益的中心化对个人的自由构成了一种根本性的威胁，少数公司控制着绝大部分的互联网服务和基础设施。这些公司拥有巨大的权力，但基本上不需要承担任何责任。它们能审查内容、利用我们的…",
+      "source_id": "solidot",
+      "source_name": "Solidot",
+      "category": "rss",
+      "tag": "科技资讯",
+      "published_at": "2026-12-26T14:26:46+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "4f8745751db6",
@@ -608,7 +726,7 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-26T14:07:48+08:00",
-      "meta_badge": "114 分 · 17 评论",
+      "meta_badge": "162 分 · 40 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=51057952"
     },
     {
@@ -625,6 +743,19 @@
       "discussion_url": "https://www.v2ex.com/t/1267776"
     },
     {
+      "id": "1efa21c11066",
+      "title": "有没有比官网便宜一些的正规大厂中转推荐？",
+      "url": "https://www.v2ex.com/t/1267775",
+      "summary": "之前用过一些中转，踩了不少坑，掺水的实在太多了，用着总感觉不太放心，有些还不如直接用官网。 主要还是想找个性价比高的，官网虽然稳定，但价格确实有点贵，长期用下来成本也不低。 便宜的小中转又不太敢用，感觉还是正规大厂做的中转靠谱一些。 想问问大家，有没有比官网便宜一些，质量和稳定性又有保障的正规大厂中转？最好是自己长期…",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "OpenAI",
+      "published_at": "2026-12-26T13:22:01+08:00",
+      "meta_badge": "21 回复",
+      "discussion_url": "https://www.v2ex.com/t/1267775"
+    },
+    {
       "id": "672c744e0106",
       "title": "每个人都能很快地做软件给自己用，100% 满足自己的需求，那还有什么必要去用别人做的软件？",
       "url": "https://www.v2ex.com/t/1267774",
@@ -634,7 +765,7 @@
       "category": "v2ex",
       "tag": "程序员",
       "published_at": "2026-12-26T13:16:22+08:00",
-      "meta_badge": "70 回复",
+      "meta_badge": "74 回复",
       "discussion_url": "https://www.v2ex.com/t/1267774"
     },
     {
@@ -715,6 +846,35 @@
       "image_url": ""
     },
     {
+      "id": "92349ba22810",
+      "title": "99 元，给新的一年留一点惊喜",
+      "url": "https://sspai.com/post/121563",
+      "summary": "我们又挑了四件好玩的小东西，组成了年前的最后一波盲盒：「少数派新年数码盲盒」。 查看全文",
+      "source_id": "sspai",
+      "source_name": "少数派",
+      "category": "rss",
+      "tag": "效率",
+      "published_at": "2026-12-26T12:01:08+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "eeaa3d56f9d9",
+      "title": "分享一个自用桌面 clash/singbox 代理客户端 cantabox-gui",
+      "url": "https://www.v2ex.com/t/1267762",
+      "summary": "继 [cantabox](https://github.com/KnifelfStudio/cantabox) 发布后，现在推出 [cantabox-gui](https://github.com/KnifelfStudio/cantabox-gui)，桌面端的，Windows、Linux、macOS 都支持 Rus…",
+      "source_id": "v2ex_hot",
+      "source_name": "V2EX 热门",
+      "category": "v2ex",
+      "tag": "分享创造",
+      "published_at": "2026-12-26T11:53:11+08:00",
+      "meta_badge": "20 回复",
+      "discussion_url": "https://www.v2ex.com/t/1267762"
+    },
+    {
       "id": "6cd3c7c7671f",
       "title": "2027 年 anthropic 的结局会是怎么样？",
       "url": "https://www.v2ex.com/t/1267759",
@@ -724,7 +884,7 @@
       "category": "v2ex",
       "tag": "Claude",
       "published_at": "2026-12-26T11:44:53+08:00",
-      "meta_badge": "38 回复",
+      "meta_badge": "41 回复",
       "discussion_url": "https://www.v2ex.com/t/1267759"
     },
     {
@@ -737,7 +897,7 @@
       "category": "v2ex",
       "tag": "生活",
       "published_at": "2026-12-26T11:17:26+08:00",
-      "meta_badge": "34 回复",
+      "meta_badge": "36 回复",
       "discussion_url": "https://www.v2ex.com/t/1267752"
     },
     {
@@ -750,34 +910,8 @@
       "category": "v2ex",
       "tag": "分享创造",
       "published_at": "2026-12-26T10:49:17+08:00",
-      "meta_badge": "92 回复",
+      "meta_badge": "93 回复",
       "discussion_url": "https://www.v2ex.com/t/1267747"
-    },
-    {
-      "id": "b9c0be336de4",
-      "title": "一加 6T，海鲜市场很便宜啊，买来刷机玩有坑吗",
-      "url": "https://www.v2ex.com/t/1267733",
-      "summary": "闲鱼挂牌价格（2026-12-25）：本次看到约 ¥280–330；例如 85 新 ¥289、8+128GB ¥330，",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "问与答",
-      "published_at": "2026-12-26T09:37:44+08:00",
-      "meta_badge": "30 回复",
-      "discussion_url": "https://www.v2ex.com/t/1267733"
-    },
-    {
-      "id": "f07e1d456069",
-      "title": "zed 内存占用明明比 VSCode 更高，怎么就是轻量级呢？",
-      "url": "https://www.v2ex.com/t/1267730",
-      "summary": "打开同样的一个 wails3 项目，没有在控制台运行项目，只是打开而已，都装的正常的语法相关插件，zed 就起了一堆进程占用 2.5 个 G，VSCode 的插件实际上装得还多点，才占用 1 个 G 多点。 让 codex 分析了下 zed 内存占用情况也是正常占用，那么为啥不就用 VSCode 呢🤣 https:/…",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "程序员",
-      "published_at": "2026-12-26T09:10:08+08:00",
-      "meta_badge": "54 回复",
-      "discussion_url": "https://www.v2ex.com/t/1267730"
     },
     {
       "id": "a353608e43cb",
@@ -796,30 +930,20 @@
       "image_url": ""
     },
     {
-      "id": "f7683e153f41",
-      "title": "早上重置了，明天 8 点前还有一次重置，中午午还有一张重置卡过期",
-      "url": "https://www.v2ex.com/t/1267728",
-      "summary": "用不完了，做点啥好呢？",
-      "source_id": "v2ex_hot",
-      "source_name": "V2EX 热门",
-      "category": "v2ex",
-      "tag": "OpenAI",
-      "published_at": "2026-12-26T08:51:39+08:00",
-      "meta_badge": "22 回复",
-      "discussion_url": "https://www.v2ex.com/t/1267728"
-    },
-    {
       "id": "fff21f4ae972",
       "title": "Pill designed to remove radioactive metals well tolerated in first human trial",
       "url": "https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial",
-      "summary": "来源域名：michiganmedicine.org",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
+      "summary": "Article URL: https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial Comments URL: https://news.yc…",
+      "source_id": "hn_best",
+      "source_name": "Hacker News Best",
+      "category": "rss",
+      "tag": "英文精选",
       "published_at": "2026-12-26T08:31:37+08:00",
-      "meta_badge": "190 分 · 36 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=51055663"
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "3d5805ef24d1",
@@ -838,60 +962,15 @@
       "image_url": ""
     },
     {
-      "id": "765729f6fa33",
-      "title": "End of an Era",
-      "url": "https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era",
-      "summary": "Article URL: https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era Comments URL: https://news.ycombinator.com/item?id=51054158 Points: 924 # Comments…",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
+      "id": "ee3eb71110ff",
+      "title": "好奇号漫游车创造火星表面运行时长记录",
+      "url": "https://www.solidot.org/story?sid=86259",
+      "summary": "本周三，NASA 好奇号火星漫游车创造了火星表面运行时长的新记录：好奇号在火星上运行了 5112 个火星日，比机遇号漫游车多了一天。为迎接这一里程碑，好奇号使用 Mars Hand Lens Imager 相机完成了一次自拍。好奇号于 2011 年 11 月 26 日发射，2012 年 8 月 6 日着陆于盖尔陨石坑…",
+      "source_id": "solidot",
+      "source_name": "Solidot",
       "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-26T05:29:57+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
-      "id": "ba6f4c941aa6",
-      "title": "Roughly Here: Finds where you are from network delay alone",
-      "url": "https://roughlyhere.com/",
-      "summary": "来源域名：roughlyhere.com",
-      "source_id": "hacker_news",
-      "source_name": "Hacker News",
-      "category": "hn",
-      "tag": "HN 热榜",
-      "published_at": "2026-12-26T04:55:43+08:00",
-      "meta_badge": "143 分 · 70 评论",
-      "discussion_url": "https://news.ycombinator.com/item?id=51053815"
-    },
-    {
-      "id": "1b16d7afdba9",
-      "title": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows",
-      "url": "https://github.com/daedlock/hyperbox",
-      "summary": "Article URL: https://github.com/daedlock/hyperbox Comments URL: https://news.ycombinator.com/item?id=51053511 Points: 215 # Comments: 150",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-26T04:26:59+08:00",
-      "meta_badge": "",
-      "discussion_url": "",
-      "audio_url": "",
-      "duration": "",
-      "image_url": ""
-    },
-    {
-      "id": "4ab243228187",
-      "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
-      "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
-      "summary": "Article URL: https://twitter.com/_sholtodouglas/status/2136543791209455758 Comments URL: https://news.ycombinator.com/item?id=51053188 Points: 456 # Comments:…",
-      "source_id": "hn_best",
-      "source_name": "Hacker News Best",
-      "category": "rss",
-      "tag": "英文精选",
-      "published_at": "2026-12-26T03:58:31+08:00",
+      "tag": "科技资讯",
+      "published_at": "2026-12-26T00:09:56+08:00",
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
@@ -931,6 +1010,38 @@
       "image_url": ""
     },
     {
+      "id": "aa11731670c9",
+      "title": "肯德基日本 1700 万 App 会员信息泄漏",
+      "url": "https://www.solidot.org/story?sid=86258",
+      "summary": "肯德基日本披露其使用的云端数据分析服务于 12 月 18 日遭遇第三方非法访问，1745 万 App 会员信息泄漏。泄漏的信息包括：会员编号、姓名（片假名、部分汉字）、电话号码、出生日期、电子邮箱地址（部分客户）、肯德基卡（预付卡）卡号及密码（PIN 码）、外部服务的关联信息（Ponta 会员 ID、V会员编号 /…",
+      "source_id": "solidot",
+      "source_name": "Solidot",
+      "category": "rss",
+      "tag": "科技资讯",
+      "published_at": "2026-12-25T23:09:44+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "bd26b44156a3",
+      "title": "Solaris 11.4 将成为甲骨文唯一支持的版本",
+      "url": "https://www.solidot.org/story?sid=86257",
+      "summary": "甲骨文在 2017 年大幅削减了 Solaris 团队，将 Solaris v11.4 作为 Solaris 操作系统的最后一个大版本，之后采用持续交付模式（Continuous Delivery Model）每月释出 SRU 更新，其中包括补丁和更新的组件。Solaris 10 和 11.3 将支持到 2027 年…",
+      "source_id": "solidot",
+      "source_name": "Solidot",
+      "category": "rss",
+      "tag": "科技资讯",
+      "published_at": "2026-12-25T22:59:16+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
       "id": "6d211da78d5d",
       "title": "什么样的辅助驾驶，才值得付费？",
       "url": "https://www.ifanr.com/1704616?utm_source=rss&utm_medium=rss&utm_campaign",
@@ -963,6 +1074,38 @@
       "image_url": ""
     },
     {
+      "id": "7bb4be7fb4a8",
+      "title": "招商银行否认客户信息泄漏",
+      "url": "https://www.solidot.org/story?sid=86256",
+      "summary": "财新网报道，暗网监测账号 DarkWebInformer 披露，一名卖家 12 月 23 日在暗网出售 2.3 亿招商银行的数据库，标价 780 美元。卖家声称，这批数据包含姓名、手机号码、身份证号码、开户行、账户余额，以及账单、支付和交易记录等信息。卖家还附上一份样本，列出两笔据称属于同一名客户、发生于今年 9月…",
+      "source_id": "solidot",
+      "source_name": "Solidot",
+      "category": "rss",
+      "tag": "科技资讯",
+      "published_at": "2026-12-25T18:20:51+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "97814fb73a4d",
+      "title": "本周看什么 | 最近值得一看的 10 部作品",
+      "url": "https://sspai.com/post/121577",
+      "summary": "☕️TL;DR近期佳作推荐：[电影]以他人之名、[电影]克里夫·布斯的惊险再冒险、[电影]古宅老友记：巴顿庄园鬼上身、[电影]雷·古恩：黑暗星城、[美剧]哈利·波特与魔法石、[澳大利亚]哈米什谜案、[ ... 查看全文",
+      "source_id": "sspai",
+      "source_name": "少数派",
+      "category": "rss",
+      "tag": "效率",
+      "published_at": "2026-12-25T18:03:41+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
       "id": "0849775b04e1",
       "title": "揭榜｜爱范儿 2026 明日产品榜单 Tomorrow’s Product Awards 2026｜先锋榜单",
       "url": "https://www.ifanr.com/1704595?utm_source=rss&utm_medium=rss&utm_campaign",
@@ -972,6 +1115,22 @@
       "category": "rss",
       "tag": "数码",
       "published_at": "2026-12-25T17:48:51+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "845327ff6ff9",
+      "title": "2026 年日本网络攻击受害数两倍多于 2025 年",
+      "url": "https://www.solidot.org/story?sid=86255",
+      "summary": "安全公司趋势科技称，截至 12 月 15 日日本国内企业和地方政府公布的 2026 年网络攻击受害事件为 1285 起，达到上年的两倍以上。该公司负责人分析称：“滥用人工智能（AI）的现象已十分广泛，导致攻击速度加快且数量急剧增加。”相比下 2024 年为 645 起，2025 年为 594 起。从 2026 年的月…",
+      "source_id": "solidot",
+      "source_name": "Solidot",
+      "category": "rss",
+      "tag": "科技资讯",
+      "published_at": "2026-12-25T17:16:33+08:00",
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
@@ -1011,6 +1170,83 @@
       "image_url": ""
     },
     {
+      "id": "bf1c61c3bffc",
+      "title": "Rethinking the Linux desktop as a terminal multiplexer",
+      "url": "https://ratspace.io/",
+      "summary": "来源域名：ratspace.io",
+      "source_id": "hacker_news",
+      "source_name": "Hacker News",
+      "category": "hn",
+      "tag": "HN 热榜",
+      "published_at": "2026-12-25T16:42:21+08:00",
+      "meta_badge": "16 分 · 2 评论",
+      "discussion_url": "https://news.ycombinator.com/item?id=51047491"
+    },
+    {
+      "id": "7c08a59e1e61",
+      "title": "英国实体媒介销量大幅增长",
+      "url": "https://www.solidot.org/story?sid=86254",
+      "summary": "可能是消费者厌倦了在多个流媒体应用之间反复切换，实体媒介如 CD 和 DVD 的销量在英国出现了显著增长。乐施会（Oxfam）报告，截至 2026 年 12 月初的本财年 CD 销量比 2025/26 财年同期增长了 41%，比 2024/25 财年增长 47%；DVD 销量比去年增长 13%，比两年前增长 32%；…",
+      "source_id": "solidot",
+      "source_name": "Solidot",
+      "category": "rss",
+      "tag": "科技资讯",
+      "published_at": "2026-12-25T15:44:25+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "a5c2c7dbd751",
+      "title": "大语言模型会在患者抵触时放弃安全医疗建议",
+      "url": "https://www.solidot.org/story?sid=86253",
+      "summary": "根据《科学》上的一项研究，最初能提供合理医疗建议的大语言模型会在患者提出反驳时放弃原有建议，这可能让用户面临风险。研究人员对来自 9 家开发商的 13 个人工智能模型进行了测试；结果发现，面对患者的抗拒，每款模型最终都会推翻合理的医疗建议，在涉及医疗急救和自杀行为的场景中也不例外。随着人工智能聊天机器人日益成为医疗信…",
+      "source_id": "solidot",
+      "source_name": "Solidot",
+      "category": "rss",
+      "tag": "科技资讯",
+      "published_at": "2026-12-25T15:10:33+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "65c5d2c50d05",
+      "title": "城市漫步指南：如果在神户悠闲地「生活」一天",
+      "url": "https://sspai.com/post/121353",
+      "summary": "2026年夏天，我自工作以后第一次迎来「暑假」。于是，我盘算了一下剩余的航司积分，兑换了前往关西的机票，开始了在关西半个多月的旅居生活。这是第一次，我在没有任何目的和打卡计划的情况下，以闲散人员的身份 ... 查看全文",
+      "source_id": "sspai",
+      "source_name": "少数派",
+      "category": "rss",
+      "tag": "效率",
+      "published_at": "2026-12-25T15:00:00+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "c5e5da42b1f9",
+      "title": "anacron 自 2025 年 12 月以来的版本被植入了后门",
+      "url": "https://www.solidot.org/story?sid=86252",
+      "summary": "还记得 xz 后门事件吗？一位筋疲力尽的开源项目维护者遇到了一位热心者，没想到这位热心者别有用心。现在 anacron 项目发生了同样的情况，而且这位别有用心的人还成功了。anacron 是一个广泛使用的任务调度器，2025 年 11 月 18 日有人向维护者递交了一个补丁“anacron: Add support…",
+      "source_id": "solidot",
+      "source_name": "Solidot",
+      "category": "rss",
+      "tag": "科技资讯",
+      "published_at": "2026-12-25T14:49:11+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
       "id": "ba7c9c9ef3bc",
       "title": "中国智能硬件出海，过去要说服消费者，现在还要说服 AI",
       "url": "https://www.ifanr.com/1704530?utm_source=rss&utm_medium=rss&utm_campaign",
@@ -1020,6 +1256,38 @@
       "category": "rss",
       "tag": "数码",
       "published_at": "2026-12-25T14:03:30+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "4417e1782d76",
+      "title": "怀旧手记 | WorkPad 与 Handspring：此 Palm 非彼 Palm",
+      "url": "https://sspai.com/post/119962",
+      "summary": "这期我想和大家分享两台我最近入手的 Palm OS 设备：IBM WorkPad 30C 与 Handspring Visor Prism。 查看全文",
+      "source_id": "sspai",
+      "source_name": "少数派",
+      "category": "rss",
+      "tag": "效率",
+      "published_at": "2026-12-25T10:24:53+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "035a499f20c1",
+      "title": "派早报：腾讯混元发布 Hy4.1 flash 模型等",
+      "url": "https://sspai.com/post/121513",
+      "summary": "智谱开源 GLM-5.4 AI 模型。OpenAI 升级 ChatGPT 与 Codex 声音生成能力等 查看全文",
+      "source_id": "sspai",
+      "source_name": "少数派",
+      "category": "rss",
+      "tag": "效率",
+      "published_at": "2026-12-25T08:49:03+08:00",
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
@@ -1123,6 +1391,22 @@
       "image_url": ""
     },
     {
+      "id": "bba9377cc859",
+      "title": "30 岁开始的养老计划，为了 80 岁还能独立拉屎",
+      "url": "https://sspai.com/post/121231",
+      "summary": "我想了半天，觉得无论如何，得能自己上厕所。 查看全文",
+      "source_id": "sspai",
+      "source_name": "少数派",
+      "category": "rss",
+      "tag": "效率",
+      "published_at": "2026-12-24T17:30:00+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
       "id": "65b7b7d0284d",
       "title": "揭榜｜爱范儿 2026 明日产品榜单 Tomorrow’s Product Awards 2026｜智能出行",
       "url": "https://www.ifanr.com/1704194?utm_source=rss&utm_medium=rss&utm_campaign",
@@ -1155,6 +1439,38 @@
       "image_url": ""
     },
     {
+      "id": "0e4f254447d6",
+      "title": "给普通影迷的发行商入门：一部电影为什么有五个蓝光版本？",
+      "url": "https://sspai.com/post/121329",
+      "summary": "如果你想收藏一部电影的蓝光碟，却纠结于买哪一个版本，这篇文章将带你了解不同厂牌的蓝光碟。 查看全文",
+      "source_id": "sspai",
+      "source_name": "少数派",
+      "category": "rss",
+      "tag": "效率",
+      "published_at": "2026-12-24T15:00:00+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "95f2b814fa94",
+      "title": "震惊瘫坐之余，我们如何思考 AI「神迹」",
+      "url": "https://sspai.com/post/121024",
+      "summary": "祝你能找到内心当中的平和与安宁。 查看全文",
+      "source_id": "sspai",
+      "source_name": "少数派",
+      "category": "rss",
+      "tag": "效率",
+      "published_at": "2026-12-24T11:08:02+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
       "id": "0839087e298f",
       "title": "We Built the Saturn V",
       "url": "https://www.smithsonianmag.com/air-space-magazine/we-built-saturn-v-180964759/",
@@ -1164,8 +1480,24 @@
       "category": "hn",
       "tag": "HN 热榜",
       "published_at": "2026-12-24T10:53:05+08:00",
-      "meta_badge": "67 分 · 19 评论",
+      "meta_badge": "114 分 · 35 评论",
       "discussion_url": "https://news.ycombinator.com/item?id=51032454"
+    },
+    {
+      "id": "7c5b64aea8d0",
+      "title": "派早报：SpaceX 实现一次性回收星舰两级箭体、两款 GPT-5.6 即将退役等",
+      "url": "https://sspai.com/post/121384",
+      "summary": "AV2 首个开源编码器发布、Proton Translate 翻译服务上线等。 查看全文",
+      "source_id": "sspai",
+      "source_name": "少数派",
+      "category": "rss",
+      "tag": "效率",
+      "published_at": "2026-12-24T08:33:12+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
     },
     {
       "id": "a551ea31993e",
@@ -1193,6 +1525,22 @@
       "category": "rss",
       "tag": "AI",
       "published_at": "2026-12-23T18:29:47+08:00",
+      "meta_badge": "",
+      "discussion_url": "",
+      "audio_url": "",
+      "duration": "",
+      "image_url": ""
+    },
+    {
+      "id": "92a1e055582e",
+      "title": "从习惯养成的视角，重新设计 2027 年的「年度计划」",
+      "url": "https://sspai.com/post/120381",
+      "summary": "目标就是用来实现的。计划就是用来完成的。 查看全文",
+      "source_id": "sspai",
+      "source_name": "少数派",
+      "category": "rss",
+      "tag": "效率",
+      "published_at": "2026-12-23T17:31:30+08:00",
       "meta_badge": "",
       "discussion_url": "",
       "audio_url": "",
