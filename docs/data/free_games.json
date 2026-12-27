@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T14:01:41+08:00",
+  "generated_at": "2026-12-27T23:28:11+08:00",
   "is_seed": false,
   "counts": {
     "active": 39,
@@ -577,14 +577,14 @@
       "source": "GamerPower"
     },
     {
-      "id": "eaa3965ee1a6",
-      "title": "Mystery Game 12 - Holiday Sale 2026",
+      "id": "726717d416f2",
+      "title": "Monument Valley 3",
       "platform": "epic",
       "platform_label": "Epic Games",
       "status": "upcoming",
       "original_price": "",
-      "url": "https://store.epicgames.com/zh-CN/free-games",
-      "image_url": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+      "url": "https://store.epicgames.com/zh-CN/p/monument-valley-3-e8f642",
+      "image_url": "https://cdn1.epicgames.com/spt-assets/4b555b48044646f78cb7a98425cc083e/monument-valley-3-128ta.png",
       "description": "即将限时免费（敬请期待）",
       "start_at": "2026-12-28T00:00:00+08:00",
       "end_at": "2026-12-29T00:00:00+08:00",
