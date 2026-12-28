@@ -336,6 +336,7 @@ function initNewspaper() {
         <article class="np-analysis-item np-story-clickable" data-story-id="${escapeHtml(item.id)}">
           ${item.kicker ? `<span class="np-kicker">${escapeHtml(item.kicker)}</span>` : ""}
           ${renderHeadlineBlock(item, langMode, "h3")}
+          ${renderSummaryBlock(item, langMode)}
           ${renderMetaLine(item)}
         </article>
       `
@@ -397,6 +398,9 @@ function initNewspaper() {
       `
       : "";
 
+    const subLeadCount = (edition.sub_leads || []).length;
+    const subLeadGridClass = subLeadCount === 2 ? "np-subleads-grid np-subleads-cols-2" : "np-subleads-grid";
+
     return `
       <section class="np-front-grid">
         <aside class="np-col-wire">
@@ -420,7 +424,6 @@ function initNewspaper() {
           `
               : ""
           }
-          ${subLeadsHtml ? `<div class="np-subleads-grid">${subLeadsHtml}</div>` : ""}
         </section>
 
         <aside class="np-col-side">
@@ -432,6 +435,7 @@ function initNewspaper() {
           ${analysisHtml}
         </aside>
       </section>
+      ${subLeadsHtml ? `<section class="np-subleads-band"><div class="${subLeadGridClass}">${subLeadsHtml}</div></section>` : ""}
       ${desksHtml}
       ${frenchHtml}
     `;

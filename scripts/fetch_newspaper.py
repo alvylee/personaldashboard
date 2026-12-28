@@ -786,13 +786,38 @@ def compose_edition(
         deduped.append(dict(s))
 
     clusters = cluster_stories(deduped)
+    title_tokens = {s["id"]: tokenize_title(s.get("title", ""), s.get("lang", "en")) for s in deduped}
     used_ids: set[str] = set()
+    front_page_stories: list[dict[str, Any]] = []
+
+    def is_same_event(candidate: dict[str, Any], existing_list: list[dict[str, Any]]) -> bool:
+        cid = candidate["id"]
+        ctok = title_tokens.get(cid, set())
+        for ex in existing_list:
+            eid = ex["id"]
+            if any(sib["id"] == cid for sib in clusters.get(eid, [])):
+                return True
+            if any(sib["id"] == eid for sib in clusters.get(cid, [])):
+                return True
+            etok = title_tokens.get(eid, set())
+            if len(ctok) < 2 or len(etok) < 2:
+                continue
+            inter = len(ctok & etok)
+            if inter < 2:
+                continue
+            union = len(ctok | etok)
+            jaccard = inter / union if union else 0.0
+            overlap = inter / min(len(ctok), len(etok))
+            if jaccard >= 0.22 or overlap >= 0.40:
+                return True
+        return False
 
     def pick_from(
         predicate: Callable[[dict[str, Any]], bool],
         count: int,
         prefer_distinct_outlets: bool = True,
         prefer_photo: bool = False,
+        avoid_same_event: bool = False,
     ) -> list[dict[str, Any]]:
         pool = [s for s in deduped if s["id"] not in used_ids and predicate(s)]
         pool.sort(
@@ -807,6 +832,8 @@ def compose_edition(
                 break
             if prefer_distinct_outlets and s.get("source") in used_outlets:
                 continue
+            if avoid_same_event and is_same_event(s, front_page_stories + chosen):
+                continue
             chosen.append(s)
             used_ids.add(s["id"])
             used_outlets.add(s.get("source", ""))
@@ -815,6 +842,8 @@ def compose_edition(
                 if len(chosen) >= count:
                     break
                 if s["id"] in used_ids:
+                    continue
+                if avoid_same_event and is_same_event(s, front_page_stories + chosen):
                     continue
                 chosen.append(s)
                 used_ids.add(s["id"])
@@ -831,30 +860,51 @@ def compose_edition(
     lead_raw = lead_candidates[0] if lead_candidates else (deduped[0] if deduped else None)
     if lead_raw:
         used_ids.add(lead_raw["id"])
+        front_page_stories.append(lead_raw)
 
-    # 2. Sub-leads: prefer 1 Canada/CBC + 1 Asia/Europe/World
+    # 2. Sub-leads (full-width 3-col strip): prefer 1 Canada/CBC + 2 World/Asia/Europe/Business
     sub_leads_raw: list[dict[str, Any]] = []
-    sub_leads_raw.extend(pick_from(lambda s: s.get("region") == "CA" and s.get("lang") == "en", 1, prefer_photo=True))
     sub_leads_raw.extend(
         pick_from(
-            lambda s: s.get("section") in {"world", "asia", "europe", "business_tech"} and s.get("lang") == "en",
-            2 - len(sub_leads_raw),
+            lambda s: s.get("region") == "CA" and s.get("lang") == "en",
+            1,
             prefer_photo=True,
+            avoid_same_event=True,
         )
     )
+    front_page_stories.extend(sub_leads_raw)
+    more_subs = pick_from(
+        lambda s: s.get("section") in {"world", "asia", "europe", "business_tech"} and s.get("lang") == "en",
+        3 - len(sub_leads_raw),
+        prefer_photo=True,
+        avoid_same_event=True,
+    )
+    sub_leads_raw.extend(more_subs)
+    front_page_stories.extend(more_subs)
 
-    # 3. World wire (5 concise dispatches)
-    wire_raw = pick_from(lambda s: s.get("section") in {"world", "europe", "asia", "americas"}, 5)
+    # 3. World wire (7 concise dispatches matching lead column height, no duplicate events)
+    wire_raw = pick_from(
+        lambda s: s.get("section") in {"world", "europe", "asia", "americas"},
+        7,
+        avoid_same_event=True,
+    )
+    front_page_stories.extend(wire_raw)
 
-    # 4. Analysis & essays (2)
+    # 4. Analysis & essays (3 items matching left/center height, no duplicate events)
     analysis_raw = pick_from(
         lambda s: s.get("source_id") in {"aeon", "atlantic", "mit-tech", "bbc-science", "nyt-arts"},
-        2,
+        3,
+        avoid_same_event=True,
     )
-    if len(analysis_raw) < 2:
-        analysis_raw.extend(
-            pick_from(lambda s: s.get("section") in {"culture", "business_tech"}, 2 - len(analysis_raw))
+    front_page_stories.extend(analysis_raw)
+    if len(analysis_raw) < 3:
+        more_ana = pick_from(
+            lambda s: s.get("section") in {"culture", "business_tech"},
+            3 - len(analysis_raw),
+            avoid_same_event=True,
         )
+        analysis_raw.extend(more_ana)
+        front_page_stories.extend(more_ana)
 
     # 5. Regional & topic desks (3 each)
     desks_raw: dict[str, list[dict[str, Any]]] = {}

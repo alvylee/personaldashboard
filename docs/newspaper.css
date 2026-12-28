@@ -764,7 +764,7 @@ a {
 }
 
 .np-wire-item {
-  padding: 12px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -968,28 +968,52 @@ a {
   font-weight: 600;
 }
 
-/* Sub-Leads */
-.np-subleads-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid var(--rule);
+/* Full-Width Sub-Leads Strip */
+.np-subleads-band {
+  padding: 20px 0 4px;
 }
 
-.np-sublead-card:first-child {
-  padding-right: 18px;
+.np-subleads-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+}
+
+.np-subleads-grid.np-subleads-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.np-sublead-card {
+  padding: 0 20px;
   border-right: 1px solid var(--rule);
 }
 
+.np-sublead-card:first-child {
+  padding-left: 0;
+}
+
+.np-sublead-card:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
 .np-sublead-card .np-hl-primary {
-  font-size: 1.15rem;
+  font-size: 1.14rem;
   font-weight: 700;
 }
 
 .np-sublead-card .np-hl-secondary {
-  font-size: 0.86rem;
+  font-size: 0.85rem;
+}
+
+.np-sublead-card .np-sum-primary,
+.np-sublead-card .np-sum-secondary,
+.np-desk-card .np-sum-primary,
+.np-desk-card .np-sum-secondary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
 }
 
 /* Right Column: 3-Min Briefing + Analysis */
@@ -1067,6 +1091,21 @@ a {
 
 .np-analysis-item .np-hl-secondary {
   font-size: 0.82rem;
+}
+
+.np-analysis-item .np-sum-primary,
+.np-analysis-item .np-sum-secondary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  margin-top: 5px;
+}
+
+.np-analysis-item .np-sum-secondary {
+  font-size: 0.76rem;
 }
 
 /* Below-the-fold Section Desks */
@@ -1423,11 +1462,14 @@ a {
     border-left: 0;
   }
 
+  .np-subleads-grid,
+  .np-subleads-grid.np-subleads-cols-2,
   .np-desk-grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
   }
 
+  .np-sublead-card,
   .np-desk-card {
     padding: 0;
     border-right: 0;
@@ -1490,15 +1532,23 @@ a {
 
   .np-front-grid,
   .np-subleads-grid,
+  .np-subleads-grid.np-subleads-cols-2,
   .np-desk-grid-3 {
     grid-template-columns: 1fr;
   }
 
   .np-col-wire,
   .np-col-side,
-  .np-sublead-card:first-child {
+  .np-sublead-card,
+  .np-desk-card {
     padding: 0;
     border: 0;
+  }
+
+  .np-sublead-card,
+  .np-desk-card {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
   }
 
   .np-col-wire {

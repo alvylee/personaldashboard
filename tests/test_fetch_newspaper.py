@@ -146,6 +146,52 @@ class TestFetchNewspaper(unittest.TestCase):
         m3 = fn.merge_editions(ed3, m2, now=now, max_editions=2)
         self.assertEqual([e["id"] for e in m3["editions"]], ["2026-12-29-evening", "2026-12-29-morning"])
 
+    def test_front_page_avoids_duplicate_events_and_balances_counts(self):
+        now = datetime(2026, 12, 28, 18, 45, tzinfo=CST)
+        base_ts = now.timestamp()
+
+        def mk(i, sid, src, sec, reg, title, img=""):
+            return {
+                "id": f"st-{i}", "source_id": sid, "source": src, "section": sec, "region": reg,
+                "lang": "en", "weight": 9, "title": title, "summary": f"Summary {i}",
+                "url": f"https://ex.com/{i}", "image_url": img, "image_caption_raw": "",
+                "published_at": now.isoformat(timespec="seconds"), "published_ts": base_ts - i * 60,
+                "published_label": "1h ago",
+            }
+
+        items = [
+            mk(1, "nyt-world", "NYT", "world", "US", "Major diplomatic summit reaches maritime treaty accord", "https://img/1.jpg"),
+            # Duplicate event from two other outlets — must appear in perspectives, NOT sub_leads/wire
+            mk(2, "npr-world", "NPR", "world", "US", "Maritime treaty accord signed at major diplomatic summit", "https://img/2.jpg"),
+            mk(3, "cna-world", "CNA", "world", "SG", "Diplomatic summit finalizes maritime treaty accord today", "https://img/3.jpg"),
+            # Distinct sub-leads (3)
+            mk(4, "cbc-top", "CBC", "americas", "CA", "Canada expands high-frequency winter rail corridor", "https://img/4.jpg"),
+            mk(5, "bbc-europe", "BBC Europe", "europe", "EU", "European libraries digitize historical morning newspapers", "https://img/5.jpg"),
+            mk(6, "bbc-asia", "BBC Asia", "asia", "APAC", "Regional cities open night museum passes for winter", "https://img/6.jpg"),
+            # Distinct wire items (7)
+            mk(7, "dw-top", "DW", "world", "DE", "Alpine operators introduce quiet sleeper carriages"),
+            mk(8, "aljazeera", "AJ", "world", "ME", "Solar desalination cuts coastal water tariffs"),
+            mk(9, "euronews", "Euronews", "europe", "EU", "Repair cafes win municipal right-to-repair grants"),
+            mk(10, "cna-asia", "CNA Asia", "asia", "SG", "ASEAN ports adopt paperless customs clearance"),
+            mk(11, "cbc-canada", "CBC Canada", "americas", "CA", "Great Lakes towns restore coastal wetland buffers"),
+            mk(12, "bbc-world", "BBC World", "world", "UK", "Andean vault doubles drought-hardy potato seeds"),
+            mk(13, "france24-en", "France 24", "europe", "FR", "Paris expands electric river barges along Seine"),
+            # Distinct analysis items (3)
+            mk(14, "aeon", "Aeon", "culture", "GLOBAL", "Finite morning editions calm algorithmic attention fatigue"),
+            mk(15, "atlantic", "Atlantic", "culture", "US", "Hand-bound paper notebooks outlast productivity apps"),
+            mk(16, "mit-tech", "MIT Tech", "business_tech", "US", "Compact on-device speech models improve offline audio"),
+        ]
+        ed = fn.compose_edition(items, now=now, translate_fetcher=lambda t, l: f"译:{t}")
+        self.assertEqual(len(ed["sub_leads"]), 3)
+        self.assertEqual(len(ed["world_wire"]), 7)
+        self.assertEqual(len(ed["analysis"]), 3)
+        lead_persp_sources = {p["source"] for p in ed["lead"]["perspectives"]}
+        self.assertIn("NPR", lead_persp_sources)
+        self.assertIn("CNA", lead_persp_sources)
+        fp_ids = {ed["lead"]["id"]} | {x["id"] for x in ed["sub_leads"]} | {x["id"] for x in ed["world_wire"]}
+        self.assertNotIn("st-2", fp_ids)
+        self.assertNotIn("st-3", fp_ids)
+
 
 if __name__ == "__main__":
     unittest.main()
