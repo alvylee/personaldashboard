@@ -1,6 +1,6 @@
 {
   "is_sample": false,
-  "generated_at": "2026-12-28T19:01:54+08:00",
+  "generated_at": "2026-12-28T19:08:35+08:00",
   "editions": [
     {
       "id": "2026-12-28-evening",
@@ -8,8 +8,8 @@
       "vol": "VOL. I · NO. 001",
       "date_en": "MONDAY, DECEMBER 28, 2026",
       "date_zh": "2026年12月28日 星期一 · 晚报",
-      "edition_time": "19:01 CST",
-      "outlet_count": 37,
+      "edition_time": "19:08 CST",
+      "outlet_count": 42,
       "briefing": [
         {
           "tag": "GLOBAL · 国际头条",
@@ -32,7 +32,7 @@
         "section": "world",
         "region": "US",
         "source": "New York Times",
-        "published_label": "10m ago",
+        "published_label": "8m ago",
         "lang": "en",
         "title": "Live Updates: Trump Says U.S. Has Launched Military Strike on Cuba",
         "title_zh": "实时更新：特朗普称美国已对古巴发动军事打击",
@@ -47,11 +47,11 @@
           {
             "source": "CNA",
             "region": "SG",
-            "angle_zh": "世界对特朗普宣布的美国对古巴的军事打击做出反应",
+            "angle_zh": "世界对特朗普宣布的美国对古巴的军事打击作出反应",
             "url": "https://www.channelnewsasia.com/world/united-states-cuba-military-strikes-trump-reaction-6739396"
           },
           {
-            "source": "CBC News",
+            "source": "CBC World",
             "region": "CA",
             "angle_zh": "特朗普称美国对古巴进行了“精确打击”",
             "url": "https://www.cbc.ca/news/world/trump-us-cuba-9.7475509?cmp=rss"
@@ -75,7 +75,7 @@
           "id": "np-52c1e5446e21",
           "section": "americas",
           "region": "CA",
-          "source": "CBC News",
+          "source": "CBC World",
           "published_label": "12h ago",
           "lang": "en",
           "title": "Trump says chips export control bill can become law, but he won't sign it",
@@ -85,8 +85,8 @@
           "url": "https://www.cbc.ca/news/world/trump-export-control-bill-signature-9.7475394?cmp=rss",
           "kicker": "AMERICAS & CANADA · DISPATCH",
           "image_url": "https://i.cbc.ca/ais/dc571c91-3e01-4297-8cab-0a1b8c91018d,1798409377545/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C195%2C3742%2C2104%29%3B",
-          "image_caption_en": "Photo: CBC News — Donald Trump speaks with Xi Jinping",
-          "image_caption_zh": "配图：CBC News"
+          "image_caption_en": "Photo: CBC World — Donald Trump speaks with Xi Jinping",
+          "image_caption_zh": "配图：CBC World"
         },
         {
           "id": "np-886ee0adecee",
@@ -97,8 +97,8 @@
           "lang": "en",
           "title": "Havana port strikes: Trump talks of 'freeing Cuba'",
           "title_zh": "哈瓦那港口罢工：特朗普谈论“解放古巴”",
-          "summary": "President Donald Trump said on December 28 that the US had launched military strikes on Cuba, a dramatic escalation after months of threats against its government and an economic stranglehold on the island that has dramatically worsened living conditions for ordinary Cubans. The Guardian's bureau chief, David Smith, t…",
-          "summary_zh": "唐纳德·特朗普总统12月28日表示，美国对古巴发动了军事打击，在对古巴政府进行数月威胁以及对该岛的经济封锁后，军事打击急剧升级，导致普通古巴人的生活条件急剧恶化。 《卫报》分社社长大卫·史密斯 (David Smith)...",
+          "summary": "President Donald Trump said on December 28 that the US had launched military strikes on Cuba, a dramatic escalation after months of threats against its government and an economic stranglehold on the island that has dramatically worsened living conditions for ordinary Cubans. The Guardian's bureau chief, David Smith, tells us more.",
+          "summary_zh": "唐纳德·特朗普总统12月28日表示，美国对古巴发动了军事打击，在对古巴政府进行数月威胁以及对该岛的经济封锁后，军事打击急剧升级，导致普通古巴人的生活条件急剧恶化。 《卫报》分社社长大卫·史密斯告诉我们更多信息。",
           "url": "https://www.france24.com/en/video/20261228-havana-port-strikes-trump-talks-of-freeing-cuba",
           "kicker": "EUROPE · DISPATCH",
           "image_url": "https://s.france24.com/media/display/05ca2218-02a0-11f2-90f6-216aed18483f/w:1024/p:16x9/EN-20261228-100114-100736-CS.jpg",
@@ -190,14 +190,14 @@
           "url": "https://www.channelnewsasia.com/world/trump-calls-fed-biggest-us-enemy-over-china-or-russia-6738676"
         },
         {
-          "id": "np-37c88516a020",
+          "id": "np-dcf8f2717f8e",
           "section": "asia",
           "region": "SG",
           "source": "CNA Asia",
           "published_label": "4h ago",
           "lang": "en",
-          "title": "Ousted Bangladesh PM Hasina fails to return home from India amid opposition to her return",
-          "title_zh": "被赶下台的孟加拉国总理哈西娜因印度反对而未能从印度回国",
+          "title": "Ousted PM Hasina says Bangladesh barred her entry as clashes kill seven",
+          "title_zh": "被驱逐的总理哈西娜表示孟加拉国禁止她入境，因为冲突导致七人死亡",
           "summary": "Bangladesh's ousted Prime Minister Sheikh Hasina smiled and waved to reporters as she stepped out of a car at the Benapole Land Port, and was dressed in a trademark green, handwoven sari, with its loose end draped over her head.",
           "summary_zh": "孟加拉国被驱逐的总理谢赫·哈西娜在贝纳波勒陆港走下汽车时微笑着向记者挥手，她穿着标志性的绿色手工编织纱丽，纱尾搭在头上。",
           "url": "https://www.channelnewsasia.com/asia/bangladesh-ousted-prime-minister-hasina-reaches-india-border-6739011"
@@ -236,7 +236,7 @@
           "section": "culture",
           "region": "US",
           "source": "NYT Arts",
-          "published_label": "8h ago",
+          "published_label": "9h ago",
           "lang": "en",
           "title": "New Basquiat Exhibition in Miami Illuminates Hidden Imagery in His Paintings",
           "title_zh": "巴斯奎特在迈阿密举办的新展览揭示了他画作中隐藏的意象",
@@ -250,7 +250,7 @@
           "section": "business_tech",
           "region": "GLOBAL",
           "source": "BBC Science",
-          "published_label": "12h ago",
+          "published_label": "13h ago",
           "lang": "en",
           "title": "US northeast braces for another powerful winter storm",
           "title_zh": "美国东北部准备迎接另一场强大的冬季风暴",
@@ -263,18 +263,18 @@
       "desks": {
         "china": [
           {
-            "id": "np-dd314ca50714",
+            "id": "np-14e391713726",
             "section": "china",
             "region": "HK",
             "source": "SCMP China",
-            "published_label": "3h ago",
+            "published_label": "13h ago",
             "lang": "en",
-            "title": "Trump says Cuba ‘ready to talk’ after US strikes drone and missile sites",
-            "title_zh": "特朗普称古巴“准备好在美国袭击无人机和导弹基地后进行对话”",
-            "summary": "The United States launched and completed a precision strike against Cuba to “eliminate its offensive drone and missile programme”, US President Donald Trump announced on social media on Monday. “We have destroyed the Military Facility and Naval Shipyard in the Port of Havana, which is where the Cuban Regime has been b…",
-            "summary_zh": "美国总统唐纳德·特朗普周一在社交媒体上宣布，美国对古巴发动并完成了精确打击，以“消除其进攻性无人机和导弹计划”。 “我们摧毁了哈瓦那港的军事设施和海军造船厂，古巴政权一直在那里……",
-            "url": "https://www.scmp.com/news/china/diplomacy/article/3379531/us-carries-out-precision-strike-against-cuba-targeting-drone-missile-programme-trump",
-            "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/28/1e5c8893-00dd-4a1f-b279-30a2d8c31522_f464d3b0.jpg?itok=7kZ3BpxO&v=1798447070",
+            "title": "In U-turn, Trump says he won’t sign ‘misguided’ China chip bill but will let it become law",
+            "title_zh": "特朗普大转弯表示，他不会签署“误导性”的中国芯片法案，但会让它成为法律",
+            "summary": "US President Donald Trump said on Sunday he would not sign the China-focused chip control legislation but would allow the “misguided legislation” to move forward, reversing his earlier commitment to put pen to paper. In a lengthy statement on social media, Trump said the legislation is “not necessary” and would do “serious damage” to US-China relations. He argued that the US already has the legal authority needed to protect advanced chips. “Importantly, the Export Controls Modernisation Act of...",
+            "summary_zh": "美国总统唐纳德·特朗普周日表示，他不会签署针对中国的芯片控制立法，但将允许“误导性立法”继续推进，这推翻了他之前落笔的承诺。特朗普在社交媒体上发表长篇声明称，这项立法“没有必要”，并将对美中关系造成“严重损害”。他认为，美国已经拥有保护先进芯片所需的法律权力。 “重要的是，出口管制现代化法案......",
+            "url": "https://www.scmp.com/news/us/politics/article/3379474/trump-says-he-wont-sign-misguided-china-chip-bill-will-let-it-become-law",
+            "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/28/26214368-d001-4a8e-8b43-eaeb71961b04_949fad41.jpg?itok=Suq6TSXQ&v=1798409248",
             "image_caption_en": "Photo: SCMP China",
             "image_caption_zh": "配图：SCMP China"
           },
@@ -287,8 +287,8 @@
             "lang": "en",
             "title": "Prince, Spy, Vampire: Inside the Multiverse of China’s Hottest Janitor",
             "title_zh": "王子、间谍、吸血鬼：走进中国最炙手可热的清洁工的多元宇宙",
-            "summary": "Chen Jingfu’s unexpected fame underscores a growing appetite across China for authenticity over carefully manufactured celebrity images.",
-            "summary_zh": "陈景福的出人意料的名气凸显出中国各地对精心制作的名人形象的真实性的兴趣日益增长。",
+            "summary": "Two months ago, Chen Jingfu was cleaning floors at a shopping mall in northeastern China. Now, the 54-year-old is one of the country’s unlikely heartthrobs, attracting crowds of admirers, rubbing shoulders with local dignitaries, and landing deals with major brands. His rise to fame began in October, when a video of him riding a floor-cleaning machine through an upscale mall in Shenyang, capital of Liaoning province, went viral. Admirers singled out his prominent nose, dark eyes, and defined jawline, comparing him to everyone from movie star Hu Ge, who played Ah Bao in “ Blossoms Shanghai ,” directed by Wong Kar…",
+            "summary_zh": "两个月前，陈景富正在东北一家商场打扫地板。现在，这位 54 岁的年轻人成为了这个国家意想不到的万人迷之一，吸引了大批崇拜者，与当地政要交往，并与各大品牌达成了交易。他的成名始于十月份，当时一段他骑着洗地机穿过辽宁省省会沉阳市一家高档购物中心的视频在网上疯传。崇拜者们特别关注他突出的鼻子、黑眼睛和轮廓分明的下巴轮廓，将他与王家导演的《花开上海》中饰演阿宝的电影明星胡歌的所有人进行比较……",
             "url": "https://www.sixthtone.com/news/1019440/Prince, Spy, Vampire: Inside the Multiverse of China’s Hottest Janitor",
             "image_url": "https://cloud.sixthtone.com/image/202612/44f757a141c541cc8f0a2ffd85e68561.jpg",
             "image_caption_en": "Photo: Sixth Tone",
@@ -351,28 +351,15 @@
             "lang": "zh",
             "title": "杭州商圈轎車衝撞過馬路行人 8人搶救中",
             "title_zh": "杭州商圈轎車衝撞過馬路行人 8人搶救中",
-            "summary": "（中央社記者張淑伶北京28日電）杭州商圈今天發生轎車衝撞正在過馬路行人的事故，警方通報，2人傷勢較重，肇事司機被拘，已排除酒駕嫌疑。媒體報導至少8人正在搶救。網友議論，這是否又是一起「報復社會」的案件。",
-            "summary_zh": "（中央社記者張淑伶北京28日電）杭州商圈今天發生轎車衝撞正在過馬路行人的事故，警方通報，2人傷勢較重，肇事司機被拘，已排除酒駕嫌疑。媒體報導至少8人正在搶救。網友議論，這是否又是一起「報復社會」的案件。",
-            "url": "https://www.cna.com.tw/news/acn/202612280189.aspx"
+            "summary": "（中央社記者 張淑伶 北京28日電）杭州商圈今天發生轎車衝撞正在過馬路行人的事故，警方通報，2人傷勢較重，肇事司機被拘，已排除酒駕嫌疑。媒體報導至少8人正在搶救。網友議論，這是否又是一起「報復社會」的案件。 杭州市公安局交通管理支隊發布警情通報，下午1時17分許，杭州市延安路發生一起交通事故，造成多人受傷。 通報說，傷者正在全力救治中，其中2人傷勢較重。肇事車輛司機為25歲的高姓男子，已被公安機關控制，排除酒駕嫌疑。事故原因正在進一步調查中。 綜合媒體報導，事故發生地點位於杭州湖濱商圈的延安路與學士路交會處。",
+            "summary_zh": "（中央社記者 張淑伶 北京28日電）杭州商圈今天發生轎車衝撞正在過馬路行人的事故，警方通報，2人傷勢較重，肇事司機被拘，已排除酒駕嫌疑。媒體報導至少8人正在搶救。網友議論，這是否又是一起「報復社會」的案件。 杭州市公安局交通管理支隊發布警情通報，下午1時17分許，杭州市延安路發生一起交通事故，造成多人受傷。 通報說，傷者正在全力救治中，其中2人傷勢較重。肇事車輛司機為25歲的高姓男子，已被公安機關控制，排除酒駕嫌疑。事故原因正在進一步調查中。 綜合媒體報導，事故發生地點位於杭州湖濱商圈的延安路與學士路交會處。",
+            "url": "https://www.cna.com.tw/news/acn/202612280189.aspx",
+            "image_url": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
+            "image_caption_en": "Photo: 中央社 · 两岸",
+            "image_caption_zh": "配图：中央社 · 两岸"
           }
         ],
         "asia": [
-          {
-            "id": "np-4119bf2c6217",
-            "section": "asia",
-            "region": "APAC",
-            "source": "BBC Asia",
-            "published_label": "1d ago",
-            "lang": "en",
-            "title": "Unrest grows in Bangladesh border town ahead of Sheikh Hasina's planned return",
-            "title_zh": "在谢赫·哈西娜计划返回之前，孟加拉国边境小镇的骚乱加剧",
-            "summary": "Awami League activists erect barricades as police boost security ahead of the ex-PM's planned return.",
-            "summary_zh": "在前总理计划返回之前，警方加强了安全保卫，人民联盟活动人士竖起路障。",
-            "url": "https://www.bbc.co.uk/news/articles/cqrkk011ggjno?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/bff6/live/8eaca4c0-01c9-11f2-a4e0-91bc7e36df38.jpg",
-            "image_caption_en": "Photo: BBC Asia",
-            "image_caption_zh": "配图：BBC Asia"
-          },
           {
             "id": "np-68acddfdac8d",
             "section": "asia",
@@ -390,16 +377,32 @@
             "image_caption_zh": "配图：CNA Asia"
           },
           {
+            "id": "np-f530917aa2bd",
+            "section": "asia",
+            "region": "APAC",
+            "source": "BBC Asia",
+            "published_label": "35m ago",
+            "lang": "en",
+            "title": "Indian-administered Kashmir sees heaviest snowfall in a decade",
+            "title_zh": "印控克什米尔遭遇十年来最大降雪",
+            "summary": "Snowfall in Indian-administered Kashmir has exceeded the total recorded in any winter over the past decade, the weather department says.",
+            "summary_zh": "气象部门表示，印控克什米尔地区的降雪量已超过过去十年中任何一个冬季的降雪总量。",
+            "url": "https://www.bbc.co.uk/news/videos/cqj9914kk88ko?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/3778/live/f7066630-028e-11f2-857b-116d6e26972c.jpg",
+            "image_caption_en": "Photo: BBC Asia",
+            "image_caption_zh": "配图：BBC Asia"
+          },
+          {
             "id": "np-9267751df84e",
             "section": "asia",
             "region": "APAC",
             "source": "BBC 中文",
-            "published_label": "37m ago",
+            "published_label": "44m ago",
             "lang": "zh",
             "title": "特朗普稱美軍「精準攻擊」哈瓦那設施 古巴斥「違反國際法」",
             "title_zh": "特朗普稱美軍「精準攻擊」哈瓦那設施 古巴斥「違反國際法」",
-            "summary": "特朗普（川普）稱，美軍部隊在其指示下對古巴發動「精確打擊」，摧毀對方「數量相當龐大」的武器。",
-            "summary_zh": "特朗普（川普）稱，美軍部隊在其指示下對古巴發動「精確打擊」，摧毀對方「數量相當龐大」的武器。",
+            "summary": "美國總統特朗普（Donald Trump；川普）稱，美軍已按照其指示，對古巴策動攻擊。 特朗普於美東時間星期一（12月28日）凌晨在「真相社交」（TRUTH Social）發文稱：「美國軍方及美國南方司令部已對古巴發動精確打擊，旨在摧毀其規模龐大的攻擊性無人機及導彈計劃。」 特朗普聲稱，攻擊行動「徹底成功」，美方已清除古方「數量相當龐大」的武器，而如今哈瓦那已準備好與華府對話。古巴通訊部批評美方行動「違反國際法」，要求美方「尊重古巴主權」。 特朗普向福克斯新聞（Fox News；霍士新聞）表示，美軍戰機向古巴境內目標投下32枚炸彈，古巴軍方未曾還火。",
+            "summary_zh": "美國總統特朗普（Donald Trump；川普）稱，美軍已按照其指示，對古巴策動攻擊。 特朗普於美東時間星期一（12月28日）凌晨在「真相社交」（TRUTH Social）發文稱：「美國軍方及美國南方司令部已對古巴發動精確打擊，旨在摧毀其規模龐大的攻擊性無人機及導彈計劃。」 特朗普聲稱，攻擊行動「徹底成功」，美方已清除古方「數量相當龐大」的武器，而如今哈瓦那已準備好與華府對話。古巴通訊部批評美方行動「違反國際法」，要求美方「尊重古巴主權」。 特朗普向福克斯新聞（Fox News；霍士新聞）表示，美軍戰機向古巴境內目標投下32枚炸彈，古巴軍方未曾還火。",
             "url": "https://www.bbc.com/zhongwen/articles/cq622ekp6e36o/trad?at_medium=RSS&at_campaign=rss",
             "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/11be/live/f0c22a30-02a6-11f2-842d-97e6dbca8917.jpg",
             "image_caption_en": "Photo: BBC 中文",
@@ -424,18 +427,18 @@
             "image_caption_zh": "配图：France 24"
           },
           {
-            "id": "np-9a6401940dc4",
+            "id": "np-2bd33f48ddc6",
             "section": "europe",
             "region": "EU",
             "source": "BBC Europe",
-            "published_label": "2d ago",
+            "published_label": "3d ago",
             "lang": "en",
-            "title": "Pope Leo prays for children in Ukraine, Gaza and Sudan in Christmas blessing",
-            "title_zh": "教皇利奥在圣诞祝福中为乌克兰、加沙和苏丹的儿童祈祷",
-            "summary": "The pontiff spoke of the darkness of ongoing conflicts, as well as that experienced by the lonely and the homeless.",
-            "summary_zh": "教宗谈到了持续冲突的黑暗，以及孤独者和无家可归者所经历的一切。",
-            "url": "https://www.bbc.co.uk/news/articles/crp331wp7gnlo?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/d563/live/787cf3c0-005d-11f2-b462-6bbda1ac84cb.jpg",
+            "title": "Sale of Meta smart glasses banned in Netherlands",
+            "title_zh": "荷兰禁止​​销售 Meta 智能眼镜",
+            "summary": "Meta said it would appeal, saying the decision was based on \"an incorrect assessment\" of its products and privacy protections.",
+            "summary_zh": "Meta 表示将上诉，称这一决定是基于对其产品和隐私保护的“错误评估”。",
+            "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7a21/live/09aacc20-ff9e-11f1-857b-116d6e26972c.jpg",
             "image_caption_en": "Photo: BBC Europe",
             "image_caption_zh": "配图：BBC Europe"
           },
@@ -450,7 +453,10 @@
             "title_zh": "新加坡对 Megaspeed 涉嫌非法转让 Nvidia 芯片提出刑事指控",
             "summary": "Megaspeed International, at the centre of a US investigation involving Nvidia, was charged on Monday in Singapore over the alleged illegal transfer of high-value servers containing Nvidia AI chips.",
             "summary_zh": "Megaspeed International 是涉及 Nvidia 的美国调查的中心，周一在新加坡被指控非法转让包含 Nvidia AI 芯片的高价值服务器。",
-            "url": "https://www.euronews.com/2026/12/28/singapore-brings-criminal-charges-against-megaspeed-over-alleged-illegal-transfers-of-nvid"
+            "url": "https://www.euronews.com/2026/12/28/singapore-brings-criminal-charges-against-megaspeed-over-alleged-illegal-transfers-of-nvid",
+            "image_url": "https://images.euronews.com/articles/stories/10/05/02/63/1200x675_cmsv2_7ea19925-3e51-5239-b6a9-02ce5cc6d143-10050263.jpg",
+            "image_caption_en": "Photo: Euronews",
+            "image_caption_zh": "配图：Euronews"
           }
         ],
         "americas": [
@@ -458,8 +464,8 @@
             "id": "np-9eaebeaa74bb",
             "section": "americas",
             "region": "CA",
-            "source": "CBC News",
-            "published_label": "32m ago",
+            "source": "CBC World",
+            "published_label": "39m ago",
             "lang": "en",
             "title": "Trump says the U.S. has carried out a 'precision strike' on Cuba",
             "title_zh": "特朗普称美国对古巴进行了“精确打击”",
@@ -467,40 +473,40 @@
             "summary_zh": "唐纳德·特朗普总统表示，美国对古巴发动了军事打击，这是在连续数月威胁古巴政府并加强对古巴的经济控制之后，这次军事打击的急剧升级，这导致普通古巴人的生活条件急剧恶化。",
             "url": "https://www.cbc.ca/news/world/trump-us-cuba-9.7475509?cmp=rss",
             "image_url": "https://i.cbc.ca/ais/6fc580f8-2127-4f99-814b-5af8a0e3e8e2,1798455395681/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C23%2C4896%2C2754%29%3B",
-            "image_caption_en": "Photo: CBC News — A man in a suit.",
+            "image_caption_en": "Photo: CBC World — A man in a suit.",
+            "image_caption_zh": "配图：CBC World"
+          },
+          {
+            "id": "np-4a8fcff3706a",
+            "section": "americas",
+            "region": "CA",
+            "source": "CBC News",
+            "published_label": "2h ago",
+            "lang": "en",
+            "title": "U.S. auto sector dreads Trump's 'catastrophic' Jan. 1 tariffs — just like Canadians",
+            "title_zh": "美国汽车行业对特朗普 1 月 1 日的“灾难性”关税感到恐惧——就像加拿大人一样",
+            "summary": "U.S. auto industry analysts, and at least one executive, warn of a manufacturing standstill if U.S. President Donald Trump hikes import duties on Canadian vehicles, automobile parts and steel to 50 per cent.",
+            "summary_zh": "美国汽车行业分析师和至少一位高管警告称，如果美国总统唐纳德·特朗普将加拿大汽车、汽车零部件和钢铁的进口关税提高至 50%，制造业将陷入停滞。",
+            "url": "https://www.cbc.ca/news/world/analysis-trump-auto-tariffs-doubling-canada-us-manufacturing-9.7474854?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/c5efecc4-86b0-466d-8603-d59c48c52785,1798213094557/full/max/0/default.jpg?im=Crop%2Crect%3D%28145%2C169%2C6118%2C3441%29%3B",
+            "image_caption_en": "Photo: CBC News — Two layers of automobiles on a truck beneath a sign saying BRIDGE TO USA",
             "image_caption_zh": "配图：CBC News"
           },
           {
-            "id": "np-a2c518472a45",
+            "id": "np-1a929230e65a",
             "section": "americas",
             "region": "CA",
             "source": "CBC Canada",
-            "published_label": "8h ago",
+            "published_label": "10h ago",
             "lang": "en",
-            "title": "Canadian astronaut Joshua Kutryk tackles International Space Station repairs on 4th spacewalk",
-            "title_zh": "加拿大宇航员约书亚·库特里克在第四次太空行走中负责国际空间站的维修工作",
-            "summary": "During their latest spacewalk, Canadian astronaut Joshua Kutryk and NASA astronaut Anil Menon successfully removed a faulty pump weighing about 350 kilograms and bolted into place a spare that had been delivered to the station 17 years ago.",
-            "summary_zh": "在最近一次太空行走中，加拿大宇航员约书亚·库特里克 (Joshua Kutryk) 和 NASA 宇航员阿尼尔·梅农 (Anil Menon) 成功拆除了一个重约 350 公斤的故障泵，并用螺栓固定了 17 年前运送到国际空间站的备用泵。",
-            "url": "https://www.cbc.ca/news/science/joshua-kutryk-spacewalk-international-space-station-9.7475458?cmp=rss",
-            "image_url": "https://i.cbc.ca/ais/343cfba6-001f-4162-81ab-a3de478f1f00,1798422809984/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C96%2C3744%2C2106%29%3B",
-            "image_caption_en": "Photo: CBC Canada — Students sit on the floor of a gymnasium as a video is projected on a large screen.",
+            "title": "Powerful B.C. storm topples Haida Gwaii's beloved Balance Rock",
+            "title_zh": "强大的BC省风暴摧毁了海达·瓜伊 (Haida Gwaii) 心爱的平衡岩",
+            "summary": "A powerful Boxing Day storm that battered British Columbia's coast has toppled one of Haida Gwaii's most recognizable natural landmarks, Balance Rock. The massive boulder had rested on the tip of a much smaller rock along the rocky shoreline north of Skidegate on Graham Island.",
+            "summary_zh": "一场强大的节礼日风暴袭击了不列颠哥伦比亚省海岸，摧毁了海达瓜伊最知名的自然地标之一平衡岩。这块巨大的巨石停在格雷厄姆岛斯基德盖特以北岩石海岸线上一块小得多的岩石的尖端上。",
+            "url": "https://www.cbc.ca/news/canada/british-columbia/haida-gwaii-s-beloved-balance-rock-toppled-amid-b-c-storm-9.7475439?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/5aff5b7b-692c-4e29-8775-edff05f9e382,1798417818789/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C350%2C6500%2C3656%29%3B",
+            "image_caption_en": "Photo: CBC Canada — A man is silhouetted while using his phone to take a photograph of Balance Rock in Haida Gwaii.",
             "image_caption_zh": "配图：CBC Canada"
-          },
-          {
-            "id": "np-25bd179943f9",
-            "section": "americas",
-            "region": "CA",
-            "source": "CBC World",
-            "published_label": "21h ago",
-            "lang": "en",
-            "title": "At least 21 killed in stampede ahead of French rapper Tiakola's concert in Cameroon: authorities",
-            "title_zh": "法国说唱歌手蒂亚科拉喀麦隆演唱会前夕发生踩踏事故，至少21人死亡",
-            "summary": "A stampede in Cameroon's capital, Yaoundé, ahead of a concert by French rapper Tiakola left at least 21 people dead and 31 others injured, authorities said Sunday.",
-            "summary_zh": "当局周日表示，法国说唱歌手蒂亚科拉 (Tiakola) 举行音乐会之前，喀麦隆首都雅温得发生踩踏事件，造成至少 21 人死亡、31 人受伤。",
-            "url": "https://www.cbc.ca/news/world/cameroon-concert-stampede-tiakola-9.7475264?cmp=rss",
-            "image_url": "https://i.cbc.ca/ais/a3435977-c8e6-4f39-a252-08d4ab469cca,1798376811680/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C241%2C2500%2C1406%29%3B",
-            "image_caption_en": "Photo: CBC World — Emergency workers are seen at the back of an ambulance.",
-            "image_caption_zh": "配图：CBC World"
           }
         ],
         "business_tech": [
@@ -545,8 +551,8 @@
             "lang": "en",
             "title": "AI is giving people an extreme case of future shock",
             "title_zh": "人工智能正在给人们带来未来冲击的极端情况",
-            "summary": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software Claude was toiling away, organizing what would turn out to be a more than 1,600-person conference on AI…",
-            "summary_zh": "去年八月，约翰·霍普金斯大学历史学教授路易斯·海曼在马里兰州大洋城的海滩上和儿子玩耍。当 Hyman 休息并享受一些美好时光时，Anthropic 的 AI 软件 Claude 正在埋头苦干，组织一场 1,600 多人的 AI 会议……",
+            "summary": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software Claude was toiling away, organizing what would turn out to be a more than 1,600-person conference on AI and the…",
+            "summary_zh": "去年八月，约翰·霍普金斯大学历史学教授路易斯·海曼在马里兰州大洋城的海滩上和儿子玩耍。当 Hyman 休息并享受一些美好时光时，Anthropic 的 AI 软件 Claude 正在埋头苦干，组织了一场 1,600 多人的关于 AI 和……的会议。",
             "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
             "image_url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/books.doctorow.jpg?w=840",
             "image_caption_en": "Photo: MIT Tech Review — book cover",
@@ -571,19 +577,19 @@
             "image_caption_zh": "配图：The Atlantic"
           },
           {
-            "id": "np-9b029a82e57e",
+            "id": "np-59489826e739",
             "section": "culture",
             "region": "US",
             "source": "NPR Culture",
-            "published_label": "2d ago",
+            "published_label": "8m ago",
             "lang": "en",
-            "title": "Pope Leo XIV laments suffering of children in Ukraine, Gaza and Sudan in Christmas message",
-            "title_zh": "教皇利奥十四世在圣诞致辞中对乌克兰、加沙和苏丹儿童遭受的苦难表示哀悼",
-            "summary": "Pope Leo XIV called for an awakening of the world's conscience in his traditional Christmas Day message, lamenting \"the darkness and cold\" suffered by children in Ukraine, Gaza and Sudan.",
-            "summary_zh": "教皇利奥十四世在传统的圣诞节致辞中呼吁唤醒世界的良知，并对乌克兰、加沙和苏丹儿童遭受的“黑暗和寒冷”表示哀悼。",
-            "url": "https://www.npr.org/2026/12/25/g-s1-161114/pope-leo-christmas-message",
-            "image_url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/2019x1346+0+0/resize/2019x1346!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F99%2F24%2Fe46abc9e45f9b19013849d3251ca%2Fap26359412670323.jpg",
-            "image_caption_en": "Photo: NPR Culture — Pope Leo XIV closes his eyes as he delivers the Urbi et Orbi (Latin for",
+            "title": "Remembering the actors, writers and artists we lost in 2026",
+            "title_zh": "纪念我们在 2026 年失去的演员、作家和艺术家",
+            "summary": "As 2026 comes to a close, we're taking a moment to remember some of the cultural icons we lost this year — the actors, writers and artists who helped us laugh, made us cry, and expanded our thinking.",
+            "summary_zh": "2026 年即将结束，我们需要花点时间来纪念今年失去的一些文化偶像——那些帮助我们欢笑、让我们哭泣、拓展我们思维的演员、作家和艺术家。",
+            "url": "https://www.npr.org/2026/12/28/nx-s1-6022250/obituaries-2026",
+            "image_url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/2400x1350+0+0/resize/2400x1350!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fe8%2Fc8%2F3fcf2e1e4cd0a80dd94e50c0eb70%2F6-images.png",
+            "image_caption_en": "Photo: NPR Culture — Clockwise from top left: Actor Catherine O",
             "image_caption_zh": "配图：NPR Culture"
           },
           {
@@ -595,8 +601,8 @@
             "lang": "en",
             "title": "Gatorville",
             "title_zh": "加托维尔",
-            "summary": "As Lily enters her teens, she and her little brother Bodhi ponder their shifting bond and life beyond Colorado’s high desert - by Aeon Video Watch on Aeon",
-            "summary_zh": "莉莉进入青少年时期，她和弟弟菩提思考他们在科罗拉多州高沙漠之外不断变化的纽带和生活 - 由 Aeon 在 Aeon 上观看视频",
+            "summary": "Gatorville traces the intertwined lives of the siblings Lily and Bodhi, who live on their parents’ alligator sanctuary in a remote stretch of Colorado. It’s an unusual childhood – an emu and a chameleon make cameos alongside the titular gators. Nevertheless, in this peculiar place, the business of growing up and figuring out who you are is much the same as it is anywhere else. The US filmmaker Freddie Gluck’s intimate, atmospheric portrait captures the pair at a moment when… Producers: Chloe Campion, Matteo Moretti, Freddie Gluck Embarrassment is love when you’re hanging with your pre-adolescent kid brother The…",
+            "summary_zh": "《加托维尔》追溯了莉莉和菩提姐弟交织的生活，他们住在父母位于科罗拉多州偏远地区的鳄鱼保护区。这是一个不寻常的童年——鸸鹋和变色龙与名义上的鳄鱼一起客串。然而，在这个特殊的地方，成长和弄清楚自己是谁的事情与其他地方几乎没有什么不同。美国电影制片人弗雷迪·格鲁克 (Freddie Gluck) 亲密而大气的肖像捕捉到了这对情侣的瞬间……制片人：克洛伊·坎皮恩 (Chloe Campion)、马泰奥·莫雷蒂 (Matteo Moretti)、弗雷迪·格鲁克 (Freddie Gluck) 当你和青春期前的弟弟在一起时，尴尬就是爱……",
             "url": "https://aeon.co/videos/on-an-alligator-sanctuary-two-siblings-feel-the-pangs-of-growing-up",
             "image_url": "https://images.aeonmedia.co/images/fd976f5f-0e69-44b5-9a1f-59d22e08d81a/gatorville-landscape.jpg?width=1200&quality=75&format=auto",
             "image_caption_en": "Photo: Aeon — Photo of two children walking in a sunlit greenhouse with plants and tanks around, creating a warm atmospheric scene.",
@@ -606,11 +612,42 @@
       },
       "french_kiosque": [
         {
+          "id": "np-9ab908d6dacf",
+          "section": "french",
+          "region": "FR",
+          "source": "France 24 (FR)",
+          "published_label": "1h ago",
+          "lang": "fr",
+          "title": "Bangladesh : le retour impossible de l'ex-dirigeante Sheikh Hasina",
+          "title_zh": "孟加拉国：前领导人谢赫·哈西娜不可能回归",
+          "summary": "Plus de deux ans après avoir fui le Bangladesh pour l'Inde, l'ancienne Première ministre Sheikh Hasina a tenté de rentrer dans son pays ce lundi 28 décembre. Mais les autorités bangladaises lui ont barré l'accès au territoire. Elle promet de réessayer dès le mois prochain. Retour sur le parcours de cette dirigeante, dont le pouvoir s'est effondré en 2024 après la répression meurtrière d'un mouvement de contestation.",
+          "summary_zh": "逃离孟加拉国前往印度两年多后，前总理谢赫·哈西娜于本周一（即 12 月 28 日）试图返回自己的国家。但孟加拉国当局阻止了他进入该领土。她承诺下个月再试一次。回顾这位领导人的历程，他的权力在 2024 年对抗议运动进行残酷镇压后崩溃。",
+          "url": "https://www.france24.com/fr/vid%C3%A9o/20261228-bangladesh-le-retour-impossible-de-l-ex-dirigeante-sheikh-hasina",
+          "kicker": "FR · France 24 (FR)",
+          "image_url": "https://s.france24.com/media/display/cf4f2fe0-02a3-11f2-9063-216aed18483f/w:1024/p:16x9/FR-20261228-102113-102250-CS.jpg",
+          "image_caption_en": "Photo: France 24 (FR)",
+          "image_caption_zh": "配图：France 24 (FR)",
+          "vocab": [
+            {
+              "fr": "retour",
+              "zh": "回归 / 返回"
+            },
+            {
+              "fr": "dirigeante",
+              "zh": "女性领导人"
+            },
+            {
+              "fr": "ministre",
+              "zh": "部长"
+            }
+          ]
+        },
+        {
           "id": "np-43350f269d52",
           "section": "french",
           "region": "CA",
           "source": "Radio-Canada",
-          "published_label": "48m ago",
+          "published_label": "55m ago",
           "lang": "fr",
           "title": "Trump annonce une « frappe » de précision contre Cuba",
           "title_zh": "特朗普宣布对古巴进行精准“打击”",
@@ -628,7 +665,7 @@
             },
             {
               "fr": "frappe",
-              "zh": "击中"
+              "zh": "打击 / 袭击"
             },
             {
               "fr": "précision",
@@ -637,64 +674,126 @@
           ]
         },
         {
-          "id": "np-9ab908d6dacf",
+          "id": "np-27e0e53886d3",
           "section": "french",
           "region": "FR",
-          "source": "France 24 (FR)",
-          "published_label": "1h ago",
+          "source": "Le Figaro",
+          "published_label": "just now",
           "lang": "fr",
-          "title": "Bangladesh : le retour impossible de l'ex-dirigeante Sheikh Hasina",
-          "title_zh": "孟加拉国：前领导人谢赫·哈西娜不可能回归",
-          "summary": "Plus de deux ans après avoir fui le Bangladesh pour l'Inde, l'ancienne Première ministre Sheikh Hasina a tenté de rentrer dans son pays ce lundi 28 décembre. Mais les autorités bangladaises lui ont barré l'accès au territoire. Elle promet de réessayer dès le mois prochain. Retour sur le parcours de cette dirigeante, d…",
-          "summary_zh": "逃离孟加拉国前往印度两年多后，前总理谢赫·哈西娜于本周一（即 12 月 28 日）试图返回自己的国家。但孟加拉国当局阻止了他进入该领土。她承诺下个月再试一次。回顾这位领导者的旅程，……",
-          "url": "https://www.france24.com/fr/vid%C3%A9o/20261228-bangladesh-le-retour-impossible-de-l-ex-dirigeante-sheikh-hasina",
-          "kicker": "FR · France 24 (FR)",
-          "image_url": "https://s.france24.com/media/display/cf4f2fe0-02a3-11f2-9063-216aed18483f/w:1024/p:16x9/FR-20261228-102113-102250-CS.jpg",
-          "image_caption_en": "Photo: France 24 (FR)",
-          "image_caption_zh": "配图：France 24 (FR)",
+          "title": "EN DIRECT - Cuba : la classe politique française condamne les frappes américaines",
+          "title_zh": "直播 - 古巴：法国政治阶层谴责美国的袭击",
+          "summary": "De nombreux candidats à la présidentielle, de Jean-Luc Mélenchon à Marine Le Pen, ont appelé lundi matin le gouvernement à condamner l’attaque américaine à Cuba, «une nouvelle violation du droit international», et à agir au niveau européen ou onusien.",
+          "summary_zh": "从让-吕克·梅朗雄到马琳·勒庞等许多总统候选人周一上午呼吁政府谴责美国对古巴的袭击，“这是对国际法的新违反”，并在欧洲或联合国层面采取行动。",
+          "url": "https://www.lefigaro.fr/international/en-direct-cuba-les-etats-unis-lance-une-premiere-frappe-a-la-havane-et-menacent-d-une-attaque-plus-puissante-20261228",
+          "kicker": "FR · Le Figaro",
+          "image_url": "https://i.f1g.fr/media/cms/1697x1131_crop/2026/12/28/7d353761b83460c083dc0998a102226dee500b0d4841a98384f7a760798ee5c5.jpg",
+          "image_caption_en": "Photo: Le Figaro",
+          "image_caption_zh": "配图：Le Figaro",
           "vocab": [
             {
-              "fr": "ministre",
-              "zh": "部长"
+              "fr": "gouvernement",
+              "zh": "政府"
             },
             {
-              "fr": "bangladesh",
-              "zh": "孟加拉国"
+              "fr": "frappes",
+              "zh": "打击 / 袭击"
             },
             {
-              "fr": "retour",
-              "zh": "后退"
+              "fr": "politique",
+              "zh": "政治 / 政策"
             }
           ]
         },
         {
-          "id": "np-ebfc3dfdeaf2",
+          "id": "np-8de30399b167",
+          "section": "french",
+          "region": "CA",
+          "source": "La Presse",
+          "published_label": "1h ago",
+          "lang": "fr",
+          "title": "Bilan des meurtres 2026 | Une année record pour la Sûreté du Québec",
+          "title_zh": "2026 年谋杀人数魁北克安全局创纪录的一年",
+          "summary": "Plus du tiers des meurtres liés au crime organisé, de plus en plus de mineurs impliqués, un conflit des redevances dans l’est du Québec, des homicides commis sur des territoires autochtones et d’autres dans des résidences pour personnes âgées ; plusieurs tendances se dégagent en 2026, alors que les enquêteurs des Crimes contre la personne de la Sûreté du Québec ont connu l’année la plus occupée de toute l’histoire de ce corps de police.",
+          "summary_zh": "超过三分之一的谋杀案与有组织犯罪有关，越来越多的未成年人参与其中，魁北克东部的皇室冲突，在土著领土上发生的凶杀案以及在老年人住宅中发生的其他凶杀案； 2026 年出现了一些趋势，魁北克省安全局的人身犯罪调查人员经历了该警察部队整个历史上最繁忙的一年。",
+          "url": "https://www.lapresse.ca/actualites/justice-et-faits-divers/2026-12-28/bilan-des-meurtres-2026/une-annee-record-pour-la-surete-du-quebec.php?utm_source=rss&utm_medium=fil&utm_campaign=actualites",
+          "kicker": "FR · La Presse",
+          "image_url": "https://mobile-img.lpcdn.ca/v2/924x/r3996/e9dd58eec07038809f8e65361d113398.jpg",
+          "image_caption_en": "Photo: La Presse",
+          "image_caption_zh": "配图：La Presse",
+          "vocab": [
+            {
+              "fr": "québec",
+              "zh": "魁北克"
+            },
+            {
+              "fr": "conflit",
+              "zh": "冲突"
+            },
+            {
+              "fr": "bilan",
+              "zh": "统计 / 伤亡结果"
+            }
+          ]
+        },
+        {
+          "id": "np-93daa69d02ca",
           "section": "french",
           "region": "FR",
           "source": "RFI",
-          "published_label": "7h ago",
+          "published_label": "5h ago",
           "lang": "fr",
-          "title": "DIRECT - Interdite de territoire au Bangladesh, l'ex-Première ministre Sheikh Hasina promet de revenir «le mois prochain»",
-          "title_zh": "直接——被禁止进入孟加拉国，前总理谢赫·哈西娜承诺“下个月”返回",
-          "summary": "L'ex-Première ministre du Bangladesh dit s'être vu refuser l'entrée sur le territoire ce lundi 28 décembre, après plus de deux ans d'exil en Inde. Condamnée à mort par contumace, elle s'exposait à une arrestation immédiate à son arrivée. Sheikh Hasina a affirmé vouloir retenter de traverser la frontière « le mois proc…",
-          "summary_zh": "孟加拉国前总理表示，在印度流亡两年多后，她于 12 月 28 日星期一被拒绝入境。她被缺席判处死刑，抵达后立即面临逮捕。谢赫·哈西娜表示，她想“下个月再次尝试穿越边境……”",
-          "url": "https://www.rfi.fr/fr/asie-pacifique/20261228-direct-le-bangladesh-en-%C3%A9tat-d-alerte-avant-le-retour-annonc%C3%A9-de-l-ex-premi%C3%A8re-ministre-sheikh-hasina",
+          "title": "Liban: des explosions retentissent au sud de Beyrouth, le Hezbollah invoque un accident industriel",
+          "title_zh": "黎巴嫩：贝鲁特南部发生爆炸，真主党称发生工业事故",
+          "summary": "Trois puissantes explosions ont secoué tôt lundi 28 décembre au matin la banlieue sud de Beyrouth, fief du Hezbollah. Le mouvement pro-iranien a invoqué un accident industriel après avoir de nouveau bloqué d'importantes routes de la capitale, au lendemain de frappes israéliennes.",
+          "summary_zh": "12 月 28 日星期一清晨，真主党大本营贝鲁特南郊发生三起强烈爆炸。在以色列发动袭击的第二天，亲伊朗运动再次封锁了首都的重要道路，并援引了一起工业事故。",
+          "url": "https://www.rfi.fr/fr/moyen-orient/20261228-liban-des-explosions-retentissent-au-sud-de-beyrouth-le-hezbollah-invoque-un-accident-industriel",
           "kicker": "FR · RFI",
-          "image_url": "https://s.rfi.fr/media/display/34a09f20-0293-11f2-941f-b345180e84f4/w:1024/p:16x9/AP26362238298229.jpg",
+          "image_url": "https://s.rfi.fr/media/display/ed2088cc-027e-11f2-98eb-93f4f5b28d02/w:1024/p:16x9/AFP-20261228-E3GN9JZ-v1-HighRes-LebanonPolitics.jpg",
           "image_caption_en": "Photo: RFI",
           "image_caption_zh": "配图：RFI",
           "vocab": [
             {
-              "fr": "frontière",
-              "zh": "边境"
+              "fr": "frappes",
+              "zh": "打击 / 袭击"
             },
             {
-              "fr": "ministre",
-              "zh": "部长"
+              "fr": "explosions",
+              "zh": "爆炸"
             },
             {
-              "fr": "direct",
-              "zh": "直接的"
+              "fr": "retentissent",
+              "zh": "回响"
+            }
+          ]
+        },
+        {
+          "id": "np-f0fd1eba3c4e",
+          "section": "french",
+          "region": "CA",
+          "source": "Radio-Canada (Canada)",
+          "published_label": "12h ago",
+          "lang": "fr",
+          "title": "Comment (et pourquoi) l’IA a développé son propre langage",
+          "title_zh": "人工智能如何（以及为何）开发自己的语言",
+          "summary": "Si l’humain ne peut plus comprendre comment l’intelligence artificielle (IA) parvient à ses conclusions, en a-t-il encore la maîtrise?",
+          "summary_zh": "如果人类不再能够理解人工智能（AI）如何得出结论，他们还有控制权吗？",
+          "url": "https://ici.radio-canada.ca/en-bref/90-18335/intelligence-artificielle-langage-neuralese-ia-communication",
+          "kicker": "FR · Radio-Canada (Canada)",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/php-code-vulnerabilite-correctif-bug-faille-securite.jpg",
+          "image_caption_en": "Photo: Radio-Canada (Canada)",
+          "image_caption_zh": "配图：Radio-Canada (Canada)",
+          "vocab": [
+            {
+              "fr": "intelligence artificielle",
+              "zh": "人工智能"
+            },
+            {
+              "fr": "comment",
+              "zh": "如何"
+            },
+            {
+              "fr": "pourquoi",
+              "zh": "为什么"
             }
           ]
         }
