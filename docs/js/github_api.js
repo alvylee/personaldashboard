@@ -8,6 +8,7 @@ const GIST_PODCAST_CONFIG_FILENAME = "daily_hub_podcast_config.json";
 const GIST_PODCAST_DATA_FILENAME = "daily_hub_podcasts_data.json";
 const GIST_PODCAST_TRANSCRIPTS_FILENAME = "daily_hub_podcast_transcripts.json";
 const GIST_FRENCH_FILENAME = "daily_hub_french.json";
+const GIST_NEWSPAPER_FILENAME = "daily_hub_newspaper.json";
 const GIST_DESCRIPTION = "Personal Daily Hub Cloud Sync State (Private)";
 const RATE_LIMIT_UNTIL_KEY = "daily_hub_gh_rl_until_v1";
 const GIST_CACHE_TTL_MS = 10000;
@@ -612,6 +613,48 @@ export async function savePrivateFrenchNotes(frenchState) {
   }
   return patchSyncGist({
     [GIST_FRENCH_FILENAME]: {
+      content: JSON.stringify(payload, null, 2)
+    }
+  });
+}
+
+export async function pullPrivateNewspaperState({ force = false } = {}) {
+  const cfg = loadGitHubConfig();
+  if (!cfg.pat) {
+    return null;
+  }
+  const gist = await fetchSyncGist({ force });
+  const file = gist?.files?.[GIST_NEWSPAPER_FILENAME];
+  if (!file || !file.content) {
+    return { clips: [], readIds: [], frVocab: [], updatedAt: 0 };
+  }
+  try {
+    const parsed = JSON.parse(file.content);
+    return {
+      clips: Array.isArray(parsed.clips) ? parsed.clips : [],
+      readIds: Array.isArray(parsed.readIds) ? parsed.readIds : [],
+      frVocab: Array.isArray(parsed.frVocab) ? parsed.frVocab : [],
+      updatedAt: Number(parsed.updatedAt || 0)
+    };
+  } catch {
+    return { clips: [], readIds: [], frVocab: [], updatedAt: 0 };
+  }
+}
+
+export async function savePrivateNewspaperState(npState) {
+  const cfg = loadGitHubConfig();
+  if (!cfg.pat) {
+    throw new Error("未配置 PAT，无法保存到 Private Gist");
+  }
+  const payload = {
+    updatedAt: Number(npState?.updatedAt || Date.now()),
+    private_mode: true,
+    clips: Array.isArray(npState?.clips) ? npState.clips.slice(0, 120) : [],
+    readIds: Array.isArray(npState?.readIds) ? npState.readIds.slice(-500) : [],
+    frVocab: Array.isArray(npState?.frVocab) ? npState.frVocab.slice(0, 300) : []
+  };
+  return patchSyncGist({
+    [GIST_NEWSPAPER_FILENAME]: {
       content: JSON.stringify(payload, null, 2)
     }
   });

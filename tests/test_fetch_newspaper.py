@@ -361,6 +361,30 @@ class TestFetchNewspaper(unittest.TestCase):
         self.assertIn("dd-11", ids)
         self.assertIn("dd-12", ids)
 
+    def test_normalize_zh_and_polish_translation_fixes_mistranslations(self):
+        self.assertEqual(fn.normalize_zh_text("Nvidia 晶片醜聞：臺灣與美國"), "Nvidia 芯片丑闻：台湾与美国")
+        self.assertEqual(
+            fn.polish_zh_translation("EN DIRECT - Cuba : frappes américaines", "直接——古巴：美国的罢工", "fr"),
+            "【直播】古巴：美国的打击",
+        )
+        # Genuine labor strike must NOT be replaced
+        self.assertIn(
+            "罢工",
+            fn.polish_zh_translation("Rail workers union announces 24-hour strike", "铁路工人工会宣布24小时罢工", "en"),
+        )
+
+    def test_extract_article_paragraphs_returns_multiple_clean_paragraphs(self):
+        html = """<html><body>
+          <p>Cookie policy: please accept cookies to continue reading this website.</p>
+          <p>First real paragraph about clean power grids linking coastal cities across Europe this winter.</p>
+          <p>Second real paragraph describing how battery storage helps stabilize overnight renewable supply.</p>
+          <p>Third real paragraph noting lower household heating bills projected by regional regulators.</p>
+        </body></html>"""
+        paras = fn.extract_article_paragraphs(html, max_paras=3)
+        self.assertEqual(len(paras), 3)
+        self.assertIn("First real paragraph", paras[0])
+        self.assertIn("Third real paragraph", paras[2])
+
 
 if __name__ == "__main__":
     unittest.main()

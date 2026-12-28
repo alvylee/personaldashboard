@@ -594,10 +594,69 @@ _BOILERPLATE_RE = re.compile(
 )
 
 
-def extract_article_excerpt(html_text: str, max_len: int = 620) -> str:
-    """Extract clean lead paragraphs from article HTML, skipping boilerplate."""
-    if not html_text:
+def normalize_zh_text(text: str) -> str:
+    """Unify common Traditional Chinese news characters & HK/TW terms into Simplified Chinese."""
+    if not text:
         return ""
+    out = str(text).translate(_TRAD_TO_SIMP)
+    replacements = (
+        ("特朗普（川普）", "特朗普"),
+        ("川普", "特朗普"),
+        ("晶片", "芯片"),
+        ("报道", "报道"),
+        ("媒體", "媒体"),
+        ("精準", "精准"),
+        ("搶救", "抢救"),
+        ("罷黜", "罢黜"),
+        ("傷勢", "伤势"),
+        ("司機", "司机"),
+        ("網友", "网友"),
+        ("報復", "报复"),
+        ("社會", "社会"),
+        ("臺灣", "台湾"),
+        ("美國", "美国"),
+        ("中國", "中国"),
+        ("英國", "英国"),
+        ("法國", "法国"),
+        ("烏克蘭", "乌克兰"),
+        ("俄羅斯", "俄罗斯"),
+        ("荷蘭", "荷兰"),
+        ("孟加拉國", "孟加拉国"),
+    )
+    for src, dst in replacements:
+        out = out.replace(src, dst)
+    return out
+
+
+_MILITARY_CTX_RE = re.compile(
+    r"\b(?:military|missile|drone|port|airstrike|bomb|war|troop|weapon|attack|cuba|havana|iran|gaza|lebanon|hezbollah|frappes?)\b",
+    re.IGNORECASE,
+)
+_LABOR_CTX_RE = re.compile(
+    r"\b(?:union|labor|labour|worker|workers|walkout|wage|grève|syndicat)\b",
+    re.IGNORECASE,
+)
+
+
+def polish_zh_translation(orig: str, zh: str, src_lang: str = "en") -> str:
+    """Fix common news machine-translation artifacts and unify Simplified Chinese."""
+    out = normalize_zh_text(zh)
+    if not orig or not out:
+        return out
+    orig_s = str(orig).strip()
+    if re.match(r"^(?:EN\s+)?DIRECT\s*[-–—:,]", orig_s, re.IGNORECASE):
+        out = re.sub(r"^(?:直接|现场|实时)\s*[-–—:,：]*\s*", "【直播】", out)
+    if re.match(r"^Live\s+Updates?\s*:", orig_s, re.IGNORECASE):
+        out = re.sub(r"^(?:实时更新|即时更新|现场更新)\s*[:：]\s*", "实时追踪：", out)
+    if _MILITARY_CTX_RE.search(orig_s) and not _LABOR_CTX_RE.search(orig_s):
+        out = out.replace("罢工", "打击")
+    return out.strip()
+
+
+def extract_article_paragraphs(html_text: str, max_paras: int = 4, max_chars: int = 1300) -> list[str]:
+    """Extract up to max_paras clean lead paragraphs from article HTML."""
+    if not html_text:
+        return []
     cleaned_html = _STRIP_BLOCK_RE.sub(" ", html_text)
     paragraphs: list[str] = []
     seen: set[str] = set()
@@ -617,8 +676,14 @@ def extract_article_excerpt(html_text: str, max_len: int = 620) -> str:
         seen.add(key)
         paragraphs.append(p)
         total_len += len(p) + 1
-        if len(paragraphs) >= 4 or total_len >= max_len:
+        if len(paragraphs) >= max_paras or total_len >= max_chars:
             break
+    return paragraphs
+
+
+def extract_article_excerpt(html_text: str, max_len: int = 620) -> str:
+    """Extract clean lead paragraphs from article HTML, skipping boilerplate."""
+    paragraphs = extract_article_paragraphs(html_text, max_paras=4, max_chars=max_len)
     if not paragraphs:
         return ""
     joined = " ".join(paragraphs).strip()
@@ -627,9 +692,13 @@ def extract_article_excerpt(html_text: str, max_len: int = 620) -> str:
     return joined[: max_len - 1].rstrip() + "…"
 
 
-def extract_article_enrichment(html_text: str, base_url: str = "") -> tuple[str, str]:
-    """Return (og_image_url, lead_excerpt) from an article HTML page."""
-    return extract_og_image(html_text, base_url=base_url), extract_article_excerpt(html_text, max_len=620)
+def extract_article_enrichment(html_text: str, base_url: str = "") -> tuple[str, str, list[str]]:
+    """Return (og_image_url, lead_excerpt, paragraphs) from an article HTML page."""
+    paras = extract_article_paragraphs(html_text, max_paras=4, max_chars=1300)
+    excerpt = " ".join(paras).strip()
+    if len(excerpt) > 620:
+        excerpt = excerpt[:619].rstrip() + "…"
+    return extract_og_image(html_text, base_url=base_url), excerpt, paras
 
 
 def extract_og_image(html_text: str, base_url: str = "") -> str:
@@ -1272,16 +1341,21 @@ def compose_edition(
         def _enrich_one(story: dict[str, Any]) -> None:
             try:
                 res = og_fetcher(story["url"])
-                if isinstance(res, tuple) and len(res) == 2:
+                if isinstance(res, tuple) and len(res) == 3:
+                    found_img, excerpt, paras = res
+                elif isinstance(res, tuple) and len(res) == 2:
                     found_img, excerpt = res
+                    paras = []
                 else:
-                    found_img, excerpt = res, ""
+                    found_img, excerpt, paras = res, "", []
                 if found_img and not story.get("image_url"):
                     norm = normalize_image_url(found_img)
                     if norm:
                         story["image_url"] = norm
                 if excerpt and len(excerpt) > len(story.get("summary") or "") + 40:
                     story["summary"] = excerpt
+                if isinstance(paras, list) and paras:
+                    story["paragraphs"] = [str(p).strip() for p in paras if str(p).strip()][:4]
             except Exception:
                 return
 
@@ -1346,9 +1420,27 @@ def compose_edition(
 
     def fmt(s: dict[str, Any], kicker: str = "", keep_photo: bool = True) -> dict[str, Any]:
         lang = s.get("lang", "en")
-        t_zh = s["title"] if lang == "zh" else t_fn(s["title"], lang)
-        s_zh = s.get("summary", "") if lang == "zh" else t_fn(s.get("summary", ""), lang)
-        return _format_story(s, kicker=kicker, keep_photo=keep_photo, title_zh=t_zh, summary_zh=s_zh)
+        if lang == "zh":
+            t_zh = normalize_zh_text(s["title"])
+            s_zh = normalize_zh_text(s.get("summary", ""))
+        else:
+            t_zh = polish_zh_translation(s["title"], t_fn(s["title"], lang), lang)
+            s_zh = polish_zh_translation(s.get("summary", ""), t_fn(s.get("summary", ""), lang), lang)
+        card = _format_story(s, kicker=kicker, keep_photo=keep_photo, title_zh=t_zh, summary_zh=s_zh)
+        paras = s.get("paragraphs") or []
+        if paras:
+            card["paragraphs"] = paras[:4]
+            if lang == "zh":
+                card["paragraphs_zh"] = [normalize_zh_text(p) for p in paras[:4]]
+            else:
+                joined = "\n\n".join(paras[:4])
+                tx_joined = polish_zh_translation(joined, t_fn(joined, lang), lang)
+                split_zh = [p.strip() for p in re.split(r"\n{2,}", tx_joined) if p.strip()]
+                if len(split_zh) == len(paras[:4]):
+                    card["paragraphs_zh"] = split_zh
+                elif split_zh:
+                    card["paragraphs_zh"] = split_zh
+        return card
 
     lead_out = None
     if lead_raw:
@@ -1460,9 +1552,52 @@ def _fetch_source(source: dict[str, Any], now: datetime) -> tuple[str, list[dict
     return source.get("name", ""), parse_rss_xml(xml_text, source, now=now)
 
 
-def _fetch_og_for_url(url: str) -> tuple[str, str]:
+def _fetch_og_for_url(url: str) -> tuple[str, str, list[str]]:
     html_head = fetch_text(url, timeout=6, max_bytes=131072)
     return extract_article_enrichment(html_head, base_url=url)
+
+
+def _gemini_polish_edition(edition: dict[str, Any]) -> None:
+    """Optionally polish lead & briefing headlines with Gemini if GEMINI_API_KEY is configured."""
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return
+    try:
+        items = []
+        if edition.get("lead"):
+            items.append(("lead", edition["lead"]["title"], edition["lead"]["title_zh"]))
+        for idx, b in enumerate(edition.get("briefing") or []):
+            items.append((f"brief_{idx}", b.get("en", ""), b.get("zh", "")))
+        if not items:
+            return
+        prompt = (
+            "你是资深中文国际新闻编辑。请将下列英文/法文新闻标题润色为简洁地道的简体中文新闻标题，"
+            "仅返回 JSON 对象（key 与输入一致，value 为润色后中文标题）：\n"
+            + json.dumps({k: {"orig": o, "draft": z} for k, o, z in items}, ensure_ascii=False)
+        )
+        url = (
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            f"gemini-2.5-flash:generateContent?key={urllib.parse.quote(api_key)}"
+        )
+        payload = json.dumps({
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2},
+        }).encode("utf-8")
+        req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+        with urllib.request.urlopen(req, timeout=20) as r:
+            body = json.loads(r.read().decode("utf-8"))
+        raw = body["candidates"][0]["content"]["parts"][0]["text"]
+        polished = json.loads(raw)
+        if isinstance(polished, dict):
+            if edition.get("lead") and polished.get("lead"):
+                edition["lead"]["title_zh"] = normalize_zh_text(str(polished["lead"]).strip())
+            for idx, b in enumerate(edition.get("briefing") or []):
+                val = polished.get(f"brief_{idx}")
+                if val:
+                    b["zh"] = normalize_zh_text(str(val).strip())
+        print("[newspaper] Gemini editorial polish applied.")
+    except Exception as exc:
+        print(f"[newspaper] Gemini polish skipped: {exc}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1521,6 +1656,7 @@ def main(argv: list[str] | None = None) -> int:
         og_fetcher=_fetch_og_for_url,
         outlet_count=ok_outlets,
     )
+    _gemini_polish_edition(edition)
     payload = merge_editions(edition, existing_data, now=now, max_editions=max_editions)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
