@@ -144,6 +144,18 @@ a {
   letter-spacing: 0.04em;
 }
 
+.np-live-pill {
+  border-color: #2f5d46;
+  background: rgba(47, 93, 70, 0.1);
+  color: #2f5d46;
+}
+
+[data-theme="dark"] .np-live-pill {
+  border-color: #6ab58e;
+  background: rgba(106, 181, 142, 0.14);
+  color: #8fd1ae;
+}
+
 .np-select,
 .np-util-btn {
   font-family: var(--font-sans);

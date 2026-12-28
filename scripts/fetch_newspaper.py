@@ -1,0 +1,1135 @@
+"""Aggregate global news RSS feeds into a bilingual broadsheet edition (docs/data/newspaper.json)."""
+
+from __future__ import annotations
+
+import argparse
+import email.utils
+import hashlib
+import html
+import json
+import os
+import re
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Callable
+
+try:
+    import requests
+except ImportError:  # pragma: no cover - stdlib fallback
+    requests = None
+
+try:
+    import feedparser
+except ImportError:  # pragma: no cover - stdlib fallback
+    feedparser = None
+
+CST = timezone(timedelta(hours=8))
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_CONFIG_PATH = ROOT_DIR / "config" / "newspaper_sources.json"
+DEFAULT_OUTPUT_PATH = ROOT_DIR / "docs" / "data" / "newspaper.json"
+DEFAULT_USER_AGENT = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+)
+
+_TAG_RE = re.compile(r"<[^>]+>")
+_WS_RE = re.compile(r"\s+")
+_IMG_SRC_RE = re.compile(r'<img[^>]+src=["\']([^"\']+)["\']', re.IGNORECASE)
+_IMG_ALT_RE = re.compile(r'<img[^>]+alt=["\']([^"\']*)["\']', re.IGNORECASE)
+_META_TAG_RE = re.compile(r"<meta\b[^>]*>", re.IGNORECASE)
+_META_ATTR_RE = re.compile(
+    r'([a-zA-Z_:][\w:.-]*)\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))'
+)
+_CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+_BBC_ICHEF_RE = re.compile(
+    r"(https?://ichef\.bbci\.co\.uk/(?:ace/standard|news)/)(\d+)(/)",
+    re.IGNORECASE,
+)
+_NON_PHOTO_URL_RE = re.compile(
+    r"(?:logo|favicon|avatar|sprite|pixel|1x1|blank|placeholder|badge|default[-_]?share|site[-_]?icon)",
+    re.IGNORECASE,
+)
+_READ_MORE_RE = re.compile(
+    r"\s*(?:Continue reading|Read more|Lire la suite)(?:[.…\s]*$)",
+    re.IGNORECASE,
+)
+
+_EN_STOP = {
+    "the", "and", "for", "with", "that", "this", "from", "have", "has", "had",
+    "were", "was", "are", "been", "being", "will", "would", "could", "should",
+    "about", "after", "before", "into", "over", "under", "between", "through",
+    "during", "against", "says", "said", "what", "when", "where", "which",
+    "while", "who", "whom", "whose", "their", "there", "these", "those",
+    "more", "most", "some", "such", "than", "then", "them", "they", "news",
+    "report", "reports", "world", "year", "years", "first", "last", "next",
+}
+_FR_STOP = {
+    "dans", "pour", "avec", "plus", "sans", "sous", "entre", "vers", "chez",
+    "elle", "elles", "nous", "vous", "leur", "leurs", "sont", "cette", "ces",
+    "tout", "tous", "toute", "toutes", "mais", "donc", "comme", "aussi",
+    "après", "avant", "autre", "autres", "faire", "fait", "être", "avoir",
+    "était", "selon", "contre", "depuis", "pendant", "encore", "toujours",
+    "moins", "quel", "quelle", "quels", "quelles", "france", "monde",
+    "déclare", "annonce", "nouveau", "nouvelle", "nouvelles",
+}
+
+FRENCH_NEWS_GLOSSARY: list[tuple[str, str]] = [
+    ("pouvoir d'achat", "购买力"),
+    ("taux d'intérêt", "利率"),
+    ("fin de semaine", "周末（魁北克用法）"),
+    ("changement climatique", "气候变化"),
+    ("transition énergétique", "能源转型"),
+    ("intelligence artificielle", "人工智能"),
+    ("sécurité sociale", "社会保障"),
+    ("droits de douane", "关税"),
+    ("cessez-le-feu", "停火"),
+    ("négociations", "谈判"),
+    ("gouvernement", "政府"),
+    ("manifestation", "示威游行"),
+    ("environnement", "环境"),
+    ("immigration", "移民"),
+    ("inflation", "通货膨胀"),
+    ("chômage", "失业率"),
+    ("croissance", "经济增长"),
+    ("réforme", "改革"),
+    ("sanctions", "制裁"),
+    ("frontière", "边境"),
+    ("pénurie", "短缺"),
+    ("élections", "选举"),
+    ("élection", "选举"),
+    ("logement", "住房"),
+    ("budget", "预算"),
+    ("grève", "罢工"),
+    ("sommet", "峰会"),
+    ("accord", "协议"),
+    ("hausse", "上涨 / 增加"),
+    ("baisse", "下降 / 下调"),
+    ("crise", "危机"),
+    ("débat", "辩论"),
+    ("enjeu", "关键议题 / 赌注"),
+    ("enjeux", "关键议题"),
+    ("enquête", "调查"),
+    ("soutien", "支持"),
+    ("menace", "威胁"),
+    ("marché", "市场"),
+    ("réseau", "网络"),
+    ("énergie", "能源"),
+    ("climat", "气候"),
+    ("santé", "健康 / 医疗"),
+    ("emploi", "就业"),
+    ("mesure", "措施"),
+    ("mesures", "措施"),
+    ("projet", "项目 / 草案"),
+    ("rapport", "报告"),
+    ("décision", "决定"),
+    ("économie", "经济"),
+    ("économique", "经济的"),
+    ("politique", "政治 / 政策"),
+    ("diplomatie", "外交"),
+    ("défense", "国防"),
+    ("conflit", "冲突"),
+    ("paix", "和平"),
+    ("retraite", "退休 / 养老金"),
+    ("impôts", "税收"),
+    ("impôt", "税"),
+    ("dette", "债务"),
+    ("déficit", "赤字"),
+    ("commerce", "贸易"),
+    ("exportations", "出口"),
+    ("industrie", "工业"),
+    ("transport", "交通"),
+    ("transports", "交通运输"),
+    ("logements", "住宅"),
+    ("éducation", "教育"),
+    ("université", "大学"),
+    ("recherche", "研究"),
+    ("technologie", "科技"),
+    ("numérique", "数字化的"),
+    ("données", "数据"),
+    ("cybersécurité", "网络安全"),
+    ("sécurité", "安全"),
+    ("justice", "司法"),
+    ("tribunal", "法院"),
+    ("loi", "法律"),
+    ("parlement", "议会"),
+    ("sénat", "参议院"),
+    ("ministre", "部长"),
+    ("président", "总统"),
+    ("élu", "当选者"),
+    ("électeurs", "选民"),
+    ("réseau électrique", "电网"),
+    ("éolien", "风电"),
+    ("solaire", "太阳能"),
+    ("nucléaire", "核能"),
+    ("carbone", "碳排放"),
+    ("émissions", "排放量"),
+    ("sécheresse", "干旱"),
+    ("inondations", "洪水"),
+    ("incendies", "火灾"),
+    ("séisme", "地震"),
+    ("bilan", "统计 / 伤亡结果"),
+    ("témoignage", "证词 / 亲历讲述"),
+    ("alerte", "警报"),
+    ("campagne", "竞选 / 行动"),
+    ("objectif", "目标"),
+    ("stratégie", "战略"),
+    ("investissement", "投资"),
+    ("investissements", "投资"),
+    ("bénéfice", "利润 / 收益"),
+    ("salaire", "工资"),
+    ("salaires", "工资"),
+    ("coût de la vie", "生活成本"),
+    ("réseau social", "社交网络"),
+    ("médias", "媒体"),
+    ("culture", "文化"),
+    ("patrimoine", "遗产"),
+    ("réfugiés", "难民"),
+    ("migrants", "移民群体"),
+    ("aide", "援助"),
+    ("alliance", "联盟"),
+    ("coopération", "合作"),
+]
+
+_DESK_NAMES = {
+    "world": "WORLD · LEAD DISPATCH",
+    "asia": "ASIA-PACIFIC · DISPATCH",
+    "europe": "EUROPE · DISPATCH",
+    "americas": "AMERICAS & CANADA · DISPATCH",
+    "business_tech": "BUSINESS & TECH · DISPATCH",
+    "culture": "CULTURE & IDEAS · ESSAY",
+    "french": "FR · KIOSQUE",
+}
+
+_WEEKDAY_ZH = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
+
+
+def now_cst() -> datetime:
+    return datetime.now(CST)
+
+
+def normalize_url(url: str) -> str:
+    if not url:
+        return ""
+    parsed = urllib.parse.urlsplit(url.strip())
+    query_pairs = [
+        (k, v)
+        for k, v in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+        if not k.lower().startswith("utm_") and k.lower() not in {"ref", "spm"}
+    ]
+    clean_path = parsed.path.rstrip("/") or "/"
+    return urllib.parse.urlunsplit(
+        (
+            parsed.scheme.lower(),
+            parsed.netloc.lower(),
+            clean_path,
+            urllib.parse.urlencode(query_pairs),
+            "",
+        )
+    )
+
+
+def make_item_id(url: str, title: str) -> str:
+    raw = f"{normalize_url(url)}|{title.strip()}"
+    return "np-" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
+
+
+def clean_text(raw: str | None, max_len: int = 320) -> str:
+    if not raw:
+        return ""
+    text = html.unescape(_TAG_RE.sub(" ", str(raw)))
+    text = _WS_RE.sub(" ", text).strip()
+    text = _READ_MORE_RE.sub("", text).strip()
+    if len(text) <= max_len:
+        return text
+    return text[: max_len - 1].rstrip() + "…"
+
+
+def is_mostly_cjk(text: str) -> bool:
+    if not text:
+        return False
+    cjk_count = len(_CJK_RE.findall(text))
+    return cjk_count >= max(2, int(len(text) * 0.25))
+
+
+def to_cst_datetime(raw_date: str | None, fallback: datetime | None = None) -> datetime:
+    fb = fallback or now_cst()
+    if not raw_date:
+        return fb
+    text = str(raw_date).strip()
+    try:
+        iso_candidate = text[:-1] + "+00:00" if text.endswith("Z") else text
+        dt = datetime.fromisoformat(iso_candidate)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=CST)
+        return dt.astimezone(CST)
+    except ValueError:
+        pass
+    try:
+        dt = email.utils.parsedate_to_datetime(text)
+        if dt is not None:
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return dt.astimezone(CST)
+    except (TypeError, ValueError):
+        pass
+    return fb
+
+
+def format_relative_label(published: datetime, now: datetime) -> str:
+    delta = now - published
+    minutes = int(delta.total_seconds() // 60)
+    if minutes < 5:
+        return "just now"
+    if minutes < 60:
+        return f"{minutes}m ago"
+    hours = minutes // 60
+    if hours < 24:
+        return f"{hours}h ago"
+    days = hours // 24
+    return f"{days}d ago"
+
+
+def is_valid_news_image(url: str | None) -> bool:
+    if not url:
+        return False
+    u = str(url).strip()
+    if not u.startswith(("http://", "https://")):
+        return False
+    lower = u.lower()
+    path = urllib.parse.urlsplit(lower).path
+    if path.endswith((".svg", ".ico", ".gif")) or lower.startswith("data:"):
+        return False
+    if _NON_PHOTO_URL_RE.search(lower):
+        return False
+    return True
+
+
+def normalize_image_url(url: str | None) -> str:
+    if not url:
+        return ""
+    clean = html.unescape(str(url).strip())
+    if clean.startswith("//"):
+        clean = "https:" + clean
+    if not is_valid_news_image(clean):
+        return ""
+    m = _BBC_ICHEF_RE.search(clean)
+    if m and int(m.group(2)) < 640:
+        clean = _BBC_ICHEF_RE.sub(r"\g<1>800\g<3>", clean)
+    return clean
+
+
+def fetch_text(url: str, timeout: int = 12, max_bytes: int | None = None) -> str:
+    headers = {"User-Agent": DEFAULT_USER_AGENT, "Accept": "*/*"}
+    if requests is not None:
+        resp = requests.get(
+            url,
+            headers=headers,
+            timeout=timeout,
+            stream=bool(max_bytes),
+        )
+        resp.raise_for_status()
+        if max_bytes:
+            chunks = []
+            read = 0
+            for chunk in resp.iter_content(chunk_size=8192):
+                chunks.append(chunk)
+                read += len(chunk)
+                if read >= max_bytes:
+                    break
+            resp.close()
+            raw = b"".join(chunks)[:max_bytes]
+            encoding = resp.encoding or "utf-8"
+            return raw.decode(encoding, errors="replace")
+        return resp.text
+
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        raw = r.read(max_bytes) if max_bytes else r.read()
+        return raw.decode("utf-8", errors="replace")
+
+
+def _safe_int(val: Any) -> int:
+    try:
+        return int(val)
+    except (TypeError, ValueError):
+        return 0
+
+
+def extract_image_from_entry(entry: dict[str, Any]) -> tuple[str, str]:
+    """Return (image_url, caption) from a feedparser entry dict."""
+    candidates: list[tuple[int, str, str]] = []
+
+    for mc in entry.get("media_content") or []:
+        if not isinstance(mc, dict):
+            continue
+        mtype = str(mc.get("type") or "").lower()
+        medium = str(mc.get("medium") or "").lower()
+        url = normalize_image_url(mc.get("url"))
+        if not url:
+            continue
+        if mtype and not mtype.startswith("image/") and medium != "image":
+            continue
+        width = _safe_int(mc.get("width"))
+        cap = clean_text(mc.get("description") or mc.get("title") or "", max_len=140)
+        candidates.append((width or 500, url, cap))
+
+    for mt in entry.get("media_thumbnail") or []:
+        if not isinstance(mt, dict):
+            continue
+        url = normalize_image_url(mt.get("url"))
+        if not url:
+            continue
+        width = _safe_int(mt.get("width"))
+        candidates.append((width or 320, url, ""))
+
+    for enc in entry.get("enclosures") or []:
+        if not isinstance(enc, dict):
+            continue
+        etype = str(enc.get("type") or "").lower()
+        url = normalize_image_url(enc.get("href") or enc.get("url"))
+        if not url:
+            continue
+        if etype.startswith("image/") or re.search(r"\.(?:jpe?g|png|webp)(?:$|\?)", url, re.I):
+            candidates.append((450, url, ""))
+
+    if candidates:
+        candidates.sort(key=lambda t: t[0], reverse=True)
+        _, best_url, best_cap = candidates[0]
+        return best_url, best_cap
+
+    html_blobs = []
+    for c in entry.get("content") or []:
+        if isinstance(c, dict) and c.get("value"):
+            html_blobs.append(str(c["value"]))
+    if entry.get("summary"):
+        html_blobs.append(str(entry["summary"]))
+    if entry.get("description"):
+        html_blobs.append(str(entry["description"]))
+
+    for blob in html_blobs:
+        for match in _IMG_SRC_RE.finditer(blob):
+            url = normalize_image_url(match.group(1))
+            if url:
+                alt_m = _IMG_ALT_RE.search(blob[max(0, match.start() - 10) : match.end() + 180])
+                cap = clean_text(alt_m.group(1) if alt_m else "", max_len=140)
+                return url, cap
+
+    return "", ""
+
+
+def _parse_rss_stdlib(xml_text: str, source: dict[str, Any], now: datetime) -> list[dict[str, Any]]:
+    """Fallback RSS 2.0 / Atom / RDF XML parser when feedparser isn't installed."""
+    items: list[dict[str, Any]] = []
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        return items
+
+    def local(tag: str) -> str:
+        return tag.split("}", 1)[-1].lower() if "}" in tag else tag.lower()
+
+    entries = [el for el in root.iter() if local(el.tag) in {"item", "entry"}]
+    limit = int(source.get("max_items", 10))
+    for el in entries[:limit]:
+        title = ""
+        link = ""
+        summary = ""
+        pub_raw = ""
+        media_items: list[dict[str, Any]] = []
+        thumbs: list[dict[str, Any]] = []
+        enclosures: list[dict[str, Any]] = []
+
+        for child in el:
+            cname = local(child.tag)
+            if cname == "title" and not title:
+                title = (child.text or "").strip()
+            elif cname == "link":
+                href = child.attrib.get("href", "").strip()
+                if href and (not link or child.attrib.get("rel", "alternate") == "alternate"):
+                    link = href
+                elif (child.text or "").strip() and not link:
+                    link = child.text.strip()
+            elif cname in {"description", "summary", "encoded"} and not summary:
+                summary = (child.text or "").strip()
+            elif cname in {"pubdate", "published", "updated", "date"} and not pub_raw:
+                pub_raw = (child.text or "").strip()
+            elif cname == "content" and child.attrib.get("url"):
+                media_items.append(dict(child.attrib))
+            elif cname == "thumbnail" and child.attrib.get("url"):
+                thumbs.append(dict(child.attrib))
+            elif cname == "enclosure" and child.attrib.get("url"):
+                enclosures.append(dict(child.attrib))
+
+        clean_title = clean_text(title, max_len=180)
+        if not clean_title or not link:
+            continue
+        img_url, img_cap = extract_image_from_entry(
+            {
+                "media_content": media_items,
+                "media_thumbnail": thumbs,
+                "enclosures": enclosures,
+                "summary": summary,
+            }
+        )
+        pub_dt = to_cst_datetime(pub_raw, fallback=now)
+        items.append(
+            {
+                "id": make_item_id(link, clean_title),
+                "source_id": source.get("id", ""),
+                "source": source.get("name", ""),
+                "section": source.get("section", "world"),
+                "region": source.get("region", "GLOBAL"),
+                "lang": source.get("lang", "en"),
+                "weight": int(source.get("weight", 5)),
+                "title": clean_title,
+                "summary": clean_text(summary, max_len=320),
+                "url": link,
+                "image_url": img_url,
+                "image_caption_raw": img_cap,
+                "published_at": pub_dt.isoformat(timespec="seconds"),
+                "published_ts": pub_dt.timestamp(),
+                "published_label": format_relative_label(pub_dt, now),
+            }
+        )
+    return items
+
+
+def parse_rss_xml(xml_text: str, source: dict[str, Any], now: datetime | None = None) -> list[dict[str, Any]]:
+    ref_now = now or now_cst()
+    if feedparser is None:
+        return _parse_rss_stdlib(xml_text, source, ref_now)
+
+    parsed = feedparser.parse(xml_text)
+    items: list[dict[str, Any]] = []
+    limit = int(source.get("max_items", 10))
+
+    for entry in (parsed.entries or [])[:limit]:
+        title = clean_text(entry.get("title"), max_len=180)
+        link = str(entry.get("link") or "").strip()
+        if not title or not link:
+            continue
+
+        raw_summary = entry.get("summary") or entry.get("description") or ""
+        if not raw_summary and entry.get("content"):
+            first = entry["content"][0]
+            if isinstance(first, dict):
+                raw_summary = first.get("value") or ""
+
+        pub_raw = (
+            entry.get("published")
+            or entry.get("updated")
+            or entry.get("dc_date")
+            or ""
+        )
+        pub_dt = to_cst_datetime(pub_raw, fallback=ref_now)
+        img_url, img_cap = extract_image_from_entry(entry)
+
+        items.append(
+            {
+                "id": make_item_id(link, title),
+                "source_id": source.get("id", ""),
+                "source": source.get("name", ""),
+                "section": source.get("section", "world"),
+                "region": source.get("region", "GLOBAL"),
+                "lang": source.get("lang", "en"),
+                "weight": int(source.get("weight", 5)),
+                "title": title,
+                "summary": clean_text(raw_summary, max_len=320),
+                "url": link,
+                "image_url": img_url,
+                "image_caption_raw": img_cap,
+                "published_at": pub_dt.isoformat(timespec="seconds"),
+                "published_ts": pub_dt.timestamp(),
+                "published_label": format_relative_label(pub_dt, ref_now),
+            }
+        )
+    return items
+
+
+def extract_og_image(html_text: str, base_url: str = "") -> str:
+    if not html_text:
+        return ""
+    found: dict[str, str] = {}
+    for tag_match in _META_TAG_RE.finditer(html_text):
+        tag = tag_match.group(0)
+        attrs: dict[str, str] = {}
+        for m in _META_ATTR_RE.finditer(tag):
+            k = m.group(1).lower()
+            v = m.group(2) if m.group(2) is not None else (m.group(3) if m.group(3) is not None else (m.group(4) or ""))
+            attrs[k] = html.unescape(v.strip())
+        key = (attrs.get("property") or attrs.get("name") or "").lower()
+        content = attrs.get("content") or ""
+        if key in {"og:image", "og:image:url", "twitter:image", "twitter:image:src"} and content:
+            resolved = urllib.parse.urljoin(base_url, content) if base_url else content
+            norm = normalize_image_url(resolved)
+            if norm and key not in found:
+                found[key] = norm
+    for preferred in ("og:image", "og:image:url", "twitter:image", "twitter:image:src"):
+        if preferred in found:
+            return found[preferred]
+    return ""
+
+
+def _strip_accents(text: str) -> str:
+    return "".join(
+        c for c in unicodedata.normalize("NFD", text) if unicodedata.category(c) != "Mn"
+    )
+
+
+def tokenize_title(title: str, lang: str = "en") -> set[str]:
+    norm = _strip_accents(str(title or "").lower())
+    words = re.findall(r"[a-z0-9]{4,}", norm)
+    stop = _FR_STOP if lang == "fr" else _EN_STOP
+    return {w for w in words if w not in stop}
+
+
+def cluster_stories(stories: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    """Map story id -> sibling stories from distinct outlets covering the same topic."""
+    tokens = {s["id"]: tokenize_title(s.get("title", ""), s.get("lang", "en")) for s in stories}
+    clusters: dict[str, list[dict[str, Any]]] = {}
+
+    for i, a in enumerate(stories):
+        ta = tokens[a["id"]]
+        if len(ta) < 2:
+            continue
+        siblings: list[dict[str, Any]] = []
+        seen_outlets = {a.get("source", "")}
+        for j, b in enumerate(stories):
+            if i == j or b.get("source", "") in seen_outlets:
+                continue
+            tb = tokens[b["id"]]
+            if len(tb) < 2:
+                continue
+            inter = len(ta & tb)
+            if inter < 2:
+                continue
+            union = len(ta | tb)
+            jaccard = inter / union if union else 0.0
+            overlap = inter / min(len(ta), len(tb))
+            if jaccard >= 0.25 or overlap >= 0.45:
+                siblings.append(b)
+                seen_outlets.add(b.get("source", ""))
+        if siblings:
+            clusters[a["id"]] = siblings
+    return clusters
+
+
+def _google_translate_fetch(text: str, src_lang: str, timeout: int = 10) -> str:
+    q = urllib.parse.quote(text)
+    sl = src_lang if src_lang in {"en", "fr"} else "auto"
+    url = (
+        f"https://translate.googleapis.com/translate_a/single"
+        f"?client=gtx&sl={sl}&tl=zh-CN&dt=t&q={q}"
+    )
+    raw = fetch_text(url, timeout=timeout)
+    data = json.loads(raw)
+    segments = data[0] if isinstance(data, list) and data else []
+    translated = "".join(
+        str(part[0]) for part in segments if isinstance(part, list) and part and part[0]
+    )
+    return translated.strip()
+
+
+def translate_to_zh(
+    text: str,
+    src_lang: str,
+    cache: dict[tuple[str, str], str],
+    fetcher: Callable[[str, str], str] | None = None,
+) -> str:
+    clean = str(text or "").strip()
+    if not clean or src_lang == "zh" or is_mostly_cjk(clean):
+        return clean
+    key = (src_lang, clean)
+    if key in cache and cache[key]:
+        return cache[key]
+    fn = fetcher or _google_translate_fetch
+    try:
+        out = str(fn(clean, src_lang) or "").strip()
+        if out:
+            cache[key] = out
+            return out
+    except Exception:
+        pass
+    return clean
+
+
+def seed_translation_cache(existing_data: dict[str, Any] | None) -> dict[tuple[str, str], str]:
+    cache: dict[tuple[str, str], str] = {}
+    if not isinstance(existing_data, dict) or existing_data.get("is_sample"):
+        return cache
+
+    def walk(obj: Any) -> None:
+        if isinstance(obj, dict):
+            lang = str(obj.get("lang") or "en")
+            if lang in {"en", "fr"}:
+                t, tz = str(obj.get("title") or "").strip(), str(obj.get("title_zh") or "").strip()
+                if t and tz and t != tz:
+                    cache[(lang, t)] = tz
+                s, sz = str(obj.get("summary") or "").strip(), str(obj.get("summary_zh") or "").strip()
+                if s and sz and s != sz:
+                    cache[(lang, s)] = sz
+            for v in obj.values():
+                walk(v)
+        elif isinstance(obj, list):
+            for x in obj:
+                walk(x)
+
+    walk(existing_data)
+    return cache
+
+
+def extract_french_vocab(
+    title: str,
+    summary: str,
+    translate_fn: Callable[[str, str], str],
+    max_items: int = 3,
+) -> list[dict[str, str]]:
+    blob = f"{title} {summary}".lower()
+    picked: list[dict[str, str]] = []
+    seen_fr: set[str] = set()
+
+    for term, zh in FRENCH_NEWS_GLOSSARY:
+        if len(picked) >= max_items:
+            break
+        pattern = rf"(?<![a-zàâçéèêëîïôûùüÿñæœ]){re.escape(term)}(?![a-zàâçéèêëîïôûùüÿñæœ])"
+        if re.search(pattern, blob):
+            picked.append({"fr": term, "zh": zh})
+            seen_fr.add(term)
+
+    if len(picked) < max_items:
+        candidates = re.findall(r"\b[a-zàâçéèêëîïôûùüÿñæœ]{6,}\b", title.lower())
+        for word in candidates:
+            if len(picked) >= max_items:
+                break
+            if word in seen_fr or word in _FR_STOP or _strip_accents(word) in _FR_STOP:
+                continue
+            zh = translate_fn(word, "fr").strip()
+            if zh and zh.lower() != word:
+                picked.append({"fr": word, "zh": zh})
+                seen_fr.add(word)
+
+    return picked
+
+
+def _story_score(story: dict[str, Any], now: datetime, cluster_size: int = 0) -> float:
+    age_hours = max(0.0, (now.timestamp() - story.get("published_ts", now.timestamp())) / 3600.0)
+    freshness = max(0.0, 24.0 - age_hours) * 0.65
+    photo_bonus = 7.0 if story.get("image_url") else 0.0
+    cluster_bonus = min(cluster_size, 4) * 5.0
+    return float(story.get("weight", 5)) + freshness + photo_bonus + cluster_bonus
+
+
+def _format_story(
+    story: dict[str, Any],
+    *,
+    kicker: str = "",
+    keep_photo: bool = True,
+    title_zh: str | None = None,
+    summary_zh: str | None = None,
+) -> dict[str, Any]:
+    out: dict[str, Any] = {
+        "id": story["id"],
+        "section": story["section"],
+        "region": story.get("region", "GLOBAL"),
+        "source": story.get("source", ""),
+        "published_label": story.get("published_label", ""),
+        "lang": story.get("lang", "en"),
+        "title": story["title"],
+        "title_zh": title_zh if title_zh else story["title"],
+        "summary": story.get("summary", ""),
+        "summary_zh": summary_zh if summary_zh is not None else story.get("summary", ""),
+        "url": story["url"],
+    }
+    if kicker:
+        out["kicker"] = kicker
+    if keep_photo and story.get("image_url"):
+        out["image_url"] = story["image_url"]
+        raw_cap = story.get("image_caption_raw", "")
+        src = story.get("source", "")
+        out["image_caption_en"] = f"Photo: {src}" + (f" — {raw_cap}" if raw_cap else "")
+        out["image_caption_zh"] = f"配图：{src}"
+    return out
+
+
+def compose_edition(
+    items: list[dict[str, Any]],
+    now: datetime,
+    prev_editions: list[dict[str, Any]] | None = None,
+    translate_cache: dict[tuple[str, str], str] | None = None,
+    translate_fetcher: Callable[[str, str], str] | None = None,
+    og_fetcher: Callable[[str], str] | None = None,
+    outlet_count: int | None = None,
+) -> dict[str, Any]:
+    cache = translate_cache if translate_cache is not None else {}
+
+    def t_fn(txt: str, lang: str) -> str:
+        return translate_to_zh(txt, lang, cache, fetcher=translate_fetcher)
+
+    # Deduplicate by normalized URL and lowercase title
+    deduped: list[dict[str, Any]] = []
+    seen_urls: set[str] = set()
+    seen_titles: set[str] = set()
+    for s in sorted(items, key=lambda x: x.get("published_ts", 0), reverse=True):
+        nu = normalize_url(s.get("url", ""))
+        nt = re.sub(r"\W+", "", s.get("title", "").lower())
+        if not nu or nu in seen_urls or (nt and nt in seen_titles):
+            continue
+        seen_urls.add(nu)
+        if nt:
+            seen_titles.add(nt)
+        deduped.append(dict(s))
+
+    clusters = cluster_stories(deduped)
+    used_ids: set[str] = set()
+
+    def pick_from(
+        predicate: Callable[[dict[str, Any]], bool],
+        count: int,
+        prefer_distinct_outlets: bool = True,
+        prefer_photo: bool = False,
+    ) -> list[dict[str, Any]]:
+        pool = [s for s in deduped if s["id"] not in used_ids and predicate(s)]
+        pool.sort(
+            key=lambda s: _story_score(s, now, len(clusters.get(s["id"], [])))
+            + (12.0 if prefer_photo and s.get("image_url") else 0.0),
+            reverse=True,
+        )
+        chosen: list[dict[str, Any]] = []
+        used_outlets: set[str] = set()
+        for s in pool:
+            if len(chosen) >= count:
+                break
+            if prefer_distinct_outlets and s.get("source") in used_outlets:
+                continue
+            chosen.append(s)
+            used_ids.add(s["id"])
+            used_outlets.add(s.get("source", ""))
+        if len(chosen) < count:
+            for s in pool:
+                if len(chosen) >= count:
+                    break
+                if s["id"] in used_ids:
+                    continue
+                chosen.append(s)
+                used_ids.add(s["id"])
+        return chosen
+
+    # 1. Lead story (prefer world/americas/europe/asia with photo & cluster)
+    lead_candidates = [
+        s for s in deduped if s.get("section") in {"world", "americas", "europe", "asia"} and s.get("lang") == "en"
+    ]
+    lead_candidates.sort(
+        key=lambda s: _story_score(s, now, len(clusters.get(s["id"], []))),
+        reverse=True,
+    )
+    lead_raw = lead_candidates[0] if lead_candidates else (deduped[0] if deduped else None)
+    if lead_raw:
+        used_ids.add(lead_raw["id"])
+
+    # 2. Sub-leads: prefer 1 Canada/CBC + 1 Asia/Europe/World
+    sub_leads_raw: list[dict[str, Any]] = []
+    sub_leads_raw.extend(pick_from(lambda s: s.get("region") == "CA" and s.get("lang") == "en", 1, prefer_photo=True))
+    sub_leads_raw.extend(
+        pick_from(
+            lambda s: s.get("section") in {"world", "asia", "europe", "business_tech"} and s.get("lang") == "en",
+            2 - len(sub_leads_raw),
+            prefer_photo=True,
+        )
+    )
+
+    # 3. World wire (5 concise dispatches)
+    wire_raw = pick_from(lambda s: s.get("section") in {"world", "europe", "asia", "americas"}, 5)
+
+    # 4. Analysis & essays (2)
+    analysis_raw = pick_from(
+        lambda s: s.get("source_id") in {"aeon", "atlantic", "mit-tech", "bbc-science", "nyt-arts"},
+        2,
+    )
+    if len(analysis_raw) < 2:
+        analysis_raw.extend(
+            pick_from(lambda s: s.get("section") in {"culture", "business_tech"}, 2 - len(analysis_raw))
+        )
+
+    # 5. Regional & topic desks (3 each)
+    desks_raw: dict[str, list[dict[str, Any]]] = {}
+    for desk_key in ("asia", "europe", "americas", "business_tech", "culture"):
+        desks_raw[desk_key] = pick_from(lambda s, dk=desk_key: s.get("section") == dk, 3, prefer_photo=True)
+
+    # 6. French Kiosque (3 distinct French outlets)
+    french_raw = pick_from(lambda s: s.get("section") == "french", 3, prefer_photo=True)
+
+    # Optional og:image fallback for top visible stories lacking photos (cap at 8 requests)
+    if og_fetcher is not None:
+        need_og = [
+            s
+            for s in ([lead_raw] if lead_raw else [])
+            + sub_leads_raw
+            + desks_raw.get("asia", [])[:1]
+            + desks_raw.get("europe", [])[:1]
+            + desks_raw.get("americas", [])[:1]
+            + desks_raw.get("business_tech", [])[:1]
+            + desks_raw.get("culture", [])[:1]
+            + french_raw[:2]
+            if s and not s.get("image_url")
+        ][:8]
+        for s in need_og:
+            try:
+                found = normalize_image_url(og_fetcher(s["url"]))
+                if found:
+                    s["image_url"] = found
+            except Exception:
+                continue
+
+    # Collect all stories to translate concurrently
+    selected_stories: list[dict[str, Any]] = []
+    if lead_raw:
+        selected_stories.append(lead_raw)
+    selected_stories.extend(sub_leads_raw)
+    selected_stories.extend(wire_raw)
+    selected_stories.extend(analysis_raw)
+    for dlist in desks_raw.values():
+        selected_stories.extend(dlist)
+    selected_stories.extend(french_raw)
+
+    # Gather lead perspective siblings (clustered first, then diverse same-section fallbacks)
+    lead_perspectives_raw: list[dict[str, Any]] = []
+    if lead_raw:
+        seen_p_outlets = {lead_raw.get("source", "")}
+        for sib in clusters.get(lead_raw["id"], []):
+            if sib.get("source") not in seen_p_outlets:
+                lead_perspectives_raw.append(sib)
+                seen_p_outlets.add(sib.get("source", ""))
+        if len(lead_perspectives_raw) < 3:
+            for s in deduped:
+                if len(lead_perspectives_raw) >= 4:
+                    break
+                if s.get("section") == lead_raw.get("section") and s.get("source") not in seen_p_outlets:
+                    lead_perspectives_raw.append(s)
+                    seen_p_outlets.add(s.get("source", ""))
+        lead_perspectives_raw = lead_perspectives_raw[:4]
+
+    to_translate: list[tuple[str, str]] = []
+    seen_pairs: set[tuple[str, str]] = set()
+    for s in selected_stories:
+        lang = s.get("lang", "en")
+        if lang == "zh":
+            continue
+        for field in ("title", "summary"):
+            val = str(s.get(field) or "").strip()
+            if val and (lang, val) not in cache and (lang, val) not in seen_pairs:
+                seen_pairs.add((lang, val))
+                to_translate.append((lang, val))
+    for p in lead_perspectives_raw:
+        lang = p.get("lang", "en")
+        val = str(p.get("title") or "").strip()
+        if lang != "zh" and val and (lang, val) not in cache and (lang, val) not in seen_pairs:
+            seen_pairs.add((lang, val))
+            to_translate.append((lang, val))
+
+    if to_translate:
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            futs = {ex.submit(t_fn, txt, lang): (lang, txt) for lang, txt in to_translate}
+            for fut in as_completed(futs):
+                try:
+                    fut.result()
+                except Exception:
+                    pass
+
+    def fmt(s: dict[str, Any], kicker: str = "", keep_photo: bool = True) -> dict[str, Any]:
+        lang = s.get("lang", "en")
+        t_zh = s["title"] if lang == "zh" else t_fn(s["title"], lang)
+        s_zh = s.get("summary", "") if lang == "zh" else t_fn(s.get("summary", ""), lang)
+        return _format_story(s, kicker=kicker, keep_photo=keep_photo, title_zh=t_zh, summary_zh=s_zh)
+
+    lead_out = None
+    if lead_raw:
+        lead_out = fmt(lead_raw, kicker=_DESK_NAMES.get(lead_raw["section"], "WORLD · LEAD"), keep_photo=True)
+        lead_out["perspectives"] = [
+            {
+                "source": p.get("source", ""),
+                "region": p.get("region", "GLOBAL"),
+                "angle_zh": p["title"] if p.get("lang") == "zh" else t_fn(p["title"], p.get("lang", "en")),
+                "url": p["url"],
+            }
+            for p in lead_perspectives_raw
+        ]
+
+    sub_leads_out = [fmt(s, kicker=_DESK_NAMES.get(s["section"], "DISPATCH"), keep_photo=True) for s in sub_leads_raw]
+    wire_out = [fmt(s, keep_photo=False) for s in wire_raw]
+    analysis_out = [fmt(s, kicker="ANALYSIS · ESSAY", keep_photo=False) for s in analysis_raw]
+    desks_out = {
+        dk: [fmt(s, keep_photo=True) for s in dlist]
+        for dk, dlist in desks_raw.items()
+    }
+    french_out = []
+    for s in french_raw:
+        card = fmt(s, kicker=f"FR · {s.get('source', '')}", keep_photo=True)
+        card["vocab"] = extract_french_vocab(s.get("title", ""), s.get("summary", ""), t_fn, max_items=3)
+        french_out.append(card)
+
+    # Auto-composed 3-minute bilingual briefing
+    briefing: list[dict[str, str]] = []
+    if lead_out:
+        briefing.append(
+            {
+                "tag": "GLOBAL · 国际头条",
+                "en": lead_out["title"],
+                "zh": lead_out["title_zh"],
+            }
+        )
+    ca_or_fr = next((x for x in sub_leads_out if x.get("region") == "CA"), None) or (french_out[0] if french_out else None)
+    if ca_or_fr:
+        briefing.append(
+            {
+                "tag": "CANADA & FR · 加拿大与法语区",
+                "en": ca_or_fr["title"],
+                "zh": ca_or_fr["title_zh"],
+            }
+        )
+    bt_list = desks_out.get("business_tech") or []
+    bt_first = bt_list[0] if bt_list else None
+    if bt_first:
+        briefing.append(
+            {
+                "tag": "BUSINESS & TECH · 财经与科技",
+                "en": bt_first["title"],
+                "zh": bt_first["title_zh"],
+            }
+        )
+
+    slot = "morning" if now.hour < 15 else "evening"
+    slot_zh = "早报" if slot == "morning" else "晚报"
+    slot_en = "Morning Edition" if slot == "morning" else "Evening Edition"
+    prev_real = [e for e in (prev_editions or []) if isinstance(e, dict) and e.get("id")]
+    edition_id = f"{now.strftime('%Y-%m-%d')}-{slot}"
+    existing_same = any(e.get("id") == edition_id for e in prev_real)
+    issue_num = len(prev_real) if existing_same else len(prev_real) + 1
+    distinct_outlets = outlet_count if outlet_count is not None else len({s.get("source") for s in deduped if s.get("source")})
+
+    return {
+        "id": edition_id,
+        "label": f"{now.strftime('%Y-%m-%d')} {slot_zh} · {slot_en}",
+        "vol": f"VOL. I · NO. {issue_num:03d}",
+        "date_en": now.strftime("%A, %B %d, %Y").upper(),
+        "date_zh": f"{now.year}年{now.month}月{now.day}日 {_WEEKDAY_ZH[now.weekday()]} · {slot_zh}",
+        "edition_time": now.strftime("%H:%M CST"),
+        "outlet_count": distinct_outlets,
+        "briefing": briefing,
+        "lead": lead_out,
+        "sub_leads": sub_leads_out,
+        "world_wire": wire_out,
+        "analysis": analysis_out,
+        "desks": desks_out,
+        "french_kiosque": french_out,
+    }
+
+
+def merge_editions(
+    new_edition: dict[str, Any],
+    existing_data: dict[str, Any] | None,
+    now: datetime,
+    max_editions: int = 14,
+) -> dict[str, Any]:
+    prev_list: list[dict[str, Any]] = []
+    if isinstance(existing_data, dict) and not existing_data.get("is_sample"):
+        raw_prev = existing_data.get("editions")
+        if isinstance(raw_prev, list):
+            prev_list = [e for e in raw_prev if isinstance(e, dict) and e.get("id") != new_edition.get("id")]
+    merged = [new_edition] + prev_list
+    return {
+        "is_sample": False,
+        "generated_at": now.isoformat(timespec="seconds"),
+        "editions": merged[: max(1, int(max_editions))],
+    }
+
+
+def _fetch_source(source: dict[str, Any], now: datetime) -> tuple[str, list[dict[str, Any]]]:
+    url = str(source.get("url") or "").strip()
+    if not url:
+        return source.get("name", ""), []
+    xml_text = fetch_text(url, timeout=14)
+    return source.get("name", ""), parse_rss_xml(xml_text, source, now=now)
+
+
+def _fetch_og_for_url(url: str) -> str:
+    html_head = fetch_text(url, timeout=6, max_bytes=65536)
+    return extract_og_image(html_head, base_url=url)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Build bilingual global newspaper JSON from RSS feeds.")
+    parser.add_argument("--config", default=str(DEFAULT_CONFIG_PATH))
+    parser.add_argument("--output", default=str(DEFAULT_OUTPUT_PATH))
+    parser.add_argument("--max-editions", type=int, default=0)
+    args = parser.parse_args(argv)
+
+    cfg_path = Path(args.config)
+    out_path = Path(args.output)
+    config = json.loads(cfg_path.read_text(encoding="utf-8"))
+    sources = config.get("sources") or []
+    max_editions = args.max_editions or int(config.get("max_editions", 14))
+
+    existing_data: dict[str, Any] | None = None
+    if out_path.is_file():
+        try:
+            existing_data = json.loads(out_path.read_text(encoding="utf-8"))
+        except Exception:
+            existing_data = None
+
+    now = now_cst()
+    all_items: list[dict[str, Any]] = []
+    ok_outlets = 0
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        futs = {ex.submit(_fetch_source, src, now): src for src in sources}
+        for fut in as_completed(futs):
+            src = futs[fut]
+            try:
+                name, fetched = fut.result()
+                if fetched:
+                    ok_outlets += 1
+                    all_items.extend(fetched)
+                    print(f"[newspaper] OK {name}: {len(fetched)} items")
+                else:
+                    print(f"[newspaper] EMPTY {name}")
+            except Exception as exc:
+                print(f"[newspaper] FAIL {src.get('name', '?')}: {exc}")
+
+    if len(all_items) < 5:
+        print(f"[newspaper] Too few items ({len(all_items)}); keeping existing output.")
+        return 1
+
+    prev_real = []
+    if isinstance(existing_data, dict) and not existing_data.get("is_sample"):
+        prev_real = existing_data.get("editions") or []
+
+    cache = seed_translation_cache(existing_data)
+    edition = compose_edition(
+        all_items,
+        now=now,
+        prev_editions=prev_real,
+        translate_cache=cache,
+        og_fetcher=_fetch_og_for_url,
+        outlet_count=ok_outlets,
+    )
+    payload = merge_editions(edition, existing_data, now=now, max_editions=max_editions)
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = out_path.with_suffix(".json.tmp")
+    tmp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp_path, out_path)
+    print(
+        f"[newspaper] Published {edition['id']} ({edition['vol']}) "
+        f"from {ok_outlets} outlets ({len(all_items)} raw items) -> {out_path}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

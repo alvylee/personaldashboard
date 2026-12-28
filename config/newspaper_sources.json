@@ -1,0 +1,40 @@
+{
+  "max_editions": 14,
+  "sources": [
+    { "id": "bbc-world", "name": "BBC World", "section": "world", "region": "UK", "lang": "en", "weight": 10, "max_items": 12, "url": "https://feeds.bbci.co.uk/news/world/rss.xml" },
+    { "id": "nyt-world", "name": "New York Times", "section": "world", "region": "US", "lang": "en", "weight": 10, "max_items": 12, "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml" },
+    { "id": "npr-world", "name": "NPR World", "section": "world", "region": "US", "lang": "en", "weight": 9, "max_items": 10, "url": "https://feeds.npr.org/1004/rss.xml" },
+    { "id": "cna-world", "name": "CNA", "section": "world", "region": "SG", "lang": "en", "weight": 8, "max_items": 10, "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311" },
+    { "id": "aljazeera", "name": "Al Jazeera", "section": "world", "region": "ME", "lang": "en", "weight": 8, "max_items": 10, "url": "https://www.aljazeera.com/xml/rss/all.xml" },
+    { "id": "dw-top", "name": "Deutsche Welle", "section": "world", "region": "DE", "lang": "en", "weight": 8, "max_items": 10, "url": "https://rss.dw.com/rdf/rss-en-top" },
+
+    { "id": "cna-asia", "name": "CNA Asia", "section": "asia", "region": "SG", "lang": "en", "weight": 10, "max_items": 10, "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511" },
+    { "id": "bbc-asia", "name": "BBC Asia", "section": "asia", "region": "APAC", "lang": "en", "weight": 9, "max_items": 10, "url": "https://feeds.bbci.co.uk/news/world/asia/rss.xml" },
+    { "id": "bbc-zh", "name": "BBC 中文", "section": "asia", "region": "APAC", "lang": "zh", "weight": 9, "max_items": 10, "url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml" },
+    { "id": "rfi-zh", "name": "RFI 中文", "section": "asia", "region": "FR", "lang": "zh", "weight": 8, "max_items": 8, "url": "https://www.rfi.fr/cn/rss" },
+
+    { "id": "france24-en", "name": "France 24", "section": "europe", "region": "FR", "lang": "en", "weight": 10, "max_items": 10, "url": "https://www.france24.com/en/rss" },
+    { "id": "bbc-europe", "name": "BBC Europe", "section": "europe", "region": "EU", "lang": "en", "weight": 9, "max_items": 10, "url": "https://feeds.bbci.co.uk/news/world/europe/rss.xml" },
+    { "id": "euronews", "name": "Euronews", "section": "europe", "region": "EU", "lang": "en", "weight": 8, "max_items": 10, "url": "https://www.euronews.com/rss" },
+
+    { "id": "cbc-top", "name": "CBC News", "section": "americas", "region": "CA", "lang": "en", "weight": 10, "max_items": 10, "url": "https://www.cbc.ca/webfeed/rss/rss-topstories" },
+    { "id": "cbc-canada", "name": "CBC Canada", "section": "americas", "region": "CA", "lang": "en", "weight": 10, "max_items": 10, "url": "https://www.cbc.ca/webfeed/rss/rss-canada" },
+    { "id": "cbc-world", "name": "CBC World", "section": "americas", "region": "CA", "lang": "en", "weight": 8, "max_items": 8, "url": "https://www.cbc.ca/webfeed/rss/rss-world" },
+
+    { "id": "bbc-business", "name": "BBC Business", "section": "business_tech", "region": "UK", "lang": "en", "weight": 9, "max_items": 10, "url": "https://feeds.bbci.co.uk/news/business/rss.xml" },
+    { "id": "bbc-tech", "name": "BBC Tech", "section": "business_tech", "region": "UK", "lang": "en", "weight": 9, "max_items": 10, "url": "https://feeds.bbci.co.uk/news/technology/rss.xml" },
+    { "id": "mit-tech", "name": "MIT Tech Review", "section": "business_tech", "region": "US", "lang": "en", "weight": 10, "max_items": 8, "url": "https://www.technologyreview.com/feed/" },
+    { "id": "bbc-science", "name": "BBC Science", "section": "business_tech", "region": "GLOBAL", "lang": "en", "weight": 9, "max_items": 8, "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml" },
+    { "id": "cbc-business", "name": "CBC Business", "section": "business_tech", "region": "CA", "lang": "en", "weight": 8, "max_items": 8, "url": "https://www.cbc.ca/webfeed/rss/rss-business" },
+
+    { "id": "nyt-arts", "name": "NYT Arts", "section": "culture", "region": "US", "lang": "en", "weight": 9, "max_items": 8, "url": "https://rss.nytimes.com/services/xml/rss/nyt/Arts.xml" },
+    { "id": "npr-culture", "name": "NPR Culture", "section": "culture", "region": "US", "lang": "en", "weight": 9, "max_items": 8, "url": "https://feeds.npr.org/1008/rss.xml" },
+    { "id": "aeon", "name": "Aeon", "section": "culture", "region": "GLOBAL", "lang": "en", "weight": 10, "max_items": 6, "url": "https://aeon.co/feed.rss" },
+    { "id": "atlantic", "name": "The Atlantic", "section": "culture", "region": "US", "lang": "en", "weight": 9, "max_items": 8, "url": "https://www.theatlantic.com/feed/all/" },
+
+    { "id": "lemonde", "name": "Le Monde", "section": "french", "region": "FR", "lang": "fr", "weight": 10, "max_items": 10, "url": "https://www.lemonde.fr/rss/une.xml" },
+    { "id": "radio-canada", "name": "Radio-Canada", "section": "french", "region": "CA", "lang": "fr", "weight": 10, "max_items": 10, "url": "https://ici.radio-canada.ca/rss/4159" },
+    { "id": "france24-fr", "name": "France 24 (FR)", "section": "french", "region": "FR", "lang": "fr", "weight": 9, "max_items": 10, "url": "https://www.france24.com/fr/rss" },
+    { "id": "rfi-fr", "name": "RFI", "section": "french", "region": "FR", "lang": "fr", "weight": 9, "max_items": 10, "url": "https://www.rfi.fr/fr/rss" }
+  ]
+}

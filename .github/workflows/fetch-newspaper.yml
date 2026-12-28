@@ -1,0 +1,64 @@
+name: Fetch Global Newspaper
+
+on:
+  schedule:
+    # 06:45 CST (Morning Edition)
+    - cron: '45 22 * * *'
+    # 18:45 CST (Evening Edition)
+    - cron: '45 10 * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - 'config/newspaper_sources.json'
+      - 'scripts/fetch_newspaper.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-update
+  cancel-in-progress: false
+
+jobs:
+  publish-newspaper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install requests feedparser beautifulsoup4
+
+      - name: Aggregate global news and compose bilingual edition
+        run: python scripts/fetch_newspaper.py
+
+      - name: Commit and push updated newspaper edition
+        run: |
+          set -e
+          python -m json.tool docs/data/newspaper.json > /dev/null
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet docs/data/newspaper.json; then
+            cp docs/data/newspaper.json /tmp/newspaper.json
+            git checkout -- docs/data/newspaper.json
+            git pull --rebase origin "${{ github.ref_name }}"
+            mv /tmp/newspaper.json docs/data/newspaper.json
+            python -m json.tool docs/data/newspaper.json > /dev/null
+            git add docs/data/newspaper.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(data): publish global newspaper edition [skip ci]"
+              git push origin "HEAD:${{ github.ref_name }}"
+            else
+              echo "No staged newspaper changes after rebase."
+            fi
+          else
+            echo "No newspaper changes to commit."
+          fi

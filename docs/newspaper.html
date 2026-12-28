@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta id="np-meta-theme" name="theme-color" content="#f8f5ee" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>The Daily Dispatch · 全球日报（样例版）</title>
+  <title>The Daily Dispatch · 全球日报</title>
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,7 +13,7 @@
     href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Playfair+Display:ital,wght@0,700;0,800;1,400&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="newspaper.css?v=3" />
+  <link rel="stylesheet" href="newspaper.css?v=4" />
 </head>
 <body>
   <div class="np-page-wrap">
@@ -21,7 +21,7 @@
     <div class="np-topbar" role="region" aria-label="报纸控制栏">
       <div class="np-topbar-left">
         <a href="./index.html" class="np-back-link">← 返回每日入口</a>
-        <span class="np-sample-pill" title="当前展示为静态设计样例，后续可接入全球 RSS 与双语自动编排">样例版 · SAMPLE</span>
+        <span id="np-edition-badge" class="np-sample-pill" title="每日由 GitHub Actions 自动聚合全球主流媒体与新闻原图并完成双语排印">每日自动发刊 · LIVE</span>
       </div>
       <div class="np-topbar-right">
         <label class="sr-only" for="np-edition-select">选择版次</label>
@@ -90,7 +90,7 @@
         <div class="np-double-rule"></div>
         <div class="np-colophon-inner">
           <div>
-            <strong>THE DAILY DISPATCH · 全球日报</strong> — Warm Archival Bilingual Prototype（静态样例版）
+            <strong>THE DAILY DISPATCH · 全球日报</strong> — Warm Archival Bilingual Edition
           </div>
           <div class="np-reg-marks" aria-hidden="true">
             <span class="np-reg-dot np-reg-c"></span>
@@ -101,7 +101,7 @@
             <span class="np-reg-text">PLATE A-01 · 48GSM NEWSPRINT</span>
           </div>
           <div>
-            确认版式与栏目后，即可接入定时 GitHub Actions（全球 RSS 聚合 + 去重聚类 + 可选 AI 双语翻译/简报），每日早晚自动发刊。
+            由 GitHub Actions 每日早晚（06:45 / 18:45 CST）自动聚合全球主流媒体 RSS 与新闻原图，保留最近 14 期版次；图片与正文版权归各原媒体所有。
           </div>
         </div>
       </footer>
@@ -140,6 +140,6 @@
 
   <div id="np-toast-container" class="np-toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/newspaper.js?v=2"></script>
+  <script type="module" src="js/newspaper.js?v=3"></script>
 </body>
 </html>

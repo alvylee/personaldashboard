@@ -65,7 +65,7 @@ function renderStoryPhotoHtml(item, langMode = "bilingual", variant = "card") {
   return `
     <figure class="np-photo-frame np-photo-${escapeHtml(variant)}">
       <div class="np-photo-box">
-        <img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title || "")}" loading="lazy" decoding="async" />
+        <img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title || "")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
       </div>
       ${cap ? `<figcaption class="np-photo-caption">${escapeHtml(cap)}</figcaption>` : ""}
     </figure>
@@ -136,6 +136,7 @@ function initNewspaper() {
     metaTheme: document.getElementById("np-meta-theme"),
     themeBtn: document.getElementById("btn-np-theme"),
     editionSelect: document.getElementById("np-edition-select"),
+    editionBadge: document.getElementById("np-edition-badge"),
     langGroup: document.getElementById("np-lang-group"),
     clippingsBtn: document.getElementById("btn-np-clippings"),
     clipCount: document.getElementById("np-clip-count"),
@@ -277,7 +278,7 @@ function initNewspaper() {
 
     const lead = edition.lead;
     const leadArtHtml = lead?.image_url
-      ? `<img src="${escapeHtml(lead.image_url)}" alt="${escapeHtml(lead.title || "")}" loading="lazy" />`
+      ? `<img src="${escapeHtml(lead.image_url)}" alt="${escapeHtml(lead.title || "")}" loading="lazy" referrerpolicy="no-referrer" />`
       : renderArchivalGlobeSvg();
     const leadCap =
       langMode === "original"
@@ -595,6 +596,25 @@ function initNewspaper() {
     render();
   });
 
+  function handleImageError(e) {
+    const img = e.target;
+    if (!img || img.tagName !== "IMG") return;
+    const leadArt = img.closest(".np-lead-art");
+    if (leadArt) {
+      leadArt.innerHTML = renderArchivalGlobeSvg();
+      const cap = leadArt.parentElement?.querySelector(".np-lead-caption");
+      if (cap) cap.textContent = "";
+      return;
+    }
+    const frame = img.closest(".np-photo-frame");
+    if (frame) {
+      frame.remove();
+    }
+  }
+
+  els.paper?.addEventListener("error", handleImageError, true);
+  els.readerBody?.addEventListener("error", handleImageError, true);
+
   els.paper?.addEventListener("click", (e) => {
     const card = e.target.closest("[data-story-id]");
     if (!card) return;
@@ -672,12 +692,24 @@ function initNewspaper() {
   saveLangMode(langMode);
   saveClips();
 
-  fetch("./data/newspaper.json?v=2")
+  const cacheBust = Math.floor(Date.now() / 300000);
+  fetch(`./data/newspaper.json?t=${cacheBust}`)
     .then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
     })
     .then((data) => {
+      if (els.editionBadge) {
+        if (data?.is_sample) {
+          els.editionBadge.textContent = "样例版 · SAMPLE";
+          els.editionBadge.classList.remove("np-live-pill");
+        } else {
+          const ts = String(data?.generated_at || "");
+          const match = ts.match(/\d{4}-(\d{2}-\d{2})T(\d{2}:\d{2})/);
+          els.editionBadge.textContent = match ? `LIVE · 更新于 ${match[1]} ${match[2]}` : "每日自动发刊 · LIVE";
+          els.editionBadge.classList.add("np-live-pill");
+        }
+      }
       editions = Array.isArray(data?.editions) ? data.editions : [];
       if (editions.length === 0) throw new Error("暂无版次数据");
       activeEditionId = editions[0].id;
