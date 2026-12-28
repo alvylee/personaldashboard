@@ -234,6 +234,79 @@ class TestFetchNewspaper(unittest.TestCase):
         self.assertTrue(any(r in {"HK", "UK", "US", "FR", "TW"} for r in regions))
         self.assertGreaterEqual(len(set(regions)), 5)
 
+    def test_extract_article_excerpt_skips_boilerplate_and_joins_paragraphs(self):
+        html = """<html><body>
+          <nav><p>Home World Opinion Subscribe to newsletter today for unlimited access</p></nav>
+          <article>
+            <p>Cookie policy: please accept all cookies before continuing to read.</p>
+            <p>Transport planners unveiled updated rail blueprints connecting Montreal and Quebec City with dedicated passenger tracks this winter.</p>
+            <p>Officials said the project will shorten travel times and expand bilingual service across regional hubs in eastern Canada.</p>
+          </article>
+          <footer><p>All rights reserved. Contact our editorial team anytime.</p></footer>
+        </body></html>"""
+        excerpt = fn.extract_article_excerpt(html, max_len=400)
+        self.assertIn("Montreal and Quebec City", excerpt)
+        self.assertIn("bilingual service", excerpt)
+        self.assertNotIn("Cookie policy", excerpt)
+        self.assertNotIn("All rights reserved", excerpt)
+
+    def test_french_kiosque_balances_france_and_canada_without_duplicate_events(self):
+        now = datetime(2026, 12, 28, 19, 0, tzinfo=CST)
+        ts = now.timestamp()
+
+        def mk(i, sid, src, reg, title):
+            return {
+                "id": f"fr-{i}", "source_id": sid, "source": src, "section": "french", "region": reg,
+                "lang": "fr", "weight": 10, "title": title, "summary": f"Résumé complet numéro {i}.",
+                "url": f"https://fr-ex.com/{i}", "image_url": "https://img/fr.jpg", "image_caption_raw": "",
+                "published_at": now.isoformat(timespec="seconds"), "published_ts": ts - i * 60,
+                "published_label": "1h ago",
+            }
+
+        items = [
+            {
+                "id": "w-lead", "source_id": "bbc-world", "source": "BBC World", "section": "world", "region": "UK",
+                "lang": "en", "weight": 10, "title": "Global leaders meet for winter energy summit",
+                "summary": "Delegates discussed power grid sharing.", "url": "https://bbc.ex/lead",
+                "image_url": "https://img/lead.jpg", "image_caption_raw": "",
+                "published_at": now.isoformat(timespec="seconds"), "published_ts": ts, "published_label": "1h ago",
+            },
+            mk(1, "lemonde", "Le Monde", "FR", "Énergie : un nouveau plan éolien en mer pour 2030"),
+            mk(2, "lefigaro", "Le Figaro", "FR", "Budget : le gouvernement défend une réforme fiscale"),
+            mk(3, "franceinfo", "Franceinfo", "FR", "Transports : les trains de nuit gagnent des voyageurs"),
+            mk(4, "radio-canada", "Radio-Canada", "CA", "Québec investit dans les logements abordables cet hiver"),
+            mk(5, "lapresse", "La Presse", "CA", "Ottawa annonce un soutien accru aux PME exportatrices"),
+            mk(6, "ledevoir", "Le Devoir", "CA", "Culture : les bibliothèques montréalaises battent des records"),
+        ]
+        ed = fn.compose_edition(items, now=now, translate_fetcher=lambda t, l: f"译:{t}")
+        fr = ed["french_kiosque"]
+        self.assertEqual(len(fr), 6)
+        self.assertEqual([x["region"] for x in fr], ["FR", "CA", "FR", "CA", "FR", "CA"])
+
+    def test_enrichment_fills_short_summary_and_missing_image(self):
+        now = datetime(2026, 12, 28, 19, 0, tzinfo=CST)
+        raw_items = [
+            {
+                "id": "e1", "source_id": "euronews", "source": "Euronews", "section": "europe", "region": "EU",
+                "lang": "en", "weight": 10, "title": "European cities expand winter night rail network",
+                "summary": "Short teaser.", "url": "https://eu.ex/1", "image_url": "", "image_caption_raw": "",
+                "published_at": now.isoformat(timespec="seconds"), "published_ts": now.timestamp(),
+                "published_label": "1h ago",
+            }
+        ]
+        long_excerpt = (
+            "European rail operators announced new low-energy sleeper carriages connecting Zurich, Vienna, "
+            "and Milan directly for the upcoming winter travel schedule."
+        )
+        ed = fn.compose_edition(
+            raw_items,
+            now=now,
+            translate_fetcher=lambda t, l: f"译:{t}",
+            og_fetcher=lambda url: ("https://cdn.eu.ex/photo.jpg", long_excerpt),
+        )
+        self.assertEqual(ed["lead"]["image_url"], "https://cdn.eu.ex/photo.jpg")
+        self.assertEqual(ed["lead"]["summary"], long_excerpt)
+
 
 if __name__ == "__main__":
     unittest.main()

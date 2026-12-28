@@ -19,6 +19,17 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function cardClasses(item, forceOriginal = false) {
+  const cls = [];
+  if (!item?.image_url) cls.push("np-card-no-photo");
+  const isSingleLang =
+    forceOriginal ||
+    item?.lang === "zh" ||
+    String(item?.title || "").trim() === String(item?.title_zh || "").trim();
+  if (isSingleLang) cls.push("np-card-single-lang");
+  return cls.join(" ");
+}
+
 function renderHeadlineBlock(item, langMode = "bilingual", tag = "h3") {
   const orig = String(item?.title || "").trim();
   const zh = String(item?.title_zh || orig).trim();
@@ -303,7 +314,7 @@ function initNewspaper() {
     const subLeadsHtml = (edition.sub_leads || [])
       .map(
         (item) => `
-        <article class="np-sublead-card np-story-clickable" data-story-id="${escapeHtml(item.id)}">
+        <article class="np-sublead-card ${cardClasses(item, langMode === "original")} np-story-clickable" data-story-id="${escapeHtml(item.id)}" data-lang="${escapeHtml(item.lang || "en")}">
           ${renderStoryPhotoHtml(item, langMode, "sublead")}
           ${item.kicker ? `<span class="np-kicker">${escapeHtml(item.kicker)}</span>` : ""}
           ${renderHeadlineBlock(item, langMode, "h3")}
@@ -357,7 +368,7 @@ function initNewspaper() {
             ${items
               .map(
                 (item) => `
-              <article class="np-desk-card np-story-clickable" data-story-id="${escapeHtml(item.id)}">
+              <article class="np-desk-card ${cardClasses(item, langMode === "original")} np-story-clickable" data-story-id="${escapeHtml(item.id)}" data-lang="${escapeHtml(item.lang || "en")}">
                 ${renderStoryPhotoHtml(item, langMode, "card")}
                 ${renderHeadlineBlock(item, langMode, "h3")}
                 ${renderSummaryBlock(item, langMode)}
@@ -377,17 +388,17 @@ function initNewspaper() {
         <section class="np-french-band" data-desk-band="french">
           <div class="np-desk-band-header">
             <h2 class="np-desk-band-title">🇫🇷 Le Kiosque Français · 法语报刊亭</h2>
-            <span class="np-desk-band-sub">Le Monde · France 24 · Radio-Canada · RFI</span>
+            <span class="np-desk-band-sub">Édition originale · 法国与加拿大原版法语 · Le Monde · Le Figaro · Radio-Canada · La Presse · Le Devoir</span>
           </div>
           <div class="np-desk-grid-3">
             ${frItems
               .map(
                 (item) => `
-              <article class="np-desk-card np-story-clickable" data-story-id="${escapeHtml(item.id)}">
-                ${renderStoryPhotoHtml(item, langMode, "card")}
-                <span class="np-kicker np-kicker-fr">FR · ${escapeHtml(item.source)}</span>
-                ${renderHeadlineBlock(item, langMode, "h3")}
-                ${renderSummaryBlock(item, langMode)}
+              <article class="np-desk-card ${cardClasses(item, true)} np-story-clickable" data-story-id="${escapeHtml(item.id)}" data-lang="fr">
+                ${renderStoryPhotoHtml(item, "original", "card")}
+                <span class="np-kicker np-kicker-fr">${escapeHtml(item.region || "FR")} · ${escapeHtml(item.source)}</span>
+                ${renderHeadlineBlock(item, "original", "h3")}
+                ${renderSummaryBlock(item, "original")}
                 ${renderVocabPills(item.vocab)}
                 ${renderMetaLine(item)}
               </article>
@@ -465,11 +476,11 @@ function initNewspaper() {
           ${items
             .map(
               (item) => `
-            <article class="np-desk-card np-story-clickable" data-story-id="${escapeHtml(item.id)}" style="border-bottom:1px solid var(--rule);padding-bottom:16px;">
-              ${renderStoryPhotoHtml(item, langMode, "card")}
+            <article class="np-desk-card ${cardClasses(item, isFr || langMode === "original")} np-story-clickable" data-story-id="${escapeHtml(item.id)}" data-lang="${escapeHtml(isFr ? "fr" : item.lang || "en")}">
+              ${renderStoryPhotoHtml(item, isFr ? "original" : langMode, "card")}
               ${item.kicker ? `<span class="np-kicker ${isFr ? "np-kicker-fr" : ""}">${escapeHtml(item.kicker)}</span>` : ""}
-              ${renderHeadlineBlock(item, langMode, "h3")}
-              ${renderSummaryBlock(item, langMode)}
+              ${renderHeadlineBlock(item, isFr ? "original" : langMode, "h3")}
+              ${renderSummaryBlock(item, isFr ? "original" : langMode)}
               ${isFr ? renderVocabPills(item.vocab) : ""}
               ${renderMetaLine(item)}
             </article>
@@ -541,8 +552,35 @@ function initNewspaper() {
         `
         : "";
 
+    const isFrenchItem = item.section === "french" || item.lang === "fr";
+    const hasZhRef =
+      isFrenchItem &&
+      ((item.title_zh && item.title_zh !== item.title) ||
+        (item.summary_zh && item.summary_zh !== item.summary));
+    const frZhToggleHtml = hasZhRef
+      ? `
+          <details class="np-fr-zh-toggle">
+            <summary>📖 查看中文参考译文（点击展开）</summary>
+            <div class="np-fr-zh-body">
+              ${item.title_zh && item.title_zh !== item.title ? `<p class="np-fr-zh-title">${escapeHtml(item.title_zh)}</p>` : ""}
+              ${item.summary_zh ? `<p class="np-fr-zh-sum">${escapeHtml(item.summary_zh)}</p>` : ""}
+            </div>
+          </details>
+        `
+      : "";
+
     if (els.readerBody) {
-      els.readerBody.innerHTML = `
+      els.readerBody.innerHTML = isFrenchItem
+        ? `
+        ${renderHeadlineBlock(item, "original", "h2")}
+        ${renderMetaLine(item)}
+        ${renderStoryPhotoHtml(item, "original", "reader")}
+        <div style="margin-top:14px;">${renderSummaryBlock(item, "original")}</div>
+        ${vocabHtml}
+        ${frZhToggleHtml}
+        ${perspHtml}
+      `
+        : `
         ${renderHeadlineBlock(item, langMode, "h2")}
         ${renderMetaLine(item)}
         ${renderStoryPhotoHtml(item, langMode, "reader")}
@@ -614,7 +652,9 @@ function initNewspaper() {
     }
     const frame = img.closest(".np-photo-frame");
     if (frame) {
+      const card = frame.closest(".np-desk-card, .np-sublead-card");
       frame.remove();
+      if (card) card.classList.add("np-card-no-photo");
     }
   }
 

@@ -108,6 +108,14 @@ FRENCH_NEWS_GLOSSARY: list[tuple[str, str]] = [
     ("grève", "罢工"),
     ("sommet", "峰会"),
     ("accord", "协议"),
+    ("frappe", "打击 / 袭击"),
+    ("frappes", "打击 / 袭击"),
+    ("retour", "回归 / 返回"),
+    ("dirigeant", "领导人"),
+    ("dirigeante", "女性领导人"),
+    ("québec", "魁北克"),
+    ("ottawa", "渥太华"),
+    ("hiver", "冬季"),
     ("hausse", "上涨 / 增加"),
     ("baisse", "下降 / 下调"),
     ("crise", "危机"),
@@ -478,7 +486,7 @@ def _parse_rss_stdlib(xml_text: str, source: dict[str, Any], now: datetime) -> l
                 enclosures.append(dict(child.attrib))
 
         clean_title = clean_text(title, max_len=180)
-        clean_sum = clean_text(summary, max_len=320)
+        clean_sum = clean_text(summary, max_len=680)
         if not clean_title or not link:
             continue
         if not _matches_filter_keywords(clean_title, clean_sum, keywords):
@@ -502,7 +510,7 @@ def _parse_rss_stdlib(xml_text: str, source: dict[str, Any], now: datetime) -> l
                 "lang": source.get("lang", "en"),
                 "weight": int(source.get("weight", 5)),
                 "title": clean_title,
-                "summary": clean_text(summary, max_len=320),
+                "summary": clean_sum,
                 "url": link,
                 "image_url": img_url,
                 "image_caption_raw": img_cap,
@@ -537,7 +545,7 @@ def parse_rss_xml(xml_text: str, source: dict[str, Any], now: datetime | None = 
             first = entry["content"][0]
             if isinstance(first, dict):
                 raw_summary = first.get("value") or ""
-        clean_sum = clean_text(raw_summary, max_len=320)
+        clean_sum = clean_text(raw_summary, max_len=680)
         if not _matches_filter_keywords(title, clean_sum, keywords):
             continue
 
@@ -560,7 +568,7 @@ def parse_rss_xml(xml_text: str, source: dict[str, Any], now: datetime | None = 
                 "lang": source.get("lang", "en"),
                 "weight": int(source.get("weight", 5)),
                 "title": title,
-                "summary": clean_text(raw_summary, max_len=320),
+                "summary": clean_sum,
                 "url": link,
                 "image_url": img_url,
                 "image_caption_raw": img_cap,
@@ -570,6 +578,58 @@ def parse_rss_xml(xml_text: str, source: dict[str, Any], now: datetime | None = 
             }
         )
     return items
+
+
+_STRIP_BLOCK_RE = re.compile(
+    r"<(script|style|nav|header|footer|aside|figcaption|noscript)\b[^>]*>.*?</\1>",
+    re.DOTALL | re.IGNORECASE,
+)
+_P_TAG_RE = re.compile(r"<p\b[^>]*>(.*?)</p>", re.DOTALL | re.IGNORECASE)
+_BOILERPLATE_RE = re.compile(
+    r"(?:cookie|javascript|subscribe|sign\s+up|all\s+rights\s+reserved|newsletter|"
+    r"privacy\s+policy|terms\s+of\s+(?:use|service)|abonn(?:er|ez|ement)|"
+    r"connectez-vous|tous\s+droits\s+r[ée]serv[ée]s|politique\s+de\s+confidentialit[ée]|"
+    r"版權所有|版权所有|訂閱|订阅|Cookie)",
+    re.IGNORECASE,
+)
+
+
+def extract_article_excerpt(html_text: str, max_len: int = 620) -> str:
+    """Extract clean lead paragraphs from article HTML, skipping boilerplate."""
+    if not html_text:
+        return ""
+    cleaned_html = _STRIP_BLOCK_RE.sub(" ", html_text)
+    paragraphs: list[str] = []
+    seen: set[str] = set()
+    total_len = 0
+    for m in _P_TAG_RE.finditer(cleaned_html):
+        p = clean_text(m.group(1), max_len=480)
+        if not p:
+            continue
+        min_chars = 20 if is_mostly_cjk(p) else 40
+        if len(p) < min_chars:
+            continue
+        if _BOILERPLATE_RE.search(p):
+            continue
+        key = p.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        paragraphs.append(p)
+        total_len += len(p) + 1
+        if len(paragraphs) >= 4 or total_len >= max_len:
+            break
+    if not paragraphs:
+        return ""
+    joined = " ".join(paragraphs).strip()
+    if len(joined) <= max_len:
+        return joined
+    return joined[: max_len - 1].rstrip() + "…"
+
+
+def extract_article_enrichment(html_text: str, base_url: str = "") -> tuple[str, str]:
+    """Return (og_image_url, lead_excerpt) from an article HTML page."""
+    return extract_og_image(html_text, base_url=base_url), extract_article_excerpt(html_text, max_len=620)
 
 
 def extract_og_image(html_text: str, base_url: str = "") -> str:
@@ -980,36 +1040,107 @@ def compose_edition(
                     cn_count += 1
         return chosen
 
+    def pick_french_kiosque(count: int = 6, max_per_region: int = 3) -> list[dict[str, Any]]:
+        pool = [s for s in deduped if s["id"] not in used_ids and s.get("section") == "french"]
+        pool.sort(
+            key=lambda s: _story_score(s, now, len(clusters.get(s["id"], [])))
+            + (12.0 if s.get("image_url") else 0.0),
+            reverse=True,
+        )
+        fr_picks: list[dict[str, Any]] = []
+        ca_picks: list[dict[str, Any]] = []
+        used_outlets: set[str] = set()
+        picked_all: list[dict[str, Any]] = []
+
+        for s in pool:
+            if len(fr_picks) >= max_per_region and len(ca_picks) >= max_per_region:
+                break
+            reg = s.get("region", "")
+            src = s.get("source", "")
+            if src in used_outlets or is_same_event(s, picked_all):
+                continue
+            if reg == "FR" and len(fr_picks) < max_per_region:
+                fr_picks.append(s)
+                picked_all.append(s)
+                used_ids.add(s["id"])
+                used_outlets.add(src)
+            elif reg == "CA" and len(ca_picks) < max_per_region:
+                ca_picks.append(s)
+                picked_all.append(s)
+                used_ids.add(s["id"])
+                used_outlets.add(src)
+
+        # Interleave FR & CA: [FR, CA, FR, CA, FR, CA]
+        interleaved: list[dict[str, Any]] = []
+        for idx in range(max(len(fr_picks), len(ca_picks))):
+            if idx < len(fr_picks):
+                interleaved.append(fr_picks[idx])
+            if idx < len(ca_picks):
+                interleaved.append(ca_picks[idx])
+
+        if len(interleaved) < count:
+            for s in pool:
+                if len(interleaved) >= count:
+                    break
+                if s["id"] in used_ids:
+                    continue
+                if s.get("source", "") in used_outlets or is_same_event(s, interleaved):
+                    continue
+                interleaved.append(s)
+                used_ids.add(s["id"])
+                used_outlets.add(s.get("source", ""))
+
+        return interleaved[:count]
+
     # Regional & topic desks (china first with 6 balanced multi-region stories, others 3 each)
     desks_raw: dict[str, list[dict[str, Any]]] = {"china": pick_china_desk(6, max_mainland=2)}
     for desk_key in ("asia", "europe", "americas", "business_tech", "culture"):
         desks_raw[desk_key] = pick_from(lambda s, dk=desk_key: s.get("section") == dk, 3, prefer_photo=True)
 
-    # 6. French Kiosque (3 distinct French outlets)
-    french_raw = pick_from(lambda s: s.get("section") == "french", 3, prefer_photo=True)
+    # 6. French Kiosque (6 original French articles balanced FR + CA)
+    french_raw = pick_french_kiosque(count=6, max_per_region=3)
 
-    # Optional og:image fallback for top visible stories lacking photos (cap at 10 requests)
+    # Optional og:image + excerpt enrichment for cards lacking photos or with short summaries (cap at 16)
     if og_fetcher is not None:
-        need_og = [
-            s
-            for s in ([lead_raw] if lead_raw else [])
+        visible_pool = (
+            ([lead_raw] if lead_raw else [])
             + sub_leads_raw
-            + desks_raw.get("china", [])[:4]
-            + desks_raw.get("asia", [])[:1]
-            + desks_raw.get("europe", [])[:1]
-            + desks_raw.get("americas", [])[:1]
-            + desks_raw.get("business_tech", [])[:1]
-            + desks_raw.get("culture", [])[:1]
-            + french_raw[:2]
-            if s and not s.get("image_url")
-        ][:10]
-        for s in need_og:
+            + desks_raw.get("china", [])
+            + desks_raw.get("asia", [])
+            + desks_raw.get("europe", [])
+            + desks_raw.get("americas", [])
+            + desks_raw.get("business_tech", [])
+            + desks_raw.get("culture", [])
+            + french_raw
+        )
+        need_enrich = [
+            s
+            for s in visible_pool
+            if s and (not s.get("image_url") or len(s.get("summary") or "") < 220)
+        ]
+        # Prioritize no-photo cards first, then shortest summaries
+        need_enrich.sort(key=lambda s: (0 if not s.get("image_url") else 1, len(s.get("summary") or "")))
+        need_enrich = need_enrich[:16]
+
+        def _enrich_one(story: dict[str, Any]) -> None:
             try:
-                found = normalize_image_url(og_fetcher(s["url"]))
-                if found:
-                    s["image_url"] = found
+                res = og_fetcher(story["url"])
+                if isinstance(res, tuple) and len(res) == 2:
+                    found_img, excerpt = res
+                else:
+                    found_img, excerpt = res, ""
+                if found_img and not story.get("image_url"):
+                    norm = normalize_image_url(found_img)
+                    if norm:
+                        story["image_url"] = norm
+                if excerpt and len(excerpt) > len(story.get("summary") or "") + 40:
+                    story["summary"] = excerpt
             except Exception:
-                continue
+                return
+
+        if need_enrich:
+            with ThreadPoolExecutor(max_workers=6) as ex:
+                list(ex.map(_enrich_one, need_enrich))
 
     # Collect all stories to translate concurrently
     selected_stories: list[dict[str, Any]] = []
@@ -1182,9 +1313,9 @@ def _fetch_source(source: dict[str, Any], now: datetime) -> tuple[str, list[dict
     return source.get("name", ""), parse_rss_xml(xml_text, source, now=now)
 
 
-def _fetch_og_for_url(url: str) -> str:
-    html_head = fetch_text(url, timeout=6, max_bytes=65536)
-    return extract_og_image(html_head, base_url=url)
+def _fetch_og_for_url(url: str) -> tuple[str, str]:
+    html_head = fetch_text(url, timeout=6, max_bytes=131072)
+    return extract_article_enrichment(html_head, base_url=url)
 
 
 def main(argv: list[str] | None = None) -> int:
