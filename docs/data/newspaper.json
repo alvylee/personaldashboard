@@ -1,6 +1,6 @@
 {
   "is_sample": false,
-  "generated_at": "2026-12-28T19:08:35+08:00",
+  "generated_at": "2026-12-28T19:18:33+08:00",
   "editions": [
     {
       "id": "2026-12-28-evening",
@@ -8,7 +8,7 @@
       "vol": "VOL. I · NO. 001",
       "date_en": "MONDAY, DECEMBER 28, 2026",
       "date_zh": "2026年12月28日 星期一 · 晚报",
-      "edition_time": "19:08 CST",
+      "edition_time": "19:18 CST",
       "outlet_count": 42,
       "briefing": [
         {
@@ -32,7 +32,7 @@
         "section": "world",
         "region": "US",
         "source": "New York Times",
-        "published_label": "8m ago",
+        "published_label": "5m ago",
         "lang": "en",
         "title": "Live Updates: Trump Says U.S. Has Launched Military Strike on Cuba",
         "title_zh": "实时更新：特朗普称美国已对古巴发动军事打击",
@@ -47,7 +47,7 @@
           {
             "source": "CNA",
             "region": "SG",
-            "angle_zh": "世界对特朗普宣布的美国对古巴的军事打击作出反应",
+            "angle_zh": "世界对特朗普宣布的美国对古巴的军事打击做出反应",
             "url": "https://www.channelnewsasia.com/world/united-states-cuba-military-strikes-trump-reaction-6739396"
           },
           {
@@ -89,23 +89,6 @@
           "image_caption_zh": "配图：CBC World"
         },
         {
-          "id": "np-886ee0adecee",
-          "section": "europe",
-          "region": "FR",
-          "source": "France 24",
-          "published_label": "1h ago",
-          "lang": "en",
-          "title": "Havana port strikes: Trump talks of 'freeing Cuba'",
-          "title_zh": "哈瓦那港口罢工：特朗普谈论“解放古巴”",
-          "summary": "President Donald Trump said on December 28 that the US had launched military strikes on Cuba, a dramatic escalation after months of threats against its government and an economic stranglehold on the island that has dramatically worsened living conditions for ordinary Cubans. The Guardian's bureau chief, David Smith, tells us more.",
-          "summary_zh": "唐纳德·特朗普总统12月28日表示，美国对古巴发动了军事打击，在对古巴政府进行数月威胁以及对该岛的经济封锁后，军事打击急剧升级，导致普通古巴人的生活条件急剧恶化。 《卫报》分社社长大卫·史密斯告诉我们更多信息。",
-          "url": "https://www.france24.com/en/video/20261228-havana-port-strikes-trump-talks-of-freeing-cuba",
-          "kicker": "EUROPE · DISPATCH",
-          "image_url": "https://s.france24.com/media/display/05ca2218-02a0-11f2-90f6-216aed18483f/w:1024/p:16x9/EN-20261228-100114-100736-CS.jpg",
-          "image_caption_en": "Photo: France 24",
-          "image_caption_zh": "配图：France 24"
-        },
-        {
           "id": "np-47b10329d22b",
           "section": "world",
           "region": "US",
@@ -121,22 +104,26 @@
           "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/28int-bangladesh-hasina-clmz/28int-bangladesh-hasina-clmz-mediumSquareAt3X.jpg",
           "image_caption_en": "Photo: New York Times",
           "image_caption_zh": "配图：New York Times"
+        },
+        {
+          "id": "np-886ee0adecee",
+          "section": "europe",
+          "region": "FR",
+          "source": "France 24",
+          "published_label": "1h ago",
+          "lang": "en",
+          "title": "Havana port strikes: Trump talks of 'freeing Cuba'",
+          "title_zh": "哈瓦那港口罢工：特朗普谈论“解放古巴”",
+          "summary": "President Donald Trump said on December 28 that the US had launched military strikes on Cuba, a dramatic escalation after months of threats against its government and an economic stranglehold on the island that has dramatically worsened living conditions for ordinary Cubans. The Guardian's bureau chief, David Smith, tells us more.",
+          "summary_zh": "唐纳德·特朗普总统12月28日表示，美国对古巴发动了军事打击，在对古巴政府进行数月威胁以及对该岛的经济封锁后，军事打击急剧升级，导致普通古巴人的生活条件急剧恶化。 《卫报》分社社长大卫·史密斯告诉我们更多信息。",
+          "url": "https://www.france24.com/en/video/20261228-havana-port-strikes-trump-talks-of-freeing-cuba",
+          "kicker": "EUROPE · DISPATCH",
+          "image_url": "https://s.france24.com/media/display/05ca2218-02a0-11f2-90f6-216aed18483f/w:1024/p:16x9/EN-20261228-100114-100736-CS.jpg",
+          "image_caption_en": "Photo: France 24",
+          "image_caption_zh": "配图：France 24"
         }
       ],
       "world_wire": [
-        {
-          "id": "np-fa6e0f396bfb",
-          "section": "asia",
-          "region": "APAC",
-          "source": "BBC 中文",
-          "published_label": "6h ago",
-          "lang": "zh",
-          "title": "Nvidia 晶片醜聞：新加坡率先起訴 Megaspeed",
-          "title_zh": "Nvidia 晶片醜聞：新加坡率先起訴 Megaspeed",
-          "summary": "這家公司因涉嫌走私晶片，以及一名前高層與黃仁勳的婚外情而受到審查。",
-          "summary_zh": "這家公司因涉嫌走私晶片，以及一名前高層與黃仁勳的婚外情而受到審查。",
-          "url": "https://www.bbc.com/zhongwen/articles/cmy00p53r1nko/trad?at_medium=RSS&at_campaign=rss"
-        },
         {
           "id": "np-fcef2b4108bb",
           "section": "europe",
@@ -148,20 +135,58 @@
           "title_zh": "学生支持的教授拉多米尔·赛西奇赢得塞尔维亚总统选举",
           "summary": "Chemistry professor and political newcomer Radomir Saicic declared victory on December 27 in Serbia's presidential election, cementing the student-led movement's historic October triumph over the long-ruling nationalists.",
           "summary_zh": "化学教授兼政治新人拉多米尔·赛西奇 (Radomir Saicic) 于 12 月 27 日宣布在塞尔维亚总统选举中获胜，巩固了学生领导的运动在 10 月份对长期执政的民族主义者的历史性胜利。",
-          "url": "https://www.france24.com/en/video/20261228-student-backed-professor-radomir-saicic-wins-serbia-presidential-vote"
+          "url": "https://www.france24.com/en/video/20261228-student-backed-professor-radomir-saicic-wins-serbia-presidential-vote",
+          "image_url": "https://s.france24.com/media/display/9a5efc68-02a1-11f2-95b9-b345180e84f4/w:1024/p:16x9/EN-20261228-101526-101710-CS.jpg",
+          "image_caption_en": "Photo: France 24",
+          "image_caption_zh": "配图：France 24"
+        },
+        {
+          "id": "np-c360dfa4ffe6",
+          "section": "americas",
+          "region": "CA",
+          "source": "CBC News",
+          "published_label": "10m ago",
+          "lang": "en",
+          "title": "Toronto Maple Leafs fire head coach Jim Hiller after 40 games",
+          "title_zh": "多伦多枫叶队在 40 场比赛后解雇了主教练吉姆·希勒",
+          "summary": "The Toronto Maple Leafs fired its first-year head coach on Sunday night as the Original Six franchise languishes in the Eastern Conference basement with a 12-21-7 record, including seven straight losses.",
+          "summary_zh": "周日晚上，多伦多枫叶队解雇了第一年主教练，原六队球队以 12 胜 21 平 7 负的战绩，在东部联盟的地下室陷入困境，其中包括七连败。",
+          "url": "https://www.cbc.ca/news/canada/toronto/jim-hiller-toronto-maple-leafs-fired-9.7475518?cmp=rss",
+          "image_url": "https://i.cbc.ca/ais/9faadc7a-c955-4597-916d-b3b29dec730a,1798454411750/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C46%2C5888%2C3312%29%3B",
+          "image_caption_en": "Photo: CBC News — Hockey players and coach on the bench",
+          "image_caption_zh": "配图：CBC News"
+        },
+        {
+          "id": "np-fa6e0f396bfb",
+          "section": "asia",
+          "region": "APAC",
+          "source": "BBC 中文",
+          "published_label": "6h ago",
+          "lang": "zh",
+          "title": "Nvidia 晶片醜聞：新加坡率先起訴 Megaspeed",
+          "title_zh": "Nvidia 晶片醜聞：新加坡率先起訴 Megaspeed",
+          "summary": "新加坡已對科技公司超速國際（Megaspeed）提出刑事起訴。該公司正處於 Nvidia（輝達／英偉達） 醜聞持續發酵的風暴中心。 Megaspeed 原本是一家總部設於新加坡、鮮為人知的公司，直到今年10月，Nvidia 行政總裁黃仁勳（Jensen Huang）被揭發曾與 Megaspeed 一名前高層有婚外情，而該名前高層被懷疑是中國政府的間諜。 星期一（12月28日），Megaspeed 被控兩項違反打擊洗錢法律的罪名，使新加坡成為全球首個對該公司提出起訴的國家。 美國目前也正在調查 Megaspeed，懷疑該公司協助將 Nvidia 晶片（芯片）運往中國，違反美國的出口管制規定。",
+          "summary_zh": "新加坡已對科技公司超速國際（Megaspeed）提出刑事起訴。該公司正處於 Nvidia（輝達／英偉達） 醜聞持續發酵的風暴中心。 Megaspeed 原本是一家總部設於新加坡、鮮為人知的公司，直到今年10月，Nvidia 行政總裁黃仁勳（Jensen Huang）被揭發曾與 Megaspeed 一名前高層有婚外情，而該名前高層被懷疑是中國政府的間諜。 星期一（12月28日），Megaspeed 被控兩項違反打擊洗錢法律的罪名，使新加坡成為全球首個對該公司提出起訴的國家。 美國目前也正在調查 Megaspeed，懷疑該公司協助將 Nvidia 晶片（芯片）運往中國，違反美國的出口管制規定。",
+          "url": "https://www.bbc.com/zhongwen/articles/cmy00p53r1nko/trad?at_medium=RSS&at_campaign=rss",
+          "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/e6b3/live/a6d1e250-ff52-11f1-a507-d7db742bae3e.jpg",
+          "image_caption_en": "Photo: BBC 中文",
+          "image_caption_zh": "配图：BBC 中文"
         },
         {
           "id": "np-82717f15af07",
           "section": "world",
           "region": "UK",
           "source": "BBC World",
-          "published_label": "9h ago",
+          "published_label": "10h ago",
           "lang": "en",
           "title": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
           "title_zh": "喀麦隆蒂亚科拉音乐会21人死亡 组织者被拘留",
           "summary": "Far more concertgoers arrived at the Ngoa-Ekelle military stadium than the venue had capacity for, a government minister says.",
           "summary_zh": "一位政府部长表示，前往恩戈阿-埃凯勒军事体育场观看音乐会的人数远远超出了该场馆的容纳能力。",
-          "url": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss"
+          "url": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
+          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/98f8/live/600bcfa0-0251-11f2-857b-116d6e26972c.jpg",
+          "image_caption_en": "Photo: BBC World",
+          "image_caption_zh": "配图：BBC World"
         },
         {
           "id": "np-21bad68f5a92",
@@ -174,7 +199,10 @@
           "title_zh": "台湾否认特朗普关于台湾是中国一部分的说法",
           "summary": "President Trump had referred to Taiwan as “China” as he warned that a bill that tightened controls on the sale of advanced A.I. chips to China would be dangerous.",
           "summary_zh": "特朗普总统曾将台湾称为“中国”，他警告说，一项加强对先进人工智能销售控制的法案可能会损害台湾的利益。芯片运往中国将是危险的。",
-          "url": "https://www.nytimes.com/2026/12/28/world/asia/taiwan-trump-china-chips.html"
+          "url": "https://www.nytimes.com/2026/12/28/world/asia/taiwan-trump-china-chips.html",
+          "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/28int-taiwan-trump-cmhv/28int-taiwan-trump-cmhv-mediumSquareAt3X.jpg",
+          "image_caption_en": "Photo: New York Times",
+          "image_caption_zh": "配图：New York Times"
         },
         {
           "id": "np-2b27b6d361d5",
@@ -187,33 +215,10 @@
           "title_zh": "特朗普称美联储是美国对中国或俄罗斯的“最大”敌人",
           "summary": "",
           "summary_zh": "",
-          "url": "https://www.channelnewsasia.com/world/trump-calls-fed-biggest-us-enemy-over-china-or-russia-6738676"
-        },
-        {
-          "id": "np-dcf8f2717f8e",
-          "section": "asia",
-          "region": "SG",
-          "source": "CNA Asia",
-          "published_label": "4h ago",
-          "lang": "en",
-          "title": "Ousted PM Hasina says Bangladesh barred her entry as clashes kill seven",
-          "title_zh": "被驱逐的总理哈西娜表示孟加拉国禁止她入境，因为冲突导致七人死亡",
-          "summary": "Bangladesh's ousted Prime Minister Sheikh Hasina smiled and waved to reporters as she stepped out of a car at the Benapole Land Port, and was dressed in a trademark green, handwoven sari, with its loose end draped over her head.",
-          "summary_zh": "孟加拉国被驱逐的总理谢赫·哈西娜在贝纳波勒陆港走下汽车时微笑着向记者挥手，她穿着标志性的绿色手工编织纱丽，纱尾搭在头上。",
-          "url": "https://www.channelnewsasia.com/asia/bangladesh-ousted-prime-minister-hasina-reaches-india-border-6739011"
-        },
-        {
-          "id": "np-79a8df92e991",
-          "section": "world",
-          "region": "US",
-          "source": "NPR World",
-          "published_label": "13h ago",
-          "lang": "en",
-          "title": "Lawmakers warn Trump not to attack Cuba as US flexes its muscle",
-          "title_zh": "立法者警告特朗普不要攻击古巴，因为美国展示了实力",
-          "summary": "The U.S. military is conducting exercises near Cuba, and Cuban President Miguel Díaz-Canel insists his country won't surrender. Relations between the U.S. and Cuba have deteriorated due to increased U.S. sanctions and severe energy restrictions that have limited Cuban oil imports.",
-          "summary_zh": "美国军队正在古巴附近进行演习，古巴总统米格尔·迪亚斯-卡内尔坚称古巴不会投降。由于美国加大制裁力度以及限制古巴石油进口的严格能源限制，美国和古巴之间的关系恶化。",
-          "url": "https://www.npr.org/2026/12/27/nx-s1-6093325/lawmakers-warn-trump-not-to-attack-cuba-as-us-flexes-its-muscle"
+          "url": "https://www.channelnewsasia.com/world/trump-calls-fed-biggest-us-enemy-over-china-or-russia-6738676",
+          "image_url": "https://dam.mediacorp.sg/image/upload/s--2OAX-sZz--/c_crop,h_561,w_997,x_1,y_1/fl_relative,g_south_east,l_one-cms:core:watermark:ap_data-1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/Trump_786_9.jpg?itok=VSLUIYm7",
+          "image_caption_en": "Photo: CNA",
+          "image_caption_zh": "配图：CNA"
         }
       ],
       "analysis": [
@@ -229,7 +234,10 @@
           "summary": "In 2027 the world will mark 70 years since the dawn of the space age. It was in October 1957 that the Soviet Union launched Sputnik 1, the first human-made satellite. The USSR had dashed plans for a more sophisticated satellite in lieu of the simple, beachball-size Sputnik, which survived in Earth’s orbit for only…",
           "summary_zh": "2027 年，世界将迎来太空时代到来 70 周年。 1957年10月，苏联发射了第一颗人造卫星Sputnik 1。苏联已经放弃了用更复杂的卫星来代替简单的、沙滩球大小的人造卫星的计划，后者在地球轨道上只存活了……",
           "url": "https://www.technologyreview.com/2026/12/28/1154199/whats-next-in-space-for-2027/",
-          "kicker": "ANALYSIS · ESSAY"
+          "kicker": "ANALYSIS · ESSAY",
+          "image_url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/NHQ20260830_admin_0002origNGRT-launch.jpg?w=840",
+          "image_caption_en": "Photo: MIT Tech Review — \"\"",
+          "image_caption_zh": "配图：MIT Tech Review"
         },
         {
           "id": "np-ab09c8b084f3",
@@ -243,21 +251,10 @@
           "summary": "Special lighting has illuminated figures and phrases within an artwork by Jean-Michel Basquiat. Was it a first draft, or messages he obscured intentionally?",
           "summary_zh": "特殊的灯光照亮了让·米歇尔·巴斯奎特 (Jean-Michel Basquiat) 艺术作品中的人物和短语。这是初稿，还是他故意掩盖的信息？",
           "url": "https://www.nytimes.com/2026/12/27/arts/design/basquiat-hidden-imagery-miami.html",
-          "kicker": "ANALYSIS · ESSAY"
-        },
-        {
-          "id": "np-57fca2457ea4",
-          "section": "business_tech",
-          "region": "GLOBAL",
-          "source": "BBC Science",
-          "published_label": "13h ago",
-          "lang": "en",
-          "title": "US northeast braces for another powerful winter storm",
-          "title_zh": "美国东北部准备迎接另一场强大的冬季风暴",
-          "summary": "Major cities including New York, Philadelphia and Washington are under flood watches ahead of a powerful nor'easter forecast to sweep through the region.",
-          "summary_zh": "在强烈的东北风暴席卷该地区之前，包括纽约、费城和华盛顿在内的主要城市都处于洪水监视之下。",
-          "url": "https://www.bbc.co.uk/news/articles/c3x22jev7rpqo?at_medium=RSS&at_campaign=rss",
-          "kicker": "ANALYSIS · ESSAY"
+          "kicker": "ANALYSIS · ESSAY",
+          "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/27cul-basquiat-hidden-imagery-qkgf/27cul-basquiat-hidden-imagery-qkgf-mediumSquareAt3X.jpg",
+          "image_caption_en": "Photo: NYT Arts",
+          "image_caption_zh": "配图：NYT Arts"
         }
       ],
       "desks": {
@@ -327,18 +324,18 @@
             "image_caption_zh": "配图：RFI 中国"
           },
           {
-            "id": "np-7d44b8e6ab35",
+            "id": "np-28c3665b1199",
             "section": "china",
             "region": "UK",
             "source": "BBC China",
-            "published_label": "2d ago",
+            "published_label": "5d ago",
             "lang": "en",
-            "title": "China warns of global economic chaos over US chip law",
-            "title_zh": "中国警告美国芯片法可能导致全球经济混乱",
-            "summary": "Trump has acknowledged that the legislation would \"likely cause a large-scale trade war, and worse\".",
-            "summary_zh": "特朗普承认，该立法“可能会引发大规模贸易战，甚至更糟”。",
-            "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/e9b7/live/60f9b700-006d-11f2-857b-116d6e26972c.jpg",
+            "title": "UK renews calls for release of Jimmy Lai following reports he is in hospital",
+            "title_zh": "有报道称黎智英住院后，英国再次呼吁释放他",
+            "summary": "Jimmy Lai's family have repeatedly warned about his deteriorating health during his years spent behind bars.",
+            "summary_zh": "黎智英的家人多次警告他在狱中期间健康状况不断恶化。",
+            "url": "https://www.bbc.co.uk/news/articles/cw8rrdmrgkzxo?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/2bba/live/9d419830-fe70-11f1-b712-a9927e494361.jpg",
             "image_caption_en": "Photo: BBC China",
             "image_caption_zh": "配图：BBC China"
           },
@@ -361,27 +358,43 @@
         ],
         "asia": [
           {
-            "id": "np-68acddfdac8d",
+            "id": "np-dcf8f2717f8e",
             "section": "asia",
             "region": "SG",
             "source": "CNA Asia",
-            "published_label": "6h ago",
+            "published_label": "4h ago",
             "lang": "en",
-            "title": "Hundreds gather in Indian city ahead of Hasina's planned return to Bangladesh",
-            "title_zh": "在哈西娜计划返回孟加拉国之前，数百人聚集在印度城市",
-            "summary": "Fakir Mohammad Shahin, an Awami League activist, said that her supporters were willing to lay down their lives for the sake of their \"motherland\".",
-            "summary_zh": "人民联盟活动人士法基尔·穆罕默德·沙欣表示，她的支持者愿意为了“祖国”而献出生命。",
-            "url": "https://www.channelnewsasia.com/asia/sheikh-hasina-planned-return-bangladesh-india-6738931",
-            "image_url": "https://dam.mediacorp.sg/image/upload/s--lYrs_Rmx--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-28T054932Z_4_LYNXMPEMBR04E_RTROPTP_3_BANGLADESH-POLITICS-HASINA.JPG?itok=uvK79jvJ",
+            "title": "Ousted PM Hasina says Bangladesh barred her entry as clashes kill seven",
+            "title_zh": "被驱逐的总理哈西娜表示孟加拉国禁止她入境，因为冲突导致七人死亡",
+            "summary": "Bangladesh's ousted Prime Minister Sheikh Hasina smiled and waved to reporters as she stepped out of a car at the Benapole Land Port, and was dressed in a trademark green, handwoven sari, with its loose end draped over her head.",
+            "summary_zh": "孟加拉国被驱逐的总理谢赫·哈西娜在贝纳波勒陆港走下汽车时微笑着向记者挥手，她穿着标志性的绿色手工编织纱丽，纱尾搭在头上。",
+            "url": "https://www.channelnewsasia.com/asia/bangladesh-ousted-prime-minister-hasina-reaches-india-border-6739011",
+            "image_url": "https://dam.mediacorp.sg/image/upload/s--AF7czIVy--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-28T055542Z_1_LYNXMPEMBR0A4_RTROPTP_3_BANGLADESH-POLITICS-HASINA.JPG?itok=U4kfdjZ9",
             "image_caption_en": "Photo: CNA Asia",
             "image_caption_zh": "配图：CNA Asia"
+          },
+          {
+            "id": "np-0647608f16f4",
+            "section": "asia",
+            "region": "APAC",
+            "source": "BBC 中文",
+            "published_label": "just now",
+            "lang": "zh",
+            "title": "特朗普稱美軍「精準攻擊」哈瓦那設施 古巴、中國斥「違反國際法」",
+            "title_zh": "特朗普稱美軍「精準攻擊」哈瓦那設施 古巴、中國斥「違反國際法」",
+            "summary": "美國總統特朗普（Donald Trump；川普）稱，美軍已按照其指示，對古巴策動攻擊。 特朗普於美東時間星期一（12月28日）凌晨在「真相社交」（TRUTH Social）發文稱：「美國軍方及美國南方司令部已對古巴發動精確打擊，旨在摧毀其規模龐大的攻擊性無人機及導彈計劃。」 特朗普聲稱，攻擊行動「徹底成功」，美方已清除古方「數量相當龐大」的武器，而如今哈瓦那已準備好與華府對話。古巴通訊部批評美方行動「違反國際法」，要求美方「尊重古巴主權」。 特朗普向福克斯新聞（Fox News；霍士新聞）表示，美軍戰機向古巴境內目標投下32枚炸彈，古巴軍方未曾還火。",
+            "summary_zh": "美國總統特朗普（Donald Trump；川普）稱，美軍已按照其指示，對古巴策動攻擊。 特朗普於美東時間星期一（12月28日）凌晨在「真相社交」（TRUTH Social）發文稱：「美國軍方及美國南方司令部已對古巴發動精確打擊，旨在摧毀其規模龐大的攻擊性無人機及導彈計劃。」 特朗普聲稱，攻擊行動「徹底成功」，美方已清除古方「數量相當龐大」的武器，而如今哈瓦那已準備好與華府對話。古巴通訊部批評美方行動「違反國際法」，要求美方「尊重古巴主權」。 特朗普向福克斯新聞（Fox News；霍士新聞）表示，美軍戰機向古巴境內目標投下32枚炸彈，古巴軍方未曾還火。",
+            "url": "https://www.bbc.com/zhongwen/articles/cq622ekp6e36o/trad?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/11be/live/f0c22a30-02a6-11f2-842d-97e6dbca8917.jpg",
+            "image_caption_en": "Photo: BBC 中文",
+            "image_caption_zh": "配图：BBC 中文"
           },
           {
             "id": "np-f530917aa2bd",
             "section": "asia",
             "region": "APAC",
             "source": "BBC Asia",
-            "published_label": "35m ago",
+            "published_label": "45m ago",
             "lang": "en",
             "title": "Indian-administered Kashmir sees heaviest snowfall in a decade",
             "title_zh": "印控克什米尔遭遇十年来最大降雪",
@@ -391,22 +404,6 @@
             "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/3778/live/f7066630-028e-11f2-857b-116d6e26972c.jpg",
             "image_caption_en": "Photo: BBC Asia",
             "image_caption_zh": "配图：BBC Asia"
-          },
-          {
-            "id": "np-9267751df84e",
-            "section": "asia",
-            "region": "APAC",
-            "source": "BBC 中文",
-            "published_label": "44m ago",
-            "lang": "zh",
-            "title": "特朗普稱美軍「精準攻擊」哈瓦那設施 古巴斥「違反國際法」",
-            "title_zh": "特朗普稱美軍「精準攻擊」哈瓦那設施 古巴斥「違反國際法」",
-            "summary": "美國總統特朗普（Donald Trump；川普）稱，美軍已按照其指示，對古巴策動攻擊。 特朗普於美東時間星期一（12月28日）凌晨在「真相社交」（TRUTH Social）發文稱：「美國軍方及美國南方司令部已對古巴發動精確打擊，旨在摧毀其規模龐大的攻擊性無人機及導彈計劃。」 特朗普聲稱，攻擊行動「徹底成功」，美方已清除古方「數量相當龐大」的武器，而如今哈瓦那已準備好與華府對話。古巴通訊部批評美方行動「違反國際法」，要求美方「尊重古巴主權」。 特朗普向福克斯新聞（Fox News；霍士新聞）表示，美軍戰機向古巴境內目標投下32枚炸彈，古巴軍方未曾還火。",
-            "summary_zh": "美國總統特朗普（Donald Trump；川普）稱，美軍已按照其指示，對古巴策動攻擊。 特朗普於美東時間星期一（12月28日）凌晨在「真相社交」（TRUTH Social）發文稱：「美國軍方及美國南方司令部已對古巴發動精確打擊，旨在摧毀其規模龐大的攻擊性無人機及導彈計劃。」 特朗普聲稱，攻擊行動「徹底成功」，美方已清除古方「數量相當龐大」的武器，而如今哈瓦那已準備好與華府對話。古巴通訊部批評美方行動「違反國際法」，要求美方「尊重古巴主權」。 特朗普向福克斯新聞（Fox News；霍士新聞）表示，美軍戰機向古巴境內目標投下32枚炸彈，古巴軍方未曾還火。",
-            "url": "https://www.bbc.com/zhongwen/articles/cq622ekp6e36o/trad?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/11be/live/f0c22a30-02a6-11f2-842d-97e6dbca8917.jpg",
-            "image_caption_en": "Photo: BBC 中文",
-            "image_caption_zh": "配图：BBC 中文"
           }
         ],
         "europe": [
@@ -443,18 +440,18 @@
             "image_caption_zh": "配图：BBC Europe"
           },
           {
-            "id": "np-f17f8d64a70c",
+            "id": "np-3a8a1ba540d7",
             "section": "europe",
             "region": "EU",
             "source": "Euronews",
-            "published_label": "2h ago",
+            "published_label": "1h ago",
             "lang": "en",
-            "title": "Singapore brings criminal charges against Megaspeed over alleged illegal transfers of Nvidia chips",
-            "title_zh": "新加坡对 Megaspeed 涉嫌非法转让 Nvidia 芯片提出刑事指控",
-            "summary": "Megaspeed International, at the centre of a US investigation involving Nvidia, was charged on Monday in Singapore over the alleged illegal transfer of high-value servers containing Nvidia AI chips.",
-            "summary_zh": "Megaspeed International 是涉及 Nvidia 的美国调查的中心，周一在新加坡被指控非法转让包含 Nvidia AI 芯片的高价值服务器。",
-            "url": "https://www.euronews.com/2026/12/28/singapore-brings-criminal-charges-against-megaspeed-over-alleged-illegal-transfers-of-nvid",
-            "image_url": "https://images.euronews.com/articles/stories/10/05/02/63/1200x675_cmsv2_7ea19925-3e51-5239-b6a9-02ce5cc6d143-10050263.jpg",
+            "title": "Trump calls Federal Reserve the 'biggest' enemy of the US, ahead of China and Russia, as he demands rate cuts",
+            "title_zh": "特朗普在要求降息时称美联储是美国的“最大”敌人，排在中国和俄罗斯之前",
+            "summary": "US President Donald Trump said on Sunday that the Federal Reserve was the country's \"most dangerous enemy,\" once again urging the US central bank to lower interest rates.",
+            "summary_zh": "美国总统特朗普周日表示，美联储是美国“最危险的敌人”，再次敦促美联储降低利率。",
+            "url": "https://www.euronews.com/2026/12/28/trump-calls-federal-reserve-the-biggest-enemy-of-the-us-ahead-of-china-and-russia-as-he-de",
+            "image_url": "https://images.euronews.com/articles/stories/10/05/03/05/1200x675_cmsv2_590d51c4-9a7e-5b7f-936a-a99c79b0401c-10050305.jpg",
             "image_caption_en": "Photo: Euronews",
             "image_caption_zh": "配图：Euronews"
           }
@@ -465,7 +462,7 @@
             "section": "americas",
             "region": "CA",
             "source": "CBC World",
-            "published_label": "39m ago",
+            "published_label": "48m ago",
             "lang": "en",
             "title": "Trump says the U.S. has carried out a 'precision strike' on Cuba",
             "title_zh": "特朗普称美国对古巴进行了“精确打击”",
@@ -527,6 +524,22 @@
             "image_caption_zh": "配图：BBC Business"
           },
           {
+            "id": "np-57fca2457ea4",
+            "section": "business_tech",
+            "region": "GLOBAL",
+            "source": "BBC Science",
+            "published_label": "13h ago",
+            "lang": "en",
+            "title": "US northeast braces for another powerful winter storm",
+            "title_zh": "美国东北部准备迎接另一场强大的冬季风暴",
+            "summary": "Major cities including New York, Philadelphia and Washington are under flood watches ahead of a powerful nor'easter forecast to sweep through the region.",
+            "summary_zh": "在强烈的东北风暴席卷该地区之前，包括纽约、费城和华盛顿在内的主要城市都处于洪水监视之下。",
+            "url": "https://www.bbc.co.uk/news/articles/c3x22jev7rpqo?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/78dc/live/c4598b20-0218-11f2-bd56-651598cca0c5.jpg",
+            "image_caption_en": "Photo: BBC Science",
+            "image_caption_zh": "配图：BBC Science"
+          },
+          {
             "id": "np-73b2b8d7ee57",
             "section": "business_tech",
             "region": "CA",
@@ -541,22 +554,6 @@
             "image_url": "https://i.cbc.ca/ais/0cb4ffb9-5936-4d54-89e1-c63cc5c7e99c,1798137056229/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C391%2C7507%2C4222%29%3B",
             "image_caption_en": "Photo: CBC Business — Glass on display stands.",
             "image_caption_zh": "配图：CBC Business"
-          },
-          {
-            "id": "np-941f457db670",
-            "section": "business_tech",
-            "region": "US",
-            "source": "MIT Tech Review",
-            "published_label": "4d ago",
-            "lang": "en",
-            "title": "AI is giving people an extreme case of future shock",
-            "title_zh": "人工智能正在给人们带来未来冲击的极端情况",
-            "summary": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software Claude was toiling away, organizing what would turn out to be a more than 1,600-person conference on AI and the…",
-            "summary_zh": "去年八月，约翰·霍普金斯大学历史学教授路易斯·海曼在马里兰州大洋城的海滩上和儿子玩耍。当 Hyman 休息并享受一些美好时光时，Anthropic 的 AI 软件 Claude 正在埋头苦干，组织了一场 1,600 多人的关于 AI 和……的会议。",
-            "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
-            "image_url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/books.doctorow.jpg?w=840",
-            "image_caption_en": "Photo: MIT Tech Review — book cover",
-            "image_caption_zh": "配图：MIT Tech Review"
           }
         ],
         "culture": [
@@ -581,7 +578,7 @@
             "section": "culture",
             "region": "US",
             "source": "NPR Culture",
-            "published_label": "8m ago",
+            "published_label": "18m ago",
             "lang": "en",
             "title": "Remembering the actors, writers and artists we lost in 2026",
             "title_zh": "纪念我们在 2026 年失去的演员、作家和艺术家",
@@ -647,7 +644,7 @@
           "section": "french",
           "region": "CA",
           "source": "Radio-Canada",
-          "published_label": "55m ago",
+          "published_label": "1h ago",
           "lang": "fr",
           "title": "Trump annonce une « frappe » de précision contre Cuba",
           "title_zh": "特朗普宣布对古巴进行精准“打击”",
