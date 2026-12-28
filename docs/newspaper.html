@@ -13,7 +13,7 @@
     href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Playfair+Display:ital,wght@0,700;0,800;1,400&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="newspaper.css?v=1" />
+  <link rel="stylesheet" href="newspaper.css?v=2" />
 </head>
 <body>
   <div class="np-page-wrap">
@@ -41,9 +41,22 @@
       </div>
     </div>
 
-    <!-- Broadsheet Sheet -->
-    <div class="np-sheet">
-      <header class="np-masthead">
+    <!-- Stacked Physical Broadsheet -->
+    <div class="np-stack">
+      <div class="np-sheet">
+        <!-- Decorative physical newsprint layers -->
+        <div class="np-edge-cut np-edge-cut-top" aria-hidden="true"></div>
+        <div class="np-edge-cut np-edge-cut-bottom" aria-hidden="true"></div>
+        <div class="np-pinholes np-pinholes-top" aria-hidden="true"></div>
+        <div class="np-pinholes np-pinholes-left" aria-hidden="true"></div>
+        <div class="np-pinholes np-pinholes-bottom" aria-hidden="true"></div>
+        <div class="np-side-nick np-side-nick-1" aria-hidden="true"></div>
+        <div class="np-side-nick np-side-nick-2" aria-hidden="true"></div>
+        <div class="np-paper-grain" aria-hidden="true"></div>
+        <div class="np-fold-crease" aria-hidden="true"></div>
+        <div class="np-corner-curl" aria-hidden="true"></div>
+
+        <header class="np-masthead">
         <div class="np-masthead-meta">
           <div id="np-ear-left" class="np-ear np-ear-left">VOL. I · NO. 001</div>
           <div id="np-date-center" class="np-date-center">MONDAY, DECEMBER 28, 2026</div>
@@ -79,11 +92,20 @@
           <div>
             <strong>THE DAILY DISPATCH · 全球日报</strong> — Warm Archival Bilingual Prototype（静态样例版）
           </div>
+          <div class="np-reg-marks" aria-hidden="true">
+            <span class="np-reg-dot np-reg-c"></span>
+            <span class="np-reg-dot np-reg-m"></span>
+            <span class="np-reg-dot np-reg-y"></span>
+            <span class="np-reg-dot np-reg-k"></span>
+            <span class="np-reg-cross">⊕</span>
+            <span class="np-reg-text">PLATE A-01 · 48GSM NEWSPRINT</span>
+          </div>
           <div>
             确认版式与栏目后，即可接入定时 GitHub Actions（全球 RSS 聚合 + 去重聚类 + 可选 AI 双语翻译/简报），每日早晚自动发刊。
           </div>
         </div>
       </footer>
+      </div>
     </div>
   </div>
 

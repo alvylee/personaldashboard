@@ -44,10 +44,32 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: var(--desk-bg);
+  overflow-x: hidden;
+  background-color: var(--desk-bg);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 250, 238, 0.35), transparent 62%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(90, 74, 52, 0.025) 0px,
+      rgba(90, 74, 52, 0.025) 1px,
+      transparent 1px,
+      transparent 7px
+    );
   color: var(--ink);
   font-family: var(--font-serif);
   -webkit-font-smoothing: antialiased;
+}
+
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 238, 205, 0.045), transparent 58%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 8px
+    );
 }
 
 a {
@@ -184,12 +206,317 @@ a {
   text-align: center;
 }
 
-/* Broadsheet Paper */
-.np-sheet {
-  background: var(--paper);
+/* Stacked Physical Broadsheet Paper */
+.np-stack {
+  position: relative;
+  margin: 12px 0 32px;
+  isolation: isolate;
+}
+
+.np-stack::before,
+.np-stack::after {
+  content: "";
+  position: absolute;
+  inset: 2px -1px -4px 1px;
   border: 1px solid var(--rule);
-  box-shadow: var(--shadow-sheet);
-  padding: 26px 34px 32px;
+  pointer-events: none;
+}
+
+.np-stack::before {
+  background: #ebe2cf;
+  transform: rotate(-0.52deg) translate(-5px, 6px);
+  box-shadow: 0 10px 26px rgba(40, 30, 16, 0.14);
+  z-index: -2;
+}
+
+.np-stack::after {
+  background: #f1eadb;
+  transform: rotate(0.42deg) translate(4px, 3px);
+  box-shadow: 0 6px 18px rgba(40, 30, 16, 0.11);
+  z-index: -1;
+}
+
+[data-theme="dark"] .np-stack::before {
+  background: #0d0c0a;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="dark"] .np-stack::after {
+  background: #11100d;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48);
+}
+
+.np-sheet {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 253, 248, 0.45) 0%, transparent 66%),
+    linear-gradient(90deg, rgba(112, 92, 62, 0.08) 0%, transparent 2.8%, transparent 97.2%, rgba(112, 92, 62, 0.09) 100%),
+    linear-gradient(180deg, rgba(112, 92, 62, 0.065) 0%, transparent 2.2%, transparent 97.4%, rgba(112, 92, 62, 0.09) 100%),
+    var(--paper);
+  border-left: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  border-top: 0;
+  border-bottom: 0;
+  box-shadow:
+    inset 0 0 42px rgba(120, 96, 62, 0.09),
+    0 2px 5px rgba(42, 32, 18, 0.09);
+  padding: 34px 38px 40px;
+}
+
+[data-theme="dark"] .np-sheet {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 244, 220, 0.03) 0%, transparent 68%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.34) 0%, transparent 3%, transparent 97%, rgba(0, 0, 0, 0.34) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, transparent 2.4%, transparent 97%, rgba(0, 0, 0, 0.32) 100%),
+    var(--paper);
+  box-shadow:
+    inset 0 0 48px rgba(0, 0, 0, 0.42),
+    0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Gently lifted lower corners (curled paper drop shadows) */
+.np-sheet::before,
+.np-sheet::after {
+  content: "";
+  position: absolute;
+  bottom: 10px;
+  width: 44%;
+  max-width: 360px;
+  height: 22px;
+  background: transparent;
+  box-shadow: 0 18px 22px rgba(38, 28, 14, 0.26);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.np-sheet::before {
+  left: 16px;
+  transform: rotate(-2.4deg) skewX(-6deg);
+}
+
+.np-sheet::after {
+  right: 14px;
+  transform: rotate(3.1deg) skewX(8deg);
+  box-shadow: 0 22px 26px rgba(38, 28, 14, 0.32);
+}
+
+[data-theme="dark"] .np-sheet::before,
+[data-theme="dark"] .np-sheet::after {
+  box-shadow: 0 20px 26px rgba(0, 0, 0, 0.72);
+}
+
+/* Rotary-press serrated cutoff edges */
+.np-edge-cut {
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  height: 6px;
+  pointer-events: none;
+  z-index: 7;
+  background-repeat: repeat-x;
+  background-size: 14px 6px;
+}
+
+.np-edge-cut-top {
+  top: -5px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='6' viewBox='0 0 14 6'%3E%3Cpath d='M0 6 L3.5 0.6 L7 6 L10.5 0.6 L14 6 Z' fill='%23f8f5ee'/%3E%3Cpath d='M0 6 L3.5 0.6 L7 6 L10.5 0.6 L14 6' fill='none' stroke='%23cfc6b5' stroke-width='0.6'/%3E%3C/svg%3E");
+}
+
+.np-edge-cut-bottom {
+  bottom: -5px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='6' viewBox='0 0 14 6'%3E%3Cpath d='M0 0 L3.5 5.4 L7 0 L10.5 5.4 L14 0 Z' fill='%23f8f5ee'/%3E%3Cpath d='M0 0 L3.5 5.4 L7 0 L10.5 5.4 L14 0' fill='none' stroke='%23c4b9a6' stroke-width='0.6'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] .np-edge-cut-top {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='6' viewBox='0 0 14 6'%3E%3Cpath d='M0 6 L3.5 0.6 L7 6 L10.5 0.6 L14 6 Z' fill='%23161411'/%3E%3Cpath d='M0 6 L3.5 0.6 L7 6 L10.5 0.6 L14 6' fill='none' stroke='%23342f28' stroke-width='0.6'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] .np-edge-cut-bottom {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='6' viewBox='0 0 14 6'%3E%3Cpath d='M0 0 L3.5 5.4 L7 0 L10.5 5.4 L14 0 Z' fill='%23161411'/%3E%3Cpath d='M0 0 L3.5 5.4 L7 0 L10.5 5.4 L14 0' fill='none' stroke='%23342f28' stroke-width='0.6'/%3E%3C/svg%3E");
+}
+
+/* Punched rotary-press gripper pinholes */
+.np-pinholes {
+  position: absolute;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.np-pinholes-top,
+.np-pinholes-bottom {
+  left: 36px;
+  right: 36px;
+  height: 7px;
+  background-image:
+    radial-gradient(circle at center, rgba(64, 52, 36, 0.58) 0 2.2px, rgba(255, 252, 244, 0.72) 2.3px 3px, transparent 3.2px);
+  background-size: 96px 7px;
+  background-repeat: repeat-x;
+  opacity: 0.72;
+}
+
+.np-pinholes-top {
+  top: 9px;
+}
+
+.np-pinholes-bottom {
+  bottom: 9px;
+}
+
+.np-pinholes-left {
+  top: 120px;
+  bottom: 120px;
+  left: 9px;
+  width: 7px;
+  background-image:
+    radial-gradient(circle at center, rgba(64, 52, 36, 0.52) 0 2px, rgba(255, 252, 244, 0.65) 2.1px 2.8px, transparent 3px);
+  background-size: 7px 140px;
+  background-repeat: repeat-y;
+  opacity: 0.65;
+}
+
+[data-theme="dark"] .np-pinholes-top,
+[data-theme="dark"] .np-pinholes-bottom,
+[data-theme="dark"] .np-pinholes-left {
+  filter: invert(0.18) brightness(0.7);
+  opacity: 0.6;
+}
+
+/* Tiny side margin cut nicks */
+.np-side-nick {
+  position: absolute;
+  width: 7px;
+  height: 9px;
+  pointer-events: none;
+  z-index: 8;
+  background: var(--desk-bg);
+}
+
+.np-side-nick-1 {
+  left: -1px;
+  top: 28%;
+  clip-path: polygon(0 0, 100% 48%, 0 100%);
+  box-shadow: inset -1px 0 2px rgba(40, 30, 16, 0.25);
+}
+
+.np-side-nick-2 {
+  right: -1px;
+  top: 63%;
+  clip-path: polygon(100% 0, 0 52%, 100% 100%);
+  box-shadow: inset 1px 0 2px rgba(40, 30, 16, 0.25);
+}
+
+/* Newsprint pulp fiber & grain overlay */
+.np-paper-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.24;
+  mix-blend-mode: multiply;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.25'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 18% 24%, rgba(120, 96, 62, 0.22) 0 0.8px, transparent 1px),
+    radial-gradient(circle at 72% 41%, rgba(105, 82, 50, 0.18) 0 0.9px, transparent 1.1px),
+    radial-gradient(circle at 44% 78%, rgba(128, 102, 68, 0.2) 0 0.8px, transparent 1px);
+  background-size: 180px 180px, 240px 240px, 310px 310px, 290px 290px;
+}
+
+[data-theme="dark"] .np-paper-grain {
+  opacity: 0.08;
+  mix-blend-mode: screen;
+}
+
+/* Subtle horizontal broadsheet fold crease */
+.np-fold-crease {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 520px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 4;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(60, 46, 26, 0.055) 42%,
+    rgba(255, 252, 244, 0.28) 54%,
+    rgba(60, 46, 26, 0.025) 72%,
+    transparent 100%
+  );
+}
+
+[data-theme="dark"] .np-fold-crease {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.26) 44%,
+    rgba(255, 245, 224, 0.045) 56%,
+    transparent 100%
+  );
+}
+
+/* Subtle lifted curl highlight on bottom-right corner */
+.np-corner-curl {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 78px;
+  height: 78px;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(
+    135deg,
+    transparent 46%,
+    rgba(90, 72, 46, 0.08) 64%,
+    rgba(255, 253, 248, 0.45) 78%,
+    rgba(110, 88, 56, 0.14) 100%
+  );
+}
+
+[data-theme="dark"] .np-corner-curl {
+  background: linear-gradient(
+    135deg,
+    transparent 48%,
+    rgba(0, 0, 0, 0.28) 66%,
+    rgba(255, 242, 214, 0.07) 82%,
+    rgba(0, 0, 0, 0.24) 100%
+  );
+}
+
+/* Archival press registration marks in colophon */
+.np-reg-marks {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  opacity: 0.85;
+}
+
+.np-reg-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.np-reg-c { background: #4a7f9e; }
+.np-reg-m { background: #a84e63; }
+.np-reg-y { background: #c9a13b; }
+.np-reg-k { background: #2d2924; }
+
+.np-reg-cross {
+  font-size: 0.9rem;
+  line-height: 1;
+  margin-left: 2px;
+}
+
+.np-reg-text {
+  margin-left: 2px;
 }
 
 /* Masthead */
@@ -214,10 +541,18 @@ a {
 
 .np-ear-left {
   text-align: left;
+  justify-self: start;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-tint);
+  padding: 5px 10px;
 }
 
 .np-ear-right {
   text-align: right;
+  justify-self: end;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-tint);
+  padding: 5px 10px;
 }
 
 .np-date-center {
@@ -440,6 +775,7 @@ a {
 
 /* Lead Story */
 .np-lead-art {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 1px solid var(--rule);
@@ -449,6 +785,22 @@ a {
   align-items: center;
   justify-content: center;
   margin-bottom: 8px;
+}
+
+.np-lead-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(30, 24, 16, 0.12) 0.75px, transparent 0.75px);
+  background-size: 4px 4px;
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .np-lead-art::after {
+  opacity: 0.18;
+  mix-blend-mode: screen;
 }
 
 .np-lead-art img {
@@ -998,19 +1350,39 @@ a {
     padding: 8px 8px 28px;
   }
 
+  .np-stack::before {
+    transform: rotate(-0.3deg) translate(-2px, 4px);
+  }
+
+  .np-stack::after {
+    transform: rotate(0.25deg) translate(2px, 2px);
+  }
+
   .np-sheet {
-    padding: 16px 14px 24px;
+    padding: 24px 16px 28px;
+  }
+
+  .np-pinholes-left,
+  .np-side-nick {
+    display: none;
+  }
+
+  .np-pinholes-top,
+  .np-pinholes-bottom {
+    left: 18px;
+    right: 18px;
   }
 
   .np-masthead-meta {
     grid-template-columns: 1fr;
-    gap: 4px;
+    gap: 6px;
     text-align: center;
   }
 
   .np-ear-left,
   .np-ear-right {
     text-align: center;
+    justify-self: center;
   }
 
   .np-section-nav {
@@ -1058,13 +1430,25 @@ a {
 @media print {
   body {
     background: #ffffff;
+    background-image: none;
     color: #000000;
   }
 
   .np-topbar,
   .np-section-nav,
   .np-modal-backdrop,
-  .np-toast-container {
+  .np-toast-container,
+  .np-edge-cut,
+  .np-pinholes,
+  .np-paper-grain,
+  .np-fold-crease,
+  .np-corner-curl,
+  .np-side-nick,
+  .np-reg-marks,
+  .np-stack::before,
+  .np-stack::after,
+  .np-sheet::before,
+  .np-sheet::after {
     display: none !important;
   }
 
