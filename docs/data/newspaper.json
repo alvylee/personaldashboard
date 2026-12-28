@@ -1,709 +1,550 @@
 {
-  "is_sample": true,
-  "generated_at": "2026-12-28T07:00:00+08:00",
+  "is_sample": false,
+  "generated_at": "2026-12-28T18:26:02+08:00",
   "editions": [
     {
-      "id": "2026-12-28-morning",
-      "label": "2026-12-28 早报 · Morning Edition",
+      "id": "2026-12-28-evening",
+      "label": "2026-12-28 晚报 · Evening Edition",
       "vol": "VOL. I · NO. 001",
       "date_en": "MONDAY, DECEMBER 28, 2026",
-      "date_zh": "2026年12月28日 星期一 · 早报",
-      "edition_time": "07:00 CST",
-      "outlet_count": 18,
+      "date_zh": "2026年12月28日 星期一 · 晚报",
+      "edition_time": "18:26 CST",
+      "outlet_count": 29,
       "briefing": [
         {
-          "tag": "GLOBAL · 国际",
-          "en": "Major economies finalize a joint grid-interconnection framework aimed at stabilizing cross-border renewable supply through 2035.",
-          "zh": "多国就跨境可再生能源电网互联框架达成一致，计划在 2035 年前提升清洁电力调配稳定性。"
-        },
-        {
-          "tag": "MARKETS · 财经",
-          "en": "Shipping insurers trim Red Sea surcharge forecasts as maritime corridors report steadier year-end transit volumes.",
-          "zh": "随着年底主要航道通行趋稳，多家航运保险机构下调了来年部分航线的附加保费预期。"
+          "tag": "GLOBAL · 国际头条",
+          "en": "Live Updates: Trump Says U.S. Has Launched Military Strike on Cuba",
+          "zh": "实时更新：特朗普称美国已对古巴发动军事打击"
         },
         {
           "tag": "CANADA & FR · 加拿大与法语区",
-          "en": "Ottawa expands bilingual regional rail funding while Paris pilots low-noise electric river freight along the Seine.",
-          "zh": "渥太华追加双语区域铁路拨款；巴黎则在塞纳河启动静音电动内河货运试点。"
+          "en": "Trump says chips export control bill can become law, but he won't sign it",
+          "zh": "特朗普表示芯片出口管制法案可以成为法律，但他不会签署"
+        },
+        {
+          "tag": "BUSINESS & TECH · 财经与科技",
+          "en": "'I'm not a size 10!' - Your rights to return Christmas presents",
+          "zh": "“我不是 10 号！” - 您退回圣诞礼物的权利"
         }
       ],
       "lead": {
-        "id": "lead-20261228",
+        "id": "np-895258c87b7e",
         "section": "world",
-        "region": "GLOBAL",
-        "kicker": "WORLD · CROSS-REGION CONSENSUS",
-        "source": "Reuters",
-        "published_label": "2h ago",
+        "region": "US",
+        "source": "New York Times",
+        "published_label": "just now",
         "lang": "en",
-        "title": "Nations Agree on Shared Blueprint for Cross-Border Clean Power Grids",
-        "title_zh": "多国签署跨境清洁电网互联蓝图，打通洲际绿电调配",
-        "summary": "Energy ministers from Asia, Europe, and North America endorsed a voluntary technical standard on Sunday designed to let wind and solar surpluses flow across national borders during winter demand peaks. Officials described the framework as a pragmatic step toward lowering household power bills while reducing reliance on backup fossil plants.",
-        "summary_zh": "来自亚洲、欧洲与北美的能源部长于周日共同签署一项自愿性技术标准，旨在冬季用电高峰期实现风电与光伏富余电力的跨境调配。官员表示，该框架是压低居民电价、减少化石能源备用机组的务实一步。",
-        "image_url": "./images/newspaper/lead-grid.jpg",
-        "image_caption_en": "Offshore wind turbines and coastal transmission lines at winter dawn, illustrating the new cross-border clean power blueprint. (Editorial Photo)",
-        "image_caption_zh": "冬日清晨的海上风电机组与沿海输电走廊，折射多国跨境清洁电网互联蓝图（编辑部配图）",
-        "url": "https://www.reuters.com/world/",
+        "title": "Live Updates: Trump Says U.S. Has Launched Military Strike on Cuba",
+        "title_zh": "实时更新：特朗普称美国已对古巴发动军事打击",
+        "summary": "The president said the attack targeted Cuba’s drone and missile program and warned of further strikes if Cuba retaliated. Mr. Trump told The New York Times that ground troops were not involved in the operation.",
+        "summary_zh": "总统表示，这次袭击针对古巴的无人机和导弹计划，并警告说，如果古巴进行报复，将发动进一步袭击。特朗普告诉《纽约时报》，地面部队没有参与此次行动。",
+        "url": "https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military",
+        "kicker": "WORLD · LEAD DISPATCH",
+        "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/28cuba-live-header-port-cbwh-promo/28cuba-live-header-port-cbwh-mediumSquareAt3X.jpg",
+        "image_caption_en": "Photo: New York Times",
+        "image_caption_zh": "配图：New York Times",
         "perspectives": [
           {
-            "source": "BBC World",
-            "region": "UK",
-            "angle_zh": "聚焦欧洲北海风电如何通过海底电缆向中欧冬季供暖地区输送",
-            "url": "https://www.bbc.com/news/world"
-          },
-          {
-            "source": "France 24",
-            "region": "EU",
-            "angle_zh": "强调法德两国在核电与可再生能源并网标准上的妥协细节",
-            "url": "https://www.france24.com/en/"
-          },
-          {
-            "source": "CBC News",
+            "source": "Radio-Canada",
             "region": "CA",
-            "angle_zh": "分析加拿大水电省份向美国东北部与本土西部联网的收益与成本",
-            "url": "https://www.cbc.ca/news/world"
+            "angle_zh": "特朗普宣布对古巴进行精准“打击”",
+            "url": "https://ici.radio-canada.ca/article/info/2309729/cuba-etats-unis-attaque-cible-missile-drone-trump"
+          },
+          {
+            "source": "NPR World",
+            "region": "US",
+            "angle_zh": "特朗普称美国对古巴发动“精确打击”",
+            "url": "https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike"
+          },
+          {
+            "source": "Deutsche Welle",
+            "region": "DE",
+            "angle_zh": "特朗普称美军对古巴发动袭击",
+            "url": "https://www.dw.com/en/trump-says-us-military-launched-strike-on-cuba/a-80303103?maca=en-rss-en-top-1022-rdf"
           },
           {
             "source": "CNA",
             "region": "SG",
-            "angle_zh": "关注东盟电网升级对新加坡与周边制造业成本的长期影响",
-            "url": "https://www.channelnewsasia.com/world"
+            "angle_zh": "特朗普称美军对古巴发动精确打击",
+            "url": "https://www.channelnewsasia.com/world/trump-us-military-strike-cuba-6739266"
           }
         ]
       },
       "sub_leads": [
         {
-          "id": "sub-20261228-1",
+          "id": "np-52c1e5446e21",
           "section": "americas",
           "region": "CA",
-          "kicker": "CANADA · TRANSIT",
-          "source": "CBC News",
-          "published_label": "3h ago",
+          "source": "CBC World",
+          "published_label": "11h ago",
           "lang": "en",
-          "title": "High-Frequency Rail Corridor Moves Toward Environmental Review in Quebec and Ontario",
-          "title_zh": "魁北克至安大略高频铁路走廊进入环评新阶段",
-          "summary": "Transport planners released updated station blueprints linking Toronto, Ottawa, Montreal, and Quebec City with dedicated passenger tracks.",
-          "summary_zh": "交通规划部门公布了连接多伦多、渥太华、蒙特利尔与魁北克市的最新车站蓝图，计划建设客运专用线。",
-          "image_url": "./images/newspaper/canada-rail.jpg",
-          "image_caption_en": "A passenger rail corridor cutting through snowy Quebec countryside between Montreal and Quebec City.",
-          "image_caption_zh": "穿越魁北克冬雪原野的客运铁路走廊。",
-          "url": "https://www.cbc.ca/news/canada"
+          "title": "Trump says chips export control bill can become law, but he won't sign it",
+          "title_zh": "特朗普表示芯片出口管制法案可以成为法律，但他不会签署",
+          "summary": "A package of new export controls, including tougher requirements for highly advanced computer chips leaving the U.S., will become law on Jan. 1 after President Donald Trump said Sunday he would refuse to sign the legislation but would allow it to move forward.",
+          "summary_zh": "唐纳德·特朗普总统周日表示，他将拒绝签署该法案，但将允许该法案继续推进，一系列新的出口管制措施，包括对离开美国的先进计算机芯片提出更严格的要求，将于 1 月 1 日成为法律。",
+          "url": "https://www.cbc.ca/news/world/trump-export-control-bill-signature-9.7475394?cmp=rss",
+          "kicker": "AMERICAS & CANADA · DISPATCH",
+          "image_url": "https://i.cbc.ca/ais/dc571c91-3e01-4297-8cab-0a1b8c91018d,1798409377545/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C195%2C3742%2C2104%29%3B",
+          "image_caption_en": "Photo: CBC World — Donald Trump speaks with Xi Jinping",
+          "image_caption_zh": "配图：CBC World"
         },
         {
-          "id": "sub-20261228-2",
-          "section": "asia",
-          "region": "APAC",
-          "kicker": "ASIA-PACIFIC · DEMOGRAPHICS",
-          "source": "NHK World",
-          "published_label": "4h ago",
+          "id": "np-e10b78ecd788",
+          "section": "europe",
+          "region": "FR",
+          "source": "France 24",
+          "published_label": "1h ago",
           "lang": "en",
-          "title": "Regional Cities Experiment With Co-Working Libraries to Attract Young Remote Workers",
-          "title_zh": "日本多座地方城市改造“共享办公图书馆”，吸引远程办公年轻人",
-          "summary": "Municipal governments are converting quiet reading halls into hybrid workspaces equipped with childcare corners and fiber links.",
-          "summary_zh": "多地政府将传统安静阅览室改造为兼具光纤网络与托育角的复合办公空间，以缓解人口外流。",
-          "url": "https://www3.nhk.or.jp/nhkworld/en/news/"
+          "title": "'Chance to free Cuba': Trump announces US 'precision' strike on the Port of Havana",
+          "title_zh": "“解放古巴的机会”：特朗普宣布美国对哈瓦那港进行“精确”打击",
+          "summary": "President Donald Trump said Monday the United States launched a \"precision\" strike against Cuba to destroy its offensive weapons, as his administration pushes for the communist government to leave power.",
+          "summary_zh": "美国总统唐纳德·特朗普周一表示，美国政府正在推动古巴共产党政府下台，美国对古巴发动了“精确”打击，以摧毁其进攻性武器。",
+          "url": "https://www.france24.com/en/americas/20261228-chance-to-free-cuba-trump-announces-us-precision-strike-on-the-port-of-havana",
+          "kicker": "EUROPE · DISPATCH",
+          "image_url": "https://s.france24.com/media/display/7649f3e6-029c-11f2-b2d0-93f4f5b28d02/w:1024/p:16x9/2026-12-28T084904Z-136372689-RC2WGPAX6F8C-RTRMADP-3-CUBA-CRISIS-USA.jpg",
+          "image_caption_en": "Photo: France 24",
+          "image_caption_zh": "配图：France 24"
         }
       ],
       "world_wire": [
         {
-          "id": "wire-20261228-1",
-          "section": "europe",
-          "region": "EU",
-          "source": "Deutsche Welle",
-          "published_label": "1h ago",
-          "lang": "en",
-          "title": "Alpine Rail Operators Expand Overnight Sleeper Routes for 2027",
-          "title_zh": "阿尔卑斯铁路运营商宣布 2027 年新增多条夜间卧铺航线",
-          "summary": "New low-energy sleeper carriages will connect Zurich, Vienna, and Milan directly.",
-          "summary_zh": "新一代低能耗卧铺列车将直连苏黎世、维也纳与米兰。",
-          "url": "https://www.dw.com/en/top-stories/s-9097"
-        },
-        {
-          "id": "wire-20261228-2",
+          "id": "np-488b1f65e7dc",
           "section": "world",
-          "region": "ME",
-          "source": "Al Jazeera",
+          "region": "US",
+          "source": "NPR World",
           "published_label": "2h ago",
           "lang": "en",
-          "title": "Solar Desalination Hubs Cut Coastal Water Costs by a Fifth",
-          "title_zh": "太阳能海水淡化站令沿海城市淡水成本下降约两成",
-          "summary": "Modular plants paired with battery storage are operating steadily through peak summer heat.",
-          "summary_zh": "搭配储能的模块化淡化装置在高温季保持稳定输出。",
-          "url": "https://www.aljazeera.com/news/"
+          "title": "Trump says U.S. launched 'precision strike' against Cuba",
+          "title_zh": "特朗普称美国对古巴发动“精确打击”",
+          "summary": "Trump said the U.S. struck the military facility and naval shipyard in the Port of Havana. He said the strike on Cuba \"was completely successful\" and that \"all offensive weapons\" were destroyed.",
+          "summary_zh": "特朗普表示，美国袭击了哈瓦那港的军事设施和海军造船厂。他说，对古巴的打击“完全成功”，“所有进攻性武器”都被销毁。",
+          "url": "https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike"
         },
         {
-          "id": "wire-20261228-3",
-          "section": "asia",
-          "region": "SG",
-          "source": "联合早报",
+          "id": "np-47b10329d22b",
+          "section": "world",
+          "region": "US",
+          "source": "New York Times",
           "published_label": "3h ago",
-          "lang": "zh",
-          "title": "东南亚港口推进无纸化通关，区域中小出口商周转时间缩短",
-          "title_zh": "东南亚港口推进无纸化通关，区域中小出口商周转时间缩短",
-          "summary": "新一批电子提单试点覆盖新加坡、马来西亚与印尼主要集装箱码头。",
-          "summary_zh": "新一批电子提单试点覆盖新加坡、马来西亚与印尼主要集装箱码头。",
-          "url": "https://www.zaobao.com.sg/news/world"
-        },
-        {
-          "id": "wire-20261228-4",
-          "section": "americas",
-          "region": "LATAM",
-          "source": "AP News",
-          "published_label": "5h ago",
           "lang": "en",
-          "title": "Andean Seed Vault Doubles Collection of Drought-Hardy Potatoes",
-          "title_zh": "安第斯种子库将抗旱马铃薯种质资源馆藏扩大一倍",
-          "summary": "Researchers say indigenous mountain varieties offer vital resilience for global agriculture.",
-          "summary_zh": "研究人员称高山原生品种为全球粮食安全提供关键韧性。",
-          "url": "https://apnews.com/world-news"
+          "title": "Bangladesh’s Former Leader Sheikh Hasina Attempts Return From Exile, Her Party Says",
+          "title_zh": "孟加拉国前领导人谢赫哈西娜试图从流亡中返回，她的政党称",
+          "summary": "Sheikh Hasina, who fled to India in 2024 following a student-led revolution, arrived at a border town on Monday. She faces the death penalty in her homeland.",
+          "summary_zh": "谢赫·哈西娜 (Sheikh Hasina) 在学生领导的革命后于 2024 年逃往印度，于周一抵达边境城镇。她在祖国面临死刑。",
+          "url": "https://www.nytimes.com/2026/12/28/world/asia/bangladesh-sheikh-hasina-prime-minister-return.html"
         },
         {
-          "id": "wire-20261228-5",
+          "id": "np-2f6238d3d035",
+          "section": "world",
+          "region": "SG",
+          "source": "CNA",
+          "published_label": "2h ago",
+          "lang": "en",
+          "title": "Trump says US military launched precision strike against Cuba",
+          "title_zh": "特朗普称美军对古巴发动精确打击",
+          "summary": "The US strike destroyed a military facility and naval shipyard in Havana.",
+          "summary_zh": "美国的空袭摧毁了哈瓦那的一处军事设施和海军造船厂。",
+          "url": "https://www.channelnewsasia.com/world/trump-us-military-strike-cuba-6739266"
+        },
+        {
+          "id": "np-7c1fafbeceb6",
           "section": "europe",
-          "region": "UK",
-          "source": "The Guardian",
-          "published_label": "6h ago",
+          "region": "FR",
+          "source": "France 24",
+          "published_label": "36m ago",
           "lang": "en",
-          "title": "Independent Bookshops Post Fifth Straight Year of Modest Growth",
-          "title_zh": "英国独立书店连续第五年实现温和增长",
-          "summary": "Evening reading clubs and curated translated fiction drew younger neighborhood patrons.",
-          "summary_zh": "晚间读书会与精选译著吸引大批年轻社区读者回归纸质书店。",
-          "url": "https://www.theguardian.com/world"
+          "title": "Bangladesh: Who is Sheikh Hasina, the former PM barred from returning to her own country?",
+          "title_zh": "孟加拉国：被禁止返回自己国家的前总理谢赫·哈西娜是谁？",
+          "summary": "Ousted Bangladeshi Prime Minister Sheikh Hasina is unlikely to make another attempt ​to return home until the government changes, her son told Reuters on December 28, after she said she was turned back from a heavily fortified land border crossing by Bangladeshi authorities.",
+          "summary_zh": "12 月 28 日，被赶下台的孟加拉国总理谢赫·哈西娜 (Sheikh Hasina) 表示，她在戒备森严的陆地过境点被孟加拉国当局拦回，她的儿子在 12 月 28 日告诉路透社，在政府发生变化之前，她不太可能再次尝试回国。",
+          "url": "https://www.france24.com/en/video/20261228-bangladesh-who-is-sheikh-hasina-the-former-pm-barred-from-returning-to-her-own-country"
+        },
+        {
+          "id": "np-fa6e0f396bfb",
+          "section": "asia",
+          "region": "APAC",
+          "source": "BBC 中文",
+          "published_label": "5h ago",
+          "lang": "zh",
+          "title": "Nvidia 晶片醜聞：新加坡率先起訴 Megaspeed",
+          "title_zh": "Nvidia 晶片醜聞：新加坡率先起訴 Megaspeed",
+          "summary": "這家公司因涉嫌走私晶片，以及一名前高層與黃仁勳的婚外情而受到審查。",
+          "summary_zh": "這家公司因涉嫌走私晶片，以及一名前高層與黃仁勳的婚外情而受到審查。",
+          "url": "https://www.bbc.com/zhongwen/articles/cmy00p53r1nko/trad?at_medium=RSS&at_campaign=rss"
         }
       ],
       "analysis": [
         {
-          "id": "ana-20261228-1",
-          "section": "business_tech",
-          "region": "GLOBAL",
-          "kicker": "ANALYSIS · ECONOMICS",
-          "source": "Financial Times",
-          "published_label": "4h ago",
+          "id": "np-c99c6347b3f8",
+          "section": "culture",
+          "region": "US",
+          "source": "The Atlantic",
+          "published_label": "15h ago",
           "lang": "en",
-          "title": "Why Mid-Sized Cities Are Quietly Winning the Industrial Productivity Race",
-          "title_zh": "为什么中等城市正在悄然赢下工业生产率竞赛？",
-          "summary": "Lower housing friction, reliable local power grids, and shorter commutes are tilting precision manufacturing outside traditional megacity cores.",
-          "summary_zh": "更低的居住成本、稳定的区域电网与更短通勤，正把精密制造推向传统超大城市圈之外。",
-          "url": "https://www.ft.com/world"
+          "title": "The Questions Trump Needs to Ask Before Invading Cuba",
+          "title_zh": "特朗普在入侵古巴之前需要问的问题",
+          "summary": "America appears on the brink of another reckless intervention.",
+          "summary_zh": "美国似乎正处于另一次鲁莽干预的边缘。",
+          "url": "https://www.theatlantic.com/ideas/2026/12/trump-cuba/689981/?utm_source=feed",
+          "kicker": "ANALYSIS · ESSAY"
         },
         {
-          "id": "ana-20261228-2",
-          "section": "culture",
-          "region": "GLOBAL",
-          "kicker": "ESSAY · ATTENTION",
-          "source": "Aeon",
-          "published_label": "7h ago",
+          "id": "np-4ff1491946ea",
+          "section": "business_tech",
+          "region": "US",
+          "source": "MIT Tech Review",
+          "published_label": "26m ago",
           "lang": "en",
-          "title": "The Case for Finite Morning Editions in an Age of Infinite Scroll",
-          "title_zh": "在无限刷新的时代，为什么我们重新需要“有尽头的早报”？",
-          "summary": "Psychologists and archivists note that a newspaper with a final page frees readers from the anxiety of missing out on the next algorithmic refresh.",
-          "summary_zh": "心理学家与档案学者指出，一份拥有“最后一页”的报纸，能把读者从不断刷新的信息焦虑中解放出来。",
-          "url": "https://aeon.co/"
+          "title": "What’s next in space for 2027",
+          "title_zh": "2027 年太空的下一步是什么",
+          "summary": "In 2027 the world will mark 70 years since the dawn of the space age. It was in October 1957 that the Soviet Union launched Sputnik 1, the first human-made satellite. The USSR had dashed plans for a more sophisticated satellite in lieu of the simple, beachball-size Sputnik, which survived in Earth’s orbit for only…",
+          "summary_zh": "2027 年，世界将迎来太空时代到来 70 周年。 1957年10月，苏联发射了第一颗人造卫星Sputnik 1。苏联已经放弃了用更复杂的卫星来代替简单的、沙滩球大小的人造卫星的计划，后者在地球轨道上只存活了……",
+          "url": "https://www.technologyreview.com/2026/12/28/1154199/whats-next-in-space-for-2027/",
+          "kicker": "ANALYSIS · ESSAY"
         }
       ],
       "desks": {
         "asia": [
           {
-            "id": "asia-20261228-1",
-            "section": "asia",
-            "region": "SG",
-            "source": "CNA",
-            "published_label": "2h ago",
-            "lang": "en",
-            "title": "ASEAN Cities Test Shared Cooling Networks for Dense Public Housing",
-            "title_zh": "东盟多座城市在高密度公屋区试点集中区域供冷系统",
-            "summary": "Engineers report double-digit drops in peak electricity draw compared with standalone window units.",
-            "summary_zh": "工程团队数据显示，相比独立空调外机，集中供冷可显著降低峰值耗电。",
-            "url": "https://www.channelnewsasia.com/asia"
-          },
-          {
-            "id": "asia-20261228-2",
-            "section": "asia",
-            "region": "JP",
-            "source": "NHK World",
-            "published_label": "5h ago",
-            "lang": "en",
-            "title": "Museum Night Passes Draw Record Winter Crowds in Kyoto and Kanazawa",
-            "title_zh": "京都与金泽“博物馆夜间通票”创下冬季客流新高",
-            "summary": "Late-evening hours ease daytime congestion while supporting local craft restaurants.",
-            "summary_zh": "延长夜场开放既分流了白昼客流，也带动了周边手工艺与餐饮街区。",
-            "image_url": "./images/newspaper/kyoto-night.jpg",
-            "image_caption_en": "Warm lantern light reflects across a quiet museum courtyard in Kyoto during winter evening hours.",
-            "image_caption_zh": "冬季夜场开放时分，京都博物馆庭院在暖黄灯影中静谧呈现。",
-            "url": "https://www3.nhk.or.jp/nhkworld/en/news/"
-          },
-          {
-            "id": "asia-20261228-3",
+            "id": "np-4119bf2c6217",
             "section": "asia",
             "region": "APAC",
-            "source": "联合早报",
-            "published_label": "6h ago",
+            "source": "BBC Asia",
+            "published_label": "1d ago",
+            "lang": "en",
+            "title": "Unrest grows in Bangladesh border town ahead of Sheikh Hasina's planned return",
+            "title_zh": "在谢赫·哈西娜计划返回之前，孟加拉国边境小镇的骚乱加剧",
+            "summary": "Awami League activists erect barricades as police boost security ahead of the ex-PM's planned return.",
+            "summary_zh": "在前总理计划返回之前，警方加强了安全保卫，人民联盟活动人士竖起路障。",
+            "url": "https://www.bbc.co.uk/news/articles/cqrkk011ggjno?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/bff6/live/8eaca4c0-01c9-11f2-a4e0-91bc7e36df38.jpg",
+            "image_caption_en": "Photo: BBC Asia",
+            "image_caption_zh": "配图：BBC Asia"
+          },
+          {
+            "id": "np-37c88516a020",
+            "section": "asia",
+            "region": "SG",
+            "source": "CNA Asia",
+            "published_label": "4h ago",
+            "lang": "en",
+            "title": "Ousted Bangladesh PM Hasina fails to return home from India amid opposition to her return",
+            "title_zh": "被赶下台的孟加拉国总理哈西娜因印度反对而未能从印度回国",
+            "summary": "Bangladesh's ousted Prime Minister Sheikh Hasina smiled and waved to reporters as she stepped out of a car at the Benapole Land Port, and was dressed in a trademark green, handwoven sari, with its loose end draped over her head.",
+            "summary_zh": "孟加拉国被驱逐的总理谢赫·哈西娜在贝纳波勒陆港走下汽车时微笑着向记者挥手，她穿着标志性的绿色手工编织纱丽，纱尾搭在头上。",
+            "url": "https://www.channelnewsasia.com/asia/bangladesh-ousted-prime-minister-hasina-reaches-india-border-6739011",
+            "image_url": "https://dam.mediacorp.sg/image/upload/s--AF7czIVy--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-28T055542Z_1_LYNXMPEMBR0A4_RTROPTP_3_BANGLADESH-POLITICS-HASINA.JPG?itok=U4kfdjZ9",
+            "image_caption_en": "Photo: CNA Asia",
+            "image_caption_zh": "配图：CNA Asia"
+          },
+          {
+            "id": "np-9267751df84e",
+            "section": "asia",
+            "region": "APAC",
+            "source": "BBC 中文",
+            "published_label": "just now",
             "lang": "zh",
-            "title": "亚太航线冬季增班，多地机场启用智能行李追踪",
-            "title_zh": "亚太航线冬季增班，多地机场启用智能行李追踪",
-            "summary": "旅客可通过航空公司应用实时查看托运行李装卸节点。",
-            "summary_zh": "旅客可通过航空公司应用实时查看托运行李装卸节点。",
-            "url": "https://www.zaobao.com.sg/news/world"
+            "title": "特朗普稱美軍「精準攻擊」哈瓦那設施 古巴斥「違反國際法」",
+            "title_zh": "特朗普稱美軍「精準攻擊」哈瓦那設施 古巴斥「違反國際法」",
+            "summary": "特朗普（川普）稱，美軍部隊在其指示下對古巴發動「精確打擊」，摧毀對方「數量相當龐大」的武器。",
+            "summary_zh": "特朗普（川普）稱，美軍部隊在其指示下對古巴發動「精確打擊」，摧毀對方「數量相當龐大」的武器。",
+            "url": "https://www.bbc.com/zhongwen/articles/cq622ekp6e36o/trad?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/11be/live/f0c22a30-02a6-11f2-842d-97e6dbca8917.jpg",
+            "image_caption_en": "Photo: BBC 中文",
+            "image_caption_zh": "配图：BBC 中文"
           }
         ],
         "europe": [
           {
-            "id": "eu-20261228-1",
+            "id": "np-886ee0adecee",
             "section": "europe",
             "region": "FR",
             "source": "France 24",
-            "published_label": "3h ago",
+            "published_label": "44m ago",
             "lang": "en",
-            "title": "Paris Expands Low-Noise Electric Barges for Early-Morning Urban Deliveries",
-            "title_zh": "巴黎扩大塞纳河静音电动货船规模，承接清晨城市配送",
-            "summary": "Officials estimate the river shuttle removes hundreds of diesel van trips from central boulevards each week.",
-            "summary_zh": "市政部门预计，此举每周可为中心城区干道减少数百趟柴油货车通行。",
-            "image_url": "./images/newspaper/paris-seine.jpg",
-            "image_caption_en": "A low-noise electric cargo barge glides past stone quays along the Seine at daybreak.",
-            "image_caption_zh": "清晨塞纳河上，静音电动货船正缓缓驶过巴黎石砌河岸。",
-            "url": "https://www.france24.com/en/europe/"
+            "title": "Havana port strikes: Trump talks of 'freeing Cuba'",
+            "title_zh": "哈瓦那港口罢工：特朗普谈论“解放古巴”",
+            "summary": "President Donald Trump said on December 28 that the US had launched military strikes on Cuba, a dramatic escalation after months of threats against its government and an economic stranglehold on the island that has dramatically worsened living conditions for ordinary Cubans. The Guardian's bureau chief, David Smith, t…",
+            "summary_zh": "唐纳德·特朗普总统12月28日表示，美国对古巴发动了军事打击，在对古巴政府进行数月威胁以及对该岛的经济封锁后，军事打击急剧升级，导致普通古巴人的生活条件急剧恶化。 《卫报》分社社长大卫·史密斯 (David Smith)...",
+            "url": "https://www.france24.com/en/video/20261228-havana-port-strikes-trump-talks-of-freeing-cuba",
+            "image_url": "https://s.france24.com/media/display/05ca2218-02a0-11f2-90f6-216aed18483f/w:1024/p:16x9/EN-20261228-100114-100736-CS.jpg",
+            "image_caption_en": "Photo: France 24",
+            "image_caption_zh": "配图：France 24"
           },
           {
-            "id": "eu-20261228-2",
+            "id": "np-9a6401940dc4",
+            "section": "europe",
+            "region": "EU",
+            "source": "BBC Europe",
+            "published_label": "2d ago",
+            "lang": "en",
+            "title": "Pope Leo prays for children in Ukraine, Gaza and Sudan in Christmas blessing",
+            "title_zh": "教皇利奥在圣诞祝福中为乌克兰、加沙和苏丹的儿童祈祷",
+            "summary": "The pontiff spoke of the darkness of ongoing conflicts, as well as that experienced by the lonely and the homeless.",
+            "summary_zh": "教宗谈到了持续冲突的黑暗，以及孤独者和无家可归者所经历的一切。",
+            "url": "https://www.bbc.co.uk/news/articles/crp331wp7gnlo?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/d563/live/787cf3c0-005d-11f2-b462-6bbda1ac84cb.jpg",
+            "image_caption_en": "Photo: BBC Europe",
+            "image_caption_zh": "配图：BBC Europe"
+          },
+          {
+            "id": "np-f17f8d64a70c",
             "section": "europe",
             "region": "EU",
             "source": "Euronews",
-            "published_label": "5h ago",
+            "published_label": "1h ago",
             "lang": "en",
-            "title": "European Libraries Standardize Open-Access Digitized Newspapers",
-            "title_zh": "欧洲多家图书馆联合推进历史报纸免费数字化标准",
-            "summary": "Millions of archival pages spanning two centuries are becoming full-text searchable for students and historians.",
-            "summary_zh": "跨越两百年的数百万版历史旧报正在实现全文检索，免费向公众开放。",
-            "url": "https://www.euronews.com/"
-          },
-          {
-            "id": "eu-20261228-3",
-            "section": "europe",
-            "region": "DE",
-            "source": "Deutsche Welle",
-            "published_label": "7h ago",
-            "lang": "en",
-            "title": "Municipal Repair Cafes Receive Grants Under Right-to-Repair Push",
-            "title_zh": "德国多地社区“维修咖啡馆”获得“维修权”专项资助",
-            "summary": "Volunteer technicians help residents mend appliances, bicycles, and laptops instead of discarding them.",
-            "summary_zh": "志愿者技师协助居民修复小家电、自行车与笔记本电脑，延长耐用消费品寿命。",
-            "url": "https://www.dw.com/en/top-stories/s-9097"
+            "title": "Singapore brings criminal charges against Megaspeed over alleged illegal transfers of Nvidia chips",
+            "title_zh": "新加坡对 Megaspeed 涉嫌非法转让 Nvidia 芯片提出刑事指控",
+            "summary": "Megaspeed International, at the centre of a US investigation involving Nvidia, was charged on Monday in Singapore over the alleged illegal transfer of high-value servers containing Nvidia AI chips.",
+            "summary_zh": "Megaspeed International 是涉及 Nvidia 的美国调查的中心，周一在新加坡被指控非法转让包含 Nvidia AI 芯片的高价值服务器。",
+            "url": "https://www.euronews.com/2026/12/28/singapore-brings-criminal-charges-against-megaspeed-over-alleged-illegal-transfers-of-nvid"
           }
         ],
         "americas": [
           {
-            "id": "am-20261228-1",
+            "id": "np-4a8fcff3706a",
             "section": "americas",
             "region": "CA",
             "source": "CBC News",
-            "published_label": "2h ago",
+            "published_label": "1h ago",
             "lang": "en",
-            "title": "Federal Language Hubs Expand Free Evening French Practice Across Five Provinces",
-            "title_zh": "加拿大五个省份扩建免费晚间法语口语练习中心",
-            "summary": "Program organizers say newcomer demand for structured conversation circles has doubled over the past year.",
-            "summary_zh": "项目方表示，新移民对系统化法语会话小组的需求在过去一年翻了一番。",
-            "url": "https://www.cbc.ca/news/canada"
+            "title": "U.S. auto sector dreads Trump's 'catastrophic' Jan. 1 tariffs — just like Canadians",
+            "title_zh": "美国汽车行业对特朗普 1 月 1 日的“灾难性”关税感到恐惧——就像加拿大人一样",
+            "summary": "U.S. auto industry analysts, and at least one executive, warn of a manufacturing standstill if U.S. President Donald Trump hikes import duties on Canadian vehicles, automobile parts and steel to 50 per cent.",
+            "summary_zh": "美国汽车行业分析师和至少一位高管警告称，如果美国总统唐纳德·特朗普将加拿大汽车、汽车零部件和钢铁的进口关税提高至 50%，制造业将陷入停滞。",
+            "url": "https://www.cbc.ca/news/world/analysis-trump-auto-tariffs-doubling-canada-us-manufacturing-9.7474854?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/c5efecc4-86b0-466d-8603-d59c48c52785,1798213094557/full/max/0/default.jpg?im=Crop%2Crect%3D%28145%2C169%2C6118%2C3441%29%3B",
+            "image_caption_en": "Photo: CBC News — Two layers of automobiles on a truck beneath a sign saying BRIDGE TO USA",
+            "image_caption_zh": "配图：CBC News"
           },
           {
-            "id": "am-20261228-2",
-            "section": "americas",
-            "region": "US",
-            "source": "NPR News",
-            "published_label": "4h ago",
-            "lang": "en",
-            "title": "Community Colleges See Enrollment Surge in Hands-On Grid and HVAC Programs",
-            "title_zh": "北美社区学院电网与暖通技术实操专业报名人数激增",
-            "summary": "Employers are partnering directly with local schools to fund paid apprenticeships before graduation.",
-            "summary_zh": "雇主正与地方院校直接合作，在毕业前即提供带薪学徒岗位。",
-            "url": "https://www.npr.org/sections/news/"
-          },
-          {
-            "id": "am-20261228-3",
+            "id": "np-25bd179943f9",
             "section": "americas",
             "region": "CA",
-            "source": "The Guardian US",
-            "published_label": "6h ago",
+            "source": "CBC World",
+            "published_label": "20h ago",
             "lang": "en",
-            "title": "Great Lakes Cities Restore Shoreline Wetlands to Buffer Winter Storms",
-            "title_zh": "五大湖沿岸多座城市修复滨水湿地以缓冲冬季风暴",
-            "summary": "Naturalized marshes absorb surge energy and create year-round walking corridors along former industrial piers.",
-            "summary_zh": "生态化湿地既能吸收风暴潮能量，也在旧工业码头旁开辟了全年开放的步道。",
-            "url": "https://www.theguardian.com/us-news"
+            "title": "At least 21 killed in stampede ahead of French rapper Tiakola's concert in Cameroon: authorities",
+            "title_zh": "法国说唱歌手蒂亚科拉喀麦隆演唱会前夕发生踩踏事故，至少21人死亡",
+            "summary": "A stampede in Cameroon's capital, Yaoundé, ahead of a concert by French rapper Tiakola left at least 21 people dead and 31 others injured, authorities said Sunday.",
+            "summary_zh": "当局周日表示，法国说唱歌手蒂亚科拉 (Tiakola) 举行音乐会之前，喀麦隆首都雅温得发生踩踏事件，造成至少 21 人死亡、31 人受伤。",
+            "url": "https://www.cbc.ca/news/world/cameroon-concert-stampede-tiakola-9.7475264?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/a3435977-c8e6-4f39-a252-08d4ab469cca,1798376811680/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C241%2C2500%2C1406%29%3B",
+            "image_caption_en": "Photo: CBC World — Emergency workers are seen at the back of an ambulance.",
+            "image_caption_zh": "配图：CBC World"
+          },
+          {
+            "id": "np-1a929230e65a",
+            "section": "americas",
+            "region": "CA",
+            "source": "CBC Canada",
+            "published_label": "9h ago",
+            "lang": "en",
+            "title": "Powerful B.C. storm topples Haida Gwaii's beloved Balance Rock",
+            "title_zh": "强大的BC省风暴摧毁了海达·瓜伊 (Haida Gwaii) 心爱的平衡岩",
+            "summary": "A powerful Boxing Day storm that battered British Columbia's coast has toppled one of Haida Gwaii's most recognizable natural landmarks, Balance Rock. The massive boulder had rested on the tip of a much smaller rock along the rocky shoreline north of Skidegate on Graham Island.",
+            "summary_zh": "一场强大的节礼日风暴袭击了不列颠哥伦比亚省海岸，摧毁了海达瓜伊最知名的自然地标之一平衡岩。这块巨大的巨石停在格雷厄姆岛斯基德盖特以北岩石海岸线上一块小得多的岩石的尖端上。",
+            "url": "https://www.cbc.ca/news/canada/british-columbia/haida-gwaii-s-beloved-balance-rock-toppled-amid-b-c-storm-9.7475439?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/5aff5b7b-692c-4e29-8775-edff05f9e382,1798417818789/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C350%2C6500%2C3656%29%3B",
+            "image_caption_en": "Photo: CBC Canada — A man is silhouetted while using his phone to take a photograph of Balance Rock in Haida Gwaii.",
+            "image_caption_zh": "配图：CBC Canada"
           }
         ],
         "business_tech": [
           {
-            "id": "bt-20261228-1",
+            "id": "np-a75b5a9a3934",
             "section": "business_tech",
-            "region": "GLOBAL",
-            "source": "MIT Tech Review",
-            "published_label": "3h ago",
+            "region": "UK",
+            "source": "BBC Business",
+            "published_label": "1h ago",
             "lang": "en",
-            "title": "Compact On-Device Speech Models Close the Gap in Multilingual Transcription",
-            "title_zh": "轻量化端侧语音模型显著缩小多语种转写准确率差距",
-            "summary": "New quantization recipes let laptops transcribe mixed-language interviews offline with far lower memory draw.",
-            "summary_zh": "新的量化方案使普通笔记本电脑即可在离线状态下完成多语种访谈转写。",
-            "url": "https://www.technologyreview.com/"
+            "title": "'I'm not a size 10!' - Your rights to return Christmas presents",
+            "title_zh": "“我不是 10 号！” - 您退回圣诞礼物的权利",
+            "summary": "Consumers have various rights for returns, exchanges or refunds - but shops often go the extra mile at this time of year.",
+            "summary_zh": "消费者拥有各种退货、换货或退款的权利，但商店在每年的这个时候往往会加倍努力。",
+            "url": "https://www.bbc.co.uk/news/articles/cj5y1z6kzzxro?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/3a3c/live/01c56390-f48f-11f1-95e4-7551c3b45a6e.jpg",
+            "image_caption_en": "Photo: BBC Business",
+            "image_caption_zh": "配图：BBC Business"
           },
           {
-            "id": "bt-20261228-2",
+            "id": "np-57fca2457ea4",
             "section": "business_tech",
             "region": "GLOBAL",
-            "source": "Nature News",
-            "published_label": "5h ago",
+            "source": "BBC Science",
+            "published_label": "12h ago",
             "lang": "en",
-            "title": "Solid-State Battery Pilot Lines Report Stronger Cold-Weather Retention",
-            "title_zh": "固态电池中试线发布低温容量保持率新突破",
-            "summary": "Engineers observed improved charging stability below freezing during extended urban fleet tests.",
-            "summary_zh": "在零下环境的城市车队实测中，新型电芯展现出更稳定的充电性能。",
-            "url": "https://www.nature.com/news"
+            "title": "US northeast braces for another powerful winter storm",
+            "title_zh": "美国东北部准备迎接另一场强大的冬季风暴",
+            "summary": "Major cities including New York, Philadelphia and Washington are under flood watches ahead of a powerful nor'easter forecast to sweep through the region.",
+            "summary_zh": "在强烈的东北风暴席卷该地区之前，包括纽约、费城和华盛顿在内的主要城市都处于洪水监视之下。",
+            "url": "https://www.bbc.co.uk/news/articles/c3x22jev7rpqo?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/78dc/live/c4598b20-0218-11f2-bd56-651598cca0c5.jpg",
+            "image_caption_en": "Photo: BBC Science",
+            "image_caption_zh": "配图：BBC Science"
           },
           {
-            "id": "bt-20261228-3",
+            "id": "np-73b2b8d7ee57",
             "section": "business_tech",
-            "region": "EU",
-            "source": "Financial Times",
-            "published_label": "8h ago",
+            "region": "CA",
+            "source": "CBC Business",
+            "published_label": "3d ago",
             "lang": "en",
-            "title": "Rail Freight Startups Turn to Automated Yard Shunting to Cut Delays",
-            "title_zh": "欧洲铁路货运初创公司引入自动化编组以减少晚点",
-            "summary": "Small electric shunting locomotives reduce dwell times at crowded intermodal terminals.",
-            "summary_zh": "小型电动调车机车有效缩短了多式联运枢纽的车辆等待时间。",
-            "url": "https://www.ft.com/technology"
+            "title": "Dutch court bans sale of Meta glasses in the Netherlands over privacy concerns",
+            "title_zh": "荷兰法院因隐私问题禁止在荷兰销售 Meta 眼镜",
+            "summary": "A Dutch court on Thursday ordered an immediate ban on the sale of Meta glasses in the Netherlands, saying the use of the smart glasses with built-in cameras can lead to \"large-scale and structural\" privacy breaches. Meta said it fundamentally disagreed with the findings and would appeal.",
+            "summary_zh": "荷兰一家法院周四下令立即禁止在荷兰销售 Meta 眼镜，称使用内置摄像头的智能眼镜可能会导致“大规模和结构性”的隐私泄露。 Meta 表示，它从根本上不同意调查结果，并将上诉。",
+            "url": "https://www.cbc.ca/news/business/dutch-court-bans-meta-glasses-9.7474401?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/0cb4ffb9-5936-4d54-89e1-c63cc5c7e99c,1798137056229/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C391%2C7507%2C4222%29%3B",
+            "image_caption_en": "Photo: CBC Business — Glass on display stands.",
+            "image_caption_zh": "配图：CBC Business"
           }
         ],
         "culture": [
           {
-            "id": "cul-20261228-1",
+            "id": "np-ab09c8b084f3",
             "section": "culture",
-            "region": "GLOBAL",
+            "region": "US",
+            "source": "NYT Arts",
+            "published_label": "8h ago",
+            "lang": "en",
+            "title": "New Basquiat Exhibition in Miami Illuminates Hidden Imagery in His Paintings",
+            "title_zh": "巴斯奎特在迈阿密举办的新展览揭示了他画作中隐藏的意象",
+            "summary": "Special lighting has illuminated figures and phrases within an artwork by Jean-Michel Basquiat. Was it a first draft, or messages he obscured intentionally?",
+            "summary_zh": "特殊的灯光照亮了让·米歇尔·巴斯奎特 (Jean-Michel Basquiat) 艺术作品中的人物和短语。这是初稿，还是他故意掩盖的信息？",
+            "url": "https://www.nytimes.com/2026/12/27/arts/design/basquiat-hidden-imagery-miami.html",
+            "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/27cul-basquiat-hidden-imagery-qkgf/27cul-basquiat-hidden-imagery-qkgf-mediumSquareAt3X.jpg",
+            "image_caption_en": "Photo: NYT Arts",
+            "image_caption_zh": "配图：NYT Arts"
+          },
+          {
+            "id": "np-9b029a82e57e",
+            "section": "culture",
+            "region": "US",
             "source": "NPR Culture",
-            "published_label": "4h ago",
+            "published_label": "2d ago",
             "lang": "en",
-            "title": "Long-Form Audio Documentaries Find a Loyal Weekend Audience Again",
-            "title_zh": "长篇音频纪录片重新赢得周末深度听众",
-            "summary": "Listeners fatigued by breaking-news clips are returning to single-topic storytelling episodes.",
-            "summary_zh": "厌倦了碎片化快讯切片的听众，正在回归聚焦单一主题的深度叙事播客。",
-            "url": "https://www.npr.org/sections/culture/"
+            "title": "Pope Leo XIV laments suffering of children in Ukraine, Gaza and Sudan in Christmas message",
+            "title_zh": "教皇利奥十四世在圣诞致辞中对乌克兰、加沙和苏丹儿童遭受的苦难表示哀悼",
+            "summary": "Pope Leo XIV called for an awakening of the world's conscience in his traditional Christmas Day message, lamenting \"the darkness and cold\" suffered by children in Ukraine, Gaza and Sudan.",
+            "summary_zh": "教皇利奥十四世在传统的圣诞节致辞中呼吁唤醒世界的良知，并对乌克兰、加沙和苏丹儿童遭受的“黑暗和寒冷”表示哀悼。",
+            "url": "https://www.npr.org/2026/12/25/g-s1-161114/pope-leo-christmas-message",
+            "image_url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/2019x1346+0+0/resize/2019x1346!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F99%2F24%2Fe46abc9e45f9b19013849d3251ca%2Fap26359412670323.jpg",
+            "image_caption_en": "Photo: NPR Culture — Pope Leo XIV closes his eyes as he delivers the Urbi et Orbi (Latin for",
+            "image_caption_zh": "配图：NPR Culture"
           },
           {
-            "id": "cul-20261228-2",
+            "id": "np-731ece73051c",
             "section": "culture",
-            "region": "GLOBAL",
+            "region": "US",
             "source": "The Atlantic",
-            "published_label": "6h ago",
+            "published_label": "19h ago",
             "lang": "en",
-            "title": "Why Hand-Bound Notebooks Outlast Every Productivity App Trend",
-            "title_zh": "为什么纸质缝线笔记本总能熬过每一轮效率应用浪潮？",
-            "summary": "Tactile friction slows thinking just enough to turn fleeting notes into durable ideas.",
-            "summary_zh": "纸笔书写的适度阻力让思考慢下来，反而更容易把零碎笔记沉淀成持久想法。",
-            "image_url": "./images/newspaper/culture-notebook.jpg",
-            "image_caption_en": "Hand-bound linen notebooks and a fountain pen on a sunlit oak desk.",
-            "image_caption_zh": "晨光书桌上的线装布面笔记本与钢笔。",
-            "url": "https://www.theatlantic.com/culture/"
-          },
-          {
-            "id": "cul-20261228-3",
-            "section": "culture",
-            "region": "EU",
-            "source": "The Guardian",
-            "published_label": "9h ago",
-            "lang": "en",
-            "title": "Winter Film Retrospectives Celebrate Restored 1960s French New Wave Prints",
-            "title_zh": "多地冬季影展放映修复版 1960 年代法国新浪潮胶片经典",
-            "summary": "Curators paired screenings with bilingual program essays for first-time young viewers.",
-            "summary_zh": "策展团队为首次观影的年轻观众配套了双语导览小册。",
-            "url": "https://www.theguardian.com/film"
+            "title": "Cityscape",
+            "title_zh": "城市景观",
+            "summary": "A poem",
+            "summary_zh": "一首诗",
+            "url": "https://www.theatlantic.com/books/2026/12/a-poem-by-georgia-san-li-cityscape/689941/?utm_source=feed",
+            "image_url": "https://cdn.theatlantic.com/thumbor/UL8RTtYdz-2c4jQZ7M2k_pURvm4=/media/img/mt/2026/12/2026_12_26_Poem_Cityscape_Georgia_San_Li/original.jpg",
+            "image_caption_en": "Photo: The Atlantic",
+            "image_caption_zh": "配图：The Atlantic"
           }
         ]
       },
       "french_kiosque": [
         {
-          "id": "fr-20261228-1",
-          "section": "french",
-          "region": "FR",
-          "source": "Le Monde",
-          "published_label": "3h ago",
-          "lang": "fr",
-          "title": "Énergie : un accord pour interconnecter les réseaux propres d'ici 2035",
-          "title_zh": "能源：多国达成 2035 年前互联清洁电网协议",
-          "summary": "Les ministres ont salué une étape pragmatique permettant d'échanger les surplus éoliens et solaires lors des pics hivernaux.",
-          "summary_zh": "各国部长称赞这是务实一步，可在冬季用电高峰实现风电与光伏余电互济。",
-          "image_url": "./images/newspaper/french-kiosque.jpg",
-          "image_caption_en": "Un kiosque à journaux parisien à l'aube, symbole de la presse écrite francophone.",
-          "image_caption_zh": "清晨巴黎街头的墨绿色报刊亭，法语纸媒阅读日常的缩影。",
-          "vocab": [
-            { "fr": "un accord", "zh": "协议" },
-            { "fr": "d'ici 2035", "zh": "到 2035 年前" },
-            { "fr": "le surplus", "zh": "盈余 / 富余" }
-          ],
-          "url": "https://www.lemonde.fr/"
-        },
-        {
-          "id": "fr-20261228-2",
+          "id": "np-43350f269d52",
           "section": "french",
           "region": "CA",
           "source": "Radio-Canada",
-          "published_label": "4h ago",
+          "published_label": "12m ago",
           "lang": "fr",
-          "title": "Les centres de conversation française s'étendent dans cinq provinces",
-          "title_zh": "加拿大五省扩建法语口语会话中心",
-          "summary": "Face à une demande en forte hausse, les nouveaux arrivants disposeront de créneaux en soirée et la fin de semaine.",
-          "summary_zh": "面对快速增长的需求，新移民将获得更多晚间与周末练习时段。",
+          "title": "Trump annonce une « frappe » de précision contre Cuba",
+          "title_zh": "特朗普宣布对古巴进行精准“打击”",
+          "summary": "Le président Donald Trump a déclaré lundi que les États-Unis avaient lancé une frappe « de précision » contre une installation militaire à Cuba, où Washington fait pression pour que le gouvernement quitte le pouvoir.",
+          "summary_zh": "唐纳德·特朗普总统周一表示，美国对古巴的一处军事设施发动了“精确”打击，华盛顿正在推动古巴政府下台。",
+          "url": "https://ici.radio-canada.ca/article/info/2309729/cuba-etats-unis-attaque-cible-missile-drone-trump",
+          "kicker": "FR · Radio-Canada",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/imagerie/16x9/derniere-heure-panneau-nouvelle-actu-alerte.jpg",
+          "image_caption_en": "Photo: Radio-Canada",
+          "image_caption_zh": "配图：Radio-Canada",
           "vocab": [
-            { "fr": "en forte hausse", "zh": "大幅上升" },
-            { "fr": "un créneau", "zh": "时间段 / 档期" },
-            { "fr": "la fin de semaine", "zh": "周末（魁北克用法）" }
-          ],
-          "url": "https://ici.radio-canada.ca/"
+            {
+              "fr": "gouvernement",
+              "zh": "政府"
+            },
+            {
+              "fr": "président",
+              "zh": "总统"
+            },
+            {
+              "fr": "frappe",
+              "zh": "击中"
+            }
+          ]
         },
         {
-          "id": "fr-20261228-3",
+          "id": "np-9ab908d6dacf",
           "section": "french",
           "region": "FR",
           "source": "France 24 (FR)",
-          "published_label": "5h ago",
+          "published_label": "27m ago",
           "lang": "fr",
-          "title": "À Paris, le fret fluvial électrique gagne du terrain sur la Seine",
-          "title_zh": "在巴黎，电动内河货运正在塞纳河上稳步扩展",
-          "summary": "Silencieuses et sans émissions locales, ces péniches remplacent déjà des centaines de trajets de camionnettes chaque semaine.",
-          "summary_zh": "这些静音且零局地排放的货船每周已替代数百趟城区货车运输。",
+          "title": "Bangladesh : le retour impossible de l'ex-dirigeante Sheikh Hasina",
+          "title_zh": "孟加拉国：前领导人谢赫·哈西娜不可能回归",
+          "summary": "Plus de deux ans après avoir fui le Bangladesh pour l'Inde, l'ancienne Première ministre Sheikh Hasina a tenté de rentrer dans son pays ce lundi 28 décembre. Mais les autorités bangladaises lui ont barré l'accès au territoire. Elle promet de réessayer dès le mois prochain. Retour sur le parcours de cette dirigeante, d…",
+          "summary_zh": "逃离孟加拉国前往印度两年多后，前总理谢赫·哈西娜于本周一（即 12 月 28 日）试图返回自己的国家。但孟加拉国当局阻止了他进入该领土。她承诺下个月再试一次。回顾这位领导者的旅程，……",
+          "url": "https://www.france24.com/fr/vid%C3%A9o/20261228-bangladesh-le-retour-impossible-de-l-ex-dirigeante-sheikh-hasina",
+          "kicker": "FR · France 24 (FR)",
+          "image_url": "https://s.france24.com/media/display/cf4f2fe0-02a3-11f2-9063-216aed18483f/w:1024/p:16x9/FR-20261228-102113-102250-CS.jpg",
+          "image_caption_en": "Photo: France 24 (FR)",
+          "image_caption_zh": "配图：France 24 (FR)",
           "vocab": [
-            { "fr": "gagner du terrain", "zh": "取得进展 / 逐步普及" },
-            { "fr": "le trajet", "zh": "行程 / 路程" },
-            { "fr": "sans émissions", "zh": "零排放" }
-          ],
-          "url": "https://www.france24.com/fr/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-27-evening",
-      "label": "2026-12-27 晚报 · Evening Edition",
-      "vol": "VOL. I · NO. 000",
-      "date_en": "SUNDAY, DECEMBER 27, 2026",
-      "date_zh": "2026年12月27日 星期日 · 晚报",
-      "edition_time": "20:00 CST",
-      "outlet_count": 16,
-      "briefing": [
-        {
-          "tag": "GLOBAL · 国际",
-          "en": "Global aviation regulators update winter de-icing guidelines to cut ground turnaround delays.",
-          "zh": "全球民航监管机构更新冬季除冰指引，以缩短地面周转延误。"
+            {
+              "fr": "ministre",
+              "zh": "部长"
+            },
+            {
+              "fr": "bangladesh",
+              "zh": "孟加拉国"
+            },
+            {
+              "fr": "retour",
+              "zh": "后退"
+            }
+          ]
         },
         {
-          "tag": "CULTURE · 文化",
-          "en": "Public museums across three continents record stronger holiday turnout among local families.",
-          "zh": "三大洲多家公立博物馆在假期迎来本地家庭参观高峰。"
-        }
-      ],
-      "lead": {
-        "id": "lead-20261227",
-        "section": "world",
-        "region": "EU",
-        "kicker": "WORLD · ARCHIVE & SCIENCE",
-        "source": "BBC World",
-        "published_label": "Yesterday",
-        "lang": "en",
-        "title": "Arctic Research Station Marks 30 Years of Uninterrupted Winter Weather Logs",
-        "title_zh": "北极科考站迎来连续 30 年不间断冬季气象观测里程碑",
-        "summary": "Scientists celebrated three decades of manual and automated ice-shelf readings that have reshaped global seasonal forecasting models. The archive is freely open to universities and weather agencies worldwide.",
-        "summary_zh": "科研人员庆祝连续三十年的冰架人工与自动观测记录，这些数据重塑了全球季节性天气预报模型，并面向各国高校与气象机构免费开放。",
-        "image_caption_en": "Illustration: Polar meridian observation grid honoring three decades of continuous climate logs. (Sample Edition Artwork)",
-        "image_caption_zh": "图示：极地经纬观测网格示意图（样例版插图）",
-        "url": "https://www.bbc.com/news/science_and_environment",
-        "perspectives": [
-          {
-            "source": "CBC News",
-            "region": "CA",
-            "angle_zh": "关注加拿大北部气象站与北极网络的数据互补作用",
-            "url": "https://www.cbc.ca/news/science"
-          },
-          {
-            "source": "Nature News",
-            "region": "UK",
-            "angle_zh": "详解长期地面观测为何仍是校验卫星模型不可或缺的基石",
-            "url": "https://www.nature.com/news"
-          }
-        ]
-      },
-      "sub_leads": [
-        {
-          "id": "sub-20261227-1",
-          "section": "business_tech",
-          "region": "GLOBAL",
-          "kicker": "TECH · OPEN SOURCE",
-          "source": "MIT Tech Review",
-          "published_label": "Yesterday",
-          "lang": "en",
-          "title": "Small Nonprofits Adopt Self-Hosted Static Publishing to Keep Archives Online",
-          "title_zh": "多家小型公益机构转向静态自托管发布，确保档案长期可访问",
-          "summary": "Lightweight web pages with zero database overhead are thriving as durable digital archives.",
-          "summary_zh": "零数据库负担的轻量静态网页正在成为耐久数字档案的首选。",
-          "url": "https://www.technologyreview.com/"
-        },
-        {
-          "id": "sub-20261227-2",
-          "section": "asia",
-          "region": "SG",
-          "kicker": "ASIA · MOBILITY",
-          "source": "CNA",
-          "published_label": "Yesterday",
-          "lang": "en",
-          "title": "Shaded Cycling Corridors Link Suburban Parks to Commuter Rail Hubs",
-          "title_zh": "东南亚城市新增林荫骑行绿道，串联郊区公园与轨道站点",
-          "summary": "Tree-lined paths lower afternoon surface temperatures and shorten last-mile trips.",
-          "summary_zh": "成荫绿道显著降低午后路面温度，缩短通勤最后一公里。",
-          "url": "https://www.channelnewsasia.com/"
-        }
-      ],
-      "world_wire": [
-        {
-          "id": "wire-20261227-1",
-          "section": "americas",
-          "region": "CA",
-          "source": "CBC News",
-          "published_label": "Yesterday",
-          "lang": "en",
-          "title": "Winter Botanical Conservatories Welcome Record Weekend Visitors",
-          "title_zh": "加拿大冬季室内植物温室周末客流创新高",
-          "summary": "Warm glasshouses double as quiet reading and sketching retreats during cold snaps.",
-          "summary_zh": "寒潮期间，温暖玻璃温室成为静谧阅读与写生去处。",
-          "url": "https://www.cbc.ca/news/canada"
-        },
-        {
-          "id": "wire-20261227-2",
-          "section": "europe",
-          "region": "EU",
-          "source": "France 24",
-          "published_label": "Yesterday",
-          "lang": "en",
-          "title": "Regional Bakeries Revive Heritage Grain Sourdough Varieties",
-          "title_zh": "欧洲多地社区烘焙坊复兴古老谷物酸种面包",
-          "summary": "Short local supply chains help preserve biodiversity in regional wheat farming.",
-          "summary_zh": "本地化短供应链助力保护区域小麦品种多样性。",
-          "url": "https://www.france24.com/en/"
-        }
-      ],
-      "analysis": [
-        {
-          "id": "ana-20261227-1",
-          "section": "culture",
-          "region": "GLOBAL",
-          "kicker": "WEEKEND ESSAY",
-          "source": "Aeon",
-          "published_label": "Yesterday",
-          "lang": "en",
-          "title": "Reading Slowly Across Languages as a Daily Cognitive Habit",
-          "title_zh": "跨语种慢阅读：一种值得坚持的每日思维习惯",
-          "summary": "Pairing brief original dispatches with concise translations lowers friction without losing nuance.",
-          "summary_zh": "将简短原文消息与精炼译文并置，既降低阅读门槛又保留语言质感。",
-          "url": "https://aeon.co/"
-        }
-      ],
-      "desks": {
-        "asia": [
-          {
-            "id": "asia-20261227-1",
-            "section": "asia",
-            "region": "APAC",
-            "source": "联合早报",
-            "published_label": "Yesterday",
-            "lang": "zh",
-            "title": "跨年季亚洲多城主打低碳灯光展，减少一次性舞台耗材",
-            "title_zh": "跨年季亚洲多城主打低碳灯光展，减少一次性舞台耗材",
-            "summary": "策展方改用可重复拆装的 LED 模块与投影装置。",
-            "summary_zh": "策展方改用可重复拆装的 LED 模块与投影装置。",
-            "image_url": "./images/newspaper/kyoto-night.jpg",
-            "image_caption_en": "Warm lantern light reflects across a quiet museum courtyard in Kyoto during winter evening hours.",
-            "image_caption_zh": "冬季夜场开放时分，京都博物馆庭院在暖黄灯影中静谧呈现。",
-            "url": "https://www.zaobao.com.sg/news/world"
-          }
-        ],
-        "europe": [
-          {
-            "id": "eu-20261227-1",
-            "section": "europe",
-            "region": "UK",
-            "source": "The Guardian",
-            "published_label": "Yesterday",
-            "lang": "en",
-            "title": "Coastal Footpath Volunteers Complete 500 Kilometers of Trail Signposting",
-            "title_zh": "英国海岸步道志愿者完成 500 公里标识翻新",
-            "summary": "Recycled timber markers replace faded plastic posts along windy headlands.",
-            "summary_zh": "再生木材路标替代了多风海岬上老化的塑料立柱。",
-            "url": "https://www.theguardian.com/uk"
-          }
-        ],
-        "americas": [
-          {
-            "id": "am-20261227-1",
-            "section": "americas",
-            "region": "CA",
-            "source": "CBC News",
-            "published_label": "Yesterday",
-            "lang": "en",
-            "title": "Public Libraries Expand Weekend Board-Game and Language Lending Kits",
-            "title_zh": "加拿大公共图书馆扩充周末桌游与语言学习借阅包",
-            "summary": "Families can borrow curated starter packs for two weeks alongside books.",
-            "summary_zh": "居民可随图书一并借阅两周入门学习套装。",
-            "url": "https://www.cbc.ca/news/canada"
-          }
-        ],
-        "business_tech": [
-          {
-            "id": "bt-20261227-1",
-            "section": "business_tech",
-            "region": "GLOBAL",
-            "source": "Financial Times",
-            "published_label": "Yesterday",
-            "lang": "en",
-            "title": "Battery Recycling Plants Near Urban Centers Reach Commercial Scale",
-            "title_zh": "靠近城市群的动力电池回收工厂迈入规模化运营",
-            "summary": "Shorter transport legs improve both recovery economics and safety compliance.",
-            "summary_zh": "更短的转运半径同时提升了回收经济性与安全合规水平。",
-            "url": "https://www.ft.com/"
-          }
-        ],
-        "culture": [
-          {
-            "id": "cul-20261227-1",
-            "section": "culture",
-            "region": "GLOBAL",
-            "source": "NPR Culture",
-            "published_label": "Yesterday",
-            "lang": "en",
-            "title": "Why Sunday Morning Radio Still Anchors Millions of Kitchen Tables",
-            "title_zh": "为什么周日晨间广播依然陪伴着无数家庭的餐桌？",
-            "summary": "Human pacing and familiar voices offer warmth no autoplay queue can replicate.",
-            "summary_zh": "从容的节奏与熟悉的主播声音，带来了自动播放列表无法替代的陪伴感。",
-            "image_url": "./images/newspaper/culture-notebook.jpg",
-            "image_caption_en": "Hand-bound linen notebooks and a fountain pen on a sunlit oak desk.",
-            "image_caption_zh": "晨光书桌上的线装布面笔记本与钢笔。",
-            "url": "https://www.npr.org/sections/culture/"
-          }
-        ]
-      },
-      "french_kiosque": [
-        {
-          "id": "fr-20261227-1",
+          "id": "np-0a375aedf84a",
           "section": "french",
           "region": "FR",
           "source": "RFI",
-          "published_label": "Yesterday",
+          "published_label": "2h ago",
           "lang": "fr",
-          "title": "Climat : trente ans de relevés hivernaux continus en Arctique",
-          "title_zh": "气候：北极迎连续三十年冬季气象观测记录",
-          "summary": "Ces archives ouvertes permettent d'affiner les prévisions saisonnières pour de nombreux pays.",
-          "summary_zh": "这些开放档案有助于多个国家更精准地改进季节性天气预报。",
-          "image_url": "./images/newspaper/french-kiosque.jpg",
-          "image_caption_en": "Un kiosque à journaux parisien à l'aube, symbole de la presse écrite francophone.",
-          "image_caption_zh": "清晨巴黎街头的墨绿色报刊亭，法语纸媒阅读日常的缩影。",
+          "title": "DIRECT - Frappes américaines sur Cuba: Donald Trump assure ne pas prévoir d'autres frappes, ni d'envoi de troupes au sol",
+          "title_zh": "直播 - 美国对古巴的袭击：唐纳德·特朗普保证他不会计划其他袭击或派遣地面部队",
+          "summary": "Le président ⁠états-unien Donald Trump a annoncé lundi que l'armée ⁠américaine ​a mené ​une frappe « de précision » contre Cuba, détruisant toutes ​les ‌armes offensives ⁠de l'île. Alors que le chef de l'État américain a dit ne pas prévoir d'autres frappes, ni d'intervention terrestre, en cas d'absence de réponse de C…",
+          "summary_zh": "美国总统唐纳德·特朗普周一宣布，美军对古巴进行了“精确”打击，摧毁了该岛的所有进攻性武器。虽然美国国家元首表示，如果中国没有做出回应，他不会计划其他袭击，也不会进行任何地面干预……",
+          "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261228-les-%C3%A9tats-unis-ont-lanc%C3%A9-une-frappe-de-pr%C3%A9cision-contre-cuba-selon-le-pr%C3%A9sident-donald-trump",
+          "kicker": "FR · RFI",
+          "image_url": "https://s.rfi.fr/media/display/f035306a-0299-11f2-84d4-dda51d11c6f2/w:1024/p:16x9/AFP-20261228-E3H96NR-v1-HighRes-CubaUsPoliticsAttack.jpg",
+          "image_caption_en": "Photo: RFI",
+          "image_caption_zh": "配图：RFI",
           "vocab": [
-            { "fr": "les relevés", "zh": "观测记录 / 读数" },
-            { "fr": "affiner", "zh": "精细化 / 改进" },
-            { "fr": "les prévisions", "zh": "预报" }
-          ],
-          "url": "https://www.rfi.fr/fr/"
+            {
+              "fr": "président",
+              "zh": "总统"
+            },
+            {
+              "fr": "direct",
+              "zh": "直接的"
+            },
+            {
+              "fr": "frappes",
+              "zh": "罢工"
+            }
+          ]
         }
       ]
     }
