@@ -1,6 +1,6 @@
 {
   "is_sample": false,
-  "generated_at": "2026-12-29T03:34:38+08:00",
+  "generated_at": "2026-12-29T04:19:41+08:00",
   "editions": [
     {
       "id": "2026-12-29-morning",
@@ -8,7 +8,7 @@
       "vol": "VOL. I · NO. 002",
       "date_en": "TUESDAY, DECEMBER 29, 2026",
       "date_zh": "2026年12月29日 星期二 · 早报",
-      "edition_time": "03:34 CST",
+      "edition_time": "04:19 CST",
       "outlet_count": 42,
       "briefing": [
         {
@@ -23,8 +23,8 @@
         },
         {
           "tag": "BUSINESS & TECH · 财经与科技",
-          "en": "What’s next in space for 2027",
-          "zh": "2027 年太空的下一步是什么"
+          "en": "'Fireball' meteor shower to end the year and start 2027",
+          "zh": "“火球”流星雨将于今年结束并于 2027 年开始"
         }
       ],
       "lead": {
@@ -32,7 +32,7 @@
         "section": "world",
         "region": "US",
         "source": "New York Times",
-        "published_label": "just now",
+        "published_label": "10m ago",
         "lang": "en",
         "title": "Live Updates: Trump Claims Cuba Poses ‘Direct’ Threat as He Seeks to Justify Attack",
         "title_zh": "实时追踪：特朗普声称古巴构成“直接”威胁，并试图为袭击辩护",
@@ -51,22 +51,22 @@
             "url": "https://ici.radio-canada.ca/info/en-direct/1014768/trump-frappe-cuba-etats-unis-missile-drone"
           },
           {
+            "source": "Le Monde",
+            "region": "FR",
+            "angle_zh": "古巴：唐纳德·特朗普努力澄清他的战略并对新袭击的可能性表示怀疑",
+            "url": "https://www.lemonde.fr/international/article/2026/12/28/cuba-donald-trump-peine-a-clarifier-sa-strategie-et-laisse-planer-le-doute-sur-la-possibilite-de-nouvelles-frappes_6826089_3210.html"
+          },
+          {
+            "source": "NPR World",
+            "region": "US",
+            "angle_zh": "特朗普援引门罗主义为攻击古巴辩护。这是它的历史",
+            "url": "https://www.npr.org/2026/12/28/nx-s1-6094127/trump-cuba-monroe-doctrine"
+          },
+          {
             "source": "Franceinfo",
             "region": "FR",
             "angle_zh": "美国袭击哈瓦那后，唐纳德·特朗普呼吁埃马纽埃尔·马克龙“关注”法国而不是古巴",
             "url": "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/frappes-americaines-sur-cuba-donald-trump-appelle-emmanuel-macron-a-se-concentrer-sur-la-france-plutot-que-sur-cuba_8347568.html#xtor=RSS-3-[lestitres]"
-          },
-          {
-            "source": "Al Jazeera",
-            "region": "ME",
-            "angle_zh": "“背信弃义的袭击”：古巴与美国断绝外交关系",
-            "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/treacherous-attack-cuba-severs-diplomatic-ties-with-us?traffic_source=rss"
-          },
-          {
-            "source": "France 24 (FR)",
-            "region": "FR",
-            "angle_zh": "对古巴的袭击：唐纳德·特朗普吹嘘取得了全面成功",
-            "url": "https://www.france24.com/fr/vid%C3%A9o/20261228-frappes-sur-cuba-donald-trump-se-vante-d-un-succ%C3%A8s-total"
           }
         ]
       },
@@ -76,7 +76,7 @@
           "section": "americas",
           "region": "CA",
           "source": "CBC World",
-          "published_label": "20m ago",
+          "published_label": "1h ago",
           "lang": "en",
           "title": "Putin apologizes to Finland president for Russian missile incursion, blames technical fault",
           "title_zh": "普京就俄罗斯导弹入侵向芬兰总统道歉，归咎于技术故障",
@@ -93,7 +93,7 @@
           "section": "europe",
           "region": "FR",
           "source": "France 24",
-          "published_label": "2h ago",
+          "published_label": "3h ago",
           "lang": "en",
           "title": "Russian strikes on Ukraine kill at least 4, cut power in Kyiv ahead of planned holiday ceasefire",
           "title_zh": "俄罗斯对乌克兰的袭击造成至少4人死亡，并在计划的假期停火之前切断了基辅的电力",
@@ -110,7 +110,7 @@
           "section": "world",
           "region": "US",
           "source": "New York Times",
-          "published_label": "6h ago",
+          "published_label": "7h ago",
           "lang": "en",
           "title": "Bangladesh’s Former Leader Sheikh Hasina Attempts Return From Exile, Her Party Says",
           "title_zh": "孟加拉国前领导人谢赫哈西娜试图从流亡中返回，她的政党称",
@@ -129,7 +129,7 @@
           "section": "asia",
           "region": "FR",
           "source": "RFI 中文",
-          "published_label": "6h ago",
+          "published_label": "7h ago",
           "lang": "zh",
           "title": "中国谴责美国管制芯片出口立法“严重损害双边关系”重申“坚决反制”",
           "title_zh": "中国谴责美国管制芯片出口立法“严重损害双边关系”重申“坚决反制”",
@@ -161,7 +161,7 @@
           "section": "americas",
           "region": "CA",
           "source": "CBC News",
-          "published_label": "4h ago",
+          "published_label": "5h ago",
           "lang": "en",
           "title": "Singapore brings criminal charges against Megaspeed for alleged illegal transfer of Nvidia chips",
           "title_zh": "新加坡对 Megaspeed 提起刑事指控，指控其非法转让 Nvidia 芯片",
@@ -177,7 +177,7 @@
           "section": "world",
           "region": "US",
           "source": "New York Times",
-          "published_label": "3h ago",
+          "published_label": "4h ago",
           "lang": "en",
           "title": "Attacks on Arab Citizens by Israeli Protesters Create Climate of Fear",
           "title_zh": "以色列抗议者袭击阿拉伯公民造成恐惧气氛",
@@ -189,11 +189,27 @@
           "image_caption_zh": "配图：New York Times"
         },
         {
+          "id": "np-ed0b6903f9f1",
+          "section": "europe",
+          "region": "EU",
+          "source": "Euronews",
+          "published_label": "11m ago",
+          "lang": "en",
+          "title": "Kashmir hit by heaviest snowfall in a decade, disrupting travel",
+          "title_zh": "克什米尔遭遇十年来最严重降雪，交通中断",
+          "summary": "Heavy snowfall in Srinagar, Indian-administered Kashmir, damaged vehicles and a houseboat, disrupted power and left tourists and residents stranded.",
+          "summary_zh": "印控克什米尔斯利那加降大雪，车辆和船屋受损，电力中断，游客和居民陷入困境。",
+          "url": "https://www.euronews.com/video/2026/12/28/kashmir-hit-by-heaviest-snowfall-in-a-decade-disrupting-travel",
+          "image_url": "https://images.euronews.com/articles/stories/10/05/03/76/1200x675_cmsv2_8c58f110-893a-5991-902e-b2ae3a42b8b1-10050376.jpg",
+          "image_caption_en": "Photo: Euronews",
+          "image_caption_zh": "配图：Euronews"
+        },
+        {
           "id": "np-fc8b9e2f9f08",
           "section": "world",
           "region": "US",
           "source": "NPR World",
-          "published_label": "9h ago",
+          "published_label": "10h ago",
           "lang": "en",
           "title": "War-weary Americans grow less willing to defend Taiwan against a possible Chinese attack",
           "title_zh": "厌倦战争的美国人越来越不愿意保卫台湾免受中国可能的攻击",
@@ -203,31 +219,32 @@
           "image_url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/6000x4000+0+0/resize/6000x4000!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F84%2Fd1%2Ffe401bb749bd872973d321837246%2Freservist-military-drills-2.png",
           "image_caption_en": "Photo: NPR World — FILE - Taiwanese reservists participate in Han Kuang annual military exercises across Taiwan in 2025.",
           "image_caption_zh": "配图：NPR World"
-        },
-        {
-          "id": "np-9287ef2e8b62",
-          "section": "world",
-          "region": "SG",
-          "source": "CNA",
-          "published_label": "46m ago",
-          "lang": "en",
-          "title": "US removes CXMT from Pentagon's list of Chinese military companies, notice shows",
-          "title_zh": "通知显示，美国将长鑫存储从五角大楼中国军工企业名单中删除",
-          "summary": "Monday's decision comes as Washington weighs further restrictions on China's access to advanced technology.",
-          "summary_zh": "周一做出这一决定之际，华盛顿正在考虑进一步限制中国获取先进技术。",
-          "url": "https://www.channelnewsasia.com/world/us-removes-cxmt-pentagons-list-chinese-military-companies-notice-shows-6739981",
-          "image_url": "https://dam.mediacorp.sg/image/upload/s--7-L90O-u--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-11-12T142529Z_2_LYNXNPEMAB1JV_RTROPTP_3_CXMT-RESULTS.JPG?itok=HiPWAjZC",
-          "image_caption_en": "Photo: CNA",
-          "image_caption_zh": "配图：CNA"
         }
       ],
       "analysis": [
+        {
+          "id": "np-5f0ff75116ac",
+          "section": "culture",
+          "region": "US",
+          "source": "NYT Arts",
+          "published_label": "6m ago",
+          "lang": "en",
+          "title": "And the Winner Is … a Greek Odyssey at the Met Museum",
+          "title_zh": "获胜者是......大都会博物馆的希腊奥德赛",
+          "summary": "“Across Wine-Dark Seas,” with ancient artifacts from the Mediterranean to the Balkans, reframes Classical art as a rich cultural exchange that inspired outrageous fantasy.",
+          "summary_zh": "《跨越葡萄酒黑海》展示了从地中海到巴尔干半岛的古代文物，将古典艺术重新定义为丰富的文化交流，激发了令人难以置信的幻想。",
+          "url": "https://www.nytimes.com/2026/12/24/arts/design/across-wine-dark-seas-odyssey-greece-met-review.html",
+          "kicker": "ANALYSIS · ESSAY",
+          "image_url": "https://static01.nyt.com/images/2026/12/25/multimedia/24cul-greece-met-review-ztkl/24cul-greece-met-review-ztkl-mediumSquareAt3X.jpg",
+          "image_caption_en": "Photo: NYT Arts",
+          "image_caption_zh": "配图：NYT Arts"
+        },
         {
           "id": "np-70dbf27ba168",
           "section": "culture",
           "region": "US",
           "source": "The Atlantic",
-          "published_label": "7h ago",
+          "published_label": "8h ago",
           "lang": "en",
           "title": "The Strange Case of the First Amendment’s Press Clause",
           "title_zh": "第一修正案新闻条款的奇怪案例",
@@ -238,35 +255,6 @@
           "image_url": "https://cdn.theatlantic.com/thumbor/cS4PbXH3GteFXVsplvYUkd5bXMo=/media/img/mt/2026/12/2026_12_22_The_Press_Clause/original.jpg",
           "image_caption_en": "Photo: The Atlantic",
           "image_caption_zh": "配图：The Atlantic"
-        },
-        {
-          "id": "np-36dc8e045064",
-          "section": "business_tech",
-          "region": "GLOBAL",
-          "source": "BBC Science",
-          "published_label": "5h ago",
-          "lang": "en",
-          "title": "'Fireball' meteor shower to end the year and start 2027",
-          "title_zh": "“火球”流星雨将于今年结束并于 2027 年开始",
-          "summary": "Sky watchers can expect a dazzling start to the new year as the Quadrantid meteor shower peaks between 3 and 4 January. This is one of the strongest annual meteor showers, with peak rates near 120 meteors per hour. The shooting stars are known for their bright fireball meteors which have a blue or yellow-white tinge with fine trails. Fireballs are larger explosions of light and colour that can last longer than an average meteor streak.",
-          "summary_zh": "随着象限仪流星雨在 1 月 3 日至 4 日达到顶峰，天空观察者们可以期待新的一年有一个耀眼的开始。这是最强的年度流星雨之一，峰值速率接近每小时 120 颗流星。流星以其明亮的火球流星而闻名，这些流星具有蓝色或黄白色调，并带有细小的轨迹。火球是更大的光和颜色的爆炸，比一般的流星条纹持续时间更长。",
-          "url": "https://www.bbc.co.uk/weather/articles/cmewvj7g5k0xo?at_medium=RSS&at_campaign=rss",
-          "kicker": "ANALYSIS · ESSAY",
-          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/44c3/live/94fb85f0-ee67-11f1-99a1-253766e7ad8b.jpg",
-          "image_caption_en": "Photo: BBC Science",
-          "image_caption_zh": "配图：BBC Science",
-          "paragraphs": [
-            "Sky watchers can expect a dazzling start to the new year as the Quadrantid meteor shower peaks between 3 and 4 January.",
-            "This is one of the strongest annual meteor showers, with peak rates near 120 meteors per hour.",
-            "The shooting stars are known for their bright fireball meteors which have a blue or yellow-white tinge with fine trails.",
-            "Fireballs are larger explosions of light and colour that can last longer than an average meteor streak."
-          ],
-          "paragraphs_zh": [
-            "随着象限仪流星雨在 1 月 3 日至 4 日达到顶峰，天空观察者们可以期待新的一年有一个耀眼的开始。",
-            "这是最强的年度流星雨之一，峰值速率接近每小时 120 颗流星。",
-            "流星以其明亮的火球流星而闻名，这些流星具有蓝色或黄白色调，并带有细小的轨迹。",
-            "火球是更大的光和颜色的爆炸，比一般的流星条纹持续时间更长。"
-          ]
         }
       ],
       "desks": {
@@ -276,7 +264,7 @@
             "section": "china",
             "region": "HK",
             "source": "SCMP China",
-            "published_label": "11h ago",
+            "published_label": "12h ago",
             "lang": "en",
             "title": "SCMP Plus’ year in review 2026: US-China relations",
             "title_zh": "《南华早报Plus》2026年回顾：美中关系",
@@ -292,7 +280,7 @@
             "section": "china",
             "region": "FR",
             "source": "RFI 中国",
-            "published_label": "5h ago",
+            "published_label": "6h ago",
             "lang": "zh",
             "title": "中国杭州一名男青年驾车冲向人群致多人受伤",
             "title_zh": "中国杭州一名男青年驾车冲向人群致多人受伤",
@@ -327,8 +315,8 @@
             "paragraphs_zh": [
               "两个月前，陈景富正在东北一家商场打扫地板。现在，这位 54 岁的年轻人成为了这个国家意想不到的万人迷之一，吸引了大批崇拜者，与当地政要交往，并与各大品牌达成了交易。",
               "他的成名始于十月份，当时一段他骑着洗地机穿过辽宁省省会沉阳市一家高档购物中心的视频在网上疯传。崇拜者们特别关注他突出的鼻子、黑眼睛和轮廓分明的下巴轮廓，将他与王家卫导演的《花海上海》中饰演阿宝的电影明星胡歌，以及美国电视剧《越狱》中臭名昭著的反派西奥多·“T-Bag”·巴格韦尔等人相提并论。",
-              "此后，被网称为“沉阳清洁工大叔”的陈先生与沉阳市长一起观看了当地的一场足球比赛，并出现在当地警方的反诈骗活动中。 This month, he began collaborating with coffee chain Luckin Coffee and skincare brand Dabao.",
-              "截至周一，与陈相关的标签在微博平台微博上吸引了超过 3500 万次浏览，而他宣传瑞幸咖啡的照片吸引了超过 2200 万次浏览——与知名名人的浏览量相当。 Hundreds reportedly visited the mall where he was discovered each day hoping to meet Chen and take photos with him."
+              "此后，被网称为“沉阳清洁工大叔”的陈先生与沉阳市长一起观看了当地的一场足球比赛，并出现在当地警方的反诈骗活动中。本月，他开始与咖啡连锁店瑞幸咖啡和护肤品牌大宝合作。",
+              "截至周一，与陈相关的标签在微博平台微博上吸引了超过 3500 万次浏览，而他宣传瑞幸咖啡的照片吸引了超过 2200 万次浏览——与知名名人的浏览量相当。据报道，每天都有数百人参观他被发现的购物中心，希望见到陈并与他合影。"
             ]
           },
           {
@@ -374,7 +362,7 @@
             "section": "china",
             "region": "TW",
             "source": "中央社 · 两岸",
-            "published_label": "13h ago",
+            "published_label": "14h ago",
             "lang": "zh",
             "title": "晶片管制法案若通過 紐時：美中技術差距將從半年擴大逾2個月",
             "title_zh": "芯片管制法案若通過 紐时：美中技术差距將從半年擴大逾2个月",
@@ -416,27 +404,11 @@
             "image_caption_zh": "配图：CNA Asia"
           },
           {
-            "id": "np-f530917aa2bd",
-            "section": "asia",
-            "region": "APAC",
-            "source": "BBC Asia",
-            "published_label": "9h ago",
-            "lang": "en",
-            "title": "Indian-administered Kashmir sees heaviest snowfall in a decade",
-            "title_zh": "印控克什米尔遭遇十年来最大降雪",
-            "summary": "Snowfall in Indian-administered Kashmir has exceeded the total recorded in any winter over the past decade, the weather department says.",
-            "summary_zh": "气象部门表示，印控克什米尔地区的降雪量已超过过去十年中任何一个冬季的降雪总量。",
-            "url": "https://www.bbc.co.uk/news/videos/cqj9914kk88ko?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/3778/live/f7066630-028e-11f2-857b-116d6e26972c.jpg",
-            "image_caption_en": "Photo: BBC Asia",
-            "image_caption_zh": "配图：BBC Asia"
-          },
-          {
             "id": "np-bcb3862d3f62",
             "section": "asia",
             "region": "APAC",
             "source": "BBC 中文",
-            "published_label": "10h ago",
+            "published_label": "11h ago",
             "lang": "zh",
             "title": "香港資料外洩事故激增，AI如何改變網絡攻擊？",
             "title_zh": "香港資料外洩事故激增，AI如何改變网络攻击？",
@@ -458,6 +430,22 @@
               "資料顯示，接獲通报的外洩事故較去年同期增加逾五成，有接近一半涉及黑客入侵。",
               "專家向BBC中文分析，自人工智能代理（AI Agent，又称AI智能体）於今年开始盛行后，使用者只需要下達簡單指令，便可自动執行网络攻击的工作，使成本急劇降低。"
             ]
+          },
+          {
+            "id": "np-8df79c7d4d34",
+            "section": "asia",
+            "region": "APAC",
+            "source": "BBC Asia",
+            "published_label": "19h ago",
+            "lang": "en",
+            "title": "Indian courts have more than 50 million pending cases - can AI help?",
+            "title_zh": "印度法院有超过 5000 万个待决案件 - 人工智能可以提供帮助吗？",
+            "summary": "Adalat AI, Nyaay AI: Can AI help unclog India's courts and deliver quicker justice?",
+            "summary_zh": "Adalat AI、Nyaay AI：人工智能能否帮助疏通印度法院并更快地伸张正义？",
+            "url": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/5028/live/08dc2880-ec79-11f1-b727-2d378a913087.jpg",
+            "image_caption_en": "Photo: BBC Asia",
+            "image_caption_zh": "配图：BBC Asia"
           }
         ],
         "europe": [
@@ -478,53 +466,53 @@
             "image_caption_zh": "配图：BBC Europe"
           },
           {
-            "id": "np-d2cb343f848f",
+            "id": "np-52a4377a6047",
             "section": "europe",
             "region": "EU",
             "source": "Euronews",
-            "published_label": "35m ago",
+            "published_label": "34m ago",
             "lang": "en",
-            "title": "Leverkusen apartment building collapse leaves at least two dead",
-            "title_zh": "勒沃库森公寓楼倒塌造成至少两人死亡",
-            "summary": "After the collapse of a block of flats in Leverkusen, emergency services are mounting a major operation.",
-            "summary_zh": "勒沃库森一栋公寓倒塌后，紧急服务部门正在开展大规模行动。",
-            "url": "https://www.euronews.com/2026/12/28/leverkusen-apartment-building-collapse-leaves-at-least-two-dead",
-            "image_url": "https://images.euronews.com/articles/stories/10/05/01/07/1200x675_cmsv2_7f751d63-ad24-5bab-a9b1-5cbec6e28d35-10050107.jpg",
+            "title": "11-storey building collapses onto busy Istanbul highway",
+            "title_zh": "11层楼倒塌在繁忙的伊斯坦布尔高速公路上",
+            "summary": "An 11-storey building toppled towards Istanbul's busy E-5 highway during a demolition operation on Monday 28 December 2026. Several vehicles were damaged, but no injuries were reported.",
+            "summary_zh": "2026 年 12 月 28 日星期一，在一次拆除行动中，一栋 11 层建筑向伊斯坦布尔繁忙的 E-5 高速公路倒塌。多辆车辆受损，但没有人员伤亡报告。",
+            "url": "https://www.euronews.com/video/2026/12/28/11-storey-building-collapses-onto-busy-istanbul-highway",
+            "image_url": "https://images.euronews.com/articles/stories/10/05/09/56/1200x675_cmsv2_0959405f-c8be-5c75-9c57-b1eddf09b5b4-10050956.jpg",
             "image_caption_en": "Photo: Euronews",
             "image_caption_zh": "配图：Euronews"
           },
           {
-            "id": "np-a8386a8df2b4",
+            "id": "np-d319eb6293f1",
             "section": "europe",
             "region": "EU",
-            "source": "Euronews",
-            "published_label": "35m ago",
+            "source": "BBC Europe",
+            "published_label": "4d ago",
             "lang": "en",
-            "title": "Cameroon: Death toll rises to 21 after crowd crush before French rap star’s concert",
-            "title_zh": "喀麦隆：法国说唱明星演唱会前人群拥挤，死亡人数上升至21人",
-            "summary": "Abandoned shoes and personal belongings lay scattered outside Yaoundé’s Military Stadium on Sunday 27 December 2026, the day after a deadly crowd crush ahead of a concert by a French rap star. At least 21 people were killed and 31 others injured, according to a provisional government toll.",
-            "summary_zh": "2026 年 12 月 27 日星期日，在法国说唱明星的一场音乐会前，人群拥挤不堪，导致雅温得军事体育场外散落着被遗弃的鞋子和个人物品。据政府临时统计，至少 21 人死亡、31 人受伤。",
-            "url": "https://www.euronews.com/video/2026/12/28/cameroon-death-toll-rises-to-21-after-crowd-crush-before-french-rap-stars-concert",
-            "image_url": "https://images.euronews.com/articles/stories/10/05/08/92/1200x675_cmsv2_4b2c7829-d4eb-5395-913f-51ba9b2827b2-10050892.jpg",
-            "image_caption_en": "Photo: Euronews",
-            "image_caption_zh": "配图：Euronews"
+            "title": "Belgium's king uses Christmas message to call for end to political crisis",
+            "title_zh": "比利时国王利用圣诞致辞呼吁结束政治危机",
+            "summary": "King Philippe accuses \"partisan interests\" of prevailing over \"the common good\" in his speech following the resignation of the prime minister.",
+            "summary_zh": "菲利普国王在首相辞职后的讲话中指责“党派利益”凌驾于“共同利益”之上。",
+            "url": "https://www.bbc.co.uk/news/articles/c65yyrjn18vno?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/1155/live/9e1df120-ffb2-11f1-8339-b1ccc0a8b0b9.jpg",
+            "image_caption_en": "Photo: BBC Europe",
+            "image_caption_zh": "配图：BBC Europe"
           }
         ],
         "americas": [
           {
-            "id": "np-90e9bf61439a",
+            "id": "np-9fdd3accd274",
             "section": "americas",
             "region": "CA",
             "source": "CBC News",
-            "published_label": "10h ago",
+            "published_label": "21m ago",
             "lang": "en",
-            "title": "Why Canada was 'that girl' in 2026",
-            "title_zh": "为什么加拿大是 2026 年的“那个女孩”",
-            "summary": "Here's a look at the defining Canadian pop culture moments that had the world talking in 2026.",
-            "summary_zh": "以下是 2026 年引起世界关注的加拿大流行文化的决定性时刻。",
-            "url": "https://www.cbc.ca/news/entertainment/canada-pop-culture-2026-heated-rivalry-nathan-fielder-9.7461250?cmp=rss",
-            "image_url": "https://i.cbc.ca/ais/bb4b401a-3436-4d5b-bf87-4c80bfa1e1e8,1797436243576/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C0%2C1920%2C1080%29%3B",
-            "image_caption_en": "Photo: CBC News — A collage of rounded rectangular images featuring various celebrities and entertainers. Each photo is outlined in white and laid over a nav…",
+            "title": "1 pedestrian dead, child and driver seriously hurt in Montreal after car veers into park",
+            "title_zh": "蒙特利尔汽车驶入公园导致1名行人死亡，儿童和司机受重伤",
+            "summary": "Montreal police say an 85-year-old driver hit two pedestrians, a 36-year-old man and a four-year-old child, after his vehicle veered into Macdonald Park in the city's Côte-des-Neiges–Notre-Dame-de-Grâce borough. The 36-year-old man was killed at the scene. The child and the 85-year-old driver are in hospital in critical condition.",
+            "summary_zh": "蒙特利尔警方表示，一名 85 岁的司机在驾车驶入该市 Côte-des-Neiges-Notre-Dame-de-Grace 区的 Macdonald 公园后，撞到了两名行人、一名 36 岁男子和一名 4 岁儿童。这名36岁男子当场身亡。这名儿童和85岁的司机目前在医院，情况危急。",
+            "url": "https://www.cbc.ca/news/canada/montreal/collision-pedestrian-cote-des-neiges-9.7475820?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/6791ee00-00a1-44aa-b3f6-1f27e4688b32,1798487329222/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C1%2C5472%2C3078%29%3B",
+            "image_caption_en": "Photo: CBC News — Car crash in a green space",
             "image_caption_zh": "配图：CBC News"
           },
           {
@@ -532,7 +520,7 @@
             "section": "americas",
             "region": "CA",
             "source": "CBC Canada",
-            "published_label": "8h ago",
+            "published_label": "9h ago",
             "lang": "en",
             "title": "Sask. residents still grappling with aftermath of spring, summer floods",
             "title_zh": "萨斯克。居民仍在努力应对春季和夏季洪水的后果",
@@ -548,7 +536,7 @@
             "section": "americas",
             "region": "CA",
             "source": "CBC World",
-            "published_label": "5h ago",
+            "published_label": "6h ago",
             "lang": "en",
             "title": "Canada's Cameron Alexander takes World Cup downhill silver in Bormio, Italy",
             "title_zh": "加拿大选手卡梅伦·亚历山大在意大利博尔米奥获得速降世界杯银牌",
@@ -574,11 +562,39 @@
         ],
         "business_tech": [
           {
+            "id": "np-36dc8e045064",
+            "section": "business_tech",
+            "region": "GLOBAL",
+            "source": "BBC Science",
+            "published_label": "6h ago",
+            "lang": "en",
+            "title": "'Fireball' meteor shower to end the year and start 2027",
+            "title_zh": "“火球”流星雨将于今年结束并于 2027 年开始",
+            "summary": "Sky watchers can expect a dazzling start to the new year as the Quadrantid meteor shower peaks between 3 and 4 January. This is one of the strongest annual meteor showers, with peak rates near 120 meteors per hour. The shooting stars are known for their bright fireball meteors which have a blue or yellow-white tinge with fine trails. Fireballs are larger explosions of light and colour that can last longer than an average meteor streak.",
+            "summary_zh": "随着象限仪流星雨在 1 月 3 日至 4 日达到顶峰，天空观察者们可以期待新的一年有一个耀眼的开始。这是最强的年度流星雨之一，峰值速率接近每小时 120 颗流星。流星以其明亮的火球流星而闻名，这些流星具有蓝色或黄白色调，并带有细小的轨迹。火球是更大的光和颜色的爆炸，比一般的流星条纹持续时间更长。",
+            "url": "https://www.bbc.co.uk/weather/articles/cmewvj7g5k0xo?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/44c3/live/94fb85f0-ee67-11f1-99a1-253766e7ad8b.jpg",
+            "image_caption_en": "Photo: BBC Science",
+            "image_caption_zh": "配图：BBC Science",
+            "paragraphs": [
+              "Sky watchers can expect a dazzling start to the new year as the Quadrantid meteor shower peaks between 3 and 4 January.",
+              "This is one of the strongest annual meteor showers, with peak rates near 120 meteors per hour.",
+              "The shooting stars are known for their bright fireball meteors which have a blue or yellow-white tinge with fine trails.",
+              "Fireballs are larger explosions of light and colour that can last longer than an average meteor streak."
+            ],
+            "paragraphs_zh": [
+              "随着象限仪流星雨在 1 月 3 日至 4 日达到顶峰，天空观察者们可以期待新的一年有一个耀眼的开始。",
+              "这是最强的年度流星雨之一，峰值速率接近每小时 120 颗流星。",
+              "流星以其明亮的火球流星而闻名，这些流星具有蓝色或黄白色调，并带有细小的轨迹。",
+              "火球是更大的光和颜色的爆炸，比一般的流星条纹持续时间更长。"
+            ]
+          },
+          {
             "id": "np-4ff1491946ea",
             "section": "business_tech",
             "region": "US",
             "source": "MIT Tech Review",
-            "published_label": "9h ago",
+            "published_label": "10h ago",
             "lang": "en",
             "title": "What’s next in space for 2027",
             "title_zh": "2027 年太空的下一步是什么",
@@ -604,22 +620,6 @@
             "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/3a3c/live/01c56390-f48f-11f1-95e4-7551c3b45a6e.jpg",
             "image_caption_en": "Photo: BBC Business",
             "image_caption_zh": "配图：BBC Business"
-          },
-          {
-            "id": "np-4a8fcff3706a",
-            "section": "business_tech",
-            "region": "CA",
-            "source": "CBC Business",
-            "published_label": "10h ago",
-            "lang": "en",
-            "title": "U.S. auto sector dreads Trump's 'catastrophic' Jan. 1 tariffs — just like Canadians",
-            "title_zh": "美国汽车行业对特朗普 1 月 1 日的“灾难性”关税感到恐惧——就像加拿大人一样",
-            "summary": "U.S. auto industry analysts, and at least one executive, warn of a manufacturing standstill if U.S. President Donald Trump hikes import duties on Canadian vehicles, automobile parts and steel to 50 per cent.",
-            "summary_zh": "美国汽车行业分析师和至少一位高管警告称，如果美国总统唐纳德·特朗普将加拿大汽车、汽车零部件和钢铁的进口关税提高至 50%，制造业将陷入停滞。",
-            "url": "https://www.cbc.ca/news/world/analysis-trump-auto-tariffs-doubling-canada-us-manufacturing-9.7474854?cmp=rss",
-            "image_url": "https://i.cbc.ca/ais/c5efecc4-86b0-466d-8603-d59c48c52785,1798213094557/full/max/0/default.jpg?im=Crop%2Crect%3D%28145%2C169%2C6118%2C3441%29%3B",
-            "image_caption_en": "Photo: CBC Business — Two layers of automobiles on a truck beneath a sign saying BRIDGE TO USA",
-            "image_caption_zh": "配图：CBC Business"
           }
         ],
         "culture": [
@@ -628,7 +628,7 @@
             "section": "culture",
             "region": "US",
             "source": "The Atlantic",
-            "published_label": "6h ago",
+            "published_label": "7h ago",
             "lang": "en",
             "title": "America at a Turning Point",
             "title_zh": "美国正处于转折点",
@@ -644,7 +644,7 @@
             "section": "culture",
             "region": "US",
             "source": "NPR Culture",
-            "published_label": "7h ago",
+            "published_label": "8h ago",
             "lang": "en",
             "title": "10 mystery, thriller, and horror books from 2026 to keep your heart pounding",
             "title_zh": "2026 年的 10 本悬疑、惊悚和恐怖书籍，让你心跳加速",
@@ -660,7 +660,7 @@
             "section": "culture",
             "region": "US",
             "source": "NYT Arts",
-            "published_label": "17h ago",
+            "published_label": "18h ago",
             "lang": "en",
             "title": "New Basquiat Exhibition in Miami Illuminates Hidden Imagery in His Paintings",
             "title_zh": "巴斯奎特在迈阿密举办的新展览揭示了他画作中隐藏的意象",
@@ -679,7 +679,7 @@
           "section": "french",
           "region": "FR",
           "source": "RFI",
-          "published_label": "7h ago",
+          "published_label": "8h ago",
           "lang": "fr",
           "title": "Liban: après les frappes israéliennes, le Hezbollah reprend sa mobilisation",
           "title_zh": "黎巴嫩：以色列袭击后真主党恢复动员",
@@ -706,149 +706,157 @@
           ]
         },
         {
-          "id": "np-c730ca2f310e",
+          "id": "np-8de30399b167",
           "section": "french",
           "region": "CA",
-          "source": "Radio-Canada",
-          "published_label": "27m ago",
+          "source": "La Presse",
+          "published_label": "10h ago",
           "lang": "fr",
-          "title": "Le bilan des morts à Gaza atteint 75 000, selon le ministère de la Santé",
-          "title_zh": "卫生部称加沙死亡人数已达75,000人",
-          "summary": "Ces morts sont « toutes directement liées aux opérations militaires menées par Israël », affirme-t-il.",
-          "summary_zh": "他断言，这些死亡“都与以色列实施的军事行动直接相关”。",
-          "url": "https://ici.radio-canada.ca/article/info/2309876/palestine-gaza-hamas-israel-bilan",
-          "kicker": "FR · Radio-Canada",
-          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/gaza-bilan-palestine.jpg",
-          "image_caption_en": "Photo: Radio-Canada",
-          "image_caption_zh": "配图：Radio-Canada",
+          "title": "Bilan des meurtres 2026 | Une année record pour la Sûreté du Québec",
+          "title_zh": "2026 年谋杀人数魁北克安全局创纪录的一年",
+          "summary": "Plus du tiers des meurtres liés au crime organisé, de plus en plus de mineurs impliqués, un conflit des redevances dans l’est du Québec, des homicides commis sur des territoires autochtones et d’autres dans des résidences pour personnes âgées ; plusieurs tendances se dégagent en 2026, alors que les enquêteurs des Crimes contre la personne de la Sûreté du Québec ont connu l’année la plus occupée de toute l’histoire de ce corps de police.",
+          "summary_zh": "超过三分之一的谋杀案与有组织犯罪有关，越来越多的未成年人参与其中，魁北克东部的皇室冲突，在土著领土上发生的凶杀案以及在老年人住宅中发生的其他凶杀案； 2026 年出现了一些趋势，魁北克省安全局的人身犯罪调查人员经历了该警察部队整个历史上最繁忙的一年。",
+          "url": "https://www.lapresse.ca/actualites/justice-et-faits-divers/2026-12-28/bilan-des-meurtres-2026/une-annee-record-pour-la-surete-du-quebec.php?utm_source=rss&utm_medium=fil&utm_campaign=actualites",
+          "kicker": "FR · La Presse",
+          "image_url": "https://mobile-img.lpcdn.ca/v2/924x/r3996/e9dd58eec07038809f8e65361d113398.jpg",
+          "image_caption_en": "Photo: La Presse",
+          "image_caption_zh": "配图：La Presse",
           "vocab": [
             {
-              "fr": "santé",
-              "zh": "健康 / 医疗"
+              "fr": "québec",
+              "zh": "魁北克"
             },
+            {
+              "fr": "conflit",
+              "zh": "冲突"
+            },
+            {
+              "fr": "bilan",
+              "zh": "统计 / 伤亡结果"
+            }
+          ]
+        },
+        {
+          "id": "np-b7aafa9a1a1a",
+          "section": "french",
+          "region": "FR",
+          "source": "Le Monde",
+          "published_label": "3h ago",
+          "lang": "fr",
+          "title": "L’actualité scientifique 2026 vue par « Le Monde » : retrouvez les 24 faits marquants et cinq personnalités de l’année",
+          "title_zh": "《世界报》看到的 2026 年科学新闻：找出年度 24 个关键事实和 5 个人物",
+          "summary": "L’espoir d’un vaccin contre le cancer, le survol de la Lune par Artemis-2, des fossiles préhumains au Maroc… (Re)découvrez les temps forts de l’actualité scientifique et médicale, ainsi que les personnalités qui ont laissé leur empreinte sur l’année écoulée.",
+          "summary_zh": "抗癌疫苗的希望、阿耳忒弥斯二号飞越月球、摩洛哥的前人类化石……（重新）发现科学和医学新闻的亮点，以及在过去一年中留下印记的人物。",
+          "url": "https://www.lemonde.fr/sciences/article/2026/12/28/l-actualite-scientifique-2026-vue-par-le-monde-retrouvez-les-24-faits-marquants-et-cinq-personnalites-de-l-annee_6826075_1650684.html",
+          "kicker": "FR · Le Monde",
+          "image_url": "https://img.lemde.fr/2026/09/16/594/190/3637/1819/644/322/60/0/7a0cf40_upload-1-3kgnjthew8eg-image-1.png",
+          "image_caption_en": "Photo: Le Monde",
+          "image_caption_zh": "配图：Le Monde",
+          "vocab": [
+            {
+              "fr": "actualité",
+              "zh": "消息"
+            },
+            {
+              "fr": "scientifique",
+              "zh": "科学家"
+            },
+            {
+              "fr": "retrouvez",
+              "zh": "寻找"
+            }
+          ]
+        },
+        {
+          "id": "np-2a45a206a29b",
+          "section": "french",
+          "region": "CA",
+          "source": "Radio-Canada (Canada)",
+          "published_label": "5h ago",
+          "lang": "fr",
+          "title": "Paiement électronique et cyberattaque, quels sont les dangers?",
+          "title_zh": "电子支付和网络攻击，有哪些危险？",
+          "summary": "Il y a quelques semaines, le gouvernement fédéral a recommandé aux Canadiens de conserver de l’argent comptant en cas de cyberattaques basées sur l’IA. Mais où en sont les habitudes des consommateurs canadiens en matière de paiement et quels en sont les dangers? Vincent Grégoire, professeur titulaire en finance au HEC Montréal, explore ces questions.",
+          "summary_zh": "几周前，联邦政府建议加拿大人保留现金，以防遭受基于人工智能的网络攻击。但加拿大消费者的支付习惯在哪里，存在哪些危险？蒙特利尔 HEC 商学院金融学教授 Vincent Grégoire 探讨了这些问题。",
+          "url": "https://ici.radio-canada.ca/ohdio/premiere/emissions/phare-ouest/segments/rattrapage/2565292/pourquoi-a-t-on-abandonne-paiements-en-especes-vincent-gregoire",
+          "kicker": "FR · Radio-Canada (Canada)",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/machine-carte-debit-banque-royale.png",
+          "image_caption_en": "Photo: Radio-Canada (Canada)",
+          "image_caption_zh": "配图：Radio-Canada (Canada)",
+          "vocab": [
+            {
+              "fr": "gouvernement",
+              "zh": "政府"
+            },
+            {
+              "fr": "paiement",
+              "zh": "支付"
+            },
+            {
+              "fr": "électronique",
+              "zh": "电子的"
+            }
+          ]
+        },
+        {
+          "id": "np-9ddfa7b5b66c",
+          "section": "french",
+          "region": "FR",
+          "source": "Franceinfo",
+          "published_label": "2h ago",
+          "lang": "fr",
+          "title": "A Gaza, 75 000 Palestiniens ont été tués dans les opérations militaires israéliennes depuis octobre 2023, des \"milliers d'autres sont toujours portés disparus\"",
+          "title_zh": "在加沙，自 2023 年 10 月以来，已有 75,000 名巴勒斯坦人在以色列军事行动中丧生，“还有数千人失踪”",
+          "summary": "Les autorités de l'enclave ont fourni un nouveau bilan lundi, lequel inclut uniquement les morts \"liées aux opérations militaires menées par Israël durant la guerre\" et non ceux consécutifs \"au froid, à la malnutrition, aux maladies, aux intempéries ou à l'effondrement de bâtiments\".",
+          "summary_zh": "该飞地当局周一公布了新的死亡人数，其中仅包括“与以色列在战争期间实施的军事行动有关”的死亡人数，而不包括“寒冷、营养不良、疾病、恶劣天气或建筑物倒塌”造成的死亡人数。",
+          "url": "https://www.franceinfo.fr/monde/proche-orient/israel-palestine/des-milliers-de-personnes-toujours-portees-disparues-le-nombre-de-palestiniens-tues-a-gaza-atteint-75-000-selon-le-decompte-du-ministere-de-la-sante-de-l-enclave_8347403.html#xtor=RSS-3-[lestitres]",
+          "kicker": "FR · Franceinfo",
+          "image_url": "https://www.franceinfo.fr/pictures/n2gRNa0beunzZmsyQXWRmEUIp_c/0x516:4961x3307/432x243/filters:format(jpg)/2026/12/28/6b3293cec2b3d881949431.jpg",
+          "image_caption_en": "Photo: Franceinfo",
+          "image_caption_zh": "配图：Franceinfo",
+          "vocab": [
             {
               "fr": "bilan",
               "zh": "统计 / 伤亡结果"
             },
             {
-              "fr": "atteint",
-              "zh": "达到"
+              "fr": "palestiniens",
+              "zh": "巴勒斯坦人"
+            },
+            {
+              "fr": "opérations",
+              "zh": "运营"
             }
           ]
         },
         {
-          "id": "np-3b3dcb82beae",
-          "section": "french",
-          "region": "FR",
-          "source": "Le Monde",
-          "published_label": "1h ago",
-          "lang": "fr",
-          "title": "Missile russe abattu en Finlande : Vladimir Poutine reconnaît la « responsabilité » de la Russie et évoque une erreur technique",
-          "title_zh": "俄罗斯导弹在芬兰被击落：弗拉基米尔·普京承认俄罗斯的“责任”并引发技术错误",
-          "summary": "Lors d’un appel à son initiative avec son homologue finlandais, Alexandre Stubb, le président de la Russie a « présenté ses excuses » à la Finlande. Le missile identifié comme russe par Helsinki, avait été abattu dans son espace aérien le 23 décembre.",
-          "summary_zh": "在与芬兰总统亚历山大·斯塔布呼吁其倡议时，俄罗斯总统向芬兰“道歉”。这枚导弹被赫尔辛基确认为俄罗斯导弹，于 12 月 23 日在赫尔辛基领空被击落。",
-          "url": "https://www.lemonde.fr/international/article/2026/12/28/missile-russe-abattu-en-finlande-vladimir-poutine-reconnait-la-responsabilite-de-la-russie-et-evoque-une-erreur-technique_6826073_3211.html",
-          "kicker": "FR · Le Monde",
-          "image_url": "https://img.lemde.fr/2026/12/25/218/0/2599/1299/644/322/60/0/1feb9e9_ftp-1-i2ciyvt7i6ys-2026-12-25t112831z-1875917162-rc2qdpazcqn9-rtrmadp-3-ukraine-crisis-finland-russia.JPG",
-          "image_caption_en": "Photo: Le Monde",
-          "image_caption_zh": "配图：Le Monde",
-          "vocab": [
-            {
-              "fr": "président",
-              "zh": "总统"
-            },
-            {
-              "fr": "missile",
-              "zh": "导弹"
-            },
-            {
-              "fr": "abattu",
-              "zh": "垂头丧气"
-            }
-          ]
-        },
-        {
-          "id": "np-5685caa17648",
+          "id": "np-22a268870c88",
           "section": "french",
           "region": "CA",
-          "source": "Radio-Canada (Canada)",
-          "published_label": "6h ago",
+          "source": "Radio-Canada",
+          "published_label": "11h ago",
           "lang": "fr",
-          "title": "Comment une banque de lait maternel utilise l’IA pour améliorer la nutrition des bébés",
-          "title_zh": "母乳库如何利用人工智能改善婴儿营养",
-          "summary": "Une banque de lait de Toronto utilise l'IA pour personnaliser la nutrition des bébés prématurés.",
-          "summary_zh": "多伦多一家母乳银行正在利用人工智能为早产儿提供个性化营养。",
-          "url": "https://ici.radio-canada.ca/article/info/2309756/lait-maternel-allaitement-toronto-ia",
-          "kicker": "FR · Radio-Canada (Canada)",
-          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/lait-maternel-remue-menage-2.png",
-          "image_caption_en": "Photo: Radio-Canada (Canada)",
-          "image_caption_zh": "配图：Radio-Canada (Canada)",
+          "title": "IA, C-39 et 2 °C : les histoires qui ont marqué l’environnement en 2026",
+          "title_zh": "AI、C-39 和 2°C：标志着 2026 年环境的故事",
+          "summary": "L'année qui s'achève démontre que l'humanité est entrée dans « une nouvelle ère d'extrêmes climatiques ».",
+          "summary_zh": "即将结束的一年表明人类已经进入“极端气候的新时代”。",
+          "url": "https://ici.radio-canada.ca/article/info/2308028/bilan-environnement-2026-intelligence-artificielle-canicules-europe-c39",
+          "kicker": "FR · Radio-Canada",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/france-feux-foret-41809.jpg",
+          "image_caption_en": "Photo: Radio-Canada",
+          "image_caption_zh": "配图：Radio-Canada",
           "vocab": [
             {
-              "fr": "comment",
-              "zh": "如何"
+              "fr": "environnement",
+              "zh": "环境"
             },
             {
-              "fr": "banque",
-              "zh": "银行"
+              "fr": "histoires",
+              "zh": "故事"
             },
             {
-              "fr": "maternel",
-              "zh": "母亲的"
-            }
-          ]
-        },
-        {
-          "id": "np-8688c2cc3f38",
-          "section": "french",
-          "region": "FR",
-          "source": "Franceinfo",
-          "published_label": "21m ago",
-          "lang": "fr",
-          "title": "Avec la suspicion de cyberattaque du système de traitement des contraventions, un \"délai de tolérance\" sera mis en place pour le paiement des amendes en ligne",
-          "title_zh": "由于罚款处理系统涉嫌网络攻击，将对在线支付罚款实行“宽容期”",
-          "summary": "\"La DGFiP et l'Agence nationale de traitement automatisé des infractions (ANTAI) travaillent de concert pour que les redevables ne soient pas pénalisés\", précise la Direction générale des finances publiques, sans mentionner la durée de ce délai.",
-          "summary_zh": "公共财政总局指出，“DGFiP 和国家犯罪自动处理机构 (ANTAI) 共同努力，确保责任人不会受到惩罚”，但没有提及这一期限。",
-          "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/avec-la-suspicion-de-cyberattaque-du-systeme-de-traitement-des-contraventions-un-delai-de-tolerance-sera-mis-en-place-pour-le-paiement-des-amendes-en-ligne_8347574.html#xtor=RSS-3-[lestitres]",
-          "kicker": "FR · Franceinfo",
-          "image_url": "https://www.franceinfo.fr/pictures/w062-7WsCrnaBaBjJ9oHv66MQjY/0x195:4250x2584/432x243/filters:format(jpg)/2022/03/26/phpLKLZyG.jpg",
-          "image_caption_en": "Photo: Franceinfo",
-          "image_caption_zh": "配图：Franceinfo",
-          "vocab": [
-            {
-              "fr": "suspicion",
-              "zh": "怀疑"
-            },
-            {
-              "fr": "cyberattaque",
-              "zh": "网络攻击"
-            },
-            {
-              "fr": "système",
-              "zh": "系统"
-            }
-          ]
-        },
-        {
-          "id": "np-a8aa28338e54",
-          "section": "french",
-          "region": "CA",
-          "source": "La Presse",
-          "published_label": "1d ago",
-          "lang": "fr",
-          "title": "Les palmarès de 2026",
-          "title_zh": "2026 年获奖者",
-          "summary": "2026, l’année de la suspicion. Des esprits suspicieux, comme chantait Elvis. Avant on disait : « Il faut le voir pour le croire. » Maintenant, ce n’est surtout pas parce qu’on le voit qu’on le croit. Au contraire.",
-          "summary_zh": "2026年，充满怀疑的一年。正如猫王所唱的，可疑的灵魂。我们常说：“只有亲眼所见才能相信。” » 现在，尤其不是因为我们看到它，我们才相信它。相反。",
-          "url": "https://www.lapresse.ca/actualites/chroniques/2026-12-27/les-palmares-de-2026.php?utm_source=rss&utm_medium=fil&utm_campaign=actualites",
-          "kicker": "FR · La Presse",
-          "image_url": "https://mobile-img.lpcdn.ca/v2/924x/r3996/34c55be0/006334e2-9183-11ea-b33c-02fe89184577.jpg",
-          "image_caption_en": "Photo: La Presse",
-          "image_caption_zh": "配图：La Presse",
-          "vocab": [
-            {
-              "fr": "palmarès",
-              "zh": "奖品清单"
+              "fr": "marqué",
+              "zh": "品牌"
             }
           ]
         }
@@ -1645,6 +1653,236 @@
               "zh": "为什么"
             }
           ]
+        }
+      ]
+    }
+  ],
+  "french_listening": [
+    {
+      "id": "f939ce341567",
+      "feed_id": "rfi-jff",
+      "show": "RFI · Journal en français facile",
+      "region": "FR",
+      "level": "慢速 A2–B2 · 10 分钟",
+      "title": "Cuba: Donald Trump se dit prêt à aller «jusqu'au bout» / Cameroun: enquête ouverte après 21 morts au concert de Tiakola / Climat: de nouvelles couleurs sur les cartes météo...",
+      "title_zh": "古巴：唐纳德·特朗普表示他已准备好“走到最后”/喀麦隆：在蒂科拉音乐会上 21 人死亡后展开调查/气候：天气地图上的新颜色......",
+      "summary": "Le Journal en français facile du lundi 28 décembre 2026, 17 h 00 à Paris.",
+      "published_at": "2026-12-29T01:54:27+08:00",
+      "published_ts": 1798480467.0,
+      "published_label": "2h ago",
+      "duration": "10:00",
+      "audio_url": "https://audio.audiomeans.fr/pfx/b035a7c4-de15-11ef-9e7b-cfc4fb0c91f4/aod-rfi.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261228.mp3?guid=7f6cbd22-02d9-11f2-99b6-7b1a83a2ad58&source=PcNCvtcnHj",
+      "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261228-cuba-donald-trump-se-dit-pr%C3%AAt-%C3%A0-aller-jusqu-au-bout-cameroun-enqu%C3%AAte-ouverte-apr%C3%A8s-21-morts-au-concert-de-tiakola-climat-de-nouvelles-couleurs-sur-les-cartes-m%C3%A9t%C3%A9o?PcNCvtcnHj",
+      "vocab": [
+        {
+          "fr": "enquête",
+          "zh": "调查"
+        },
+        {
+          "fr": "climat",
+          "zh": "气候"
+        },
+        {
+          "fr": "donald",
+          "zh": "唐纳德"
+        }
+      ]
+    },
+    {
+      "id": "862553de679e",
+      "feed_id": "rfi-jff",
+      "show": "RFI · Journal en français facile",
+      "region": "FR",
+      "level": "慢速 A2–B2 · 10 分钟",
+      "title": "RDC: inondations meurtrières à Kinshasa / Russie-Ukraine: la trêve peut-elle durer? / France: les candidats souhaitent Noël...",
+      "title_zh": "刚果民主共和国：金沙萨致命洪水/俄罗斯-乌克兰：休战能否持续？ /法国：候选人祝愿圣诞节...",
+      "summary": "Le Journal en français facile du vendredi 25 décembre 2026, 17 h 00 à Paris.",
+      "published_at": "2026-12-26T02:19:02+08:00",
+      "published_ts": 1798222742.0,
+      "published_label": "3d ago",
+      "duration": "10:00",
+      "audio_url": "https://audio.audiomeans.fr/pfx/b035a7c4-de15-11ef-9e7b-cfc4fb0c91f4/aod-rfi.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261225.mp3?guid=05bc3d34-007e-11f2-ae2f-97ecc2a2000c&source=PcNCvtcnHj",
+      "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261225-rdc-inondations-meurtri%C3%A8res-%C3%A0-kinshasa-russie-ukraine-la-tr%C3%AAve-peut-elle-durer-france-les-candidats-souhaitent-no%C3%ABl?PcNCvtcnHj",
+      "vocab": [
+        {
+          "fr": "inondations",
+          "zh": "洪水"
+        },
+        {
+          "fr": "meurtrières",
+          "zh": "杀人犯"
+        },
+        {
+          "fr": "kinshasa",
+          "zh": "金沙萨"
+        }
+      ]
+    },
+    {
+      "id": "96cc639d06e9",
+      "feed_id": "rfi-jff",
+      "show": "RFI · Journal en français facile",
+      "region": "FR",
+      "level": "慢速 A2–B2 · 10 分钟",
+      "title": "Cisjordanie: Noël à Bethléem / Pause dans la guerre entre la Russie et l'Ukraine / France: ne pas oublier Christophe Gleizes...",
+      "title_zh": "约旦河西岸：伯利恒的圣诞节/俄罗斯和乌克兰之间的战争爆发/法国：不要忘记克里斯托夫·格莱兹……",
+      "summary": "Le Journal en français facile du jeudi 24 décembre 2026, 17 h 00 à Paris.",
+      "published_at": "2026-12-25T01:47:33+08:00",
+      "published_ts": 1798134453.0,
+      "published_label": "4d ago",
+      "duration": "10:00",
+      "audio_url": "https://audio.audiomeans.fr/pfx/b035a7c4-de15-11ef-9e7b-cfc4fb0c91f4/aod-rfi.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261224.mp3?guid=d6a692e8-ffb4-11f1-bada-abfa39b45c21&source=PcNCvtcnHj",
+      "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261224-cisjordanie-no%C3%ABl-%C3%A0-bethl%C3%A9em-pause-dans-la-guerre-entre-la-russie-et-l-ukraine-france-ne-pas-oublier-christophe-gleizes?PcNCvtcnHj",
+      "vocab": [
+        {
+          "fr": "cisjordanie",
+          "zh": "约旦河西岸"
+        },
+        {
+          "fr": "bethléem",
+          "zh": "伯利恒"
+        },
+        {
+          "fr": "guerre",
+          "zh": "战争"
+        }
+      ]
+    },
+    {
+      "id": "104d051d0704",
+      "feed_id": "rfi-jff",
+      "show": "RFI · Journal en français facile",
+      "region": "FR",
+      "level": "慢速 A2–B2 · 10 分钟",
+      "title": "France: l'élection présidentielle avancée d'une semaine / Clint Eastwood: mort à 96 ans d’un monument du cinéma / Cuba sous la menace d'une attaque américaine / Chasse aux trésors en Chine...",
+      "title_zh": "法国：总统选举提前一周/克林特·伊斯特伍德：96岁死于电影纪念碑/古巴受到美国袭击的威胁/在中国寻宝......",
+      "summary": "Le Journal en français facile du mercredi 23 décembre 2026, 17 h 00 à Paris.",
+      "published_at": "2026-12-24T02:20:50+08:00",
+      "published_ts": 1798050050.0,
+      "published_label": "5d ago",
+      "duration": "10:00",
+      "audio_url": "https://audio.audiomeans.fr/pfx/b035a7c4-de15-11ef-9e7b-cfc4fb0c91f4/aod-rfi.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261223.mp3?guid=ab5df604-feeb-11f1-b5e3-9556a78f77bb&source=PcNCvtcnHj",
+      "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261223-france-l-%C3%A9lection-pr%C3%A9sidentielle-avanc%C3%A9e-d-une-semaine-clint-eastwood-mort-%C3%A0-96-ans-d-un-monument-du-cin%C3%A9ma-cuba-sous-la-menace-d-une-attaque-am%C3%A9ricaine-chasse-aux-tr%C3%A9sors-en-chine?PcNCvtcnHj",
+      "vocab": [
+        {
+          "fr": "élection",
+          "zh": "选举"
+        },
+        {
+          "fr": "menace",
+          "zh": "威胁"
+        },
+        {
+          "fr": "présidentielle",
+          "zh": "总统"
+        }
+      ]
+    },
+    {
+      "id": "7710d890db68",
+      "feed_id": "rfi-jff",
+      "show": "RFI · Journal en français facile",
+      "region": "FR",
+      "level": "慢速 A2–B2 · 10 分钟",
+      "title": "Israël: Gadi Eisenkot face à Donald Trump / Cyberattaques: les institutions bancaires tirent la sonnette d’alarme / France: Amine Kessaci rejoint la campagne de Raphaël Glucksmann...",
+      "title_zh": "以色列：加迪·艾森科特面临唐纳德·特朗普 / 网络攻击：银行机构拉响警报 / 法国：阿明·凯萨奇加入拉斐尔·格鲁克斯曼的竞选活动......",
+      "summary": "Le Journal en français facile du mardi 22 décembre 2026, 17 h 00 à Paris.",
+      "published_at": "2026-12-23T01:59:35+08:00",
+      "published_ts": 1797962375.0,
+      "published_label": "6d ago",
+      "duration": "10:00",
+      "audio_url": "https://audio.audiomeans.fr/pfx/b035a7c4-de15-11ef-9e7b-cfc4fb0c91f4/aod-rfi.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261222.mp3?guid=80522382-fe22-11f1-849f-6329124e8d37&source=PcNCvtcnHj",
+      "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261222-isra%C3%ABl-gadi-eisenkot-face-%C3%A0-donald-trump-cyberattaques-les-institutions-bancaires-tirent-la-sonnette-d-alarme-france-amine-kessaci-rejoint-la-campagne-de-rapha%C3%ABl-glucksmann?PcNCvtcnHj",
+      "vocab": [
+        {
+          "fr": "campagne",
+          "zh": "竞选 / 行动"
+        },
+        {
+          "fr": "israël",
+          "zh": "以色列"
+        },
+        {
+          "fr": "eisenkot",
+          "zh": "艾森科特"
+        }
+      ]
+    },
+    {
+      "id": "c7c02954c64e",
+      "feed_id": "rc-radiojournal",
+      "show": "Radio-Canada · Le Radiojournal",
+      "region": "CA",
+      "level": "魁北克原声 · 8–10 分钟",
+      "title": "Radiojournal du 20 décembre - 18 h 00",
+      "title_zh": "广播杂志 12 月 20 日 - 下午 6:00",
+      "summary": "",
+      "published_at": "2026-12-21T07:00:00+08:00",
+      "published_ts": 1797807600.0,
+      "published_label": "7d ago",
+      "duration": "10:00",
+      "audio_url": "https://src.mc.tritondigital.com/SRC_RADIOJOURNAL_MOUNT_P/media/mp3/9420d5b0-781b-463a-b2f1-ef992bb1785b/2026-12-20_18_00_00_radiojournal_0000.mp3",
+      "page_url": "",
+      "vocab": [
+        {
+          "fr": "radiojournal",
+          "zh": "广播杂志"
+        },
+        {
+          "fr": "décembre",
+          "zh": "十二月"
+        }
+      ]
+    },
+    {
+      "id": "fa8f1b24d0a7",
+      "feed_id": "rc-radiojournal",
+      "show": "Radio-Canada · Le Radiojournal",
+      "region": "CA",
+      "level": "魁北克原声 · 8–10 分钟",
+      "title": "Radiojournal du 20 décembre - 12 h 00",
+      "title_zh": "广播杂志 12 月 20 日 - 中午 12:00",
+      "summary": "",
+      "published_at": "2026-12-21T01:00:00+08:00",
+      "published_ts": 1797786000.0,
+      "published_label": "8d ago",
+      "duration": "08:00",
+      "audio_url": "https://src.mc.tritondigital.com/SRC_RADIOJOURNAL_MOUNT_P/media/mp3/14802133-6e12-4b33-b0e2-b3e3120fc865/2026-12-20_12_00_00_radiojournal_0000.mp3",
+      "page_url": "",
+      "vocab": [
+        {
+          "fr": "radiojournal",
+          "zh": "广播杂志"
+        },
+        {
+          "fr": "décembre",
+          "zh": "十二月"
+        }
+      ]
+    },
+    {
+      "id": "5c8a28549703",
+      "feed_id": "rc-radiojournal",
+      "show": "Radio-Canada · Le Radiojournal",
+      "region": "CA",
+      "level": "魁北克原声 · 8–10 分钟",
+      "title": "Radiojournal du 20 décembre - 9 h 00",
+      "title_zh": "广播杂志 12 月 20 日 - 上午 9:00",
+      "summary": "",
+      "published_at": "2026-12-20T22:00:00+08:00",
+      "published_ts": 1797775200.0,
+      "published_label": "8d ago",
+      "duration": "10:00",
+      "audio_url": "https://src.mc.tritondigital.com/SRC_RADIOJOURNAL_MOUNT_P/media/mp3/105e4519-da7c-4696-b5e6-de87651d90f7/2026-12-20_09_00_00_radiojournal_0000.mp3",
+      "page_url": "",
+      "vocab": [
+        {
+          "fr": "radiojournal",
+          "zh": "广播杂志"
+        },
+        {
+          "fr": "décembre",
+          "zh": "十二月"
         }
       ]
     }
