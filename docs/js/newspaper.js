@@ -3,7 +3,7 @@ import {
   pullGistState,
   pullPrivateNewspaperState,
   savePrivateNewspaperState
-} from "./github_api.js?v=46";
+} from "./github_api.js?v=47";
 
 const THEME_KEY = "daily_hub_theme_v1";
 const LANG_KEY = "daily_hub_np_lang_v1";
@@ -1356,6 +1356,16 @@ function initNewspaper() {
   });
 
   // Boot
+  const isEmbedded = new URLSearchParams(window.location.search).get("embed") === "1";
+  if (isEmbedded) {
+    document.body.classList.add("np-embedded");
+    window.addEventListener("message", (e) => {
+      if (e.data && e.data.type === "np-set-theme") {
+        applyTheme(e.data.theme);
+      }
+    });
+  }
+
   const savedTheme = (() => {
     try {
       return localStorage.getItem(THEME_KEY) || "light";

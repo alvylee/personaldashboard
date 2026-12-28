@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta id="meta-theme-color" name="theme-color" content="#f6f7f9" />
+  <meta id="meta-theme-color" name="theme-color" content="#f4efe4" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="每日入口" />
@@ -13,13 +13,16 @@
   <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png?v=2" />
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2" />
-  <link rel="stylesheet" href="styles.css?v=46" />
+  <link rel="stylesheet" href="styles.css?v=47" />
 </head>
 <body>
   <div class="app-shell">
     <header class="top-header">
       <div class="header-left">
-        <div class="brand-badge">每日入口</div>
+        <div class="brand-badge">
+          <img src="icons/favicon-64.png?v=2" class="brand-dog-icon" alt="大笨狗" width="24" height="24" />
+          <span>每日入口</span>
+        </div>
         <div>
           <h1 id="greeting-title">你好，开启专注的一天</h1>
           <p id="today-date" class="subtitle">正在加载日期...</p>
@@ -30,10 +33,12 @@
         <div class="status-pills">
           <span id="pill-feeds" class="status-pill" title="信息流最近更新">信息流：加载中</span>
           <button id="pill-games" class="status-pill status-pill-btn" type="button" title="点击查看当前可领免费游戏">🎁 喜加一：加载中</button>
-          <span id="pill-checkins" class="status-pill" title="自动打卡今日状态">打卡：已锁定 🔒</span>
+          <button id="pill-checkins" class="status-pill status-pill-btn" type="button" data-goto-tab="checkins" title="点击管理自动打卡与凭据">打卡：已锁定 🔒</button>
           <span id="pill-sync" class="status-pill" title="GitHub Gist 云同步状态">本地存储</span>
+          <span id="pill-health" class="status-pill warn hidden" title="后台自动任务健康提醒"></span>
         </div>
         <div class="header-actions">
+          <button id="btn-open-cmd" class="btn btn-ghost" type="button" title="全站快捷搜索与记待办（⌘K）">⌘K 搜索</button>
           <button id="btn-install-pwa" class="btn btn-ghost" type="button" title="安装为桌面 / 手机独立 App">📲 安装 App</button>
           <button id="btn-theme-toggle" class="btn btn-ghost" type="button" title="切换深浅色主题">🌙 深色</button>
           <button id="btn-open-settings" class="btn btn-secondary" type="button">⚙️ GitHub 连接</button>
@@ -43,19 +48,30 @@
 
     <nav class="main-nav" aria-label="主导航">
       <button class="nav-tab active" data-tab="overview" type="button">今日概览</button>
-      <a class="nav-tab nav-tab-newspaper" href="./newspaper.html" title="打开双语全球日报（早晚报）">📰 全球日报</a>
+      <button class="nav-tab nav-tab-newspaper" data-tab="newspaper" type="button">📰 全球日报</button>
       <button class="nav-tab" data-tab="podcasts" type="button">🎙️ 播客</button>
       <button class="nav-tab" data-tab="feeds" type="button">信息流</button>
       <button class="nav-tab" data-tab="todos" type="button">每日待办</button>
       <button class="nav-tab" data-tab="french" type="button">🇫🇷 法语</button>
       <button class="nav-tab" data-tab="games" type="button">🎁 免费游戏</button>
-      <button class="nav-tab" data-tab="checkins" type="button">打卡与凭据</button>
-      <button class="nav-tab" data-tab="guide" type="button">部署指南</button>
     </nav>
 
     <main class="main-content">
       <!-- 今日概览 -->
       <section id="view-overview" class="view-panel active">
+        <section id="overview-newspaper-card" class="card overview-newspaper-card hidden">
+          <div class="card-header">
+            <div>
+              <h2>📰 今日全球日报 · 头版速览</h2>
+              <p id="overview-np-meta" class="muted-text">每日早晚自动排印 · 边听播客边读报不中断</p>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-primary btn-sm" data-goto-tab="newspaper" type="button">展开阅读日报 →</button>
+            </div>
+          </div>
+          <div id="overview-np-body" class="overview-np-body"></div>
+        </section>
+
         <section class="card podcast-spotlight-card">
           <div class="card-header">
             <h2>🎙️ 最新播客</h2>
@@ -175,6 +191,15 @@
             </section>
           </div>
         </div>
+      </section>
+
+      <!-- 全球日报（内嵌模式，播客不断流） -->
+      <section id="view-newspaper" class="view-panel">
+        <div class="np-embed-bar">
+          <span class="muted-text">📰 The Daily Dispatch · 内嵌模式（底部播客连播不中断）</span>
+          <a href="./newspaper.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">↗ 独立全屏打开</a>
+        </div>
+        <iframe id="np-embed-frame" class="np-embed-frame" data-src="./newspaper.html?embed=1" title="The Daily Dispatch 全球日报"></iframe>
       </section>
 
       <!-- 信息流 -->
@@ -878,6 +903,7 @@
         <button id="btn-sync-gist-init" class="btn btn-secondary" type="button">一键初始化私密 Gist 并同步 Actions Secrets</button>
         <button id="btn-pull-gist" class="btn btn-ghost" type="button">从云端拉取</button>
         <button id="btn-push-gist" class="btn btn-ghost" type="button">立即上传同步</button>
+        <button id="btn-open-guide-from-settings" class="btn btn-ghost" type="button">📖 部署指南</button>
         <button id="btn-clear-gh-pat" class="btn btn-ghost" type="button">清除 Token</button>
         <button id="btn-save-gh-settings" class="btn btn-primary" type="button">保存设置</button>
       </div>
@@ -1130,8 +1156,20 @@
     </button>
   </div>
 
+  <!-- Cmd+K 全站快捷搜索与指令面板 -->
+  <div id="cmd-palette-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="快捷搜索与指令">
+    <div class="modal-card cmd-palette-card">
+      <div class="cmd-input-wrap">
+        <span aria-hidden="true">⌘</span>
+        <input id="cmd-palette-input" class="cmd-input" type="search" placeholder="搜索页面、近 14 期日报、常用网址；输入「t 买牛奶」秒加待办…" autocomplete="off" />
+        <button id="btn-close-cmd" class="btn btn-ghost btn-sm" type="button">Esc</button>
+      </div>
+      <div id="cmd-palette-list" class="cmd-list"></div>
+    </div>
+  </div>
+
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=45"></script>
+  <script type="module" src="js/app.js?v=47"></script>
 </body>
 </html>

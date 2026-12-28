@@ -3,11 +3,23 @@ import {
   isGitHubConnected,
   listWorkflowRuns,
   pullPrivateFrenchNotes,
+  pullPrivateNewspaperState,
   savePrivateFrenchNotes,
   triggerWorkflow
-} from "./github_api.js?v=45";
+} from "./github_api.js?v=47";
 
 const FRENCH_STORAGE_KEY = "daily_hub_french_v1";
+const KIOSQUE_VOCAB_KEY = "daily_hub_np_vocab_v1";
+
+function loadKiosqueVocabLocal() {
+  try {
+    const raw = localStorage.getItem(KIOSQUE_VOCAB_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.filter((v) => v && v.fr && v.zh) : [];
+  } catch {
+    return [];
+  }
+}
 const ACCENT_CHARS = ["é", "è", "ê", "ë", "à", "â", "ç", "ù", "û", "î", "ô", "œ", "'"];
 const PRONOUNS_6 = ["je", "tu", "il / elle", "nous", "vous", "ils / elles"];
 const SPEECH_PRONOUNS_6 = ["je", "tu", "il", "nous", "vous", "ils"];
@@ -982,7 +994,7 @@ function parseFrenchNote(note) {
   };
 }
 
-function aggregateFrenchNotes(notes) {
+function aggregateFrenchNotes(notes, extraVocab = []) {
   const parsedChrono = [...(notes || [])]
     .sort((a, b) => {
       const da = String(a.date || "");
@@ -1027,6 +1039,30 @@ function aggregateFrenchNotes(notes) {
     for (const q of note.quizItems) quizItems.push(q);
   }
 
+  // Bridge saved French Kiosque newspaper vocab straight into Flashcards
+  for (const v of Array.isArray(extraVocab) ? extraVocab : []) {
+    const fr = String(v?.fr || "").trim();
+    const zh = String(v?.zh || "").trim();
+    if (!fr || !zh) continue;
+    const cid = hashStableId("frkiosque", fr.toLowerCase());
+    if (!cardsMap.has(cid)) {
+      cardsMap.set(cid, {
+        id: cid,
+        noteId: "kiosque_vocab",
+        skillKey: "kiosque_vocab",
+        skillLabel: "📰 报刊生词",
+        section: v.region === "CA" ? "🇨🇦 魁北克法语 · 报刊亭" : "🇫🇷 法国法语 · 报刊亭",
+        kind: "vocab",
+        frontTitle: fr,
+        frontSub: `来自《全球日报》· ${v.source || "Le Kiosque"}`,
+        quizPrompt: `报刊亭生词「${fr}」的中文释义`,
+        backAnswer: zh,
+        backNote: v.region === "CA" ? "魁北克/加拿大法语新闻高频词" : "法国法语新闻高频词",
+        acceptedAnswers: [zh]
+      });
+    }
+  }
+
   const passedCount = mergedSkills.filter((s) => s.statusKind === "passed").length;
   const nextSkills = mergedSkills.filter((s) => s.statusKind === "next" || s.statusKind === "review");
 
@@ -1047,6 +1083,7 @@ function aggregateFrenchNotes(notes) {
 
 export function createFrenchModule({ showToast, onOpenSettings }) {
   let state = loadLocalState();
+  let kiosqueVocab = loadKiosqueVocabLocal();
   let activeSubView = "practice";
   let selectedNoteId = "";
   let searchQuery = "";
@@ -1146,7 +1183,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       isCardFlipped = false;
     }
     if (startRandomQuiz) {
-      const agg = aggregateFrenchNotes(state.notes);
+      const agg = aggregateFrenchNotes(state.notes, kiosqueVocab);
       quizMode = "random";
       randomQuizQuestions = buildRandomTableQuiz(agg.cards, state.practice, 5);
       quizAnswers = {};
@@ -1156,12 +1193,16 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
   }
 
   async function load() {
+    kiosqueVocab = loadKiosqueVocabLocal();
     if (!isGitHubConnected()) {
       render();
       return;
     }
     try {
-      const remote = await pullPrivateFrenchNotes();
+      const [remote, remoteNp] = await Promise.all([
+        pullPrivateFrenchNotes(),
+        pullPrivateNewspaperState().catch(() => null)
+      ]);
       if (remote && Array.isArray(remote.notes)) {
         if (remote.updatedAt >= state.updatedAt || state.notes.length === 0) {
           state = {
@@ -1170,6 +1211,25 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
             updatedAt: Number(remote.updatedAt || Date.now())
           };
           saveLocalState();
+        }
+      }
+      if (remoteNp && Array.isArray(remoteNp.frVocab)) {
+        const seen = new Set(kiosqueVocab.map((v) => String(v.fr || "").trim().toLowerCase()));
+        let merged = false;
+        for (const v of remoteNp.frVocab) {
+          const k = String(v?.fr || "").trim().toLowerCase();
+          if (k && v.zh && !seen.has(k)) {
+            kiosqueVocab.push(v);
+            seen.add(k);
+            merged = true;
+          }
+        }
+        if (merged) {
+          try {
+            localStorage.setItem(KIOSQUE_VOCAB_KEY, JSON.stringify(kiosqueVocab));
+          } catch {
+            // ignore
+          }
         }
       }
     } catch {
@@ -1671,7 +1731,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
 
   function render() {
     const connected = isGitHubConnected();
-    const agg = aggregateFrenchNotes(state.notes);
+    const agg = aggregateFrenchNotes(state.notes, kiosqueVocab);
 
     renderOverviewCard(agg);
 
@@ -2126,7 +2186,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     if (!input || e.key !== "Enter") return;
     e.preventDefault();
     const qId = input.dataset.quizInput;
-    const agg = aggregateFrenchNotes(state.notes);
+    const agg = aggregateFrenchNotes(state.notes, kiosqueVocab);
     const questions = getActiveQuizQuestions(agg);
     const item = questions.find((q) => q.id === qId);
     if (!item) return;
@@ -2173,7 +2233,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     const modeBtn = e.target.closest("[data-fr-qmode]");
     if (modeBtn) {
       const nextMode = modeBtn.dataset.frQmode;
-      const agg = aggregateFrenchNotes(state.notes);
+      const agg = aggregateFrenchNotes(state.notes, kiosqueVocab);
       if (nextMode === "retry") {
         const current = getActiveQuizQuestions(agg);
         retryQuizQuestions = current.filter((q) => {
@@ -2196,7 +2256,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     }
 
     if (e.target.closest("#btn-fr-reroll-quiz")) {
-      const agg = aggregateFrenchNotes(state.notes);
+      const agg = aggregateFrenchNotes(state.notes, kiosqueVocab);
       randomQuizQuestions = buildRandomTableQuiz(agg.cards, state.practice, 5);
       quizAnswers = {};
       quizResults = {};
@@ -2207,7 +2267,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     if (e.target.closest("#btn-fr-reset-quiz")) {
       quizAnswers = {};
       quizResults = {};
-      const agg = aggregateFrenchNotes(state.notes);
+      const agg = aggregateFrenchNotes(state.notes, kiosqueVocab);
       renderPracticeView(agg);
       return;
     }
@@ -2215,7 +2275,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     const checkBtn = e.target.closest("[data-quiz-check]");
     if (checkBtn) {
       const qId = checkBtn.dataset.quizCheck;
-      const agg = aggregateFrenchNotes(state.notes);
+      const agg = aggregateFrenchNotes(state.notes, kiosqueVocab);
       const item = getActiveQuizQuestions(agg).find((q) => q.id === qId);
       if (!item) return;
       const inputEl = els.practiceView.querySelector(`[data-quiz-input="${CSS.escape(qId)}"]`);
@@ -2227,7 +2287,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     }
 
     if (e.target.closest("#btn-fr-grade-all")) {
-      const agg = aggregateFrenchNotes(state.notes);
+      const agg = aggregateFrenchNotes(state.notes, kiosqueVocab);
       const questions = getActiveQuizQuestions(agg);
       if (questions.length === 0) return;
 
@@ -2275,7 +2335,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       cardSkillFilter = skillBtn.dataset.frCardSkill || "all";
       cardIndex = 0;
       isCardFlipped = false;
-      renderCardsView(aggregateFrenchNotes(state.notes));
+      renderCardsView(aggregateFrenchNotes(state.notes, kiosqueVocab));
       return;
     }
 
@@ -2283,14 +2343,14 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       cardWeakOnly = !cardWeakOnly;
       cardIndex = 0;
       isCardFlipped = false;
-      renderCardsView(aggregateFrenchNotes(state.notes));
+      renderCardsView(aggregateFrenchNotes(state.notes, kiosqueVocab));
       return;
     }
 
     const navBtn = e.target.closest("[data-fr-card-nav]");
     if (navBtn) {
       const delta = Number(navBtn.dataset.frCardNav || 0);
-      const agg = aggregateFrenchNotes(state.notes);
+      const agg = aggregateFrenchNotes(state.notes, kiosqueVocab);
       const masteredSet = new Set(state.practice.masteredCards);
       const q = searchQuery.trim().toLowerCase();
       const total = agg.cards.filter((c) => {
@@ -2360,7 +2420,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
   els.notesView?.addEventListener("click", async (e) => {
     if (e.target.closest("#btn-fr-cloze-toggle")) {
       clozeMode = !clozeMode;
-      renderNotesView(aggregateFrenchNotes(state.notes));
+      renderNotesView(aggregateFrenchNotes(state.notes, kiosqueVocab));
       return;
     }
 

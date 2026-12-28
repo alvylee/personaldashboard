@@ -313,9 +313,30 @@ export function createTodosModule({ onStateChange, showToast }) {
   els.onceList.addEventListener("click", handleAction);
   els.overviewList.addEventListener("click", handleAction);
 
+  function addQuickTodo(rawTitle) {
+    const title = String(rawTitle || "").trim();
+    if (!title) return false;
+    state.items.unshift({
+      id: `todo-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      title,
+      type: "once",
+      priority: "P2",
+      tag: "快捷",
+      doneDates: [],
+      done: false,
+      createdAt: getLocalDateKey()
+    });
+    state.updatedAt = Date.now();
+    saveLocalState(true);
+    render();
+    showToast(`已添加待办：${title}`);
+    return true;
+  }
+
   return {
     render,
     getState,
-    applyRemoteState
+    applyRemoteState,
+    addQuickTodo
   };
 }

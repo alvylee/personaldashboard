@@ -9,7 +9,7 @@ import {
   saveGitHubConfig,
   setupPrivateGistAndActionsSecrets,
   testConnection
-} from "./github_api.js?v=45";
+} from "./github_api.js?v=47";
 import { createFeedsModule } from "./feeds.js?v=45";
 import { createPodcastsModule } from "./podcasts.js?v=45";
 import { createTodosModule } from "./todos.js";
@@ -19,7 +19,7 @@ import { createPodcastManagerModule } from "./podcast_manager.js?v=45";
 import { createWeatherModule } from "./weather.js?v=45";
 import { createQuickLinksModule } from "./quick_links.js?v=45";
 import { createScratchpadModule } from "./scratchpad.js?v=45";
-import { createFrenchModule } from "./french.js?v=45";
+import { createFrenchModule } from "./french.js?v=47";
 import { createFreeGamesModule } from "./free_games.js?v=45";
 
 const THEME_STORAGE_KEY = "daily_hub_theme_v1";
@@ -62,7 +62,15 @@ function initTheme() {
     localStorage.setItem(THEME_STORAGE_KEY, theme);
     btn.textContent = theme === "dark" ? "☀️ 浅色" : "🌙 深色";
     if (metaTheme) {
-      metaTheme.setAttribute("content", theme === "dark" ? "#0f1217" : "#f6f7f9");
+      metaTheme.setAttribute("content", theme === "dark" ? "#13110e" : "#f4efe4");
+    }
+    const npFrame = document.getElementById("np-embed-frame");
+    if (npFrame?.contentWindow) {
+      try {
+        npFrame.contentWindow.postMessage({ type: "np-set-theme", theme }, window.location.origin);
+      } catch {
+        // ignore
+      }
     }
   }
 
@@ -126,12 +134,19 @@ function initPwa(showToast) {
 }
 
 function initNavigation(onTabChange) {
-  const tabs = document.querySelectorAll(".nav-tab");
+  const tabs = document.querySelectorAll(".nav-tab[data-tab]");
   const views = document.querySelectorAll(".view-panel");
 
   function switchTab(tabId) {
+    if (!tabId) return;
     tabs.forEach((t) => t.classList.toggle("active", t.dataset.tab === tabId));
     views.forEach((v) => v.classList.toggle("active", v.id === `view-${tabId}`));
+    if (tabId === "newspaper") {
+      const frame = document.getElementById("np-embed-frame");
+      if (frame && !frame.getAttribute("src") && frame.dataset.src) {
+        frame.setAttribute("src", frame.dataset.src);
+      }
+    }
     onTabChange?.(tabId);
   }
 
@@ -599,11 +614,229 @@ function initApp() {
     }
   });
 
+  document.getElementById("btn-open-guide-from-settings")?.addEventListener("click", () => {
+    closeSettingsModal();
+    nav.switchTab("guide");
+  });
+
   nav = initNavigation((tabId) => {
     podcastsModule.setActiveTab(tabId);
   });
 
+  // Load overview newspaper spotlight + system health check
+  let cachedNewspaperData = null;
+  function escHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function updateHealthPill(npData) {
+    const pill = document.getElementById("pill-health");
+    if (!pill) return;
+    const warnings = [];
+    const npTs = Date.parse(npData?.generated_at || "");
+    if (Number.isFinite(npTs) && Date.now() - npTs > 18 * 3600 * 1000) {
+      warnings.push("日报超过 18 小时未更新");
+    }
+    if (warnings.length > 0) {
+      pill.textContent = `⚠️ ${warnings[0]}`;
+      pill.classList.remove("hidden");
+    } else {
+      pill.classList.add("hidden");
+    }
+  }
+
+  function loadOverviewNewspaper() {
+    const card = document.getElementById("overview-newspaper-card");
+    const meta = document.getElementById("overview-np-meta");
+    const body = document.getElementById("overview-np-body");
+    if (!card || !body) return;
+    fetch(`./data/newspaper.json?t=${Math.floor(Date.now() / 300000)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data?.editions?.length) return;
+        cachedNewspaperData = data;
+        updateHealthPill(data);
+        const ed = data.editions[0];
+        const lead = ed.lead;
+        if (!lead) return;
+        if (meta) {
+          meta.textContent = `${ed.label || ed.id} · ${ed.outlet_count || 0} 家媒体 · 边听播客边读报不中断`;
+        }
+        const briefs = (ed.briefing || [])
+          .slice(0, 3)
+          .map((b) => `<li>${escHtml(b.zh || b.en)}</li>`)
+          .join("");
+        body.innerHTML = `
+          ${lead.image_url ? `<img src="${escHtml(lead.image_url)}" alt="${escHtml(lead.title || "")}" class="overview-np-photo" loading="lazy" referrerpolicy="no-referrer" />` : ""}
+          <div>
+            <h3 class="overview-np-headline">${escHtml(lead.title_zh || lead.title)}</h3>
+            <p class="overview-np-sub">${escHtml(lead.title)}</p>
+            ${briefs ? `<ul class="overview-np-briefs">${briefs}</ul>` : ""}
+          </div>
+        `;
+        card.classList.remove("hidden");
+      })
+      .catch(() => {});
+  }
+
+  // Cmd+K Global Command Palette
+  const cmdModal = document.getElementById("cmd-palette-modal");
+  const cmdInput = document.getElementById("cmd-palette-input");
+  const cmdList = document.getElementById("cmd-palette-list");
+  const cmdOpenBtn = document.getElementById("btn-open-cmd");
+  const cmdCloseBtn = document.getElementById("btn-close-cmd");
+  let cmdResults = [];
+  let cmdActiveIdx = 0;
+
+  function renderCmdList(rawQuery) {
+    if (!cmdList) return;
+    const q = String(rawQuery || "").trim();
+    const ql = q.toLowerCase();
+    const items = [];
+
+    // Quick-add todo: "t 买牛奶" or "todo 买牛奶"
+    const todoMatch = q.match(/^(?:t|todo)\s+(.+)$/i);
+    if (todoMatch) {
+      const task = todoMatch[1].trim();
+      items.push({
+        label: `➕ 添加待办：${task}`,
+        sub: "Enter 立即创建",
+        run: () => todosModule.addQuickTodo?.(task)
+      });
+    }
+
+    // Tabs
+    const tabItems = [
+      { id: "overview", label: "🏠 今日概览", sub: "首页" },
+      { id: "newspaper", label: "📰 全球日报", sub: "内嵌阅读（播客不断流）" },
+      { id: "podcasts", label: "🎙️ 播客", sub: "订阅与播放列表" },
+      { id: "feeds", label: "📡 信息流", sub: "RSS 与社区" },
+      { id: "todos", label: "✅ 每日待办", sub: "任务清单" },
+      { id: "french", label: "🇫🇷 法语学习", sub: "测验 / 抽认卡 / 报刊生词" },
+      { id: "games", label: "🎁 免费游戏", sub: "喜加一监控" },
+      { id: "checkins", label: "🔒 打卡与凭据", sub: "自动签到" },
+      { id: "guide", label: "📖 部署指南", sub: "帮助文档" }
+    ];
+    for (const t of tabItems) {
+      if (!ql || `${t.label} ${t.sub}`.toLowerCase().includes(ql)) {
+        items.push({ label: t.label, sub: t.sub, run: () => nav.switchTab(t.id) });
+      }
+    }
+
+    // Private quick links from localStorage
+    try {
+      const qlRaw = localStorage.getItem("daily_hub_quick_links_v1");
+      const qlData = qlRaw ? JSON.parse(qlRaw) : null;
+      for (const link of Array.isArray(qlData?.links) ? qlData.links : []) {
+        if (ql && `${link.title || ""} ${link.url || ""}`.toLowerCase().includes(ql)) {
+          items.push({
+            label: `🔗 ${link.title || link.url}`,
+            sub: "常用直达 ↗",
+            run: () => window.open(link.url, "_blank", "noopener,noreferrer")
+          });
+        }
+      }
+    } catch {
+      // ignore
+    }
+
+    // Global Newspaper archive stories (up to 6)
+    if (ql && cachedNewspaperData?.editions) {
+      let npHits = 0;
+      const seen = new Set();
+      for (const ed of cachedNewspaperData.editions) {
+        const pool = [
+          ed.lead,
+          ...(ed.sub_leads || []),
+          ...(ed.world_wire || []),
+          ...(ed.analysis || []),
+          ...Object.values(ed.desks || {}).flat(),
+          ...(ed.french_kiosque || [])
+        ].filter(Boolean);
+        for (const s of pool) {
+          if (npHits >= 6 || seen.has(s.id)) continue;
+          if (`${s.title || ""} ${s.title_zh || ""} ${s.source || ""}`.toLowerCase().includes(ql)) {
+            seen.add(s.id);
+            npHits += 1;
+            items.push({
+              label: `📰 ${s.title_zh || s.title}`,
+              sub: `${s.source || ""} · ${ed.id}`,
+              run: () => nav.switchTab("newspaper")
+            });
+          }
+        }
+      }
+    }
+
+    cmdResults = items.slice(0, 14);
+    cmdActiveIdx = 0;
+    cmdList.innerHTML = cmdResults.length
+      ? cmdResults
+          .map(
+            (it, idx) =>
+              `<button type="button" class="cmd-item ${idx === 0 ? "active" : ""}" data-cmd-idx="${idx}"><span>${escHtml(it.label)}</span><span class="cmd-item-sub">${escHtml(it.sub)}</span></button>`
+          )
+          .join("")
+      : `<p class="muted-text" style="padding:10px;margin:0;">没有匹配项，试试输入 <code>t 买牛奶</code> 快速加待办。</p>`;
+  }
+
+  function openCmdPalette() {
+    if (!cmdModal || !cmdInput) return;
+    cmdModal.classList.remove("hidden");
+    cmdInput.value = "";
+    renderCmdList("");
+    cmdInput.focus();
+  }
+
+  function closeCmdPalette() {
+    cmdModal?.classList.add("hidden");
+  }
+
+  cmdOpenBtn?.addEventListener("click", openCmdPalette);
+  cmdCloseBtn?.addEventListener("click", closeCmdPalette);
+  cmdModal?.addEventListener("click", (e) => {
+    if (e.target === cmdModal) closeCmdPalette();
+  });
+  cmdInput?.addEventListener("input", () => renderCmdList(cmdInput.value));
+  cmdInput?.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" && cmdResults.length) {
+      e.preventDefault();
+      cmdActiveIdx = (cmdActiveIdx + 1) % cmdResults.length;
+      cmdList?.querySelectorAll(".cmd-item").forEach((n, i) => n.classList.toggle("active", i === cmdActiveIdx));
+    } else if (e.key === "ArrowUp" && cmdResults.length) {
+      e.preventDefault();
+      cmdActiveIdx = (cmdActiveIdx - 1 + cmdResults.length) % cmdResults.length;
+      cmdList?.querySelectorAll(".cmd-item").forEach((n, i) => n.classList.toggle("active", i === cmdActiveIdx));
+    } else if (e.key === "Enter" && cmdResults[cmdActiveIdx]) {
+      e.preventDefault();
+      const target = cmdResults[cmdActiveIdx];
+      closeCmdPalette();
+      target.run();
+    } else if (e.key === "Escape") {
+      closeCmdPalette();
+    }
+  });
+  cmdList?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-cmd-idx]");
+    if (!btn) return;
+    const item = cmdResults[Number(btn.dataset.cmdIdx)];
+    if (item) {
+      closeCmdPalette();
+      item.run();
+    }
+  });
+
   document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (cmdModal?.classList.contains("hidden")) openCmdPalette();
+      else closeCmdPalette();
+      return;
+    }
     if (
       e.key === "/" &&
       !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)
@@ -634,6 +867,7 @@ function initApp() {
   gamesModule.load();
   weatherModule.load();
   feedsModule.load();
+  loadOverviewNewspaper();
   checkinsModule.load();
   podcastsModule.loadPrivatePodcasts();
   syncPullFromGist(true);

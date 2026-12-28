@@ -2181,3 +2181,13 @@ a {
     justify-content: space-between;
   }
 }
+
+/* Embedded mode inside main dashboard (keeps podcast playing seamlessly) */
+.np-embedded .np-back-link {
+  display: none;
+}
+
+.np-embedded .np-page-wrap {
+  padding-top: 8px;
+  padding-bottom: 112px;
+}
