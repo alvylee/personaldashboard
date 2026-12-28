@@ -1,6 +1,6 @@
 {
   "is_sample": false,
-  "generated_at": "2026-12-29T04:19:41+08:00",
+  "generated_at": "2026-12-29T04:32:46+08:00",
   "editions": [
     {
       "id": "2026-12-29-morning",
@@ -8,7 +8,7 @@
       "vol": "VOL. I · NO. 002",
       "date_en": "TUESDAY, DECEMBER 29, 2026",
       "date_zh": "2026年12月29日 星期二 · 早报",
-      "edition_time": "04:19 CST",
+      "edition_time": "04:32 CST",
       "outlet_count": 42,
       "briefing": [
         {
@@ -32,7 +32,7 @@
         "section": "world",
         "region": "US",
         "source": "New York Times",
-        "published_label": "10m ago",
+        "published_label": "just now",
         "lang": "en",
         "title": "Live Updates: Trump Claims Cuba Poses ‘Direct’ Threat as He Seeks to Justify Attack",
         "title_zh": "实时追踪：特朗普声称古巴构成“直接”威胁，并试图为袭击辩护",
@@ -63,10 +63,10 @@
             "url": "https://www.npr.org/2026/12/28/nx-s1-6094127/trump-cuba-monroe-doctrine"
           },
           {
-            "source": "Franceinfo",
-            "region": "FR",
-            "angle_zh": "美国袭击哈瓦那后，唐纳德·特朗普呼吁埃马纽埃尔·马克龙“关注”法国而不是古巴",
-            "url": "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/frappes-americaines-sur-cuba-donald-trump-appelle-emmanuel-macron-a-se-concentrer-sur-la-france-plutot-que-sur-cuba_8347568.html#xtor=RSS-3-[lestitres]"
+            "source": "Al Jazeera",
+            "region": "ME",
+            "angle_zh": "“背信弃义的袭击”：古巴与美国断绝外交关系",
+            "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/treacherous-attack-cuba-severs-diplomatic-ties-with-us?traffic_source=rss"
           }
         ]
       },
@@ -145,7 +145,7 @@
           "section": "world",
           "region": "UK",
           "source": "BBC World",
-          "published_label": "11h ago",
+          "published_label": "12h ago",
           "lang": "en",
           "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
           "title_zh": "特朗普表示他不会签署严格限制人工智能芯片出口的法案",
@@ -157,20 +157,20 @@
           "image_caption_zh": "配图：BBC World"
         },
         {
-          "id": "np-b4df8fc145f7",
-          "section": "americas",
-          "region": "CA",
-          "source": "CBC News",
-          "published_label": "5h ago",
+          "id": "np-4eb66b249b55",
+          "section": "world",
+          "region": "US",
+          "source": "NPR World",
+          "published_label": "14h ago",
           "lang": "en",
-          "title": "Singapore brings criminal charges against Megaspeed for alleged illegal transfer of Nvidia chips",
-          "title_zh": "新加坡对 Megaspeed 提起刑事指控，指控其非法转让 Nvidia 芯片",
-          "summary": "Singapore police said the cloud-computing firm faces two charges alleging the transfer of 576 servers containing Nvidia's advanced chips to another Singapore firm, making it the seventh company to be charged. The servers were worth $161.8 million US.",
-          "summary_zh": "新加坡警方表示，这家云计算公司面临两项指控，指控其将 576 台包含 Nvidia 先进芯片的服务器转移给另一家新加坡公司，使其成为第七家受到指控的公司。这些服务器价值 1.618 亿美元。",
-          "url": "https://www.cbc.ca/news/business/singapore-megaspeed-charged-nvidia-chips-9.7475583?cmp=rss",
-          "image_url": "https://i.cbc.ca/ais/7005f065-aecd-4ce3-899d-9643b8dc54ec,1798468220796/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C0%2C7080%2C3982%29%3B",
-          "image_caption_en": "Photo: CBC News — a man with white hair in a grey suit puts his hand up to avoid microphones journalist have extended toward him",
-          "image_caption_zh": "配图：CBC News"
+          "title": "Singapore charges Megaspeed over alleged illegal transfers of Nvidia AI chips",
+          "title_zh": "新加坡指控 Megaspeed 涉嫌非法转让 Nvidia 人工智能芯片",
+          "summary": "Megaspeed International, which is at the center of a U.S. investigation involving Nvidia, was charged Monday in Singapore with alleged fraudulent purchases and transfers of servers containing Nvidia chips.",
+          "summary_zh": "Megaspeed International 是美国涉及 Nvidia 调查的中心，周一在新加坡被指控涉嫌欺诈性购买和转让包含 Nvidia 芯片的服务器。",
+          "url": "https://www.npr.org/2026/12/28/nx-s1-6093808/singapore-megaspeed-nvidia-chips",
+          "image_url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/7080x4720+0+0/resize/7080x4720!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F6a%2Fee%2F326c196c4ad1b8f805d3e0e1574d%2Fap26362094993359.jpg",
+          "image_caption_en": "Photo: NPR World — Sreenivasan Narayanan, center, a lawyer representing Megaspeed International, makes his way past members of the media at the State Courts,…",
+          "image_caption_zh": "配图：NPR World"
         },
         {
           "id": "np-d847c2c510d9",
@@ -193,7 +193,7 @@
           "section": "europe",
           "region": "EU",
           "source": "Euronews",
-          "published_label": "11m ago",
+          "published_label": "24m ago",
           "lang": "en",
           "title": "Kashmir hit by heaviest snowfall in a decade, disrupting travel",
           "title_zh": "克什米尔遭遇十年来最严重降雪，交通中断",
@@ -205,29 +205,46 @@
           "image_caption_zh": "配图：Euronews"
         },
         {
-          "id": "np-fc8b9e2f9f08",
-          "section": "world",
-          "region": "US",
-          "source": "NPR World",
-          "published_label": "10h ago",
+          "id": "np-9224e1f5a4e9",
+          "section": "americas",
+          "region": "CA",
+          "source": "CBC Canada",
+          "published_label": "5m ago",
           "lang": "en",
-          "title": "War-weary Americans grow less willing to defend Taiwan against a possible Chinese attack",
-          "title_zh": "厌倦战争的美国人越来越不愿意保卫台湾免受中国可能的攻击",
-          "summary": "Amid the wars, data shows Americans' support for direct intervention in a potential Chinese invasion of Taiwan dropped this year. Though overall support stays high, experts cite conflict fatigue.",
-          "summary_zh": "在战争中，数据显示，美国人对直接干预中国可能入侵台湾的支持度今年有所下降。尽管总体支持率仍然很高，但专家们指出了冲突疲劳。",
-          "url": "https://www.npr.org/2026/12/28/nx-s1-6085695/poll-americans-support-for-u-s-involvement-in-china-taiwan-conflict-has-dropped",
-          "image_url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/6000x4000+0+0/resize/6000x4000!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F84%2Fd1%2Ffe401bb749bd872973d321837246%2Freservist-military-drills-2.png",
-          "image_caption_en": "Photo: NPR World — FILE - Taiwanese reservists participate in Han Kuang annual military exercises across Taiwan in 2025.",
-          "image_caption_zh": "配图：NPR World"
+          "title": "Canadian tourist found dead, three Canadians arrested in Mexico",
+          "title_zh": "加拿大游客被发现死亡，三名加拿大人在墨西哥被捕",
+          "summary": "Global Affairs Canada confirmed news of the death of a Canadian in Mexico in a statement Monday. The federal department also said it was aware that three Canadian citizens had been detained in Mexico.",
+          "summary_zh": "加拿大全球事务部周一在一份声明中证实了一名加拿大人在墨西哥死亡的消息。联邦部门还表示，据悉三名加拿大公民在墨西哥被拘留。",
+          "url": "https://www.cbc.ca/news/canada/canadian-tourist-found-dead-mexico-arrests-9.7475844?cmp=rss",
+          "image_url": "https://i.cbc.ca/ais/a56e99af-8c73-4a18-8397-7f658367d6b0,1798489089753/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C0%2C8192%2C4608%29%3B",
+          "image_caption_en": "Photo: CBC Canada — A large building seen from a distance in winter.",
+          "image_caption_zh": "配图：CBC Canada"
         }
       ],
       "analysis": [
+        {
+          "id": "np-e26d11b06bd1",
+          "section": "culture",
+          "region": "US",
+          "source": "The Atlantic",
+          "published_label": "14m ago",
+          "lang": "en",
+          "title": "Trump’s One Moment of Inadvertent Candor",
+          "title_zh": "特朗普不经意的坦诚时刻",
+          "summary": "In a rambling appearance before the cameras at Mar-a-Lago, the president seemed to share more than he intended.",
+          "summary_zh": "在海湖庄园的镜头前，总统语无伦次，似乎分享的内容超出了他的预期。",
+          "url": "https://www.theatlantic.com/ideas/2026/12/trump-cuba-press-conference/689985/?utm_source=feed",
+          "kicker": "ANALYSIS · ESSAY",
+          "image_url": "https://cdn.theatlantic.com/thumbor/z4rTqwf2gAmOV3MnEPx159-T-HU=/media/img/mt/2026/12/2026_12_28_Chait_Cuba/original.jpg",
+          "image_caption_en": "Photo: The Atlantic",
+          "image_caption_zh": "配图：The Atlantic"
+        },
         {
           "id": "np-5f0ff75116ac",
           "section": "culture",
           "region": "US",
           "source": "NYT Arts",
-          "published_label": "6m ago",
+          "published_label": "19m ago",
           "lang": "en",
           "title": "And the Winner Is … a Greek Odyssey at the Met Museum",
           "title_zh": "获胜者是......大都会博物馆的希腊奥德赛",
@@ -238,23 +255,6 @@
           "image_url": "https://static01.nyt.com/images/2026/12/25/multimedia/24cul-greece-met-review-ztkl/24cul-greece-met-review-ztkl-mediumSquareAt3X.jpg",
           "image_caption_en": "Photo: NYT Arts",
           "image_caption_zh": "配图：NYT Arts"
-        },
-        {
-          "id": "np-70dbf27ba168",
-          "section": "culture",
-          "region": "US",
-          "source": "The Atlantic",
-          "published_label": "8h ago",
-          "lang": "en",
-          "title": "The Strange Case of the First Amendment’s Press Clause",
-          "title_zh": "第一修正案新闻条款的奇怪案例",
-          "summary": "It ought to mean something above and beyond what the speech clause already protects, but courts haven’t always seen it that way.",
-          "summary_zh": "它的含义应该超出言论条款已经保护的范围，但法院并不总是这样认为。",
-          "url": "https://www.theatlantic.com/ideas/2026/12/press-clause-first-amendment/689885/?utm_source=feed",
-          "kicker": "ANALYSIS · ESSAY",
-          "image_url": "https://cdn.theatlantic.com/thumbor/cS4PbXH3GteFXVsplvYUkd5bXMo=/media/img/mt/2026/12/2026_12_22_The_Press_Clause/original.jpg",
-          "image_caption_en": "Photo: The Atlantic",
-          "image_caption_zh": "配图：The Atlantic"
         }
       ],
       "desks": {
@@ -316,7 +316,7 @@
               "两个月前，陈景富正在东北一家商场打扫地板。现在，这位 54 岁的年轻人成为了这个国家意想不到的万人迷之一，吸引了大批崇拜者，与当地政要交往，并与各大品牌达成了交易。",
               "他的成名始于十月份，当时一段他骑着洗地机穿过辽宁省省会沉阳市一家高档购物中心的视频在网上疯传。崇拜者们特别关注他突出的鼻子、黑眼睛和轮廓分明的下巴轮廓，将他与王家卫导演的《花海上海》中饰演阿宝的电影明星胡歌，以及美国电视剧《越狱》中臭名昭著的反派西奥多·“T-Bag”·巴格韦尔等人相提并论。",
               "此后，被网称为“沉阳清洁工大叔”的陈先生与沉阳市长一起观看了当地的一场足球比赛，并出现在当地警方的反诈骗活动中。本月，他开始与咖啡连锁店瑞幸咖啡和护肤品牌大宝合作。",
-              "截至周一，与陈相关的标签在微博平台微博上吸引了超过 3500 万次浏览，而他宣传瑞幸咖啡的照片吸引了超过 2200 万次浏览——与知名名人的浏览量相当。据报道，每天都有数百人参观他被发现的购物中心，希望见到陈并与他合影。"
+              "截至周一，与陈相关的标签在微博平台微博上吸引了超过 3500 万次浏览，而他宣传瑞幸咖啡的照片吸引了超过 2200 万次浏览——与知名名人的浏览量相当。 Hundreds reportedly visited the mall where he was discovered each day hoping to meet Chen and take photos with him."
             ]
           },
           {
@@ -392,7 +392,7 @@
             "section": "asia",
             "region": "SG",
             "source": "CNA Asia",
-            "published_label": "6h ago",
+            "published_label": "7h ago",
             "lang": "en",
             "title": "Multiple people injured after car 'accident' in China's Hangzhou, local police say",
             "title_zh": "杭州警方称，杭州发生车祸，多人受伤",
@@ -436,7 +436,7 @@
             "section": "asia",
             "region": "APAC",
             "source": "BBC Asia",
-            "published_label": "19h ago",
+            "published_label": "20h ago",
             "lang": "en",
             "title": "Indian courts have more than 50 million pending cases - can AI help?",
             "title_zh": "印度法院有超过 5000 万个待决案件 - 人工智能可以提供帮助吗？",
@@ -470,7 +470,7 @@
             "section": "europe",
             "region": "EU",
             "source": "Euronews",
-            "published_label": "34m ago",
+            "published_label": "47m ago",
             "lang": "en",
             "title": "11-storey building collapses onto busy Istanbul highway",
             "title_zh": "11层楼倒塌在繁忙的伊斯坦布尔高速公路上",
@@ -503,8 +503,8 @@
             "id": "np-9fdd3accd274",
             "section": "americas",
             "region": "CA",
-            "source": "CBC News",
-            "published_label": "21m ago",
+            "source": "CBC Canada",
+            "published_label": "35m ago",
             "lang": "en",
             "title": "1 pedestrian dead, child and driver seriously hurt in Montreal after car veers into park",
             "title_zh": "蒙特利尔汽车驶入公园导致1名行人死亡，儿童和司机受重伤",
@@ -512,24 +512,24 @@
             "summary_zh": "蒙特利尔警方表示，一名 85 岁的司机在驾车驶入该市 Côte-des-Neiges-Notre-Dame-de-Grace 区的 Macdonald 公园后，撞到了两名行人、一名 36 岁男子和一名 4 岁儿童。这名36岁男子当场身亡。这名儿童和85岁的司机目前在医院，情况危急。",
             "url": "https://www.cbc.ca/news/canada/montreal/collision-pedestrian-cote-des-neiges-9.7475820?cmp=rss",
             "image_url": "https://i.cbc.ca/ais/6791ee00-00a1-44aa-b3f6-1f27e4688b32,1798487329222/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C1%2C5472%2C3078%29%3B",
-            "image_caption_en": "Photo: CBC News — Car crash in a green space",
-            "image_caption_zh": "配图：CBC News"
+            "image_caption_en": "Photo: CBC Canada — Car crash in a green space",
+            "image_caption_zh": "配图：CBC Canada"
           },
           {
-            "id": "np-27cb5b2e5267",
+            "id": "np-90e9bf61439a",
             "section": "americas",
             "region": "CA",
-            "source": "CBC Canada",
-            "published_label": "9h ago",
+            "source": "CBC News",
+            "published_label": "11h ago",
             "lang": "en",
-            "title": "Sask. residents still grappling with aftermath of spring, summer floods",
-            "title_zh": "萨斯克。居民仍在努力应对春季和夏季洪水的后果",
-            "summary": "Flooding impacted several communities in Saskatchewan this spring and summer, damaging homes and businesses, and isolating some communities due to washed out roads. Some are still dealing with the aftermath months after the waters receded.",
-            "summary_zh": "今年春天和夏天，洪水影响了萨斯喀彻温省的几个社区，损坏了房屋和企业，并因道路被冲毁而孤立了一些社区。洪水退去几个月后，一些人仍在处理后果。",
-            "url": "https://www.cbc.ca/news/canada/saskatchewan/sask-residents-still-grappling-with-aftermath-of-floods-9.7462623?cmp=rss",
-            "image_url": "https://i.cbc.ca/ais/dd6b9b70-6df2-4f2b-a9c3-5add69e33e26,1797359208176/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C809%2C1536%2C864%29%3B",
-            "image_caption_en": "Photo: CBC Canada — The aftermath of flooding damage at Sydney Bassingthwaites pet grooming and boarding business in the RM of Connaught. The flooding forced t…",
-            "image_caption_zh": "配图：CBC Canada"
+            "title": "Why Canada was 'that girl' in 2026",
+            "title_zh": "为什么加拿大是 2026 年的“那个女孩”",
+            "summary": "Here's a look at the defining Canadian pop culture moments that had the world talking in 2026.",
+            "summary_zh": "以下是 2026 年引起世界关注的加拿大流行文化的决定性时刻。",
+            "url": "https://www.cbc.ca/news/entertainment/canada-pop-culture-2026-heated-rivalry-nathan-fielder-9.7461250?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/bb4b401a-3436-4d5b-bf87-4c80bfa1e1e8,1797436243576/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C0%2C1920%2C1080%29%3B",
+            "image_caption_en": "Photo: CBC News — A collage of rounded rectangular images featuring various celebrities and entertainers. Each photo is outlined in white and laid over a nav…",
+            "image_caption_zh": "配图：CBC News"
           },
           {
             "id": "np-3a136c2ca7c5",
@@ -610,7 +610,7 @@
             "section": "business_tech",
             "region": "UK",
             "source": "BBC Business",
-            "published_label": "10h ago",
+            "published_label": "11h ago",
             "lang": "en",
             "title": "'I'm not a size 10!' - Your rights to return Christmas presents",
             "title_zh": "“我不是 10 号！” - 您退回圣诞礼物的权利",
@@ -675,95 +675,33 @@
       },
       "french_kiosque": [
         {
-          "id": "np-f964b5ee23ad",
+          "id": "np-313d6057e4db",
           "section": "french",
           "region": "FR",
           "source": "RFI",
-          "published_label": "8h ago",
+          "published_label": "41m ago",
           "lang": "fr",
-          "title": "Liban: après les frappes israéliennes, le Hezbollah reprend sa mobilisation",
-          "title_zh": "黎巴嫩：以色列袭击后真主党恢复动员",
-          "summary": "Après un répit de plusieurs mois, l’aviation israélienne a mené une série de raids dans l’est du Liban et dans le sud de Beyrouth, samedi 26 et dimanche 27 décembre, tuant notamment le chef militaire du Hezbollah, Mohammad Ali Charaf. Juste après la fin des funérailles, le mouvement de protestation du Hezbollah, suspendu pendant quelques heures le temps de ces célébrations, a repris de plus belle dans plusieurs régions du pays.",
-          "summary_zh": "休整几个月后，以色列空军于12月26日星期六和12月27日星期日对黎巴嫩东部和贝鲁特南部进行了一系列袭击，特别杀死了真主党军事领导人穆罕默德·阿里·查拉夫。葬礼结束后，在庆祝活动期间暂停了几个小时的真主党抗议运动又在该国多个地区卷土重来。",
-          "url": "https://www.rfi.fr/fr/moyen-orient/20261228-liban-apr%C3%A8s-les-frappes-isra%C3%A9liennes-le-hezbollah-reprend-sa-mobilisation",
+          "title": "Missile abattu en Finlande: Vladimir Poutine reconnaît la responsabilité de la Russie",
+          "title_zh": "芬兰导弹被击落：弗拉基米尔·普京承认俄罗斯的责任",
+          "summary": "Cinq jours après l'intrusion d'un missile de croisière russe chargé d'explosifs dans le ciel finlandais, le chef du Kremlin a appelé son homologue Alexander Stubb. Il a évoqué un problème technique, tandis qu'Helsinki dit avoir reçu des excuses et prévient que l'incident ne doit pas se répéter.",
+          "summary_zh": "一枚装载炸药的俄罗斯巡航导弹侵入芬兰天空五天后，克里姆林宫领导人致电他的同行亚历山大·斯塔布。他提到了技术问题，而赫尔辛基则表示已收到道歉，并警告该事件不应重演。",
+          "url": "https://www.rfi.fr/fr/europe/20261228-missile-abattu-en-finlande-vladimir-poutine-reconna%C3%AEt-la-responsabilit%C3%A9-de-la-russie",
           "kicker": "FR · RFI",
-          "image_url": "https://s.rfi.fr/media/display/04b43eba-02a8-11f2-be08-c96e65c7c051/w:1024/p:16x9/AFP-20261227-AA-27122026-3100272-v1-MidRes-HezbollahSupportersSuspendRoadBlocka.jpg",
+          "image_url": "https://s.rfi.fr/media/display/55317724-02f6-11f2-bf46-b345180e84f4/w:1024/p:16x9/2026-12-28T190226Z-2137738708-RC25HPAVTP5U-RTRMADP-3-UKRAINE-CRISIS-RUSSIA-FINLAND-PUTIN.jpg",
           "image_caption_en": "Photo: RFI",
           "image_caption_zh": "配图：RFI",
           "vocab": [
             {
-              "fr": "frappes",
-              "zh": "打击 / 袭击"
+              "fr": "missile",
+              "zh": "导弹"
             },
             {
-              "fr": "israéliennes",
-              "zh": "以色列"
+              "fr": "abattu",
+              "zh": "垂头丧气"
             },
             {
-              "fr": "hezbollah",
-              "zh": "真主党"
-            }
-          ]
-        },
-        {
-          "id": "np-8de30399b167",
-          "section": "french",
-          "region": "CA",
-          "source": "La Presse",
-          "published_label": "10h ago",
-          "lang": "fr",
-          "title": "Bilan des meurtres 2026 | Une année record pour la Sûreté du Québec",
-          "title_zh": "2026 年谋杀人数魁北克安全局创纪录的一年",
-          "summary": "Plus du tiers des meurtres liés au crime organisé, de plus en plus de mineurs impliqués, un conflit des redevances dans l’est du Québec, des homicides commis sur des territoires autochtones et d’autres dans des résidences pour personnes âgées ; plusieurs tendances se dégagent en 2026, alors que les enquêteurs des Crimes contre la personne de la Sûreté du Québec ont connu l’année la plus occupée de toute l’histoire de ce corps de police.",
-          "summary_zh": "超过三分之一的谋杀案与有组织犯罪有关，越来越多的未成年人参与其中，魁北克东部的皇室冲突，在土著领土上发生的凶杀案以及在老年人住宅中发生的其他凶杀案； 2026 年出现了一些趋势，魁北克省安全局的人身犯罪调查人员经历了该警察部队整个历史上最繁忙的一年。",
-          "url": "https://www.lapresse.ca/actualites/justice-et-faits-divers/2026-12-28/bilan-des-meurtres-2026/une-annee-record-pour-la-surete-du-quebec.php?utm_source=rss&utm_medium=fil&utm_campaign=actualites",
-          "kicker": "FR · La Presse",
-          "image_url": "https://mobile-img.lpcdn.ca/v2/924x/r3996/e9dd58eec07038809f8e65361d113398.jpg",
-          "image_caption_en": "Photo: La Presse",
-          "image_caption_zh": "配图：La Presse",
-          "vocab": [
-            {
-              "fr": "québec",
-              "zh": "魁北克"
-            },
-            {
-              "fr": "conflit",
-              "zh": "冲突"
-            },
-            {
-              "fr": "bilan",
-              "zh": "统计 / 伤亡结果"
-            }
-          ]
-        },
-        {
-          "id": "np-b7aafa9a1a1a",
-          "section": "french",
-          "region": "FR",
-          "source": "Le Monde",
-          "published_label": "3h ago",
-          "lang": "fr",
-          "title": "L’actualité scientifique 2026 vue par « Le Monde » : retrouvez les 24 faits marquants et cinq personnalités de l’année",
-          "title_zh": "《世界报》看到的 2026 年科学新闻：找出年度 24 个关键事实和 5 个人物",
-          "summary": "L’espoir d’un vaccin contre le cancer, le survol de la Lune par Artemis-2, des fossiles préhumains au Maroc… (Re)découvrez les temps forts de l’actualité scientifique et médicale, ainsi que les personnalités qui ont laissé leur empreinte sur l’année écoulée.",
-          "summary_zh": "抗癌疫苗的希望、阿耳忒弥斯二号飞越月球、摩洛哥的前人类化石……（重新）发现科学和医学新闻的亮点，以及在过去一年中留下印记的人物。",
-          "url": "https://www.lemonde.fr/sciences/article/2026/12/28/l-actualite-scientifique-2026-vue-par-le-monde-retrouvez-les-24-faits-marquants-et-cinq-personnalites-de-l-annee_6826075_1650684.html",
-          "kicker": "FR · Le Monde",
-          "image_url": "https://img.lemde.fr/2026/09/16/594/190/3637/1819/644/322/60/0/7a0cf40_upload-1-3kgnjthew8eg-image-1.png",
-          "image_caption_en": "Photo: Le Monde",
-          "image_caption_zh": "配图：Le Monde",
-          "vocab": [
-            {
-              "fr": "actualité",
-              "zh": "消息"
-            },
-            {
-              "fr": "scientifique",
-              "zh": "科学家"
-            },
-            {
-              "fr": "retrouvez",
-              "zh": "寻找"
+              "fr": "finlande",
+              "zh": "芬兰"
             }
           ]
         },
@@ -799,11 +737,73 @@
           ]
         },
         {
+          "id": "np-b7aafa9a1a1a",
+          "section": "french",
+          "region": "FR",
+          "source": "Le Monde",
+          "published_label": "3h ago",
+          "lang": "fr",
+          "title": "L’actualité scientifique 2026 vue par « Le Monde » : retrouvez les 24 faits marquants et cinq personnalités de l’année",
+          "title_zh": "《世界报》看到的 2026 年科学新闻：找出年度 24 个关键事实和 5 个人物",
+          "summary": "L’espoir d’un vaccin contre le cancer, le survol de la Lune par Artemis-2, des fossiles préhumains au Maroc… (Re)découvrez les temps forts de l’actualité scientifique et médicale, ainsi que les personnalités qui ont laissé leur empreinte sur l’année écoulée.",
+          "summary_zh": "抗癌疫苗的希望、阿耳忒弥斯二号飞越月球、摩洛哥的前人类化石……（重新）发现科学和医学新闻的亮点，以及在过去一年中留下印记的人物。",
+          "url": "https://www.lemonde.fr/sciences/article/2026/12/28/l-actualite-scientifique-2026-vue-par-le-monde-retrouvez-les-24-faits-marquants-et-cinq-personnalites-de-l-annee_6826075_1650684.html",
+          "kicker": "FR · Le Monde",
+          "image_url": "https://img.lemde.fr/2026/09/16/594/190/3637/1819/644/322/60/0/7a0cf40_upload-1-3kgnjthew8eg-image-1.png",
+          "image_caption_en": "Photo: Le Monde",
+          "image_caption_zh": "配图：Le Monde",
+          "vocab": [
+            {
+              "fr": "actualité",
+              "zh": "消息"
+            },
+            {
+              "fr": "scientifique",
+              "zh": "科学家"
+            },
+            {
+              "fr": "retrouvez",
+              "zh": "寻找"
+            }
+          ]
+        },
+        {
+          "id": "np-dae0719775da",
+          "section": "french",
+          "region": "CA",
+          "source": "Radio-Canada",
+          "published_label": "10h ago",
+          "lang": "fr",
+          "title": "Crise des drogues au Canada : pourquoi une solution unique ne fonctionne pas",
+          "title_zh": "加拿大的毒品危机：为什么一种解决方案不起作用",
+          "summary": "Opioïdes dans l’Ouest et en Ontario, stimulants au Québec : la crise des drogues varie selon la région.",
+          "summary_zh": "西部和安大略省的阿片类药物，魁北克省的兴奋剂：毒品危机因地区而异。",
+          "url": "https://ici.radio-canada.ca/article/info/2309081/crise-drogues-canada-opioides-stimulants-etude-fentanyl-",
+          "kicker": "FR · Radio-Canada",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/surdose-paramedics-vancouver-crise-drogues.jpg",
+          "image_caption_en": "Photo: Radio-Canada",
+          "image_caption_zh": "配图：Radio-Canada",
+          "vocab": [
+            {
+              "fr": "québec",
+              "zh": "魁北克"
+            },
+            {
+              "fr": "crise",
+              "zh": "危机"
+            },
+            {
+              "fr": "drogues",
+              "zh": "药物"
+            }
+          ]
+        },
+        {
           "id": "np-9ddfa7b5b66c",
           "section": "french",
           "region": "FR",
           "source": "Franceinfo",
-          "published_label": "2h ago",
+          "published_label": "3h ago",
           "lang": "fr",
           "title": "A Gaza, 75 000 Palestiniens ont été tués dans les opérations militaires israéliennes depuis octobre 2023, des \"milliers d'autres sont toujours portés disparus\"",
           "title_zh": "在加沙，自 2023 年 10 月以来，已有 75,000 名巴勒斯坦人在以色列军事行动中丧生，“还有数千人失踪”",
@@ -830,33 +830,33 @@
           ]
         },
         {
-          "id": "np-22a268870c88",
+          "id": "np-3588293da5f7",
           "section": "french",
           "region": "CA",
-          "source": "Radio-Canada",
-          "published_label": "11h ago",
+          "source": "La Presse",
+          "published_label": "10h ago",
           "lang": "fr",
-          "title": "IA, C-39 et 2 °C : les histoires qui ont marqué l’environnement en 2026",
-          "title_zh": "AI、C-39 和 2°C：标志着 2026 年环境的故事",
-          "summary": "L'année qui s'achève démontre que l'humanité est entrée dans « une nouvelle ère d'extrêmes climatiques ».",
-          "summary_zh": "即将结束的一年表明人类已经进入“极端气候的新时代”。",
-          "url": "https://ici.radio-canada.ca/article/info/2308028/bilan-environnement-2026-intelligence-artificielle-canicules-europe-c39",
-          "kicker": "FR · Radio-Canada",
-          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/france-feux-foret-41809.jpg",
-          "image_caption_en": "Photo: Radio-Canada",
-          "image_caption_zh": "配图：Radio-Canada",
+          "title": "SPCA de Montréal | Un refuge pour les animaux des victimes de violence conjugale",
+          "title_zh": "蒙特利尔防止虐待动物协会 |家庭暴力受害者动物收容所",
+          "summary": "C’est une fin d’année spéciale pour Sylvie Bourbonnière, qui soufflera en janvier sa première bougie à la tête de la SPCA de Montréal. En 2026, elle a donné un élan à un programme de soutien aux animaux des victimes de violence conjugale, mais aussi des gens qui traversent une période difficile.",
+          "summary_zh": "对于西尔维·波旁尼埃尔 (Sylvie Bourbonnière) 来说，今年是一个特殊的年末，她将于一月份在蒙特利尔防止虐待动物协会 (SPCA) 的负责人处庆祝她的一周岁生日。 2026 年，她推动了一项为家庭暴力受害者以及正在经历困难时期的人们提供动物支持的计划。",
+          "url": "https://www.lapresse.ca/actualites/2026-12-28/spca-de-montreal/un-refuge-pour-les-animaux-des-victimes-de-violence-conjugale.php?utm_source=rss&utm_medium=fil&utm_campaign=actualites",
+          "kicker": "FR · La Presse",
+          "image_url": "https://mobile-img.lpcdn.ca/v2/924x/r3996/2cb93b44858134dd8ce266b6997b86a9.jpg",
+          "image_caption_en": "Photo: La Presse",
+          "image_caption_zh": "配图：La Presse",
           "vocab": [
             {
-              "fr": "environnement",
-              "zh": "环境"
+              "fr": "soutien",
+              "zh": "支持"
             },
             {
-              "fr": "histoires",
-              "zh": "故事"
+              "fr": "montréal",
+              "zh": "蒙特利尔"
             },
             {
-              "fr": "marqué",
-              "zh": "品牌"
+              "fr": "refuge",
+              "zh": "避难所"
             }
           ]
         }
@@ -1686,6 +1686,380 @@
           "fr": "donald",
           "zh": "唐纳德"
         }
+      ],
+      "transcript": [
+        {
+          "start": 3.0,
+          "end": 4.7,
+          "fr": "Bonjour à toutes et à tous.",
+          "zh": "大家好。"
+        },
+        {
+          "start": 4.7,
+          "end": 11.2,
+          "fr": "Nous sommes le lundi 28 décembre. Il est 17 heures, ici, à Paris. Une heure de moins en temps universel.",
+          "zh": "现在是 12 月 28 日星期一下午 5 点。在巴黎这里。比世界标准时间少一小时。"
+        },
+        {
+          "start": 11.2,
+          "end": 13.1,
+          "fr": "Le Journal en français facile.",
+          "zh": "简单法语的《华尔街日报》。"
+        },
+        {
+          "start": 13.1,
+          "end": 13.9,
+          "fr": "Diane Berger.",
+          "zh": "黛安·伯杰。"
+        },
+        {
+          "start": 13.9,
+          "end": 14.6,
+          "fr": "À la une :",
+          "zh": "新闻中："
+        },
+        {
+          "start": 14.6,
+          "end": 21.8,
+          "fr": "Le bombardement américain à Cuba. Donald Trump se félicite, malgré les critiques nombreuses partout sur la planète.",
+          "zh": "美国轰炸古巴。尽管全世界都受到无数批评，唐纳德·特朗普还是对自己表示祝贺。"
+        },
+        {
+          "start": 21.8,
+          "end": 34.8,
+          "fr": "D'après le président des États-Unis, Cuba développait des « armes sophistiquées » et l'île servait de base pour des puissances étrangères « menaçantes ». Un « faux prétexte », répond le gouvernement cubain.",
+          "zh": "据美国总统称，古巴正在开发“尖端武器”，该岛成为“威胁”外国势力的基地。古巴政府回应称，这是“虚假借口”。"
+        },
+        {
+          "start": 34.8,
+          "end": 46.3,
+          "fr": "Les enquêteurs essayent de comprendre ce qui a mené au drame, samedi dernier, au concert du rappeur Tiakola à Yaoundé, quand une bousculade a fait 21 morts parmi les fans de l'artiste.",
+          "zh": "调查人员正在试图了解上周六说唱歌手蒂亚科拉在雅温得举行的音乐会上发生的悲剧，当时发生的踩踏事件导致这位艺术家的 21 名粉丝死亡。"
+        },
+        {
+          "start": 46.3,
+          "end": 61.7,
+          "fr": "Et puis comment montrer sur une carte météo qu'il fait, par exemple, 45 °C quand le rouge foncé sert déjà pour les 40 °C ? Avec le réchauffement climatique, les spécialistes ont dû revoir leur nuancier – la palette des couleurs qu'ils utilisent.",
+          "zh": "那么，当深红色已经用于 40°C 时，如何在天气图上显示它是 45°C？随着全球变暖，专家们不得不检查他们的色卡——他们使用的调色板。"
+        },
+        {
+          "start": 61.7,
+          "end": 78.9,
+          "fr": "Jusqu'où iront les États-Unis à Cuba ? Quelques heures après une première attaque contre le port de La Havane, Donald Trump vient d'annoncer, en conférence de presse, qu'il n'exclut pas d'aller « jusqu'au bout », je cite, avec le régime communiste. Bonjour, Daniel Vallot.",
+          "zh": "美国在古巴会走多远？在哈瓦那港遭受第一次袭击几个小时后，唐纳德·特朗普刚刚在新闻发布会上宣布，我引用的话，他不排除与共产主义政权“到底”。你好，丹尼尔·瓦洛特。"
+        },
+        {
+          "start": 78.9,
+          "end": 79.5,
+          "fr": "Bonjour.",
+          "zh": "早上好。"
+        },
+        {
+          "start": 79.5,
+          "end": 89.1,
+          "fr": "Commençons par les faits, par le déroulé de l'attaque : des F-35 – des avions de combat furtifs, discrets – ont frappé le port de La Havane dans la nuit.",
+          "zh": "让我们从事实开始，从攻击的展开开始：F-35——隐形、谨慎的战斗机——在夜间袭击了哈瓦那港。"
+        },
+        {
+          "start": 89.1,
+          "end": 102.7,
+          "fr": "Oui. L'opération s'est déroulée à 3 heures du matin heure locale, 6 heures en temps universel. Et selon le président américain, Donald Trump, ce sont 32 bombes guidées qui ont été utilisées par les avions américains.",
+          "zh": "是的。手术于当地时间凌晨 3 点、世界标准时间早上 6 点进行。据美国总统唐纳德·特朗普称，美国飞机使用了 32 枚制导炸弹。"
+        },
+        {
+          "start": 102.7,
+          "end": 118.5,
+          "fr": "Les frappes ont ciblé des installations militaires et le chantier naval du port de La Havane, où Cuba construisait et testait des drones d'attaque, selon Donald Trump, dans une conférence de presse donnée depuis sa résidence de Mar-a-Lago, en Floride.",
+          "zh": "唐纳德·特朗普在佛罗里达州海湖庄园的住所举行的新闻发布会上表示，这次袭击的目标是哈瓦那港的军事设施和造船厂，古巴正在那里建造和测试攻击无人机。"
+        },
+        {
+          "start": 118.5,
+          "end": 130.1,
+          "fr": "Le président américain a, également, accusé Cuba de servir – je cite – de « base » pour l'espionnage et d'autres activités « menaçantes » de puissances étrangères contre les États-Unis.",
+          "zh": "美国总统还指责古巴——我引用——作为外国势力针对美国的间谍活动和其他“威胁”活动的“基地”。"
+        },
+        {
+          "start": 130.1,
+          "end": 135.1,
+          "fr": "De son côté, Cuba a dénoncé une attaque illégale et « totalement injustifiée ».",
+          "zh": "古巴则谴责这是一次非法且“完全不合理”的袭击。"
+        },
+        {
+          "start": 135.1,
+          "end": 143.5,
+          "fr": "Oui. Cuba n'a jamais cherché à se doter d'armes offensives menaçant les États-Unis, a déclaré le président cubain, Miguel Diaz-Canel.",
+          "zh": "是的。古巴总统米格尔·迪亚斯-卡内尔表示，古巴从未寻求获得威胁美国的进攻性武器。"
+        },
+        {
+          "start": 143.5,
+          "end": 154.3,
+          "fr": "Le dirigeant cubain qui dénonce un « faux prétexte » pour attaquer son pays et qui demande une réunion d'urgence de l'Assemblée générale et du Conseil de sécurité de l'ONU.",
+          "zh": "古巴领导人谴责攻击古巴的“虚假借口”，并呼吁召开联合国大会和联合国安理会紧急会议。"
+        },
+        {
+          "start": 154.3,
+          "end": 166.8,
+          "fr": "Pour leur part, les États-Unis n'ont pas l'intention de lancer de nouvelles frappes. C'est, du moins, ce qu'a déclaré Donald Trump, qui souhaite l'ouverture de négociations, mais sous un délai court.",
+          "zh": "就美国而言，并不打算发动新的打击。至少唐纳德·特朗普是这么说的，他希望谈判能够在很短的时间内开始。"
+        },
+        {
+          "start": 166.8,
+          "end": 178.4,
+          "fr": "Selon le président américain, des discussions vont avoir lieu dès « aujourd'hui et demain ». C'est le chef de la diplomatie américaine, Marco Rubio, qui sera chargé de ces discussions.",
+          "zh": "美国总统表示，讨论将在“今天和明天”进行。美国外交首脑马可·卢比奥将负责这些讨论。"
+        },
+        {
+          "start": 178.4,
+          "end": 188.6,
+          "fr": "Si les dirigeants cubains n'apportent pas les bonnes réponses, « nous n'en resterons pas là », a menacé Donald Trump, qui s'est dit prêt à aller « jusqu'au bout ».",
+          "zh": "唐纳德·特朗普威胁说，如果古巴领导人不能提供正确的答案，“我们不会就此止步”，他表示他已准备好“走到最后”。"
+        },
+        {
+          "start": 188.6,
+          "end": 191.1,
+          "fr": "Daniel Vallot, du service international.",
+          "zh": "Daniel Vallot，来自国际服务部。"
+        },
+        {
+          "start": 191.1,
+          "end": 201.3,
+          "fr": "Les frappes américaines sont très critiquées et pas juste à Cuba. Les voisins des États-Unis, pour commencer. Le Canada se dit « fortement préoccupé » – inquiet.",
+          "zh": "美国的空袭受到广泛批评，而不仅仅是在古巴。首先是美国的邻国。加拿大表示“强烈关注”——担心。"
+        },
+        {
+          "start": 201.3,
+          "end": 214.7,
+          "fr": "La présidente du Mexique, Claudia Sheinbaum, demande, quant à elle, le respect « sans condition » de la souveraineté de l'île. Plus loin, le Kremlin condamne une « agression flagrante » – évidente – des États-Unis.",
+          "zh": "墨西哥总统克劳迪娅·谢因鲍姆呼吁“无条件”尊重该岛的主权。此外，克里姆林宫谴责美国的“公然侵略”——这是显而易见的。"
+        },
+        {
+          "start": 214.7,
+          "end": 226.2,
+          "fr": "L'Union européenne appelle à la « retenue ». Emmanuel Macron, le président français, souligne que l'attaque a été menée « en violation [du] » – contrairement au – droit international.",
+          "zh": "欧盟呼吁“克制”。法国总统埃马纽埃尔·马克龙强调，这次袭击是“违反”——违背——国际法的。"
+        },
+        {
+          "start": 226.2,
+          "end": 233.5,
+          "fr": "« Nous n'avons pas besoin d'une nouvelle guerre », ajoute, de son côté, le ministre italien des Affaires étrangères.",
+          "zh": "“我们不需要一场新的战争，”意大利外交部长补充道。"
+        },
+        {
+          "start": 233.5,
+          "end": 249.1,
+          "fr": "Parmi les quelques pays qui prennent la défense de Washington, la Colombie : pour Abelardo de la Espriella – le président très à droite du pays –, « le monde libre », je cite, « ne peut continuer à tolérer cette dictature communiste et meurtrière.",
+          "zh": "在捍卫华盛顿的少数国家中，哥伦比亚：对于该国极右翼总统阿韦拉多·德拉埃斯普里埃拉来说，“自由世界”，我引用的话，“不能继续容忍这种共产主义和凶残的独裁统治。"
+        },
+        {
+          "start": 249.1,
+          "end": 258.2,
+          "fr": "» L'évolution de la situation à Cuba, c'est aussi à suivre sur notre site internet, avec un fil d'actualité en direct. Rendez-vous sur www.rfi.fr.",
+          "zh": "» 古巴局势的演变也可以在我们的网站上通过实时新闻动态进行关注。访问 www.rfi.fr。"
+        },
+        {
+          "start": 258.2,
+          "end": 260.1,
+          "fr": "Le Journal en français facile.",
+          "zh": "简单法语的《华尔街日报》。"
+        },
+        {
+          "start": 260.1,
+          "end": 260.8,
+          "fr": "RFI.",
+          "zh": "射频干扰。"
+        },
+        {
+          "start": 260.8,
+          "end": 264.5,
+          "fr": "Il est maintenant quasiment 17 h 05 à Yaoundé, au Cameroun.",
+          "zh": "现在已经快下午 5 点 05 分了。在喀麦隆雅温得。"
+        },
+        {
+          "start": 264.5,
+          "end": 276.4,
+          "fr": "Tiakola annonce l'annulation du reste de sa tournée africaine, après le drame de samedi dernier. Une bousculade, un mouvement de foule a fait 21 morts et 31 blessés juste avant son concert.",
+          "zh": "在上周六的戏剧性事件之后，蒂亚科拉宣布取消剩余的非洲巡演。就在他的音乐会前夕，发生了踩踏和人群骚动，造成 21 人死亡、31 人受伤。"
+        },
+        {
+          "start": 276.4,
+          "end": 290.3,
+          "fr": "Le gouvernement camerounais annonce l'arrestation des organisateurs de l'événement. Une enquête est ouverte pour comprendre ce qui s'est passé. Et, sur internet, Richard Onanena, beaucoup racontent une situation chaotique.",
+          "zh": "喀麦隆政府宣布逮捕该活动的组织者。正在进行调查以了解发生了什么。理查德·奥纳内纳 (Richard Onanena) 在互联网上，许多人都在谈论混乱的局势。"
+        },
+        {
+          "start": 290.3,
+          "end": 304.8,
+          "fr": "Deux jours après le drame, les internautes ne décolèrent pas. Ils égrainent un chapelet de mises en cause. D'abord, l'ouverture tardive des portes, autour de 17 heures, alors que la foule s'impatientait depuis plus de deux heures.",
+          "zh": "悲剧发生两天后，网民的情绪并未平静。他们列出了一连串的指控。首先，开门时间很晚，大约是下午 5 点左右，当时人群已经不耐烦了两个多小时。"
+        },
+        {
+          "start": 304.8,
+          "end": 311.0,
+          "fr": "Les réseaux sociaux questionnent, notamment, le comportement des militaires chargés de la sécurité.",
+          "zh": "社交网络尤其质疑负责安全的士兵的行为。"
+        },
+        {
+          "start": 311.0,
+          "end": 323.6,
+          "fr": "Ils sont accusés d'avoir racketté des spectateurs détenteurs de billet pour les laisser entrer, alors même qu'ils laissaient passer d'autres personnes non détentrices de billet contre un peu d'argent.",
+          "zh": "他们被指控勒索持票观众让他们入场，即使他们以一点钱让其他没有门票的人通过。"
+        },
+        {
+          "start": 323.6,
+          "end": 331.3,
+          "fr": "Des internautes parlent, aussi, d'un problème de gestion de la foule à l'entrée du portail principal où a eu lieu le drame.",
+          "zh": "网民还讨论了发生悲剧的正门入口处的人群管理问题。"
+        },
+        {
+          "start": 331.3,
+          "end": 346.0,
+          "fr": "Ils décrivent des portails fermés, puis ouverts dans le chaos, ce qui aurait engendré des poussées vers l'intérieur et la violente bousculade qui a coûté la vie à 21 personnes. Le choix du stade militaire est, par ailleurs, critiqué.",
+          "zh": "他们描述说，大门在混乱中关闭，然后又打开，这会导致人们向内推挤并发生暴力踩踏事件，导致 21 人丧生。军事体育场的选择也受到了批评。"
+        },
+        {
+          "start": 346.0,
+          "end": 355.0,
+          "fr": "Avant l'événement, déjà, plusieurs internautes attiraient l'attention sur la capacité limitée de ce stade pour un artiste du niveau de Tiakola.",
+          "zh": "在活动开始之前，一些互联网用户就提请注意这个体育场对于蒂科拉级别的艺术家来说容量有限。"
+        },
+        {
+          "start": 355.0,
+          "end": 363.3,
+          "fr": "Le stade militaire a une capacité de 5 000 places, selon le gouvernement, alors que les organisateurs attendaient 15 000 spectateurs.",
+          "zh": "据政府称，该军事体育场可容纳 5,000 个座位，而组织者预计可容纳 15,000 名观众。"
+        },
+        {
+          "start": 363.3,
+          "end": 371.6,
+          "fr": "Le ministre de la Communication a annoncé, hier, que les organisateurs avaient été appréhendés et que des enquêtes ont été ouvertes.",
+          "zh": "交通部长昨天宣布，组织者已被逮捕，并已开始调查。"
+        },
+        {
+          "start": 371.6,
+          "end": 386.3,
+          "fr": "Des internautes, comme le rappeur engagé Xzafrane, craignent que la procédure ne conduise pas à sanctionner les responsables. Le journaliste Boney Philippe lançait, lui, dans son émission de débat dominical : « Il ne se passera rien.",
+          "zh": "互联网用户，比如忠诚的说唱歌手 Xzafrane，担心这一程序不会导致责任人受到惩罚。记者博尼·菲利普在周日的辩论节目中表示：“什么都不会发生。"
+        },
+        {
+          "start": 386.3,
+          "end": 388.3,
+          "fr": "» Richard Onanena, Yaoundé, RFI.",
+          "zh": "» 理查德·奥纳内纳 (Richard Onanena)，雅温得，RFI。"
+        },
+        {
+          "start": 388.3,
+          "end": 394.4,
+          "fr": "On reste sur le continent africain, avec l'inquiétude de l'ONU concernant la situation au Soudan.",
+          "zh": "我们留在非洲大陆，联合国关注苏丹的局势。"
+        },
+        {
+          "start": 394.4,
+          "end": 406.8,
+          "fr": "Le chef de l'ONU, Antonio Guterres, réclame l'arrêt des attaques à la frontière entre le pays et l'Éthiopie, après, notamment, une attaque, vendredi, à la ville de Gallabat, tout à l'est du Soudan.",
+          "zh": "联合国秘书长安东尼奥·古特雷斯呼吁停止对该国与埃塞俄比亚边境的袭击，特别是在周五苏丹远东地区加拉巴特镇发生袭击事件之后。"
+        },
+        {
+          "start": 406.8,
+          "end": 419.2,
+          "fr": "Le gouvernement soudanais accuse régulièrement l'Éthiopie d'abriter et de soutenir des troupes des FSR – les Forces de soutien rapide –, le groupe paramilitaire en guerre contre l'armée officielle.",
+          "zh": "苏丹政府经常指责埃塞俄比亚庇护和支持快速支援部队（RSF）的部队，该部队是与官方军队交战的准军事组织。"
+        },
+        {
+          "start": 419.2,
+          "end": 433.0,
+          "fr": "Refoulée à la frontière. L'ancienne Première ministre du Bangladesh, Sheikh Hasina, reste en Inde. Elle n'a pas pu revenir dans son pays, tout à l'heure. D'après son récit, le portail est resté fermé au poste-frontière.",
+          "zh": "被推回边境。孟加拉国前总理谢赫·哈西娜仍留在印度。她现在无法回国。根据他的说法，边境哨所的大门仍然关闭。"
+        },
+        {
+          "start": 433.0,
+          "end": 437.6,
+          "fr": "Des camions et des conteneurs ont été installés pour l'empêcher de passer.",
+          "zh": "安装了卡车和集装箱以防止其通过。"
+        },
+        {
+          "start": 437.6,
+          "end": 448.5,
+          "fr": "Une révolte étudiante l'avait chassée du pouvoir et du pays, il y a deux ans et demi ; des manifestations violemment réprimées, il y avait eu au moins 1 400 personnes tuées.",
+          "zh": "两年半前，一场学生叛乱让她失去了权力和国家。抗议活动遭到暴力镇压，至少有1400人死亡。"
+        },
+        {
+          "start": 448.5,
+          "end": 457.3,
+          "fr": "Et, depuis, un tribunal spécial du Bangladesh a condamné à mort Sheikh Hasina par contumace, c'est-à-dire à distance – sans qu'elle soit là.",
+          "zh": "此后，孟加拉国的一个特别法庭在缺席的情况下判处谢赫·哈西娜死刑，也就是说远程判处她死刑，而她并不在场。"
+        },
+        {
+          "start": 457.3,
+          "end": 466.6,
+          "fr": "Rouge vif, corail, tomate, bordeaux. Vous l'avez sûrement constaté sur les cartes météo, il y a de plus en plus de rouges et des rouges différents.",
+          "zh": "亮红色、珊瑚色、番茄色、酒红色。你一定注意到了，天气图上的红色越来越多，而且红色也越来越多。"
+        },
+        {
+          "start": 466.6,
+          "end": 474.4,
+          "fr": "Les spécialistes essaient de s'adapter, alors qu'on n'arrête pas d'enregistrer des records de chaleur partout sur la planète.",
+          "zh": "专家们正在努力适应，而我们则继续记录全球各地的高温记录。"
+        },
+        {
+          "start": 474.4,
+          "end": 488.4,
+          "fr": "C'est le résultat du changement climatique, auquel il faut ajouter, cette année, l'influence du phénomène météo El Niño. Sauf que les scientifiques ont un problème, Jeanne Richard : les rouges ne vont bientôt plus suffire.",
+          "zh": "这是气候变化的结果，今年我们还必须加上厄尔尼诺天气现象的影响。除了科学家们有一个问题之外，珍妮·理查德：红色很快就不再足够了。"
+        },
+        {
+          "start": 488.4,
+          "end": 500.8,
+          "fr": "Sur les cartes météo, quand on voit du rouge, on sait qu'il va faire chaud. Et, plus ce rouge est foncé, plus les températures sont élevées. Problème : toute la palette des rouges est déjà déployée.",
+          "zh": "在天气地图上，当你看到红色时，你就知道天气会很热。而且，红色越深，温度越高。问题：整个红色调色板已经部署。"
+        },
+        {
+          "start": 500.8,
+          "end": 520.9,
+          "fr": "Les douze dernières années ont, en effet, été les plus chaudes jamais enregistrées, selon l'Organisation mondiale de la météorologie, et 2026 est en bonne position pour être dans le trio de tête, après un été caniculaire dans l'hémisphère nord et des mois d'octobre et de novembre qui ont, eux aussi, battu des records.",
+          "zh": "事实上，根据世界气象组织的数据，过去 12 年是有记录以来最热的一年，而在北半球经历了炎热的夏季以及同样打破记录的 10 月和 11 月之后，2026 年很有可能跻身前三。"
+        },
+        {
+          "start": 520.9,
+          "end": 529.6,
+          "fr": "« Nous sommes entrés dans une nouvelle ère d'extrêmes climatiques », alertait, récemment, le secrétaire général de l'ONU, Antonio Guterres.",
+          "zh": "联合国秘书长安东尼奥·古特雷斯最近警告说：“我们已经进入了一个极端气候的新时代。”"
+        },
+        {
+          "start": 529.6,
+          "end": 544.7,
+          "fr": "Pour en témoigner, les scientifiques du programme Copernicus ont, donc, revu leur nuancier, qu'ils ne jugeaient plus à la hauteur. Désormais, sur les cartes est apparu un mauve grisâtre qui tend vers le blanc à mesure que le mercure grimpe.",
+          "zh": "为了证明这一点，哥白尼计划的科学家们修改了他们的比色图表，他们认为该图表不再符合标准。从现在开始，地图上出现灰紫色，随着水银上升，颜色逐渐趋于白色。"
+        },
+        {
+          "start": 544.7,
+          "end": 557.4,
+          "fr": "Un « violet boueux », selon le média américain spécialisé Grist. Un « rouge laid » pour l'agence de presse AP, qui recouvre déjà, ces derniers mois, de larges pans de l'hémisphère nord et de l'équateur.",
+          "zh": "据美国专业媒体 Grist 报道，这是一种“泥紫色”。美联社新闻机构的“丑陋红色”近几个月已经覆盖了北半球和赤道的大部分地区。"
+        },
+        {
+          "start": 557.4,
+          "end": 562.9,
+          "fr": "Pas très joli à voir, en effet, à l'image des conséquences du réchauffement planétaire.",
+          "zh": "事实上，这并不是一个非常美丽的景象，就像全球变暖的后果一样。"
+        },
+        {
+          "start": 562.9,
+          "end": 568.3,
+          "fr": "Jeanne Richard, du service environnement, pour terminer ce Journal en français facile.",
+          "zh": "来自环境部门的珍妮·理查德 (Jeanne Richard) 用简单的法语完成了这本日记。"
+        },
+        {
+          "start": 568.3,
+          "end": 584.0,
+          "fr": "J'en rappelle l'information principale : ces frappes américaines sur Cuba, il y a quelques heures. Donald Trump assure que l'île développait des armes dangereuses. Le gouvernement cubain dénonce, de son côté, une « agression totalement injustifiée ».",
+          "zh": "我记得主要信息：美国几个小时前对古巴的袭击。唐纳德·特朗普保证该岛正在开发危险武器。古巴政府则谴责这是“完全无理的侵略”。"
+        },
+        {
+          "start": 584.0,
+          "end": 596.0,
+          "fr": "Si vous souhaitez encore travailler votre français, je vous renvoie vers notre site dédié : francaisfacile.rfi.fr, avec, notamment, le script du journal et des exercices pour vous entraîner.",
+          "zh": "如果您仍然想学习法语，我建议您访问我们的专用网站：francaisfacile.rfi.fr，其中特别提供报纸脚本和练习练习。"
+        }
       ]
     },
     {
@@ -1715,6 +2089,404 @@
         {
           "fr": "kinshasa",
           "zh": "金沙萨"
+        }
+      ],
+      "transcript": [
+        {
+          "start": 3.0,
+          "end": 4.7,
+          "fr": "Bonjour à toutes et à tous.",
+          "zh": "大家好。"
+        },
+        {
+          "start": 4.7,
+          "end": 5.3,
+          "fr": "RFI.",
+          "zh": "射频干扰。"
+        },
+        {
+          "start": 5.3,
+          "end": 9.4,
+          "fr": "À Paris et Kinshasa, il est 17 heures. 16 heures temps universel.",
+          "zh": "在巴黎和金沙萨，时间是下午 5 点。下午 4 点世界时间。"
+        },
+        {
+          "start": 9.4,
+          "end": 11.3,
+          "fr": "Le Journal en français facile.",
+          "zh": "简单法语的《华尔街日报》。"
+        },
+        {
+          "start": 11.3,
+          "end": 12.4,
+          "fr": "Adrien Delgrange.",
+          "zh": "阿德里安·德尔格朗日。"
+        },
+        {
+          "start": 12.4,
+          "end": 13.6,
+          "fr": "Soyez les bienvenus.",
+          "zh": "欢迎。"
+        },
+        {
+          "start": 13.6,
+          "end": 15.7,
+          "fr": "Nous sommes le 25 décembre 2026.",
+          "zh": "现在是 2026 年 12 月 25 日。"
+        },
+        {
+          "start": 15.7,
+          "end": 17.6,
+          "fr": "Au sommaire de cette édition :",
+          "zh": "本版内容："
+        },
+        {
+          "start": 17.6,
+          "end": 30.5,
+          "fr": "Nous sommes, dans un instant, en République démocratique du Congo, où les habitants de Kinshasa – la capitale – sont victimes de très graves inondations. Il y a de très nombreux morts et plusieurs disparus.",
+          "zh": "一会儿我们就到了刚果民主共和国，首都金沙萨的居民遭受了非常严重的洪水袭击。多人死亡，多人失踪。"
+        },
+        {
+          "start": 30.5,
+          "end": 44.3,
+          "fr": "Ukraine et Russie. Les deux pays vont-ils s'entendre, se mettre d'accord pour prolonger, pour faire durer encore quelques jours un arrêt des combats ? C'est ce que nous verrons, dans un instant, avec Sophia Khatsenkova.",
+          "zh": "乌克兰和俄罗斯。两国会和睦相处，同意延长停战几天吗？这就是我们稍后将在索菲亚·哈岑科娃 (Sophia Khatsenkova) 身上看到的。"
+        },
+        {
+          "start": 44.3,
+          "end": 52.3,
+          "fr": "Le retour à haut risque de Sheikh Hasina au Bangladesh. L'ancienne Première ministre est attendue dans son pays lundi prochain.",
+          "zh": "谢赫·哈西娜高风险返回孟加拉国。这位前总理预计下周一将抵达她的国家。"
+        },
+        {
+          "start": 52.3,
+          "end": 60.3,
+          "fr": "En France, quand la période de Noël est, aussi, un terrain de campagne électorale. C'est ce que nous verrons avec Marie Lecoq.",
+          "zh": "在法国，圣诞节期间也是竞选的场地。这就是我们将在玛丽·勒科克身上看到的。"
+        },
+        {
+          "start": 60.3,
+          "end": 73.2,
+          "fr": "Et puis, enfin, le verbe haut, l'[uppercut] facile. Le boxeur tchatcheur Cédric Doumbé a mis K.-O., la nuit dernière, Jake Paul. Et nous entendrons, dans ce journal, Cédric Doumbé commenter cette victoire.",
+          "zh": "最后，高位动词，简单的[上勾拳]。健谈的拳击手塞德里克·杜姆贝 (Cédric Doumbé) 昨晚击倒了杰克·保罗 (Jake Paul)。我们将在本报中听到塞德里克·杜姆贝 (Cédric Doumbé) 对这一胜利的评论。"
+        },
+        {
+          "start": 73.2,
+          "end": 83.2,
+          "fr": "De l'eau devrait encore tomber du ciel sur Kinshasa dans la soirée, ce qui ne va pas faciliter les recherches. Douze personnes sont toujours portées disparues.",
+          "zh": "晚上金沙萨的天上应该还会有水落下来，这不会让搜索变得更容易。目前仍有十二人失踪。"
+        },
+        {
+          "start": 83.2,
+          "end": 94.1,
+          "fr": "Elles ne répondent pas à l'appel depuis ces inondations du début de semaine à Kinshasa. Douze disparus et au moins 115 morts, selon un bilan encore provisoire des autorités.",
+          "zh": "自金沙萨本周初发生洪水以来，他们尚未回应这一呼吁。根据当局的临时报告，有 12 人失踪，至少 115 人死亡。"
+        },
+        {
+          "start": 94.1,
+          "end": 108.7,
+          "fr": "De fortes pluies, des trombes d'eau se sont abattues sur la capitale congolaise, provoquant des inondations meurtrières. Les dégâts matériels sont, aussi, impressionnants. Des maisons se sont effondrées, des routes ont été coupées.",
+          "zh": "刚果首都遭遇暴雨和倾盆大雨，引发致命洪水。物质损失也令人印象深刻。房屋倒塌，道路被切断。"
+        },
+        {
+          "start": 108.7,
+          "end": 118.8,
+          "fr": "Témoignage, à présent, de Jacques Issongo. Il habite un des quartiers de Mososo, dans la commune de Limete, près de Kinshasa. Et il nous raconte ce qu'il a vécu.",
+          "zh": "现在，雅克·伊松戈的证词。他住在金沙萨附近利梅特公社莫索索的一个街区。他告诉我们他的经历。"
+        },
+        {
+          "start": 118.8,
+          "end": 127.9,
+          "fr": "« Hier, la nuit, aux alentours de 22 heures, la rivière avait déjà commencé à quitter son lit et les eaux commençaient à attaquer les domiciles.",
+          "zh": "“昨天晚上10点左右，河水已经开始离开河床，水开始袭击房屋。"
+        },
+        {
+          "start": 127.9,
+          "end": 143.7,
+          "fr": "Aux alentours de 23 heures, beaucoup de murs ont cédé et des eaux sont montées jusqu'au niveau des épaules dans certaines résidences, comme chez moi par exemple, où j'ai presque tout perdu, parce que je n'ai pas eu le temps d'évacuer quoi que ce soit.",
+          "zh": "晚上 11 点左右，一些住宅的许多墙壁倒塌，水位升至肩部高度，例如我家，我几乎失去了一切，因为我没有时间疏散任何东西。"
+        },
+        {
+          "start": 143.7,
+          "end": 156.2,
+          "fr": "Heureusement, madame et les enfants ont quitté la maison sous cette forte pluie, avec le risque d'électrofication et même de pouvoir être emportés par le courant des eaux qui passaient sur l'avenue.",
+          "zh": "幸运的是，太太和孩子们在大雨中离开了家，冒着触电的危险，甚至被沿着大道流过的水流冲走。"
+        },
+        {
+          "start": 156.2,
+          "end": 171.2,
+          "fr": "Et nous, cette nuit, on n'a pas fermé l'œil, parce qu'on ne trouvait nulle part où aller. On était coincés, parce que, partout, il y avait des eaux. Non, mais, en ce moment-ci, il y a plus d'eau. Elle a baissé. On sort matelas et chaises.",
+          "zh": "我们昨晚一夜没睡，因为我们找不到地方可去。我们被困住了，因为到处都是水。没有，但现在水更多了。她下去了。我们拿出床垫和椅子。"
+        },
+        {
+          "start": 171.2,
+          "end": 178.9,
+          "fr": "On tente de récupérer ce qu'on peut. Nous avons les enfants qui devaient, aujourd'hui, fêter Noël. Ils ne le peuvent pas. »",
+          "zh": "我们尽力挽救一切。我们本来应该今天庆祝圣诞节的孩子们。他们不能。 »"
+        },
+        {
+          "start": 178.9,
+          "end": 192.0,
+          "fr": "Témoignage de cet habitant qui vit près de Kinshasa recueilli par Liza Fabbian. Une situation toujours très évolutive sur place et nous serons à Kinshasa, notamment dans Afrique Soir, 18 h 30 temps universel.",
+          "zh": "丽莎·法比安收集的这位住在金沙萨附近的居民的证词。现场情况仍在不断变化，我们将在金沙萨，特别是下午 6:30 举行的《非洲晚报》。世界时间。"
+        },
+        {
+          "start": 192.0,
+          "end": 205.2,
+          "fr": "Au Vatican. Il a lancé un appel à la paix et à la solidarité. Pour Noël, le pape Léon XIV dénonce les guerres et les souffrances des populations civiles – celles et ceux qui n'ont rien à voir avec les guerres.",
+          "zh": "在梵蒂冈。他呼吁和平与团结。圣诞节期间，教皇利奥十四世谴责战争和平民——那些与战争无关的人——的苦难。"
+        },
+        {
+          "start": 205.2,
+          "end": 218.9,
+          "fr": "Il a, notamment, évoqué l'Ukraine, Gaza, mais, aussi, le Soudan. Il a, aussi, alerté sur les dangers de l'intelligence artificielle. Ou encore il a appelé à placer la dignité humaine au-dessus des intérêts économiques.",
+          "zh": "他特别提到了乌克兰、加沙，还有苏丹。他还警告人工智能的危险。或者他呼吁将人的尊严置于经济利益之上。"
+        },
+        {
+          "start": 218.9,
+          "end": 223.9,
+          "fr": "Autrement dit que l'humain doit toujours passer avant les intérêts financiers.",
+          "zh": "换句话说，人的利益永远高于经济利益。"
+        },
+        {
+          "start": 223.9,
+          "end": 225.7,
+          "fr": "Le Journal en français facile.",
+          "zh": "简单法语的《华尔街日报》。"
+        },
+        {
+          "start": 225.7,
+          "end": 233.2,
+          "fr": "Russie - Ukraine. Le cessez-le-feu temporaire. Cette trêve de Noël doit prendre fin ce soir, 21 heures temps universel.",
+          "zh": "俄罗斯-乌克兰。暂时停火。圣诞节休战必须在今晚 9 点结束。世界时间。"
+        },
+        {
+          "start": 233.2,
+          "end": 245.7,
+          "fr": "Après plusieurs heures d'accalmie sur le front, les Européens appellent à prolonger, à faire durer cette pause dans les combats jusqu'à la fin des fêtes de fin d'année. Sophia Khatsenkova, bonjour.",
+          "zh": "在前线平静了几个小时之后，欧洲人呼吁将战斗暂停时间延长到年终假期结束。索菲亚·哈岑科娃，你好。"
+        },
+        {
+          "start": 245.7,
+          "end": 246.3,
+          "fr": "Bonjour.",
+          "zh": "早上好。"
+        },
+        {
+          "start": 246.3,
+          "end": 254.7,
+          "fr": "La question est, désormais, de savoir si Moscou et Kiev peuvent s'accorder pour prolonger, faire durer cette trêve jusqu'au 8 janvier.",
+          "zh": "现在的问题是莫斯科和基辅是否可以同意将停战期限延长至1月8日。"
+        },
+        {
+          "start": 254.7,
+          "end": 269.7,
+          "fr": "Écoutez, pour le moment, aucun accord n'a été annoncé pour prolonger cette pause dans les combats. L'Union européenne et plusieurs pays, dont la France, demandent que les armes se taisent pendant toute la période des fêtes de fin d'année.",
+          "zh": "看，目前还没有宣布延长战斗暂停的协议。欧盟和包括法国在内的多个国家呼吁在年终假期期间保持枪声不响。"
+        },
+        {
+          "start": 269.7,
+          "end": 275.7,
+          "fr": "Mais le président russe, Vladimir Poutine, affirme que cette possibilité n'a pas été discutée.",
+          "zh": "但俄罗斯总统弗拉基米尔·普京表示，尚未讨论这种可能性。"
+        },
+        {
+          "start": 275.7,
+          "end": 285.1,
+          "fr": "Depuis mercredi soir, la situation est plus calme en Ukraine, même si les deux pays s'accusent d'avoir continué certaines attaques malgré leur accord.",
+          "zh": "自周三晚间以来，乌克兰局势趋于平静，尽管两国互相指责对方不顾协议继续实施某些袭击。"
+        },
+        {
+          "start": 285.1,
+          "end": 295.4,
+          "fr": "Ces deux jours de calme relatif ont permis à certains Ukrainiens de célébrer Noël plus tranquillement. Un moment de calme qui risque de ne pas durer très longtemps.",
+          "zh": "这两天的相对平静让一些乌克兰人更加平静地庆祝圣诞节。短暂的平静可能不会持续太久。"
+        },
+        {
+          "start": 295.4,
+          "end": 309.4,
+          "fr": "En l'absence de cette prolongation, les Ukrainiens devront attendre le 31 décembre pour bénéficier d'une nouvelle pause de 48 heures avant un troisième arrêt des combats, à l'occasion du Noël orthodoxe, du 6 au 8 janvier.",
+          "zh": "如果没有延期，乌克兰人必须等到 12 月 31 日才能享受新的 48 小时休息时间，然后才能在 1 月 6 日至 8 日东正教圣诞节之际第三次停止战斗。"
+        },
+        {
+          "start": 309.4,
+          "end": 313.9,
+          "fr": "Sophia Khatsenkova dans votre Journal en français facile. Merci, Sophia.",
+          "zh": "索菲亚·哈岑科娃 (Sophia Khatsenkova) 在您的日记中以简单法语撰写。谢谢你，苏菲。"
+        },
+        {
+          "start": 313.9,
+          "end": 328.7,
+          "fr": "Le retour à haut risque de Sheikh Hasina au Bangladesh. Deux ans après avoir été chassée du pouvoir, l'ancienne Première ministre du Bangladesh veut rentrer dans son pays. Elle est, à l'heure actuelle, en Inde, où elle a trouvé refuge.",
+          "zh": "谢赫·哈西娜高风险返回孟加拉国。被赶下台两年后，孟加拉国前总理希望返回自己的国家。她目前在印度，并在那里找到了避难所。"
+        },
+        {
+          "start": 328.7,
+          "end": 338.1,
+          "fr": "Sheikh Hasina a été condamnée à mort par son pays pour le rôle qu'elle aurait joué dans des manifestations étudiantes où il y a eu de nombreux morts.",
+          "zh": "谢赫·哈西娜因涉嫌在导致多人死亡的学生抗议活动中所扮演的角色而被她的国家判处死刑。"
+        },
+        {
+          "start": 338.1,
+          "end": 352.2,
+          "fr": "Son retour au Bangladesh est annoncé pour lundi prochain, le 28 décembre, mais les autorités préviennent qu'elle sera arrêtée dès qu'elle posera le pied dans le pays. Une perspective qui fait craindre de nouvelles violences.",
+          "zh": "她将于下周一（12 月 28 日）返回孟加拉国，但当局警告说，她一踏上该国就会被捕。这一前景引发了人们对进一步暴力的担忧。"
+        },
+        {
+          "start": 352.2,
+          "end": 362.1,
+          "fr": "En France, c'est le dernier Noël avant l'élection présidentielle. Élection prévue dans un peu plus de quatre mois ; pour rappel, les 11 et 25 avril prochain.",
+          "zh": "在法国，这是总统选举前的最后一个圣诞节。预计选举将在四个多月后举行；提醒一下，4 月 11 日至 25 日。"
+        },
+        {
+          "start": 362.1,
+          "end": 371.0,
+          "fr": "Alors, les candidates et les candidats comptent bien profiter des fêtes de fin d'année pour continuer à faire entendre leur voix. Marie Lecoq.",
+          "zh": "因此，候选人打算利用年终假期继续发出自己的声音。玛丽·勒科克。"
+        },
+        {
+          "start": 371.0,
+          "end": 383.2,
+          "fr": "Même à Noël, la course à l'Élysée ne connaît pas de trêve. Les candidats profitent des fêtes pour occuper le terrain, au sens propre comme au figuré pour le candidat communiste, Fabien Roussel.",
+          "zh": "即使在圣诞节，爱丽舍宫的争夺也没有喘息的机会。候选人们利用假期占据了共产主义候选人法比安·鲁塞尔(Fabien Roussel)的阵地。"
+        },
+        {
+          "start": 383.2,
+          "end": 392.4,
+          "fr": "« Et voilà, un beau footing. 10 kilomètres en 49 minutes 30. Un beau défi, une belle compétition avec soi-même. Je vous souhaite un joyeux Noël. »",
+          "zh": "“这样，一次不错的慢跑。49 分钟 30 跑完 10 公里。这是一次巨大的挑战，也是一次与自己的激烈竞争。祝你圣诞快乐。”"
+        },
+        {
+          "start": 392.4,
+          "end": 397.0,
+          "fr": "Pour le candidat Renaissance, Gabriel Attal, l'heure est aux confidences.",
+          "zh": "对于文艺复兴时期的候选人加布里埃尔·阿塔尔来说，秘密的时刻已经到来。"
+        },
+        {
+          "start": 397.0,
+          "end": 404.3,
+          "fr": "« J'ai toujours aimé Noël et je crois que, plus les années passent, plus je l'aime, pour des raisons différentes. »",
+          "zh": "“我一直很喜欢圣诞节，而且我认为，随着时间的推移，出于不同的原因，我会更加喜欢它。 »"
+        },
+        {
+          "start": 404.3,
+          "end": 414.5,
+          "fr": "Ton plus solennel pour Raphaël Glucksmann. C'est dans un bureau, stylo à la main, que le candidat Place publique se prête au jeu, avec un mot clé : la fraternité.",
+          "zh": "你对拉斐尔·格鲁克斯曼最严肃的语气。公共场所候选人在办公室里，手里拿着笔，参与游戏，关键词只有一个：博爱。"
+        },
+        {
+          "start": 414.5,
+          "end": 425.9,
+          "fr": "« Frapper chez le voisin qui n'attend plus personne. Appeler l'ami qui va mal. Réchauffer la relation qui s'est distendue avec vos proches. Posez vos téléphones. Soyez vraiment là. »",
+          "zh": "“拜访不再期待任何人的邻居。给身体不适的朋友打电话。缓和与亲人之间紧张的关系。放下手机。真正在身边。”"
+        },
+        {
+          "start": 425.9,
+          "end": 433.2,
+          "fr": "Quatre minutes de vidéo pour Marine Le Pen. La candidate du RN de s'en prendre sans le nommer à Jean-Luc Mélenchon.",
+          "zh": "玛丽娜·勒庞的四分钟视频。注册护士候选人攻击让-吕克·梅朗雄，但没有点名。"
+        },
+        {
+          "start": 433.2,
+          "end": 447.0,
+          "fr": "« À l'heure où le recours à la violence est devenu, pour certains, une stratégie, voire un programme politique, où les appels à pourrir volontairement les liens sociaux ou familiaux s'expriment de manière décomplexée ».",
+          "zh": "“对于某些人来说，使用暴力已成为一种策略，甚至是一种政治计划，人们以不受约束的方式表达自愿破坏社会或家庭关系的呼声。”"
+        },
+        {
+          "start": 447.0,
+          "end": 463.7,
+          "fr": "Pas de vidéo pour le leader insoumis, mais un tweet. « Les débats de Noël ont porté leurs fruits », se félicitant d'avoir atteint les 550 000 parrainages citoyens. Bref, chacun, à sa manière, tente de s'imposer entre la dinde et la bûche, comme le veut l'expression.",
+          "zh": "没有关于叛逆领导人的视频，但有一条推文。 “圣诞节辩论取得了成果”，他们对获得 55 万公民赞助表示欢迎。简而言之，正如俗话说的那样，每个人都以自己的方式试图站在火鸡和原木之间。"
+        },
+        {
+          "start": 463.7,
+          "end": 476.0,
+          "fr": "En sport, parlons boxe. Dans un combat à l'enjeu plus médiatique que sportif, le Français Cédric Doumbé a battu l'Américain Jake Paul d'un K.-O. spectaculaire. C'était la nuit dernière, à Dubaï.",
+          "zh": "在体育运动中，我们来谈谈拳击。在一场与媒体而非体育问题的比赛中，法国选手塞德里克·杜姆贝 (Cédric Doumbé) 击倒了美国选手杰克·保罗 (Jake Paul)。壮观。那是昨晚在迪拜。"
+        },
+        {
+          "start": 476.0,
+          "end": 489.3,
+          "fr": "Le spécialiste du MMA n'a fait qu'une bouchée de l'ancien influenceur. Même si cette victoire n'a qu'une valeur symbolique sur le plan sportif, elle met Cédric Doumbé encore un peu plus sur le devant de la scène.",
+          "zh": "这位综合格斗专家很快就解决了这位前影响者。尽管这场胜利在体育层面上仅具有象征意义，但它使塞德里克·杜姆贝 (Cédric Doumbé) 更加处于领先地位。"
+        },
+        {
+          "start": 489.3,
+          "end": 495.7,
+          "fr": "Réputé pour son franc-parler, son sens de la formule, le Français n'a pas manqué l'occasion de frimer.",
+          "zh": "这位法国人以直言不讳和规则感而闻名，他并没有错过展示自己的机会。"
+        },
+        {
+          "start": 495.7,
+          "end": 510.6,
+          "fr": "« C'est ce que j'ai toujours dit. Mais, à chaque fois que je dis ça, les gens rient. Il y a des médias qui disent que je suis pas une légende. Il y a des médias qui doutent de moi, des gens qui... Mais, bon. C'est toute ma carrière, ça.",
+          "zh": "“这就是我一直说的。但是，每次我这么说，人们都会笑。有些媒体说我不是传奇。有些媒体怀疑我，人们……但是，哦，好吧。这就是我的整个职业生涯。"
+        },
+        {
+          "start": 510.6,
+          "end": 517.7,
+          "fr": "Moi, je pensais que ce serait plus au début de ma carrière, parce que c'est vrai que j'avais pas beaucoup prouvé.",
+          "zh": "我认为这会更多地发生在我职业生涯的开始阶段，因为确实我还没有证明太多。"
+        },
+        {
+          "start": 517.7,
+          "end": 532.2,
+          "fr": "Mais, maintenant qu'à chaque fois je dis que je vais mettre K.-O., je vais gagner et je le fais, je comprends pas ceux qui doutent. Mais, oui, je le dis et je le reledis, je suis le visage du sport de combat en France aujourd'hui.",
+          "zh": "但是，现在每次我说我要击倒、我要赢并且我都做到了，我不明白那些怀疑的人。但是，是的，我说了一遍，我再说一遍，我是当今法国格斗运动的代言人。"
+        },
+        {
+          "start": 532.2,
+          "end": 544.0,
+          "fr": "Ça n'empêche qu'il y a de très très bons combattants français et je pense même qu'on a les meilleurs combattants au monde, à l'image de Ciryl Gane, de Nassourdine, de Salahdine Parnasse.",
+          "zh": "这并不意味着法国有非常非常优秀的拳手，我什至认为我们拥有世界上最好的拳手，比如西里尔·加恩、纳苏丁、萨拉丁·帕纳斯。"
+        },
+        {
+          "start": 544.0,
+          "end": 551.3,
+          "fr": "Nous, les francophones, on est les meilleurs dans le monde et je suis celui qui les représente tous. Le capitaine. »",
+          "zh": "我们法语国家是世界上最优秀的，我是他们所有人的代表。船长。 »"
+        },
+        {
+          "start": 551.3,
+          "end": 559.8,
+          "fr": "Le capitaine. Paroles de Cédric Doumbé, qui affirmait, aussi, qu'il sera bientôt de retour sur un ring de boxe ou dans une cage de MMA.",
+          "zh": "船长。塞德里克·杜姆贝 (Cédric Doumbé) 的话，他还确认自己很快就会回到拳击场或综合格斗笼子里。"
+        },
+        {
+          "start": 559.8,
+          "end": 567.4,
+          "fr": "Un dernier mot de basketball. Dans moins d'une heure, aux États-Unis, c'est l'un des matchs les plus attendus de l'année.",
+          "zh": "关于篮球的最后一句话。在不到一个小时的时间里，在美国，这是今年最受期待的比赛之一。"
+        },
+        {
+          "start": 567.4,
+          "end": 581.2,
+          "fr": "Le traditionnel Christmas Day va démarrer entre, d'une part, les champions en titre, les New York Knicks, contre les San Antonio Spurs. Le coup d'envoi de cette rencontre est prévu à partir de 17 heures temps universel.",
+          "zh": "传统的圣诞节将在卫冕冠军纽约尼克斯队对阵圣安东尼奥马刺队之间开始。本次会议定于下午 5 点开始。世界时间。"
+        },
+        {
+          "start": 581.2,
+          "end": 584.2,
+          "fr": "Ainsi se referme ce Journal en français facile.",
+          "zh": "这本日记就这样以简单的法语结束了。"
+        },
+        {
+          "start": 584.2,
+          "end": 587.8,
+          "fr": "Où que vous soyez sur la planète, merci de l'avoir écouté.",
+          "zh": "无论您身在地球何处，感谢您的聆听。"
+        },
+        {
+          "start": 587.8,
+          "end": 593.7,
+          "fr": "Toute la semaine prochaine, à cette heure-ci derrière ce micro, vous retrouverez Diane Berger.",
+          "zh": "下周的这个时候，你会在麦克风后面找到黛安·伯杰。"
+        },
+        {
+          "start": 593.7,
+          "end": 596.0,
+          "fr": "Et, d'ici là, je vous dis à bientôt.",
+          "zh": "在那之前，我很快就会见到你。"
         }
       ]
     },
@@ -1746,6 +2518,404 @@
           "fr": "guerre",
           "zh": "战争"
         }
+      ],
+      "transcript": [
+        {
+          "start": 3.0,
+          "end": 8.4,
+          "fr": "Bonjour à toutes et à tous. À l'écoute de RFI, en direct de Paris, il est 17 heures.",
+          "zh": "大家好。收听来自巴黎的 RFI 直播，时间是下午 5 点。"
+        },
+        {
+          "start": 8.4,
+          "end": 10.3,
+          "fr": "Le Journal en français facile.",
+          "zh": "简单法语的《华尔街日报》。"
+        },
+        {
+          "start": 10.3,
+          "end": 11.4,
+          "fr": "Adrien Delgrange.",
+          "zh": "阿德里安·德尔格朗日。"
+        },
+        {
+          "start": 11.4,
+          "end": 15.0,
+          "fr": "16 heures temps universel. Bienvenue à toutes et à tous.",
+          "zh": "下午 4 点世界时间。欢迎大家。"
+        },
+        {
+          "start": 15.0,
+          "end": 16.8,
+          "fr": "Nous sommes le 24 décembre.",
+          "zh": "现在是 12 月 24 日。"
+        },
+        {
+          "start": 16.8,
+          "end": 17.4,
+          "fr": "RFI.",
+          "zh": "射频干扰。"
+        },
+        {
+          "start": 17.4,
+          "end": 26.5,
+          "fr": "Mettre en pause la guerre pour Noël. La Russie et l'Ukraine ont accepté un cessez-le-feu de 48 heures. Un arrêt des combats qui semble tenir.",
+          "zh": "圣诞节期间暂停战争。俄罗斯和乌克兰同意48小时停火。似乎持续的战斗停止了。"
+        },
+        {
+          "start": 26.5,
+          "end": 33.8,
+          "fr": "Reportage, dans ce journal, en Cisjordanie. Nous serons à Bethléem, où les célébrations de Noël ont déjà commencé.",
+          "zh": "本报在西岸报道。我们将在伯利恒，那里的圣诞节庆祝活动已经开始。"
+        },
+        {
+          "start": 33.8,
+          "end": 44.2,
+          "fr": "Dans ce journal, aussi. En France, la date des élections présidentielles a changé. Un changement qui pourrait être un sujet de discussion, ce soir, au réveillon.",
+          "zh": "这份报纸上也有。在法国，总统选举的日期已经改变。这一变化可能会成为今晚除夕夜讨论的话题。"
+        },
+        {
+          "start": 44.2,
+          "end": 54.9,
+          "fr": "Et puis, enfin, ne pas oublier Christophe Gleizes. Un rassemblement était organisé, aujourd'hui, à Agen, pour demander à l'Algérie de libérer ce journaliste français.",
+          "zh": "最后，不要忘记 Christophe Gleizes。今天在阿让举行了一次集会，要求阿尔及利亚释放这名法国记者。"
+        },
+        {
+          "start": 54.9,
+          "end": 64.0,
+          "fr": "Un témoignage pour commencer ce journal. Un témoignage russe pour montrer l'espoir que peut faire naître un cessez-le-feu chez les habitants.",
+          "zh": "这篇日记的开始就是一个见证。俄罗斯的证词表明，居民希望停火。"
+        },
+        {
+          "start": 64.0,
+          "end": 75.4,
+          "fr": "Car cet arrêt des combats, cette trêve est un soulagement pour celles et ceux qui vivent dans les zones frontalières, régulièrement frappées par des missiles. Yegor est étudiant.",
+          "zh": "因为这种停止战斗、这种休战对于生活在经常遭受导弹袭击的边境地区的人们来说是一种解脱。叶戈尔是一名学生。"
+        },
+        {
+          "start": 75.4,
+          "end": 82.1,
+          "fr": "Il vit en Russie, à Belgorod, une ville particulièrement touchée depuis les premières années du conflit.",
+          "zh": "他住在俄罗斯的别尔哥罗德，这座城市自冲突最初几年以来就受到了特别严重的影响。"
+        },
+        {
+          "start": 82.1,
+          "end": 96.8,
+          "fr": "« Bien sûr qu'on attend ce genre de nouvelle, mais on ne veut pas seulement d'une trêve de deux ou trois jours. On aimerait que cela soit plus long pour pouvoir vraiment souffler. Tous ceux qui vivent ici, à Belgorod, le savent.",
+          "zh": "“我们当然在等待这样的消息，但我们不只是想要两三天的休战。我们希望休战时间更长，以便真正能够呼吸。住在别尔哥罗德的每个人都知道这一点。"
+        },
+        {
+          "start": 96.8,
+          "end": 102.3,
+          "fr": "Quand c'est tranquille, c'est que ça va se gâter plus tard. Le calme avant la tempête.",
+          "zh": "安静的时候，以后就不好了。暴风雨前的平静。"
+        },
+        {
+          "start": 102.3,
+          "end": 115.3,
+          "fr": "Si je pouvais parler aux leaders impliqués dans le conflit, je leur demanderais ce qu'ils pensent des gens ordinaires qui, des deux côtés, doivent subir tout ça, qui ont vu leurs projets tomber à l'eau.",
+          "zh": "如果我能与参与冲突的领导人交谈，我会问他们对双方的普通民众有何看法，他们必须忍受这一切，眼睁睁地看着自己的计划落空。"
+        },
+        {
+          "start": 115.3,
+          "end": 129.0,
+          "fr": "J'aimerais demander : \"pourquoi est-ce que cela doit continuer ? Et pourquoi n'est-il pas possible d'en finir ?\" Il y a de l'espoir encore. Il y en a toujours eu et il y en aura toujours. Mais, bon. Je sais pas. »",
+          "zh": "我想问：“为什么还要继续这样？为什么不能结束呢？”仍然有希望。一直有，也永远会有。但是，好吧。我不知道。»"
+        },
+        {
+          "start": 129.0,
+          "end": 134.9,
+          "fr": "Un soulagement mesuré pour Yegor. Témoignage recueilli en Russie par Thomas de Saint Leger.",
+          "zh": "叶戈尔松了口气。托马斯·德·圣莱热在俄罗斯收集的证词。"
+        },
+        {
+          "start": 134.9,
+          "end": 148.0,
+          "fr": "Sur le terrain, depuis hier soir, c'est globalement l'accalmie dans de nombreuses villes russes et ukrainiennes habituellement sous le feu des bombardements. Un cessez-le-feu qui reste quand même fragile.",
+          "zh": "从昨天晚上开始，在地面上，许多经常遭受轰炸的俄罗斯和乌克兰城市总体上保持平静。停火协议仍然脆弱。"
+        },
+        {
+          "start": 148.0,
+          "end": 159.9,
+          "fr": "Le président ukrainien rapporte des attaques russes très localisées. Un peu plus tôt dans la journée, c'est la Russie qui, elle, dénonce des attaques ukrainiennes. Chaque camp s'accuse.",
+          "zh": "乌克兰总统报告了俄罗斯的非常局部的袭击。今天早些时候，俄罗斯谴责了乌克兰的袭击。双方互相指责。"
+        },
+        {
+          "start": 159.9,
+          "end": 167.6,
+          "fr": "C'est un schéma qui se répète pour l'historien Guillaume Lasconjarias. Il est au téléphone avec Paul Lonceint-Spinelli.",
+          "zh": "对于历史学家纪尧姆·拉斯孔贾里亚斯来说，这种模式不断重演。他正在与 Paul Lonceint-Spinelli 通电话。"
+        },
+        {
+          "start": 167.6,
+          "end": 180.7,
+          "fr": "« On a une forme, au bout de la cinquième année de guerre, de répétition dans ces trêves qui sont – hélas – systématiquement violées dans les deux cas. Qui peut s'expliquer, d'ailleurs, par trois raisons.",
+          "zh": "“在战争第五年结束时，我们有一种形式重复这些停战协议，不幸的是，在这两种情况下，这些停战协议都被系统性地违反。此外，这可以用三个原因来解释。"
+        },
+        {
+          "start": 180.7,
+          "end": 190.5,
+          "fr": "D'abord, l'étendue de la zone de front, le fait qu'une grande partie, aujourd'hui, des attaques se font aussi presque de manière quasiment automatisée.",
+          "zh": "首先，前线区域的范围，事实上，今天很大一部分攻击也几乎以几乎自动化的方式进行。"
+        },
+        {
+          "start": 190.5,
+          "end": 198.9,
+          "fr": "On a une très grande mécanisation, une très grande robotisation de cette guerre, avec des équipements qui sont quasiment autonomes.",
+          "zh": "我们在这场战争中拥有非常出色的机械化、非常出色的机器人化，其装备几乎是自动化的。"
+        },
+        {
+          "start": 198.9,
+          "end": 211.1,
+          "fr": "Et puis, une dernière chose, c'est l'absence de volonté, au moins de la part de la Russie, de vraiment s'engager dans une forme de cessez-le-feu presque honnête, même quand elle le propose.",
+          "zh": "最后一件事是，至少俄罗斯方面缺乏真正致力于近乎诚实形式的停火的意愿，即使它提出了停火。"
+        },
+        {
+          "start": 211.1,
+          "end": 219.2,
+          "fr": "— Ces trêves, est-ce qu'elles ont quand même un intérêt pour les deux armées, pour se réorganiser, par exemple, ou se reposer ?",
+          "zh": "——这些休战对于两军来说还有什么意义，比如重组，或者休整？"
+        },
+        {
+          "start": 219.2,
+          "end": 222.9,
+          "fr": "— Non, parce que cela ne dure pas suffisamment longtemps.",
+          "zh": "— 不，因为它持续的时间不够长。"
+        },
+        {
+          "start": 222.9,
+          "end": 248.2,
+          "fr": "C'est essentiellement pour la population civile que ces trêves sont essentielles, parce qu'elles permettent, dans les deux camps, finalement, de fêter comme si on était dans une situation normale – ce que la situation n'est pas – les fêtes de Noël, d'une part, et puis les deux fêtes à venir de la fin d'année entre le 31 décembre et le 2 janvier, et puis, un peu plus tard, la Noël orthodoxe.",
+          "zh": "从本质上讲，这些休战对于平民来说是至关重要的，因为它们最终允许我们在两个营地像正常情况一样庆祝——但实际情况并非如此——一方面是圣诞节假期，然后是年底即将到来的12月31日至1月2日的两个假期，然后是稍晚一些的东正教圣诞节。"
+        },
+        {
+          "start": 248.2,
+          "end": 248.8,
+          "fr": "»",
+          "zh": "»"
+        },
+        {
+          "start": 248.8,
+          "end": 262.7,
+          "fr": "Des propos recueillis, à la mi-journée, par Paul Lonceint-Spinelli. Depuis, le président ukrainien demande de prolonger cette trêve jusqu'au 7 janvier prochain. Et, pour l'instant, la Russie n'a pas donné son accord.",
+          "zh": "Paul Lonceint-Spinelli 在中午收集的评论。此后，乌克兰总统要求将休战期延长至1月7日。而目前俄罗斯尚未表示同意。"
+        },
+        {
+          "start": 262.7,
+          "end": 264.7,
+          "fr": "Le Journal en français facile.",
+          "zh": "简单法语的《华尔街日报》。"
+        },
+        {
+          "start": 264.7,
+          "end": 275.5,
+          "fr": "La demande d'Emmanuel Macron au président iranien. Le président français demande à Massoud Pezeshkian d'arrêter les « actions hostiles » – des actions contre la France.",
+          "zh": "伊曼纽尔·马克龙向伊朗总统提出的请求。法国总统要求马苏德·佩泽什基安停止“敌对行动”——针对法国的行动。"
+        },
+        {
+          "start": 275.5,
+          "end": 288.1,
+          "fr": "Les deux hommes se sont parlé au téléphone, aujourd'hui, d'après le chef de l'État français. La France qui accuse, notamment, Téhéran d'être à l'origine de cyberattaques contre des réfrigérateurs.",
+          "zh": "据法国国家元首称，两人今天通了电话。法国特别指责德黑兰是针对冰箱的网络攻击的根源。"
+        },
+        {
+          "start": 288.1,
+          "end": 301.6,
+          "fr": "C'était dans la nuit du 11 au 12 octobre dernier. La température des réfrigérateurs d'environ 700 supermarchés en France avait été déréglée à distance. De nombreux aliments avaient dû être jetés à la poubelle.",
+          "zh": "那是去年10月11日至12日晚上。法国约700家超市的冰箱温度已实现远程调节。许多食物不得不扔进垃圾桶。"
+        },
+        {
+          "start": 301.6,
+          "end": 302.2,
+          "fr": "RFI.",
+          "zh": "射频干扰。"
+        },
+        {
+          "start": 302.2,
+          "end": 303.9,
+          "fr": "Il est 18 h 05 à Bethléem.",
+          "zh": "现在是下午 6 点 05 分。在伯利恒。"
+        },
+        {
+          "start": 303.9,
+          "end": 317.2,
+          "fr": "La célébration de Noël dans cette ville de Cisjordanie est particulièrement symbolique, car, selon la tradition chrétienne, Jésus est né à Bethléem. Mais, cette année encore, à Bethléem, le cœur n'y est pas.",
+          "zh": "在这座约旦河西岸城市庆祝圣诞节特别具有象征意义，因为根据基督教传统，耶稣出生在伯利恒。但是，今年在伯利恒，心又不在那里了。"
+        },
+        {
+          "start": 317.2,
+          "end": 332.4,
+          "fr": "La guerre de Gaza, la guerre entre Israël et l'Iran ont découragé les touristes et les pèlerins [de] venir. Un drame économique, un manque d'argent criant pour les commerçants de Bethléem. Pour RFI, Martin Dumas Primbault est sur place.",
+          "zh": "加沙战争、以色列和伊朗之间的战争阻碍了游客和朝圣者的到来。一场经济悲剧，伯利恒的商人明显缺钱。对于 RFI，Martin Dumas Primbault 正在现场。"
+        },
+        {
+          "start": 332.4,
+          "end": 342.8,
+          "fr": "Avant-veille de Noël à Bethléem et la place de la Mangeoire, qui fait face à la basilique de la Nativité, est trop calme pour ce tenancier d'une baraque à frites.",
+          "zh": "圣诞节前一天，伯利恒和面向圣诞大教堂的马槽广场对于这位薯条店的老板来说太安静了。"
+        },
+        {
+          "start": 342.8,
+          "end": 348.4,
+          "fr": "« Je suis là depuis ce matin et j'ai tout juste fait 50 shekels – à peine 10 dollars. »",
+          "zh": "“我从今天早上就来到这里，只赚了 50 谢克尔——不到 10 美元。”"
+        },
+        {
+          "start": 348.4,
+          "end": 356.4,
+          "fr": "Les pèlerins ont déserté la ville de naissance du Christ. Attablé devant une bière, ce touriste irlandais se sent bien seul.",
+          "zh": "朝圣者离开了基督诞生的城市。这位爱尔兰游客坐下来喝啤酒，感到非常孤独。"
+        },
+        {
+          "start": 356.4,
+          "end": 363.9,
+          "fr": "« J'étais déjà venu en 2018 et l'endroit était bondé. Les restaurants étaient pleins. Aujourd'hui, ça paraît vide. »",
+          "zh": "“我 2018 年就来过这里，那里很拥挤。餐厅都满了。今天看来是空的。 »"
+        },
+        {
+          "start": 363.9,
+          "end": 372.8,
+          "fr": "Pour une ville dont l'économie repose très largement sur le tourisme, les commerçants sont les premiers à payer le prix de cette désertion.",
+          "zh": "对于一个经济主要依赖旅游业的城市来说，商人是第一个为这种逃亡付出代价的人。"
+        },
+        {
+          "start": 372.8,
+          "end": 376.7,
+          "fr": "« Pour les affaires, c'est zéro. Les touristes ont disparu. »",
+          "zh": "“对于商业来说，它是零。游客已经消失了。”"
+        },
+        {
+          "start": 376.7,
+          "end": 381.0,
+          "fr": "Jamal tient une boutique de souvenirs de père en fils depuis 1918.",
+          "zh": "Jamal 自 1918 年以来一直由父子经营一家纪念品商店。"
+        },
+        {
+          "start": 381.0,
+          "end": 394.6,
+          "fr": "« Il y a eu le Covid, puis les guerres et maintenant les déclarations de Trump sur l'Iran. Ça dissuade les gens. Il y a eu beaucoup d'annulations. À part un groupe ou deux, vous ne verrez que des gens du pays. »",
+          "zh": "“先是新冠疫情，然后是战争，现在是特朗普关于伊朗的声明。它威慑人们。有很多取消。除了一两个人之外，你只会看到当地人。 »"
+        },
+        {
+          "start": 394.6,
+          "end": 406.4,
+          "fr": "Le traditionnel sapin de Noël a, tout de même, été illuminé pour la deuxième année consécutive, après deux ans d'interruption suite au 7 octobre. Martin Dumas Primbault, Bethléem, RFI.",
+          "zh": "尽管如此，继 10 月 7 日之后的两年中断之后，传统的圣诞树仍然连续第二年被点亮。Martin Dumas Primbault，伯利恒，RFI。"
+        },
+        {
+          "start": 406.4,
+          "end": 419.6,
+          "fr": "Toujours au Proche-Orient, nous apprenons qu'en Syrie, trois personnes ont été tuées, aujourd'hui, à Damas, victimes de l'explosion d'une voiture. C'est ce que viennent de déclarer les autorités syriennes.",
+          "zh": "还是在中东，我们了解到今天在叙利亚大马士革发生汽车爆炸，造成三人死亡。这是叙利亚当局刚刚宣布的。"
+        },
+        {
+          "start": 419.6,
+          "end": 437.3,
+          "fr": "Ce massacre au Burkina Faso. Au moins 30 civils ont été tués par des hommes armés dans l'est du pays. Des hommes non identifiés, d'après les autorités. Ce massacre aurait eu lieu près [de la ville] de Fada [et de] N'Gourma, et nous y reviendrons dans nos prochaines éditions.",
+          "zh": "布基纳法索的这场大屠杀。该国东部至少有 30 名平民被武装分子杀害。据当局称，身份不明的男子。这场大屠杀可能发生在法达[和]恩古尔马[镇]附近，我们将在下一期中回顾这一点。"
+        },
+        {
+          "start": 437.3,
+          "end": 450.3,
+          "fr": "L'actualité en France, ce sont les dates de l'élection présidentielle avancées d'une semaine. L'idée d'éloigner le second tour du 1ᵉʳ mai, car c'est une journée de manifestations en France, le 1ᵉʳ mai.",
+          "zh": "法国的消息是总统选举日期提前一周。将第二轮推迟到5月1日的想法，因为5月1日是法国示威的日子。"
+        },
+        {
+          "start": 450.3,
+          "end": 464.0,
+          "fr": "Alors, après des rencontres avec les différents chefs de parti politique, résultat des courses : l'élection aura lieu les dimanches 11 et 25 avril prochain. Des dates qui tombent sur celles des vacances scolaires.",
+          "zh": "因此，在与各政党领导人会面后，选举结果如下：选举将于 4 月 11 日至 25 日星期日举行。这两个日期恰逢学校假期。"
+        },
+        {
+          "start": 464.0,
+          "end": 478.7,
+          "fr": "Alors de quoi, peut-être, alimenter des discussions, ce soir, pour celles et ceux qui vont réveillonner. Au-delà des dates, il y a, aussi, des sujets en ce qui concerne les opinions politiques, qui ne sont pas toujours les mêmes.",
+          "zh": "那么对于那些即将庆祝除夕夜的人来说，也许什么会引发今晚的讨论呢？除了日期之外，还有一些关于政治观点的主题，这些主题并不总是相同的。"
+        },
+        {
+          "start": 478.7,
+          "end": 486.9,
+          "fr": "De quoi provoquer des discussions parfois animées, voire houleuses. Marie Lecoq est allée à la rencontre de quelques Parisiens.",
+          "zh": "足以引发有时热烈甚至激烈的讨论。玛丽·勒科克去见了一些巴黎人。"
+        },
+        {
+          "start": 486.9,
+          "end": 498.5,
+          "fr": "« Je pense pas qu'on va parler politique, mais ça dépend avec quel côté de la famille on est. Ça peut un peu finir soit en dispute. Donc, on va pas se gâcher le réveillon de Noël. »",
+          "zh": "“我不认为我们会谈论政治，但这取决于我们属于家庭的哪一边。”它可能会以争论告终。所以，我们不会浪费平安夜。 »"
+        },
+        {
+          "start": 498.5,
+          "end": 508.5,
+          "fr": "« J'ai la chance d'avoir une famille assez modérée, même avec des idées différentes. Mais chacun respecte ces idées. Donc, ça va à peu près, quand même. »",
+          "zh": "“我很幸运有一个相当温和的家庭，即使有不同的想法。但每个人都尊重这些想法。所以，无论如何，这都还不错。”"
+        },
+        {
+          "start": 508.5,
+          "end": 515.3,
+          "fr": "« Les fêtes, c'est pas fait pour parler de ça. On en parle suffisamment, toute l'année. Donc, c'est bon. »",
+          "zh": "“政党不应该谈论这个。我们一整年都在谈论它。所以，这很好。 »"
+        },
+        {
+          "start": 515.3,
+          "end": 528.6,
+          "fr": "« Elle m'a convaincu il y a longtemps. Donc, on discutera politique parce que ça nous passionne, la politique. On en parle souvent. Dès qu'on se voit, on en parle. Que ce soit conflictuel, je pense pas, non.",
+          "zh": "“她很早就说服了我。所以，我们会讨论政治，因为我们对政治充满热情。我们经常谈论它。我们一见面，我们就谈论它。是否是对抗性的，我认为不是，不是。”"
+        },
+        {
+          "start": 528.6,
+          "end": 534.5,
+          "fr": "Et puis leurs arguments sont assez redoutables. Il y aura pas d'anicroches. Je crois pas. »",
+          "zh": "然后他们的论点是相当强大的。不会有任何问题。我不这么认为。 »"
+        },
+        {
+          "start": 534.5,
+          "end": 539.7,
+          "fr": "Des anicroches, quelques différences de point de vue sur ses opinions politiques.",
+          "zh": "打嗝，他的政治观点有些分歧。"
+        },
+        {
+          "start": 539.7,
+          "end": 550.6,
+          "fr": "Avant de refermer ce journal, n'oublions pas Christophe Gleizes. Ce journaliste français est emprisonné, il est derrière les barreaux en Algérie depuis plus de 540 jours.",
+          "zh": "在结束这本日记之前，让我们不要忘记 Christophe Gleizes。这名法国记者被监禁，他在阿尔及利亚已经被关押了540多天。"
+        },
+        {
+          "start": 550.6,
+          "end": 565.9,
+          "fr": "Aujourd'hui, dans le sud-ouest de la France, dans la ville où il est né, à Agen, un rassemblement avait lieu. Alors, pour Noël, c'est son club de foot qui voulait lui rendre hommage. Une solidarité importante pour sa maman, Sylvie Godard.",
+          "zh": "今天，在法国西南部，在他出生的小镇阿让，正在举行一场聚会。因此，在圣诞节，他的足球俱乐部想向他致敬。对他的母亲西尔维·戈达尔的重要声援。"
+        },
+        {
+          "start": 565.9,
+          "end": 578.6,
+          "fr": "« S'il y avait pas cette mobilisation en France, moi, j'aurais peur que le destin de mon fils soit oublié. Il est innocent. Il faut qu'il sorte. Il faut qu'il soit gracié par le président Tebboune.",
+          "zh": "“如果法国没有这次动员，我担心我儿子的命运会被遗忘。他是无辜的。他必须出来。特布恩总统必须赦免他。"
+        },
+        {
+          "start": 578.6,
+          "end": 587.7,
+          "fr": "Tous ces moments de mobilisation intense de la part du monde du journalisme, du monde du sport, des élus locaux, ça nous touche énormément. »",
+          "zh": "新闻界、体育界、地方民选官员的所有这些强烈动员的时刻，让我们深受感动。 »"
+        },
+        {
+          "start": 587.7,
+          "end": 593.6,
+          "fr": "Sylvie Godard, la maman de Christophe Gleizes, qui se confiait au téléphone de Fanny Velay.",
+          "zh": "克里斯托夫·格雷兹的母亲西尔维·戈达尔在电话中与范妮·维莱通话。"
+        },
+        {
+          "start": 593.6,
+          "end": 594.2,
+          "fr": "RFI.",
+          "zh": "射频干扰。"
+        },
+        {
+          "start": 594.2,
+          "end": 596.0,
+          "fr": "À Paris, il va être 17 h 10.",
+          "zh": "在巴黎，时间为下午 5:10。"
+        }
       ]
     },
     {
@@ -1776,6 +2946,404 @@
           "fr": "présidentielle",
           "zh": "总统"
         }
+      ],
+      "transcript": [
+        {
+          "start": 3.0,
+          "end": 6.7,
+          "fr": "RFI. 17 heures, ici, à Paris. 16 heures en temps universel.",
+          "zh": "射频干扰。下午 5 点在巴黎这里。下午 4 点世界时间。"
+        },
+        {
+          "start": 6.7,
+          "end": 8.5,
+          "fr": "Le Journal en français facile.",
+          "zh": "简单法语的《华尔街日报》。"
+        },
+        {
+          "start": 8.5,
+          "end": 9.6,
+          "fr": "Antoine Gallenne.",
+          "zh": "安托万·加伦。"
+        },
+        {
+          "start": 9.6,
+          "end": 14.9,
+          "fr": "Bonjour à toutes et à tous. Soyez les bienvenus dans votre Journal en français facile.",
+          "zh": "大家好。欢迎来到您的简单法语日记。"
+        },
+        {
+          "start": 14.9,
+          "end": 15.5,
+          "fr": "À la une :",
+          "zh": "新闻中："
+        },
+        {
+          "start": 15.5,
+          "end": 30.6,
+          "fr": "Les Français déposeront leur bulletin dans l'urne un peu plus tôt. L'élection présidentielle a été avancée d'une semaine. Elle aura finalement lieu les 11 et 25 avril. Un décalage pour éviter un second tour au lendemain des défilés du 1ᵉʳ-Mai.",
+          "zh": "法国人会提前一点将选票放入投票箱。总统选举提前一周。游行最终将于 4 月 11 日至 25 日举行。为了避免在 5 月 1 日游行后的第二天举行第二轮游行。"
+        },
+        {
+          "start": 30.6,
+          "end": 43.1,
+          "fr": "Le monde du cinéma sous le choc après la mort de Clint Eastwood, l'acteur et réalisateur américain avait 96 ans. « Un homme fantastique, qui possédait un style unique. » Voici les mots de Donald Trump.",
+          "zh": "美国演员兼导演克林特·伊斯特伍德去世享年 96 岁，震惊了电影界。 “一个出色的人，有着独特的风格。”这是唐纳德·特朗普的话。"
+        },
+        {
+          "start": 43.1,
+          "end": 58.1,
+          "fr": "Dans ce journal, nous serons, également, à Cuba où la crainte d'une intervention américaine grandit. Les États-Unis mènent, en ce moment, des exercices militaires près de l'île communiste. Un nouveau coup de pression de la part de Washington.",
+          "zh": "在本报中，我们还将前往古巴，那里对美国干预的恐惧与日俱增。美国目前正在共产主义岛屿附近进行军事演习。来自华盛顿的新一轮压力。"
+        },
+        {
+          "start": 58.1,
+          "end": 68.3,
+          "fr": "Et puis, à chaque coup de pelle, ils espèrent décrocher le gros lot. En Chine, des travaux pour éviter des inondations ont provoqué une véritable chasse aux trésors.",
+          "zh": "然后，他们希望每铲一铲就能中大奖。在中国，防洪工作引发了名副其实的寻宝活动。"
+        },
+        {
+          "start": 68.3,
+          "end": 76.5,
+          "fr": "Plusieurs pièces de monnaie vieilles de plus de 1 000 ans ont été découvertes à Chengdu. De quoi rendre fous de nombreux habitants.",
+          "zh": "成都出土了多枚距今1000多年的钱币。足以让不少居民抓狂。"
+        },
+        {
+          "start": 76.5,
+          "end": 86.1,
+          "fr": "Après plusieurs semaines de réflexion, le gouvernement français a tranché. L'élection présidentielle se déroulera une semaine plus tôt, les 11 et 25 avril.",
+          "zh": "经过几周的思考，法国政府做出了决定。总统选举将于一周前举行，即 4 月 11 日至 25 日。"
+        },
+        {
+          "start": 86.1,
+          "end": 97.9,
+          "fr": "Un changement qui évite un second tour au lendemain du 1ᵉʳ-Mai, ce grand rendez-vous des syndicats. Charlotte Urien-Tomaka, bonjour. C'est donc la fin d'un feuilleton long de plusieurs mois.",
+          "zh": "这一变化避免了 5 月 1 日工会主要会议后的第二天举行第二轮会议。夏洛特·乌里安-托马卡，你好。因此，这是持续数月的系列的结束。"
+        },
+        {
+          "start": 97.9,
+          "end": 103.4,
+          "fr": "Oui. C'est une décision qui fait suite aux demandes de plusieurs responsables politiques.",
+          "zh": "是的。这是根据几位政治领导人的要求做出的决定。"
+        },
+        {
+          "start": 103.4,
+          "end": 113.4,
+          "fr": "Ils estimaient qu'il était difficile d'organiser le second tour de l'élection juste après les manifestations du 1ᵉʳ-Mai, journée de mobilisation des travailleurs.",
+          "zh": "他们认为，在5月1日工人动员日的示威游行之后，组织第二轮选举很困难。"
+        },
+        {
+          "start": 113.4,
+          "end": 128.2,
+          "fr": "Pour prendre sa décision, le ministre de l'Intérieur, Laurent Nuñez, a consulté les différents partis politiques. Plusieurs responsables, comme Raphaël Glucksmann, Édouard Philippe ou Bruno Retailleau, étaient favorables à ce changement.",
+          "zh": "为了做出决定，内政部长洛朗·努涅斯咨询了不同政党的意见。 Raphaël Glucksmann、Édouard Philippe 和 Bruno Retailleau 等几位经理都支持这一改变。"
+        },
+        {
+          "start": 128.2,
+          "end": 137.6,
+          "fr": "Seule La France insoumise s'y opposait. Le parti estimait qu'il ne fallait pas changer les règles, alors que la campagne électorale avait déjà commencé.",
+          "zh": "只有La France insoumise 反对。该党认为，即使竞选活动已经开始，规则也不应该改变。"
+        },
+        {
+          "start": 137.6,
+          "end": 152.5,
+          "fr": "Le Rassemblement national, lui, soutenait ce changement, mais craignait des difficultés financières pour les partis politiques. Finalement, Emmanuel Macron a, donc, demandé au gouvernement de consulter les différentes formations politiques.",
+          "zh": "全国集会支持这一改变，但担心政党面临财政困难。最后，马克龙因此要求政府咨询不同政治团体的意见。"
+        },
+        {
+          "start": 152.5,
+          "end": 166.2,
+          "fr": "Et, à l'issue de ces échanges, l'exécutif a décidé de modifier le calendrier électoral. Mais ce nouveau calendrier pose une autre difficulté. Le second tour aura lieu pendant les vacances de Pâques pour certains Français.",
+          "zh": "而且，在这些讨论结束时，行政部门决定修改选举日历。但这个新日历带来了另一个困难。第二轮比赛将在一些法国人的复活节假期期间举行。"
+        },
+        {
+          "start": 166.2,
+          "end": 171.8,
+          "fr": "Une situation qui pourrait compliquer l'organisation du vote pour les électeurs concernés.",
+          "zh": "这种情况可能会使相关选民的投票组织变得复杂。"
+        },
+        {
+          "start": 171.8,
+          "end": 180.4,
+          "fr": "Charlotte Urien-Tomaka. Et, de son côté, le candidat de La France insoumise, Jean-Luc Mélenchon, a dénoncé « une situation insupportable ».",
+          "zh": "夏洛特·乌里恩-托马卡。而法国无情党候选人让-吕克·梅朗雄则谴责了“难以忍受的局面”。"
+        },
+        {
+          "start": 180.4,
+          "end": 190.3,
+          "fr": "Son nom rimait avec Hollywood, au sens littéral comme figuré. Clint Eastwood s'est éteint, cette nuit, dans son ranch de Carmel, en Californie. Il avait 96 ans.",
+          "zh": "他的名字与好莱坞押韵，无论是字面意思还是象征意义。克林特·伊斯特伍德昨晚在他位于加利福尼亚州卡梅尔的牧场去世。他已经96岁了。"
+        },
+        {
+          "start": 190.3,
+          "end": 203.2,
+          "fr": "Acteur mythique de la trilogie du dollar de Sergio Leone et inoubliable inspecteur Harry, Clint Eastwood a incarné, en 70 ans de carrière, toutes les grandes époques d'Hollywood. Léa Boutin-Rivière, bonjour.",
+          "zh": "克林特·伊斯特伍德是塞尔吉奥·莱昂内的美元三部曲中的神话演员和令人难忘的哈利探长，在他 70 年的职业生涯中，他体现了好莱坞所有伟大的时代。莉亚·布廷-里维埃，你好。"
+        },
+        {
+          "start": 203.2,
+          "end": 203.8,
+          "fr": "Bonjour.",
+          "zh": "早上好。"
+        },
+        {
+          "start": 203.8,
+          "end": 208.2,
+          "fr": "C'est, donc, une avalanche de réactions dans le milieu du septième art.",
+          "zh": "因此，这是第七艺术世界中的一场雪崩般的反应。"
+        },
+        {
+          "start": 208.2,
+          "end": 216.8,
+          "fr": "Hollywood pleure un de ses membres, une figure paternelle, une légende, mais, aussi, un professeur et même un ami, d'après Morgan Freeman.",
+          "zh": "摩根·弗里曼表示，好莱坞正在哀悼其成员之一，他是一位父亲般的人物、一位传奇人物，同时也是一位老师，甚至是一位朋友。"
+        },
+        {
+          "start": 216.8,
+          "end": 225.9,
+          "fr": "Il faut dire qu'en 70 ans de carrière, Clint Eastwood avait eu le temps de devenir tout cela à la fois, au fil de dizaines de films devenus cultes.",
+          "zh": "必须说的是，在 70 年的职业生涯中，克林特·伊斯特伍德 (Clint Eastwood) 有时间同时成为所有这些人物，在数十部已成为邪教的电影的过程中。"
+        },
+        {
+          "start": 225.9,
+          "end": 239.5,
+          "fr": "« Le Bon, la Brute et le Truand, Impitoyable, Sur la route de Madison, Pour une poignée de dollars. Les titres ne cessent de jaillir de mon esprit, de ma mémoire, de mon âme », se souvient, ainsi, l'actrice Viola Davis.",
+          "zh": "“好的、坏的、丑陋的、无情的，在通往麦迪逊的路上，为了一把钱。”这些标题永远不会停止从我的脑海、我的记忆、我的灵魂中涌现，”女演员维奥拉·戴维斯回忆道。"
+        },
+        {
+          "start": 239.5,
+          "end": 248.2,
+          "fr": "Même discours chez le cinéaste Steven Spielberg, pour qui Clint Eastwood « a réalisé certains des meilleurs films des 55 dernières années ».",
+          "zh": "电影制片人史蒂文·斯皮尔伯格也发表了同样的讲话，克林特·伊斯特伍德为他导演了“过去 55 年中一些最好的电影”。"
+        },
+        {
+          "start": 248.2,
+          "end": 261.6,
+          "fr": "« Une carrière illustre, grâce à laquelle ce géant a traversé les différentes époques », écrit, de son côté, l'acteur Dwayne Johnson. Il salue celui qu'il admirait « en tant qu'acteur, artiste et homme de principes ».",
+          "zh": "演员道恩·强森 (Dwayne Johnson) 写道：“这位巨人凭借其辉煌的职业生涯跨越了不同的时代。”他向他敬佩的“演员、艺术家和有原则的人”致敬。"
+        },
+        {
+          "start": 261.6,
+          "end": 267.6,
+          "fr": "Car, au-delà de l'homme de cinéma, c'est l'homme tout court qu'Hollywood salue une dernière fois.",
+          "zh": "因为，除了电影人之外，好莱坞最后一次向一般人致敬。"
+        },
+        {
+          "start": 267.6,
+          "end": 278.7,
+          "fr": "Figure complexe, difficile à cerner, critiquée, parfois, mais dont la gentillesse est soulignée par tous. Par l'actrice Emmy Rossum, d'abord, qui l'avait filmé dans Mystic River.",
+          "zh": "一个复杂的人物，难以定义，有时受到批评，但每个人都强调他的善良。首先由女演员艾米·罗森 (Emmy Rossum) 拍摄，她在神秘河 (Mystic River) 拍摄。"
+        },
+        {
+          "start": 278.7,
+          "end": 293.0,
+          "fr": "Par Hilary Swank, aussi, sa partenaire dans Million Dollar Baby, qui raconte sa bienveillance, sa douceur et son formidable sens de l'humour. « Tu resteras à jamais l'un de mes plus beaux souvenirs », confie-t-elle avec tendresse.",
+          "zh": "希拉里·斯万克（Hilary Swank）也是他在《百万美元宝贝》中的搭档，讲述了他的善良、温柔和美妙的幽默感。 “你将永远是我最美好的回忆之一，”她温柔地吐露道。"
+        },
+        {
+          "start": 293.0,
+          "end": 306.2,
+          "fr": "Le plus bel hommage vient, peut-être, d'Arnold Schwarzenegger, qu'il comptait parmi ses amis. « On dit qu'il ne faut jamais rencontrer ses héros, témoigne-t-il. Ceux qui disent cela n'ont jamais rencontré Clint. »",
+          "zh": "最美丽的致敬也许来自阿诺·施瓦辛格，他将他视为朋友。 “他们说你永远不应该遇见你的英雄，”他说。说这句话的人从来没有见过克林特。 »"
+        },
+        {
+          "start": 306.2,
+          "end": 308.2,
+          "fr": "Léa Boutin-Rivière, merci à vous.",
+          "zh": "莉亚·布廷-里维埃，谢谢你。"
+        },
+        {
+          "start": 308.2,
+          "end": 321.3,
+          "fr": "Dans le reste de l'actualité, ces nouvelles frappes russes en Ukraine. Kiev visée en plein cœur à quelques heures de l'entrée en vigueur de la trêve de Noël. Bilan : au moins 19 morts et des dizaines de blessés.",
+          "zh": "在其他新闻中，俄罗斯对乌克兰进行了新的袭击。圣诞节休战生效前几个小时，基辅的目标是心脏。结果：至少 19 人死亡，数十人受伤。"
+        },
+        {
+          "start": 321.3,
+          "end": 329.7,
+          "fr": "« Des attaques qui prouvent l'absence totale de bonne foi de la Russie » : voici les mots du ministère français des Affaires étrangères.",
+          "zh": "“这些袭击证明俄罗斯完全缺乏诚意”：这是法国外交部的原话。"
+        },
+        {
+          "start": 329.7,
+          "end": 337.2,
+          "fr": "De son côté, Bruxelles prévient que « le monde entier observera la manière dont la Russie respectera la trêve de Noël. »",
+          "zh": "布鲁塞尔则警告称，“全世界都将观察俄罗斯如何尊重圣诞节休战。”"
+        },
+        {
+          "start": 337.2,
+          "end": 348.7,
+          "fr": "À Cuba, la situation est-elle en train de basculer ? Plusieurs rumeurs indiquent qu'une opération militaire américaine serait prête et n'attendrait plus que le feu vert du gouvernement.",
+          "zh": "古巴的情况有变化吗？一些传言表明，美国的军事行动已经准备就绪，只是等待政府的批准。"
+        },
+        {
+          "start": 348.7,
+          "end": 357.7,
+          "fr": "Depuis deux jours, les États-Unis mènent des exercices militaires près de Guantanamo, leur base située à Cuba. Une menace qui inquiète La Havane.",
+          "zh": "两天来，美国一直在古巴基地关塔那摩附近进行军事演习。这一威胁令哈瓦那担忧。"
+        },
+        {
+          "start": 357.7,
+          "end": 363.6,
+          "fr": "Mais, Benoît Gross, Cuba se dit prêt à se défendre et affirme pouvoir compter sur sa population.",
+          "zh": "但是，古巴的伯努瓦·格罗斯表示，它已准备好保卫自己，并声称能够依靠其人民。"
+        },
+        {
+          "start": 363.6,
+          "end": 371.7,
+          "fr": "« L'enfer sur terre », c'est ce que promet le président cubain, Miguel Díaz-Canel, à tout agresseur qui tenterait d'attaquer Cuba.",
+          "zh": "“人间地狱”是古巴总统米格尔·迪亚斯-卡内尔向任何试图攻击古巴的侵略者许诺的。"
+        },
+        {
+          "start": 371.7,
+          "end": 381.1,
+          "fr": "La Havane veut faire passer un message : les États-Unis affronteraient non seulement son armée, mais, aussi, sa population, qui rejoindrait les combats.",
+          "zh": "哈瓦那想要传达一个信息：美国不仅要面对其军队，还要面对加入战斗的人民。"
+        },
+        {
+          "start": 381.1,
+          "end": 386.7,
+          "fr": "« À Cuba, il y a une idée d'unité populaire et une doctrine de guerre de tout le peuple. »",
+          "zh": "“古巴有全民团结的理念和全民战争的学说。”"
+        },
+        {
+          "start": 386.7,
+          "end": 392.2,
+          "fr": "Margot François, [chercheuse] à l'Institut français de géopolitique, spécialiste de Cuba.",
+          "zh": "玛戈特·弗朗索瓦（Margot François），法国地缘政治研究所[研究员]，古巴问题专家。"
+        },
+        {
+          "start": 392.2,
+          "end": 409.0,
+          "fr": "« On a toujours un appareil militaire très lié au parti qui est prêt à prendre les armes, un service militaire chez les jeunes et, on l'imagine, des personnes qui seraient volontaires pour se battre si, demain, la souveraineté territoriale cubaine venait à être violée. »",
+          "zh": "“我们仍然有一个与党密切联系的军事机构，它准备好拿起武器，让年轻人服兵役，并且可以想象，如果明天古巴领土主权受到侵犯，那些人会自愿参战。 »"
+        },
+        {
+          "start": 409.0,
+          "end": 421.8,
+          "fr": "Même si ces civils ne sont pas majoritaires, selon la chercheuse, l'armée cubaine met en scène ce récit de soulèvement populaire sur X, où elle publie des images des entraînements suivis par la population.",
+          "zh": "研究人员表示，即使这些平民不是大多数，古巴军队也会在 X 上上演民众起义的故事，并发布民众进行训练的照片。"
+        },
+        {
+          "start": 421.8,
+          "end": 437.8,
+          "fr": "« Ils veulent bien montrer que ce sera pas aussi facile qu'au Venezuela. Et l'idée, c'est de pouvoir, aussi, dire aux États-Unis que, s'ils font ça, ils sont irresponsables parce qu'ils entraîneraient un bain de sang et, donc, de les dissuader à intervenir. »",
+          "zh": "“他们想表明，这不会像在委内瑞拉那样容易。他们的想法是也能够告诉美国，如果他们这样做，他们就是不负责任的，因为他们会引起大屠杀，因此，劝阻他们不要干预。”"
+        },
+        {
+          "start": 437.8,
+          "end": 450.9,
+          "fr": "Le problème de Cuba reste son isolement. Pour Margot François, en cas d'attaque américaine, ni la Chine ni la Russie n'interviendraient. Pareil pour ses États voisins, trop dépendants des intérêts de Washington.",
+          "zh": "古巴的问题仍然是孤立。对于玛戈·弗朗索瓦来说，如果美国发动袭击，中国和俄罗斯都不会干预。其邻国也是如此，过于依赖华盛顿的利益。"
+        },
+        {
+          "start": 450.9,
+          "end": 452.6,
+          "fr": "Précisions de Benoît Gross.",
+          "zh": "伯努瓦·格罗斯 (Benoît Gross) 提供的详细信息。"
+        },
+        {
+          "start": 452.6,
+          "end": 461.7,
+          "fr": "L'Espagne va boycotter l'Eurovision pour la deuxième année consécutive. C'est la télévision publique espagnole RTVE qui l'a annoncé cet après-midi.",
+          "zh": "西班牙将连续第二年抵制欧洲歌唱大赛。西班牙公共电视台RTVE今天下午宣布了这一消息。"
+        },
+        {
+          "start": 461.7,
+          "end": 471.9,
+          "fr": "Son président avait déclaré qu'un nouveau boycott viserait à protester, une fois de plus, contre la participation d'Israël, et ce dans un contexte de guerre à Gaza.",
+          "zh": "其总统宣布，新的抵制活动旨在再次抗议以色列在加沙战争背景下的参与。"
+        },
+        {
+          "start": 471.9,
+          "end": 486.3,
+          "fr": "Aujourd'hui encore, des frappes israéliennes ont fait cinq morts – bilan du ministère de la Santé de Gaza. Au total, 49 personnes ont été tuées dans l'enclave depuis l'arrivée au pouvoir du Premier ministre israélien, Gadi Eisenkot.",
+          "zh": "加沙卫生部的报告称，即使在今天，以色列的袭击仍造成五人死亡。自以色列总理加迪·艾森科特上台以来，该飞地共有 49 人被杀。"
+        },
+        {
+          "start": 486.3,
+          "end": 498.2,
+          "fr": "Ils ont sorti les pelles et sont tombés sur le jackpot. Direction Chengdu, dans le sud-ouest de la Chine, là où des travaux pour éviter des inondations ont provoqué une chasse aux trésors XXL.",
+          "zh": "他们拿出铲子，中了大奖。前往中国西南部的成都，那里的防洪工作引发了一场大规模的寻宝活动。"
+        },
+        {
+          "start": 498.2,
+          "end": 509.4,
+          "fr": "Des dizaines d'habitants se sont précipités dans le lit d'une rivière, à la recherche de pièces de monnaie vieilles de plus de 1 000 ans. Correspondance de Clea Broadhurst à Pékin.",
+          "zh": "数十名居民冲进河床，寻找已有 1000 多年历史的硬币。来自北京的克莉·布罗德赫斯特 (Clea Broadhurst) 的通讯。"
+        },
+        {
+          "start": 509.4,
+          "end": 514.8,
+          "fr": "Accroupis dans la boue, une pelle à la main, certains creusent même avec les mains nues.",
+          "zh": "蹲在泥里，手里拿着铲子，有的甚至徒手挖。"
+        },
+        {
+          "start": 514.8,
+          "end": 526.9,
+          "fr": "Sur les réseaux sociaux chinois, les images de cette drôle de chasse aux trésors se multiplient et certains internautes montrent fièrement leur butin : une dizaine de pièces de monnaie en cuivre.",
+          "zh": "在中国的社交网络上，这种有趣的寻宝活动的图像不断增加，一些互联网用户自豪地炫耀他们的战利品：大约十枚铜币。"
+        },
+        {
+          "start": 526.9,
+          "end": 538.1,
+          "fr": "Tout commence avec des travaux pour limiter les risques d'inondation. Une partie de la rivière Jin est asséchée et, sous un vieux pont en pierre, les premières pièces apparaissent.",
+          "zh": "这一切都始于限制洪水风险的工作。晋河的一部分已经干涸，在一座古老的石桥下，出现了第一批硬币。"
+        },
+        {
+          "start": 538.1,
+          "end": 549.0,
+          "fr": "Certaines datent du début de la dynastie Tang, au VIIᵉ siècle. Elles mesurent environ 3 centimètres de diamètre, avec un trou au milieu pour pouvoir les enfiler sur une corde.",
+          "zh": "有些可以追溯到七世纪的唐朝初期。它们的直径约为 3 厘米，中间有一个孔，可以将它们穿在绳子上。"
+        },
+        {
+          "start": 549.0,
+          "end": 562.9,
+          "fr": "Mais, ce week-end, les autorités locales ont mis fin à la chasse aux trésors. L'accès au site est, désormais, interdit. Et, mauvaise nouvelle pour les chasseurs de trésors, ces pièces anciennes appartiennent à l'État chinois.",
+          "zh": "但本周末，地方当局终止了寻宝活动。现在禁止访问该网站。而且，对于寻宝者来说是个坏消息，这些古钱币属于中国国家。"
+        },
+        {
+          "start": 562.9,
+          "end": 573.0,
+          "fr": "Les habitants ont jusqu'à la fin de l'année pour les rendre, sous peine de sanctions. En échange, ils recevront un simple certificat. Clea Broadhurst, Pékin, RFI.",
+          "zh": "居民必须在今年年底前归还这些物品，否则将受到制裁。作为交换，他们将收到一个简单的证书。 Clea Broadhurst，北京，RFI。"
+        },
+        {
+          "start": 573.0,
+          "end": 575.8,
+          "fr": "C'est la fin de ce Journal en français facile.",
+          "zh": "这本简单的法语日记到此结束。"
+        },
+        {
+          "start": 575.8,
+          "end": 577.8,
+          "fr": "Merci à vous de l'avoir écouté.",
+          "zh": "感谢您的聆听。"
+        },
+        {
+          "start": 577.8,
+          "end": 581.4,
+          "fr": "Bientôt 17 h 10, ici, à Paris. 16 h 10 en temps universel.",
+          "zh": "差不多下午 5 点 10 分在巴黎这里。下午 4:10世界时间。"
+        },
+        {
+          "start": 581.4,
+          "end": 589.6,
+          "fr": "La transcription de ce Journal en français facile est à retrouver, comme d'habitude, sur notre site internet : francaisfacile.rfi.fr.",
+          "zh": "像往常一样，可以在我们的网站上找到该期刊的简单法语转录：francaisfacile.rfi.fr。"
+        },
+        {
+          "start": 589.6,
+          "end": 593.3,
+          "fr": "Bonne suite des programmes à l'écoute de la radio du monde.",
+          "zh": "收听世界广播节目的良好延续。"
+        },
+        {
+          "start": 593.3,
+          "end": 596.0,
+          "fr": "L'actualité revient dans 50 petites minutes.",
+          "zh": "消息将在 50 分钟后返回。"
+        }
       ]
     },
     {
@@ -1805,6 +3373,398 @@
         {
           "fr": "eisenkot",
           "zh": "艾森科特"
+        }
+      ],
+      "transcript": [
+        {
+          "start": 3.0,
+          "end": 6.9,
+          "fr": "RFI. 17 heures, ici, à Paris. 16 heures en temps universel.",
+          "zh": "射频干扰。下午 5 点在巴黎这里。下午 4 点世界时间。"
+        },
+        {
+          "start": 6.9,
+          "end": 8.9,
+          "fr": "Le Journal en français facile.",
+          "zh": "简单法语的《华尔街日报》。"
+        },
+        {
+          "start": 8.9,
+          "end": 10.0,
+          "fr": "Antoine Gallenne.",
+          "zh": "安托万·加伦。"
+        },
+        {
+          "start": 10.0,
+          "end": 15.7,
+          "fr": "Bonjour à toutes et à tous. Soyez les bienvenus dans votre Journal en français facile.",
+          "zh": "大家好。欢迎来到您的简单法语日记。"
+        },
+        {
+          "start": 15.7,
+          "end": 17.8,
+          "fr": "Nous sommes le mardi 22 décembre.",
+          "zh": "今天是 12 月 22 日星期二。"
+        },
+        {
+          "start": 17.8,
+          "end": 18.5,
+          "fr": "À la une :",
+          "zh": "新闻中："
+        },
+        {
+          "start": 18.5,
+          "end": 34.6,
+          "fr": "Gadi Eisenkot a atterri en Floride. Le nouveau Premier ministre israélien doit rencontrer Donald Trump pour la première fois. Gadi Eisenkot espère convaincre le président américain qu'il est aussi fiable que son prédécesseur, Benyamin Netanyahu.",
+          "zh": "加迪·艾森科特已抵达佛罗里达州。以色列新总理将首次会见唐纳德·特朗普。加迪·艾森科特希望让美国总统相信，他和他的前任本杰明·内塔尼亚胡一样可靠。"
+        },
+        {
+          "start": 34.6,
+          "end": 49.2,
+          "fr": "Dans ce journal, également, la Banque centrale européenne recommande de garder de l'argent liquide face aux risques de cyberattaques. Cette année, les incidents informatiques signalés par les banques à la BCE ont doublé.",
+          "zh": "在本报中，欧洲央行还建议保留现金以应对网络攻击的风险。今年，银行向欧洲央行报告的 IT 事件增加了一倍。"
+        },
+        {
+          "start": 49.2,
+          "end": 63.4,
+          "fr": "Et puis, en France, Amine Kessaci rejoint la campagne de Raphaël Glucksmann. Le militant antinarcotrafic et ex-porte-parole des Verts reproche aux Écologistes l'accord avec La France insoumise pour la présidentielle.",
+          "zh": "随后，在法国，阿明·凯萨奇 (Amine Kessaci) 加入了拉斐尔·格鲁克斯曼 (Raphaël Glucksmann) 的竞选活动。这位反贩毒活动家、绿党前发言人批评生态学家与法国不苏米斯达成总统选举协议。"
+        },
+        {
+          "start": 63.4,
+          "end": 78.2,
+          "fr": "C'est une visite express dans la villa de Donald Trump, à Mar-a-Lago, en Floride. Moins de deux semaines après avoir prêté serment, le nouveau Premier ministre israélien, Gadi Eisenkot, doit rencontrer le président américain.",
+          "zh": "这是对唐纳德·特朗普位于佛罗里达州海湖庄园的别墅的一次快速访问。宣誓就职后不到两周，以色列新总理加迪·艾森科特计划与美国总统会面。"
+        },
+        {
+          "start": 78.2,
+          "end": 88.2,
+          "fr": "Les deux hommes vont se serrer la main pour la première fois ce soir, à 22 heures temps universel, avec l'Iran comme principal sujet à l'ordre du jour.",
+          "zh": "两人将于今晚 10 点首次握手。世界时，伊朗是议程上的主要议题。"
+        },
+        {
+          "start": 88.2,
+          "end": 99.1,
+          "fr": "Une rencontre très importante pour Gadi Eisenkot, qui veut absolument tourner la page de son prédécesseur, Benyamin Netanyahu, longtemps proche allié de Donald Trump.",
+          "zh": "对于加迪·艾森科特来说，这是一次非常重要的会议，他绝对想翻开其前任、唐纳德·特朗普长期亲密盟友本雅明·内塔尼亚胡的新一页。"
+        },
+        {
+          "start": 99.1,
+          "end": 108.3,
+          "fr": "Aabla Jounaïdi, le nouveau chef du gouvernement israélien a annoncé son ambition de renouveler le partenariat entre Tel-Aviv et Washington.",
+          "zh": "以色列政府新任主席阿布拉·朱奈迪 (Aabla Jounaïdi) 宣布了续签特拉维夫与华盛顿之间伙伴关系的雄心。"
+        },
+        {
+          "start": 108.3,
+          "end": 118.1,
+          "fr": "L'enjeu, à terme, c'est de reconstruire les relations avec le Congrès et l'opinion publique américaine, de plus en plus critiques vis-à-vis d'Israël.",
+          "zh": "最终的挑战是重建与国会和美国舆论的关系，他们对以色列的批评越来越多。"
+        },
+        {
+          "start": 118.1,
+          "end": 124.6,
+          "fr": "Mais, pour l'heure, Gadi Eisenkot va tenter d'établir une relation de confiance avec Donald Trump.",
+          "zh": "但目前，加迪·艾森科特将尝试与唐纳德·特朗普建立信任关系。"
+        },
+        {
+          "start": 124.6,
+          "end": 141.3,
+          "fr": "De la guerre à Gaza à l'affrontement avec l'Iran, en passant par la normalisation avec l'Arabie Saoudite, il devra convaincre que ses intentions peuvent s'aligner sur les priorités du président américain, dont l'obsession reste le prix Nobel de la paix.",
+          "zh": "从加沙战争到与伊朗的对抗，再到与沙特阿拉伯的关系正常化，他必须让自己的意图与美国总统的优先事项保持一致，而美国总统仍然痴迷于诺贝尔和平奖。"
+        },
+        {
+          "start": 141.3,
+          "end": 149.6,
+          "fr": "C'est ce que nous explique l'ancien diplomate Aaron Miller, désormais chercheur au Carnegie Endowment for International Peace.",
+          "zh": "这是前外交官、现任卡内基国际和平基金会研究员的亚伦·米勒向我们解释的。"
+        },
+        {
+          "start": 149.6,
+          "end": 162.7,
+          "fr": "« Nous avons affaire à un Premier ministre de centre droit, à la tête d'une coalition de centre droit, dans un pays de centre droit. Et je pense qu'il y a des choses qu'il peut faire et d'autres pas.",
+          "zh": "“我们正在与一个中右翼国家的中右翼总理打交道，他是中右翼联盟的领导者。我认为有些事情他可以做，有些事情他不能做。"
+        },
+        {
+          "start": 162.7,
+          "end": 172.6,
+          "fr": "La question est quel genre de marge de manœuvre, quel délai de grâce ou période de lune de miel Trump est-il disposé et capable d'accorder à Eisenkot ?",
+          "zh": "问题是特朗普愿意并且能够给艾森科特什么样的回旋余地、什么样的宽限期或蜜月期？"
+        },
+        {
+          "start": 172.6,
+          "end": 179.3,
+          "fr": "Et je soupçonne que Trump est prêt à faire preuve, dans une certaine mesure, d'une grande patience. »",
+          "zh": "我怀疑特朗普在某种程度上愿意表现出极大的耐心。 »"
+        },
+        {
+          "start": 179.3,
+          "end": 186.7,
+          "fr": "L'administration Trump vient d'approuver la vente de près de 7 milliards de dollars d'armes offensives à Israël.",
+          "zh": "特朗普政府刚刚批准向以色列出售价值近70亿美元的进攻性武器。"
+        },
+        {
+          "start": 186.7,
+          "end": 200.1,
+          "fr": "En pleins congés de Noël, plusieurs élus démocrates, désormais en force au Congrès, ont fustigé un contournement de l'institution et redit leurs préoccupations concernant la protection des civils à Gaza.",
+          "zh": "在圣诞节假期期间，几名当选的民主党人（现已在国会任职）谴责了规避该机构的行为，并重申了他们对保护加沙平民的担忧。"
+        },
+        {
+          "start": 200.1,
+          "end": 201.1,
+          "fr": "Aabla Jounaïdi.",
+          "zh": "阿布拉·朱奈迪。"
+        },
+        {
+          "start": 201.1,
+          "end": 212.1,
+          "fr": "Et concernant l'enclave palestinienne, le nouveau Premier ministre israélien a indiqué qu'il entendait poursuivre la guerre à Gaza pour mettre fin au pouvoir du Hamas.",
+          "zh": "至于巴勒斯坦飞地，以色列新总理表示，他打算继续加沙战争，以结束哈马斯的权力。"
+        },
+        {
+          "start": 212.1,
+          "end": 227.0,
+          "fr": "Pendant ce temps, Emmanuel Macron a rencontré Joseph Aoun pour lui apporter son soutien. Le président libanais est toujours mis sous pression par le Hezbollah, car le mouvement chiite pro-iranien refuse de se laisser désarmer.",
+          "zh": "与此同时，埃马纽埃尔·马克龙会见了约瑟夫·奥恩以提供支持。黎巴嫩总统仍然受到真主党的压力，因为亲伊朗的什叶派运动拒绝解除武装。"
+        },
+        {
+          "start": 227.0,
+          "end": 235.7,
+          "fr": "24 heures après avoir célébré Noël avec les casques bleus français au Liban, Emmanuel Macron souhaite, aussi, préparer l'après-Finul.",
+          "zh": "在黎巴嫩与法国维和人员一起庆祝圣诞节 24 小时后，埃马纽埃尔·马克龙还想为联黎部队后的生活做好准备。"
+        },
+        {
+          "start": 235.7,
+          "end": 243.1,
+          "fr": "Hier, le président français a plaidé pour une nouvelle mission multinationale afin d'éviter un vide sécuritaire.",
+          "zh": "昨天，法国总统恳求派遣新的多国代表团以避免安全真空。"
+        },
+        {
+          "start": 243.1,
+          "end": 255.1,
+          "fr": "L'actualité au Liban, c'est aussi cette série d'arrestations de hauts responsables, six ans après l'explosion du port de Beyrouth, qui avait fait 235 morts et plus de 6 500 blessés.",
+          "zh": "黎巴嫩的新闻也是在贝鲁特港爆炸造成 235 人死亡、6,500 多人受伤六年后发生的一系列高级官员被捕事件。"
+        },
+        {
+          "start": 255.1,
+          "end": 264.5,
+          "fr": "Le président de l'époque – Michel Aoun – est, aussi, visé par une procédure. Il dénonce, aujourd'hui, une décision « couvrant un arrangement ».",
+          "zh": "时任总统米歇尔·奥恩 (Michel Aoun) 也是程序的对象。今天，他谴责一项“涵盖安排”的决定。"
+        },
+        {
+          "start": 264.5,
+          "end": 275.5,
+          "fr": "Changez vos mots de passe et attention aux arnaques. Les autorités bancaires et financières du monde tirent la sonnette d'alarme, car les cyberattaques se multiplient.",
+          "zh": "更改密码并谨防诈骗。随着网络攻击的增加，世界各地的银行和金融当局都拉响了警报。"
+        },
+        {
+          "start": 275.5,
+          "end": 289.9,
+          "fr": "L'Agence nationale de cybersécurité italienne prévient que la menace est plus grande encore pendant cette période de fêtes de fin d'année. Un moment où la vigilance se relâche et où les services fonctionnent au ralenti.",
+          "zh": "意大利国家网络安全局警告说，这个假期期间的威胁更大。这是一个警惕性放松、服务运行缓慢的时期。"
+        },
+        {
+          "start": 289.9,
+          "end": 297.5,
+          "fr": "Nathanaël Vittrant, la Banque centrale européenne conseille même de garder une réserve d'argent liquide à domicile.",
+          "zh": "欧洲央行纳撒纳尔·维特兰特甚至建议在国内保留现金储备。"
+        },
+        {
+          "start": 297.5,
+          "end": 307.3,
+          "fr": "De l'argent sous le matelas, comme au temps jadis. Une recommandation qui peut paraître anachronique au moment où l'Europe lance son euro numérique.",
+          "zh": "就像过去一样，床垫下有钱。在欧洲推出数字欧元之际，这一建议似乎不合时宜。"
+        },
+        {
+          "start": 307.3,
+          "end": 317.3,
+          "fr": "Mais même Christine Lagarde – la présidente de la BCE – assure, sur le ton de la plaisanterie, qu'elle garde toujours quelques billets à portée de main.",
+          "zh": "但就连欧洲央行行长克里斯蒂娜·拉加德也以开玩笑的语气保证，她手头总是保留一些钞票。"
+        },
+        {
+          "start": 317.3,
+          "end": 326.5,
+          "fr": "« J'ai toujours du cash à la maison, au cas où mes petits-enfants viennent me rendre visite et qu'ils ont besoin d'un petit quelque chose. »",
+          "zh": "“我家里总是有现金，以防我的孙子们来看望需要一些东西。”"
+        },
+        {
+          "start": 326.5,
+          "end": 336.4,
+          "fr": "Mais, dans une interview accordée au journal allemand Handelsblatt, l'une des membres du conseil de surveillance de la BCE est beaucoup plus sérieuse.",
+          "zh": "但是，在接受德国《商报》采访时，欧洲央行监事会的一位成员的态度要严肃得多。"
+        },
+        {
+          "start": 336.4,
+          "end": 348.3,
+          "fr": "« Même si le grand public n'a aucune raison de craindre de voir son épargne se volatiliser, il doit se préparer à plus de retards, à plus de perturbations [des systèmes bancaires].",
+          "zh": "“即使公众没有理由担心他们的储蓄会消失，他们也必须为更多的延误和更多的[银行系统]中断做好准备。"
+        },
+        {
+          "start": 348.3,
+          "end": 355.9,
+          "fr": "» [Anneli] Tuominen – c'est son nom – conseille, donc, de garder une réserve de liquide à domicile en cas d'urgence.",
+          "zh": "» 因此，[Anneli] Tuominen（这是她的名字）建议在家中储备液体以备不时之需。"
+        },
+        {
+          "start": 355.9,
+          "end": 368.3,
+          "fr": "Elle souligne que, du fait de l'intelligence artificielle, le nombre de cyberattaques signalées à la BCE a doublé en 2026, passant de 45 à 90. Un phénomène loin d'être cantonné à l'Europe.",
+          "zh": "她强调，由于人工智能的出现，向欧洲央行报告的网络攻击数量在 2026 年增加了一倍，从 45 起增加到 90 起。这种现象远不仅限于欧洲。"
+        },
+        {
+          "start": 368.3,
+          "end": 376.1,
+          "fr": "Ce mardi, le Premier ministre australien, Anthony Albanese, a convoqué son cabinet et s'est adressé à ses concitoyens.",
+          "zh": "本周二，澳大利亚总理安东尼·阿尔巴内塞召集内阁并向同胞发表讲话。"
+        },
+        {
+          "start": 376.1,
+          "end": 390.4,
+          "fr": "« Comme le reste du monde, l'Australie est confrontée à un nombre de cyberattaques sans précédent. Les incidents de ce type ne sont pas nouveaux, mais ils sont de plus en plus rapides, sophistiqués et persévérants. »",
+          "zh": "“与世界其他地区一样，澳大利亚面临着前所未有的网络攻击数量。此类事件并不新鲜，但它们变得越来越迅速、复杂和持续。 »"
+        },
+        {
+          "start": 390.4,
+          "end": 398.1,
+          "fr": "Le Premier ministre australien qui rappelle le besoin urgent d'une régulation mondiale de l'intelligence artificielle.",
+          "zh": "澳大利亚总理回顾了人工智能全球监管的迫切需要。"
+        },
+        {
+          "start": 398.1,
+          "end": 399.4,
+          "fr": "Nathanaël Vittrant.",
+          "zh": "纳撒纳尔·维特兰特。"
+        },
+        {
+          "start": 399.4,
+          "end": 411.2,
+          "fr": "Et, en France, une nouvelle cyberattaque a visé la Commission de la carte de presse, cette institution qui délivre, chaque année, plus de 35 000 cartes de presse aux journalistes.",
+          "zh": "在法国，一次新的网络攻击针对的是记者证委员会，该机构每年向记者发放超过 35,000 张记者证。"
+        },
+        {
+          "start": 411.2,
+          "end": 419.6,
+          "fr": "Nom, prénom, numéro de téléphone, photographie, adresse et pseudonyme sont concernés. Le parquet de Paris a ouvert une enquête.",
+          "zh": "涉及姓名、电话号码、照片、地址和笔名。巴黎检察官办公室已展开调查。"
+        },
+        {
+          "start": 419.6,
+          "end": 432.7,
+          "fr": "Volodymyr Zelensky dit avoir discuté avec Donald Trump par téléphone. Une discussion à la veille du premier cessez-le-feu, qui doit entrer en vigueur en Ukraine à l'occasion des fêtes de fin d'année.",
+          "zh": "弗拉基米尔·泽连斯基说，他与唐纳德·特朗普通过电话交谈。第一次停火前夕的讨论，该停火将于年底假期期间在乌克兰生效。"
+        },
+        {
+          "start": 432.7,
+          "end": 443.8,
+          "fr": "Selon le président ukrainien, les deux hommes ont abordé la prochaine étape des échanges de prisonniers entre Kiev et Moscou. Échanges attendus d'ici la fin de l'année.",
+          "zh": "据乌克兰总统称，两人讨论了基辅和莫斯科之间下一阶段的囚犯交换。预计年底前完成交易。"
+        },
+        {
+          "start": 443.8,
+          "end": 455.0,
+          "fr": "Direction la Serbie, où le maire de Belgrade a été placé en garde à vue. Aleksandar Sapic est soupçonné de ne pas avoir déclaré l'ensemble de ses biens et de ses revenus.",
+          "zh": "塞尔维亚方向，贝尔格莱德市长被拘留。亚历山大·萨皮克 (Aleksandar Sapic) 涉嫌未申报其全部资产和收入。"
+        },
+        {
+          "start": 455.0,
+          "end": 460.2,
+          "fr": "Les enquêteurs s'intéressent, notamment, à sa villa située à Trieste, en Italie.",
+          "zh": "调查人员对他位于意大利的里雅斯特的别墅特别感兴趣。"
+        },
+        {
+          "start": 460.2,
+          "end": 472.3,
+          "fr": "Ce membre du parti nationaliste avait perdu les élections en octobre dernier, et ce après deux ans de mobilisation citoyenne contre la corruption et la victoire de la liste étudiante.",
+          "zh": "经过两年的公民反腐败动员和学生名单的胜利，这位民族主义党成员去年十月在选举中失败。"
+        },
+        {
+          "start": 472.3,
+          "end": 486.5,
+          "fr": "En France, c'est donc officiel : Amine Kessaci rejoint la campagne de Raphaël Glucksmann. Hier, le militant antinarcotrafic et adjoint au maire de Marseille avait annoncé quitter son poste de porte-parole des Verts.",
+          "zh": "在法国，有消息称：阿明·凯萨奇 (Amine Kessaci) 将加入拉斐尔·格鲁克斯曼 (Raphaël Glucksmann) 的竞选活动。昨天，反毒活动人士、马赛副市长宣布，他将辞去绿党发言人一职。"
+        },
+        {
+          "start": 486.5,
+          "end": 493.3,
+          "fr": "La faute à un désaccord après l'alliance passée avec La France insoumise pour l'élection présidentielle.",
+          "zh": "问题在于与法国结盟后因总统选举产生分歧。"
+        },
+        {
+          "start": 493.3,
+          "end": 503.4,
+          "fr": "En visite dans les quartiers nord de Marseille, Raphaël Glucksmann a été accueilli par Amine Kessaci et il en a profité pour officialiser son ralliement.",
+          "zh": "拉斐尔·格鲁克斯曼 (Raphaël Glucksmann) 访问马赛北部地区时受到了阿明·凯萨奇 (Amine Kessaci) 的欢迎，并借此机会正式宣布了他的集会。"
+        },
+        {
+          "start": 503.4,
+          "end": 516.0,
+          "fr": "« Je suis très fier, aujourd'hui, de rejoindre Raphaël Glucksmann dans l'élection présidentielle, parce que je crois qu'il est celui qui incarne le projet républicain, le projet de la gauche.",
+          "zh": "“今天，我非常自豪能够与拉斐尔·格鲁克斯曼一起参加总统选举，因为我相信他是共和党计划、左翼计划的体现者。"
+        },
+        {
+          "start": 516.0,
+          "end": 520.8,
+          "fr": "La gauche qui regarde les gens en face, qui ne les regarde pas d'en haut.",
+          "zh": "左边看人的脸，而不是从上面看人。"
+        },
+        {
+          "start": 520.8,
+          "end": 533.4,
+          "fr": "La gauche qui fait en sorte qu'on traite les gens de la même façon, qu'on ne regarde pas certaines personnes dans les quartiers avec un regard infantilisant, avec un regard d'amour insincère.",
+          "zh": "左翼确保我们以同样的方式对待他人，确保我们不会用幼稚的目光、不真诚的爱的目光来看待社区中的某些人。"
+        },
+        {
+          "start": 533.4,
+          "end": 542.5,
+          "fr": "Et je crois que la politique ne doit pas être cet espace où la violence est banalisée, où l'on peut se permettre tout et n'importe quoi. »",
+          "zh": "我相信政治不应该是一个暴力被轻视、我们可以为所欲为的空间。 »"
+        },
+        {
+          "start": 542.5,
+          "end": 545.1,
+          "fr": "Amine Kessaci au micro d'Éliza Amouret.",
+          "zh": "Amine Kessaci 在 Éliza Amouret 的麦克风前。"
+        },
+        {
+          "start": 545.1,
+          "end": 552.7,
+          "fr": "De son côté, le candidat Place publique salue ce ralliement et le qualifie de « cadeau de Noël pour les Français ».",
+          "zh": "就公共广场候选人而言，他对这次集会表示欢迎，并将其描述为“法国人的圣诞礼物”。"
+        },
+        {
+          "start": 552.7,
+          "end": 565.2,
+          "fr": "Et puis, six ans après la mort du footballeur Diego Maradona, la justice argentine a tranché. L'équipe médicale qui a assisté le joueur de foot dans ses derniers jours est reconnue coupable.",
+          "zh": "然后，在足球运动员迭戈·马拉多纳去世六年后，阿根廷法院做出了裁决。在这名足球运动员生命最后几天提供帮助的医疗团队被判有罪。"
+        },
+        {
+          "start": 565.2,
+          "end": 579.5,
+          "fr": "Dix ans de prison, notamment pour le neurochirurgien Leopoldo Luque, pour négligence grave. L'annonce du décès de Diego Maradona avait été un choc en Argentine, et trois jours de deuil national avaient été proclamés.",
+          "zh": "特别是神经外科医生莱奥波尔多·卢克 (Leopoldo Luque) 因严重过失被判入狱十年。迭戈·马拉多纳去世的消息震惊了阿根廷，并宣布全国哀悼三天。"
+        },
+        {
+          "start": 579.5,
+          "end": 582.5,
+          "fr": "C'est la fin de ce Journal en français facile.",
+          "zh": "这本简单的法语日记到此结束。"
+        },
+        {
+          "start": 582.5,
+          "end": 584.5,
+          "fr": "Merci à vous de l'avoir écouté.",
+          "zh": "感谢您的聆听。"
+        },
+        {
+          "start": 584.5,
+          "end": 588.4,
+          "fr": "Bientôt 17 h 10, ici, à Paris. 16 h 10 en temps universel.",
+          "zh": "差不多下午 5 点 10 分在巴黎这里。下午 4:10世界时间。"
+        },
+        {
+          "start": 588.4,
+          "end": 596.0,
+          "fr": "La retranscription de ce journal est à retrouver, comme d'habitude, sur notre site internet : francaisfacile.rfi.fr.",
+          "zh": "像往常一样，可以在我们的网站上找到这份报纸的转录：francaisfacile.rfi.fr。"
         }
       ]
     },
