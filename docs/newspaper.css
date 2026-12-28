@@ -1145,7 +1145,8 @@ a {
 .np-desk-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
+  row-gap: 22px;
+  column-gap: 0;
 }
 
 .np-desk-card {
@@ -1153,13 +1154,19 @@ a {
   border-right: 1px solid var(--rule);
 }
 
-.np-desk-card:first-child {
+.np-desk-card:nth-child(3n + 1) {
   padding-left: 0;
 }
 
+.np-desk-card:nth-child(3n),
 .np-desk-card:last-child {
   padding-right: 0;
   border-right: 0;
+}
+
+.np-desk-card:nth-child(n + 4) {
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
 }
 
 .np-desk-card .np-hl-primary {
@@ -1476,6 +1483,11 @@ a {
     padding-bottom: 14px;
     border-bottom: 1px solid var(--rule);
   }
+
+  .np-desk-card:nth-child(n + 4) {
+    padding-top: 0;
+    border-top: 0;
+  }
 }
 
 @media (max-width: 680px) {
@@ -1549,6 +1561,11 @@ a {
   .np-desk-card {
     padding-bottom: 14px;
     border-bottom: 1px solid var(--rule);
+  }
+
+  .np-desk-card:nth-child(n + 4) {
+    padding-top: 0;
+    border-top: 0;
   }
 
   .np-col-wire {

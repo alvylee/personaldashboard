@@ -3,11 +3,12 @@ const LANG_KEY = "daily_hub_np_lang_v1";
 const CLIPS_KEY = "daily_hub_np_clips_v1";
 
 const DESK_META = [
-  { key: "asia", title: "亚太版 · Asia-Pacific", sub: "CNA · NHK World · 联合早报" },
-  { key: "europe", title: "欧洲版 · Europe", sub: "France 24 · Euronews · DW · Guardian" },
-  { key: "americas", title: "美洲与加拿大 · Americas & Canada", sub: "CBC News · NPR · Guardian US" },
-  { key: "business_tech", title: "商业与科技 · Business & Tech", sub: "FT · MIT Tech Review · Nature" },
-  { key: "culture", title: "文化与思想 · Culture & Ideas", sub: "Aeon · NPR Culture · The Atlantic" }
+  { key: "china", title: "中国视角 · China", sub: "SCMP · BBC · NYT中文 · FT中文 · RFI · 中央社 · Sixth Tone · 中新网" },
+  { key: "asia", title: "亚太版 · Asia-Pacific", sub: "CNA · BBC Asia · BBC 中文 · RFI 中文" },
+  { key: "europe", title: "欧洲版 · Europe", sub: "France 24 · BBC Europe · Euronews" },
+  { key: "americas", title: "美洲与加拿大 · Americas & Canada", sub: "CBC News · CBC Canada · CBC World" },
+  { key: "business_tech", title: "商业与科技 · Business & Tech", sub: "BBC Business · BBC Tech · MIT Tech Review · CBC" },
+  { key: "culture", title: "文化与思想 · Culture & Ideas", sub: "NYT Arts · NPR Culture · Aeon · The Atlantic" }
 ];
 
 function escapeHtml(str) {
@@ -445,6 +446,7 @@ function initNewspaper() {
     const items = collectStoriesBySection(edition, sectionKey);
     const deskTitleMap = {
       world: "国际头条 · World",
+      china: "中国视角 · China",
       asia: "亚太版 · Asia-Pacific",
       europe: "欧洲版 · Europe",
       americas: "美洲与加拿大 · Americas & Canada",

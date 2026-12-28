@@ -192,6 +192,48 @@ class TestFetchNewspaper(unittest.TestCase):
         self.assertNotIn("st-2", fp_ids)
         self.assertNotIn("st-3", fp_ids)
 
+    def test_parse_rss_xml_applies_filter_keywords(self):
+        rss = """<?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0"><channel><title>NYT 中文</title>
+          <item><title>欧洲议会讨论农业补贴改革</title><link>https://cn.ex/1</link><description>欧盟各国部长在布鲁塞尔开会。</description></item>
+          <item><title>中国央行调整中期借贷便利操作</title><link>https://cn.ex/2</link><description>市场关注北京最新货币政策动向。</description></item>
+        </channel></rss>"""
+        src = {"id": "nyt-zh", "name": "NYT 中文", "section": "china", "region": "US", "lang": "zh", "filter_keywords": ["中国", "北京"]}
+        items = fn.parse_rss_xml(rss, src)
+        self.assertEqual(len(items), 1)
+        self.assertIn("中国央行", items[0]["title"])
+
+    def test_china_desk_balances_regions_and_limits_mainland_dominance(self):
+        now = datetime(2026, 12, 28, 19, 0, tzinfo=CST)
+        ts = now.timestamp()
+
+        def mk(i, sid, src, reg, title, img="https://img/x.jpg", lang="en"):
+            return {
+                "id": f"cn-{i}", "source_id": sid, "source": src, "section": "china", "region": reg,
+                "lang": lang, "weight": 10, "title": title, "summary": f"Summary {i}",
+                "url": f"https://cn-ex.com/{i}", "image_url": img, "image_caption_raw": "",
+                "published_at": now.isoformat(timespec="seconds"), "published_ts": ts - i * 60,
+                "published_label": "1h ago",
+            }
+
+        items = [
+            mk(1, "chinanews", "中国新闻网", "CN", "大陆高铁网络年度客运量创新高", lang="zh"),
+            mk(2, "sixthtone", "Sixth Tone", "CN", "Shanghai independent bookstores attract young evening readers"),
+            mk(3, "other-cn", "内地快讯", "CN", "内地新能源车出口同比持续增长", lang="zh"),
+            mk(4, "scmp-china", "SCMP China", "HK", "Hong Kong expands cross-border green finance corridor"),
+            mk(5, "bbc-china", "BBC China", "UK", "Analysts weigh Beijing stimulus outlook for manufacturing"),
+            mk(6, "nyt-zh", "NYT 中文", "US", "中美企业评估新一轮供应链关税影响", lang="zh"),
+            mk(7, "rfi-china", "RFI 中国", "FR", "法中高层就航运与气候议题交换意见", lang="zh"),
+            mk(8, "cna-tw-mainland", "中央社 · 两岸", "TW", "两岸直航冬季航班恢复进度受关注", lang="zh"),
+        ]
+        ed = fn.compose_edition(items, now=now, translate_fetcher=lambda t, l: f"译:{t}")
+        china_desk = ed["desks"]["china"]
+        self.assertEqual(len(china_desk), 6)
+        regions = [x["region"] for x in china_desk]
+        self.assertLessEqual(regions.count("CN"), 2)
+        self.assertTrue(any(r in {"HK", "UK", "US", "FR", "TW"} for r in regions))
+        self.assertGreaterEqual(len(set(regions)), 5)
+
 
 if __name__ == "__main__":
     unittest.main()

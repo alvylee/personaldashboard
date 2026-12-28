@@ -8,6 +8,15 @@
     { "id": "aljazeera", "name": "Al Jazeera", "section": "world", "region": "ME", "lang": "en", "weight": 8, "max_items": 10, "url": "https://www.aljazeera.com/xml/rss/all.xml" },
     { "id": "dw-top", "name": "Deutsche Welle", "section": "world", "region": "DE", "lang": "en", "weight": 8, "max_items": 10, "url": "https://rss.dw.com/rdf/rss-en-top" },
 
+    { "id": "scmp-china", "name": "SCMP China", "section": "china", "region": "HK", "lang": "en", "weight": 10, "max_items": 10, "url": "https://www.scmp.com/rss/4/feed" },
+    { "id": "bbc-china", "name": "BBC China", "section": "china", "region": "UK", "lang": "en", "weight": 10, "max_items": 10, "url": "https://feeds.bbci.co.uk/news/world/asia/china/rss.xml" },
+    { "id": "nyt-zh", "name": "NYT 中文", "section": "china", "region": "US", "lang": "zh", "weight": 10, "max_items": 12, "url": "https://cn.nytimes.com/rss/", "filter_keywords": ["中国", "北京", "上海", "香港", "台湾", "两岸", "中企", "央行", "人民币", "中美", "中欧", "深圳", "广州", "华为", "比亚迪", "阿里", "腾讯", "字节", "贸易战", "关税", "大陆", "中共", "习近平"] },
+    { "id": "ft-zh", "name": "FT 中文", "section": "china", "region": "UK", "lang": "zh", "weight": 9, "max_items": 12, "url": "https://www.ftchinese.com/rss/news", "filter_keywords": ["中国", "北京", "上海", "香港", "台湾", "两岸", "中企", "央行", "人民币", "中美", "中欧", "深圳", "广州", "华为", "比亚迪", "阿里", "腾讯", "字节", "贸易战", "关税", "大陆", "中共", "习近平"] },
+    { "id": "rfi-china", "name": "RFI 中国", "section": "china", "region": "FR", "lang": "zh", "weight": 9, "max_items": 10, "url": "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/rss" },
+    { "id": "cna-tw-mainland", "name": "中央社 · 两岸", "section": "china", "region": "TW", "lang": "zh", "weight": 9, "max_items": 10, "url": "https://feeds.feedburner.com/rsscna/mainland" },
+    { "id": "sixthtone", "name": "Sixth Tone", "section": "china", "region": "CN", "lang": "en", "weight": 9, "max_items": 10, "url": "https://www.sixthtone.com/rss" },
+    { "id": "chinanews", "name": "中国新闻网", "section": "china", "region": "CN", "lang": "zh", "weight": 8, "max_items": 10, "url": "https://www.chinanews.com.cn/rss/scroll-news.xml" },
+
     { "id": "cna-asia", "name": "CNA Asia", "section": "asia", "region": "SG", "lang": "en", "weight": 10, "max_items": 10, "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511" },
     { "id": "bbc-asia", "name": "BBC Asia", "section": "asia", "region": "APAC", "lang": "en", "weight": 9, "max_items": 10, "url": "https://feeds.bbci.co.uk/news/world/asia/rss.xml" },
     { "id": "bbc-zh", "name": "BBC 中文", "section": "asia", "region": "APAC", "lang": "zh", "weight": 9, "max_items": 10, "url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml" },

@@ -198,6 +198,7 @@ FRENCH_NEWS_GLOSSARY: list[tuple[str, str]] = [
 
 _DESK_NAMES = {
     "world": "WORLD · LEAD DISPATCH",
+    "china": "CHINA · MULTI-PERSPECTIVE",
     "asia": "ASIA-PACIFIC · DISPATCH",
     "europe": "EUROPE · DISPATCH",
     "americas": "AMERICAS & CANADA · DISPATCH",
@@ -423,6 +424,13 @@ def extract_image_from_entry(entry: dict[str, Any]) -> tuple[str, str]:
     return "", ""
 
 
+def _matches_filter_keywords(title: str, summary: str, keywords: list[str] | None) -> bool:
+    if not keywords:
+        return True
+    blob = f"{title} {summary}".lower()
+    return any(str(kw).strip().lower() in blob for kw in keywords if str(kw).strip())
+
+
 def _parse_rss_stdlib(xml_text: str, source: dict[str, Any], now: datetime) -> list[dict[str, Any]]:
     """Fallback RSS 2.0 / Atom / RDF XML parser when feedparser isn't installed."""
     items: list[dict[str, Any]] = []
@@ -436,7 +444,10 @@ def _parse_rss_stdlib(xml_text: str, source: dict[str, Any], now: datetime) -> l
 
     entries = [el for el in root.iter() if local(el.tag) in {"item", "entry"}]
     limit = int(source.get("max_items", 10))
-    for el in entries[:limit]:
+    keywords = source.get("filter_keywords")
+    for el in entries:
+        if len(items) >= limit:
+            break
         title = ""
         link = ""
         summary = ""
@@ -467,7 +478,10 @@ def _parse_rss_stdlib(xml_text: str, source: dict[str, Any], now: datetime) -> l
                 enclosures.append(dict(child.attrib))
 
         clean_title = clean_text(title, max_len=180)
+        clean_sum = clean_text(summary, max_len=320)
         if not clean_title or not link:
+            continue
+        if not _matches_filter_keywords(clean_title, clean_sum, keywords):
             continue
         img_url, img_cap = extract_image_from_entry(
             {
@@ -508,8 +522,11 @@ def parse_rss_xml(xml_text: str, source: dict[str, Any], now: datetime | None = 
     parsed = feedparser.parse(xml_text)
     items: list[dict[str, Any]] = []
     limit = int(source.get("max_items", 10))
+    keywords = source.get("filter_keywords")
 
-    for entry in (parsed.entries or [])[:limit]:
+    for entry in parsed.entries or []:
+        if len(items) >= limit:
+            break
         title = clean_text(entry.get("title"), max_len=180)
         link = str(entry.get("link") or "").strip()
         if not title or not link:
@@ -520,6 +537,9 @@ def parse_rss_xml(xml_text: str, source: dict[str, Any], now: datetime | None = 
             first = entry["content"][0]
             if isinstance(first, dict):
                 raw_summary = first.get("value") or ""
+        clean_sum = clean_text(raw_summary, max_len=320)
+        if not _matches_filter_keywords(title, clean_sum, keywords):
+            continue
 
         pub_raw = (
             entry.get("published")
@@ -906,20 +926,75 @@ def compose_edition(
         analysis_raw.extend(more_ana)
         front_page_stories.extend(more_ana)
 
-    # 5. Regional & topic desks (3 each)
-    desks_raw: dict[str, list[dict[str, Any]]] = {}
+    # 5. Multi-perspective China desk (6 stories across HK/UK/US/FR/TW/CN, non-Mainland majority)
+    def pick_china_desk(count: int = 6, max_mainland: int = 2) -> list[dict[str, Any]]:
+        pool = [s for s in deduped if s["id"] not in used_ids and s.get("section") == "china"]
+        pool.sort(
+            key=lambda s: _story_score(s, now, len(clusters.get(s["id"], [])))
+            + (12.0 if s.get("image_url") else 0.0),
+            reverse=True,
+        )
+        chosen: list[dict[str, Any]] = []
+        used_regions: set[str] = set()
+        used_outlets: set[str] = set()
+        cn_count = 0
+
+        # Pass 1: 1 top story per distinct region (HK, UK, US, FR, TW, CN)
+        for s in pool:
+            if len(chosen) >= count:
+                break
+            reg = s.get("region", "")
+            src = s.get("source", "")
+            if reg in used_regions or src in used_outlets:
+                continue
+            if reg == "CN" and cn_count >= max_mainland:
+                continue
+            if is_same_event(s, chosen):
+                continue
+            chosen.append(s)
+            used_ids.add(s["id"])
+            used_regions.add(reg)
+            used_outlets.add(src)
+            if reg == "CN":
+                cn_count += 1
+
+        # Pass 2: fill remaining slots from distinct outlets (respect max_mainland first)
+        for allow_extra_cn in (False, True):
+            for s in pool:
+                if len(chosen) >= count:
+                    break
+                if s["id"] in used_ids:
+                    continue
+                reg = s.get("region", "")
+                src = s.get("source", "")
+                if src in used_outlets:
+                    continue
+                if not allow_extra_cn and reg == "CN" and cn_count >= max_mainland:
+                    continue
+                if is_same_event(s, chosen):
+                    continue
+                chosen.append(s)
+                used_ids.add(s["id"])
+                used_outlets.add(src)
+                if reg == "CN":
+                    cn_count += 1
+        return chosen
+
+    # Regional & topic desks (china first with 6 balanced multi-region stories, others 3 each)
+    desks_raw: dict[str, list[dict[str, Any]]] = {"china": pick_china_desk(6, max_mainland=2)}
     for desk_key in ("asia", "europe", "americas", "business_tech", "culture"):
         desks_raw[desk_key] = pick_from(lambda s, dk=desk_key: s.get("section") == dk, 3, prefer_photo=True)
 
     # 6. French Kiosque (3 distinct French outlets)
     french_raw = pick_from(lambda s: s.get("section") == "french", 3, prefer_photo=True)
 
-    # Optional og:image fallback for top visible stories lacking photos (cap at 8 requests)
+    # Optional og:image fallback for top visible stories lacking photos (cap at 10 requests)
     if og_fetcher is not None:
         need_og = [
             s
             for s in ([lead_raw] if lead_raw else [])
             + sub_leads_raw
+            + desks_raw.get("china", [])[:4]
             + desks_raw.get("asia", [])[:1]
             + desks_raw.get("europe", [])[:1]
             + desks_raw.get("americas", [])[:1]
@@ -927,7 +1002,7 @@ def compose_edition(
             + desks_raw.get("culture", [])[:1]
             + french_raw[:2]
             if s and not s.get("image_url")
-        ][:8]
+        ][:10]
         for s in need_og:
             try:
                 found = normalize_image_url(og_fetcher(s["url"]))
