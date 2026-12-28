@@ -1,6 +1,6 @@
 {
   "is_sample": false,
-  "generated_at": "2026-12-29T03:18:11+08:00",
+  "generated_at": "2026-12-29T03:34:38+08:00",
   "editions": [
     {
       "id": "2026-12-29-morning",
@@ -8,18 +8,18 @@
       "vol": "VOL. I · NO. 002",
       "date_en": "TUESDAY, DECEMBER 29, 2026",
       "date_zh": "2026年12月29日 星期二 · 早报",
-      "edition_time": "03:18 CST",
-      "outlet_count": 41,
+      "edition_time": "03:34 CST",
+      "outlet_count": 42,
       "briefing": [
         {
           "tag": "GLOBAL · 国际头条",
-          "en": "Putin apologizes to Finland president for Russian missile incursion, blames technical fault",
-          "zh": "普京就俄罗斯导弹入侵向芬兰总统道歉，归咎于技术故障"
+          "en": "Live Updates: Trump Claims Cuba Poses ‘Direct’ Threat as He Seeks to Justify Attack",
+          "zh": "实时追踪：特朗普声称古巴构成“直接”威胁，并试图为袭击辩护"
         },
         {
           "tag": "CANADA & FR · 加拿大与法语区",
-          "en": "What's the 'Donroe Doctrine,' the policy underpinning Trump's Cuba strikes?",
-          "zh": "What's the 'Donroe Doctrine,' the policy underpinning Trump's Cuba strikes?"
+          "en": "Putin apologizes to Finland president for Russian missile incursion, blames technical fault",
+          "zh": "普京就俄罗斯导弹入侵向芬兰总统道歉，归咎于技术故障"
         },
         {
           "tag": "BUSINESS & TECH · 财经与科技",
@@ -28,64 +28,64 @@
         }
       ],
       "lead": {
-        "id": "np-d0e912afc75b",
-        "section": "americas",
-        "region": "CA",
-        "source": "CBC News",
+        "id": "np-966b6e7eedb6",
+        "section": "world",
+        "region": "US",
+        "source": "New York Times",
         "published_label": "just now",
         "lang": "en",
-        "title": "Putin apologizes to Finland president for Russian missile incursion, blames technical fault",
-        "title_zh": "普京就俄罗斯导弹入侵向芬兰总统道歉，归咎于技术故障",
-        "summary": "Russian President Vladimir Putin admitted on Monday that a Russian missile had violated Finland's airspace last week and he blamed the incident on a technical malfunction, the two nations said.",
-        "summary_zh": "两国表示，俄罗斯总统弗拉基米尔·普京周一承认，一枚俄罗斯导弹上周侵犯了芬兰领空，并将这一事件归咎于技术故障。",
-        "url": "https://www.cbc.ca/news/world/russia-putin-russian-cruise-missile-finland-9.7475785?cmp=rss",
-        "kicker": "AMERICAS & CANADA · DISPATCH",
-        "image_url": "https://i.cbc.ca/ais/d52789cd-c532-4721-bf53-4917176be459,1798482954496/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C519%2C6144%2C3456%29%3B",
-        "image_caption_en": "Photo: CBC News — A man speaks as he stands behind a podium and next to three blue flags.",
-        "image_caption_zh": "配图：CBC News",
+        "title": "Live Updates: Trump Claims Cuba Poses ‘Direct’ Threat as He Seeks to Justify Attack",
+        "title_zh": "实时追踪：特朗普声称古巴构成“直接”威胁，并试图为袭击辩护",
+        "summary": "The U.S. strikes on a Cuban military installation were a dramatic escalation of President Trump’s campaign to bring down the Communist government. Cuba said it posed no threat and vowed to defend its sovereignty.",
+        "summary_zh": "美国对古巴军事设施的袭击是特朗普总统推翻共产党政府的行动的急剧升级。古巴表示不构成威胁，并誓言捍卫其主权。",
+        "url": "https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military",
+        "kicker": "WORLD · LEAD DISPATCH",
+        "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/28int-cuba-live-promo2p-wqhb/28int-cuba-live-promo2p-wqhb-mediumSquareAt3X.jpg",
+        "image_caption_en": "Photo: New York Times",
+        "image_caption_zh": "配图：New York Times",
         "perspectives": [
           {
-            "source": "CNA",
-            "region": "SG",
-            "angle_zh": "Russia's Putin admits Finland missile incursion, blames technical fault",
-            "url": "https://www.channelnewsasia.com/world/russias-putin-admits-finland-missile-incursion-blames-technical-fault-6740201"
+            "source": "Radio-Canada",
+            "region": "CA",
+            "angle_zh": "美国对古巴的袭击：特朗普威胁要“到底”",
+            "url": "https://ici.radio-canada.ca/info/en-direct/1014768/trump-frappe-cuba-etats-unis-missile-drone"
+          },
+          {
+            "source": "Franceinfo",
+            "region": "FR",
+            "angle_zh": "美国袭击哈瓦那后，唐纳德·特朗普呼吁埃马纽埃尔·马克龙“关注”法国而不是古巴",
+            "url": "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/frappes-americaines-sur-cuba-donald-trump-appelle-emmanuel-macron-a-se-concentrer-sur-la-france-plutot-que-sur-cuba_8347568.html#xtor=RSS-3-[lestitres]"
           },
           {
             "source": "Al Jazeera",
             "region": "ME",
-            "angle_zh": "Russian strikes kill 8 in Ukraine as Putin confirms missile entered Finland",
-            "url": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland?traffic_source=rss"
+            "angle_zh": "“背信弃义的袭击”：古巴与美国断绝外交关系",
+            "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/treacherous-attack-cuba-severs-diplomatic-ties-with-us?traffic_source=rss"
           },
           {
-            "source": "Euronews",
-            "region": "EU",
-            "angle_zh": "Putin blames Finland missile incursion on 'technical malfunction,' Finnish president says",
-            "url": "https://www.euronews.com/2026/12/28/putin-blames-finland-missile-incursion-on-technical-malfunction-finnish-president-says"
-          },
-          {
-            "source": "France 24",
+            "source": "France 24 (FR)",
             "region": "FR",
-            "angle_zh": "Putin blames 'malfunction', accepts 'responsibility' for Russian missile incursion into Finland",
-            "url": "https://www.france24.com/en/europe/20261228-putin-blames-technical-malfunction-russian-missile-finland-airspace-president-says"
+            "angle_zh": "对古巴的袭击：唐纳德·特朗普吹嘘取得了全面成功",
+            "url": "https://www.france24.com/fr/vid%C3%A9o/20261228-frappes-sur-cuba-donald-trump-se-vante-d-un-succ%C3%A8s-total"
           }
         ]
       },
       "sub_leads": [
         {
-          "id": "np-826555a120aa",
+          "id": "np-d0e912afc75b",
           "section": "americas",
           "region": "CA",
           "source": "CBC World",
-          "published_label": "2h ago",
+          "published_label": "20m ago",
           "lang": "en",
-          "title": "What's the 'Donroe Doctrine,' the policy underpinning Trump's Cuba strikes?",
-          "title_zh": "What's the 'Donroe Doctrine,' the policy underpinning Trump's Cuba strikes?",
-          "summary": "As world leaders react to U.S. military strikes on Cuba, U.S. President Donald Trump has cited his administration's push to exert American dominance in the western hemisphere as part of his reasoning for the attack.",
-          "summary_zh": "As world leaders react to U.S. military strikes on Cuba, U.S. President Donald Trump has cited his administration's push to exert American dominance in the western hemisphere as part of his reasoning for the attack.",
-          "url": "https://www.cbc.ca/news/world/us-strikes-cuba-donroe-doctrine-9.7475552?cmp=rss",
+          "title": "Putin apologizes to Finland president for Russian missile incursion, blames technical fault",
+          "title_zh": "普京就俄罗斯导弹入侵向芬兰总统道歉，归咎于技术故障",
+          "summary": "Russian President Vladimir Putin admitted on Monday that a Russian missile had violated Finland's airspace last week and he blamed the incident on a technical malfunction, the two nations said.",
+          "summary_zh": "两国表示，俄罗斯总统弗拉基米尔·普京周一承认，一枚俄罗斯导弹上周侵犯了芬兰领空，并将这一事件归咎于技术故障。",
+          "url": "https://www.cbc.ca/news/world/russia-putin-russian-cruise-missile-finland-9.7475785?cmp=rss",
           "kicker": "AMERICAS & CANADA · DISPATCH",
-          "image_url": "https://i.cbc.ca/ais/bb6bf26e-de53-49c8-becc-a871a8b87b42,1798465504181/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C542%2C5532%2C3111%29%3B",
-          "image_caption_en": "Photo: CBC World — People inspect damage to a shipyard.",
+          "image_url": "https://i.cbc.ca/ais/d52789cd-c532-4721-bf53-4917176be459,1798482954496/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C519%2C6144%2C3456%29%3B",
+          "image_caption_en": "Photo: CBC World — A man speaks as he stands behind a podium and next to three blue flags.",
           "image_caption_zh": "配图：CBC World"
         },
         {
@@ -115,7 +115,7 @@
           "title": "Bangladesh’s Former Leader Sheikh Hasina Attempts Return From Exile, Her Party Says",
           "title_zh": "孟加拉国前领导人谢赫哈西娜试图从流亡中返回，她的政党称",
           "summary": "Sheikh Hasina, who fled to India in 2024 following a student-led revolution, arrived at a border town with great fanfare but could not cross into her homeland.",
-          "summary_zh": "Sheikh Hasina, who fled to India in 2024 following a student-led revolution, arrived at a border town with great fanfare but could not cross into her homeland.",
+          "summary_zh": "谢赫·哈西娜 (Sheikh Hasina) 在学生领导的革命后于 2024 年逃往印度，大张旗鼓地抵达一个边境小镇，但无法进入她的祖国。",
           "url": "https://www.nytimes.com/2026/12/28/world/asia/bangladesh-sheikh-hasina-prime-minister-return.html",
           "kicker": "WORLD · LEAD DISPATCH",
           "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/28int-bangladesh-hasina-clmz/28int-bangladesh-hasina-clmz-mediumSquareAt3X.jpg",
@@ -145,12 +145,12 @@
           "section": "world",
           "region": "UK",
           "source": "BBC World",
-          "published_label": "10h ago",
+          "published_label": "11h ago",
           "lang": "en",
           "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
-          "title_zh": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+          "title_zh": "特朗普表示他不会签署严格限制人工智能芯片出口的法案",
           "summary": "Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.",
-          "summary_zh": "Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.",
+          "summary_zh": "唐纳德·特朗普表示，该法案将损害美国与中国的关系，但他仍将允许该法案在没有他签署的情况下继续推进。",
           "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
           "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/200f/live/e2ddc060-0241-11f2-8b00-e3013bf1b2ff.jpg",
           "image_caption_en": "Photo: BBC World",
@@ -180,9 +180,9 @@
           "published_label": "3h ago",
           "lang": "en",
           "title": "Attacks on Arab Citizens by Israeli Protesters Create Climate of Fear",
-          "title_zh": "Attacks on Arab Citizens by Israeli Protesters Create Climate of Fear",
+          "title_zh": "以色列抗议者袭击阿拉伯公民造成恐惧气氛",
           "summary": "A spate of violence, mostly during antigovernment protests encouraged by former Prime Minister Benjamin Netanyahu, has left some Arabs afraid for their lives.",
-          "summary_zh": "A spate of violence, mostly during antigovernment protests encouraged by former Prime Minister Benjamin Netanyahu, has left some Arabs afraid for their lives.",
+          "summary_zh": "一连串的暴力事件，主要是在前总理本杰明·内塔尼亚胡煽动的反政府抗议活动中发生，让一些阿拉伯人担心自己的生命安全。",
           "url": "https://www.nytimes.com/2026/12/28/world/middleeast/arab-citizen-attacks-israeli-protesters.html",
           "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/28int-israel-protests-arab-top-lwbq/28int-israel-protests-arab-top-lwbq-mediumSquareAt3X.jpg",
           "image_caption_en": "Photo: New York Times",
@@ -196,29 +196,29 @@
           "published_label": "9h ago",
           "lang": "en",
           "title": "War-weary Americans grow less willing to defend Taiwan against a possible Chinese attack",
-          "title_zh": "War-weary Americans grow less willing to defend Taiwan against a possible Chinese attack",
+          "title_zh": "厌倦战争的美国人越来越不愿意保卫台湾免受中国可能的攻击",
           "summary": "Amid the wars, data shows Americans' support for direct intervention in a potential Chinese invasion of Taiwan dropped this year. Though overall support stays high, experts cite conflict fatigue.",
-          "summary_zh": "Amid the wars, data shows Americans' support for direct intervention in a potential Chinese invasion of Taiwan dropped this year. Though overall support stays high, experts cite conflict fatigue.",
+          "summary_zh": "在战争中，数据显示，美国人对直接干预中国可能入侵台湾的支持度今年有所下降。尽管总体支持率仍然很高，但专家们指出了冲突疲劳。",
           "url": "https://www.npr.org/2026/12/28/nx-s1-6085695/poll-americans-support-for-u-s-involvement-in-china-taiwan-conflict-has-dropped",
           "image_url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/6000x4000+0+0/resize/6000x4000!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F84%2Fd1%2Ffe401bb749bd872973d321837246%2Freservist-military-drills-2.png",
           "image_caption_en": "Photo: NPR World — FILE - Taiwanese reservists participate in Han Kuang annual military exercises across Taiwan in 2025.",
           "image_caption_zh": "配图：NPR World"
         },
         {
-          "id": "np-a8386a8df2b4",
-          "section": "europe",
-          "region": "EU",
-          "source": "Euronews",
-          "published_label": "19m ago",
+          "id": "np-9287ef2e8b62",
+          "section": "world",
+          "region": "SG",
+          "source": "CNA",
+          "published_label": "46m ago",
           "lang": "en",
-          "title": "Cameroon: Death toll rises to 21 after crowd crush before French rap star’s concert",
-          "title_zh": "喀麦隆：法国说唱明星演唱会前人群拥挤，死亡人数上升至21人",
-          "summary": "Abandoned shoes and personal belongings lay scattered outside Yaoundé’s Military Stadium on Sunday 27 December 2026, the day after a deadly crowd crush ahead of a concert by a French rap star. At least 21 people were killed and 31 others injured, according to a provisional government toll.",
-          "summary_zh": "2026 年 12 月 27 日星期日，在法国说唱明星的一场音乐会前，人群拥挤不堪，导致雅温得军事体育场外散落着被遗弃的鞋子和个人物品。据政府临时统计，至少 21 人死亡、31 人受伤。",
-          "url": "https://www.euronews.com/video/2026/12/28/cameroon-death-toll-rises-to-21-after-crowd-crush-before-french-rap-stars-concert",
-          "image_url": "https://images.euronews.com/articles/stories/10/05/08/92/1200x675_cmsv2_4b2c7829-d4eb-5395-913f-51ba9b2827b2-10050892.jpg",
-          "image_caption_en": "Photo: Euronews",
-          "image_caption_zh": "配图：Euronews"
+          "title": "US removes CXMT from Pentagon's list of Chinese military companies, notice shows",
+          "title_zh": "通知显示，美国将长鑫存储从五角大楼中国军工企业名单中删除",
+          "summary": "Monday's decision comes as Washington weighs further restrictions on China's access to advanced technology.",
+          "summary_zh": "周一做出这一决定之际，华盛顿正在考虑进一步限制中国获取先进技术。",
+          "url": "https://www.channelnewsasia.com/world/us-removes-cxmt-pentagons-list-chinese-military-companies-notice-shows-6739981",
+          "image_url": "https://dam.mediacorp.sg/image/upload/s--7-L90O-u--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-11-12T142529Z_2_LYNXNPEMAB1JV_RTROPTP_3_CXMT-RESULTS.JPG?itok=HiPWAjZC",
+          "image_caption_en": "Photo: CNA",
+          "image_caption_zh": "配图：CNA"
         }
       ],
       "analysis": [
@@ -254,7 +254,19 @@
           "kicker": "ANALYSIS · ESSAY",
           "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/44c3/live/94fb85f0-ee67-11f1-99a1-253766e7ad8b.jpg",
           "image_caption_en": "Photo: BBC Science",
-          "image_caption_zh": "配图：BBC Science"
+          "image_caption_zh": "配图：BBC Science",
+          "paragraphs": [
+            "Sky watchers can expect a dazzling start to the new year as the Quadrantid meteor shower peaks between 3 and 4 January.",
+            "This is one of the strongest annual meteor showers, with peak rates near 120 meteors per hour.",
+            "The shooting stars are known for their bright fireball meteors which have a blue or yellow-white tinge with fine trails.",
+            "Fireballs are larger explosions of light and colour that can last longer than an average meteor streak."
+          ],
+          "paragraphs_zh": [
+            "随着象限仪流星雨在 1 月 3 日至 4 日达到顶峰，天空观察者们可以期待新的一年有一个耀眼的开始。",
+            "这是最强的年度流星雨之一，峰值速率接近每小时 120 颗流星。",
+            "流星以其明亮的火球流星而闻名，这些流星具有蓝色或黄白色调，并带有细小的轨迹。",
+            "火球是更大的光和颜色的爆炸，比一般的流星条纹持续时间更长。"
+          ]
         }
       ],
       "desks": {
@@ -267,9 +279,9 @@
             "published_label": "11h ago",
             "lang": "en",
             "title": "SCMP Plus’ year in review 2026: US-China relations",
-            "title_zh": "SCMP Plus’ year in review 2026: US-China relations",
+            "title_zh": "《南华早报Plus》2026年回顾：美中关系",
             "summary": "An unprecedented four face-to-face meetings between US President Donald Trump and Chinese President Xi Jinping anchored bilateral relations in 2026. The two leaders preserved a fragile trade truce brokered in Busan, South Korea, in October 2025 but deferred the resolution of disputes on core issues, from tariffs to frontier artificial intelligence (AI) models and energy markets. The impact of the Iran war and curbs on Chinese companies’ use of advanced Nvidia chips tested ties. While a...",
-            "summary_zh": "An unprecedented four face-to-face meetings between US President Donald Trump and Chinese President Xi Jinping anchored bilateral relations in 2026. The two leaders preserved a fragile trade truce brokered in Busan, South Korea, in October 2025 but deferred the resolution of disputes on core issues, from tariffs to frontier artificial intelligence (AI) models and energy markets. The impact of the Iran war and curbs on Chinese companies’ use of advanced Nvidia chips tested ties. While a...",
+            "summary_zh": "An unprecedented four face-to-face meetings between US President Donald Trump and Chinese President Xi Jinping anchored bilateral relations in 2026. The two leaders preserved a fragile trade truce brokered in Busan, South Korea, in October 2025 but deferred the resolution of disputes on core issues, from tariffs to frontier artificial intelligence (AI) models and energy markets.伊朗战争的影响以及对中国公司使用先进的英伟达芯片的限制考验了这种关系。虽然一...",
             "url": "https://www.scmp.com/plus/news/china/diplomacy/article/3379535/scmp-plus-year-review-2026-us-china-relations",
             "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/28/cc123fcd-81fc-4ca2-bd3f-5b2794b2a790_28d603da.jpg?itok=LTHU5Ftd&v=1798443917",
             "image_caption_en": "Photo: SCMP China",
@@ -305,7 +317,19 @@
             "url": "https://www.sixthtone.com/news/1019440/Prince, Spy, Vampire: Inside the Multiverse of China’s Hottest Janitor",
             "image_url": "https://cloud.sixthtone.com/image/202612/44f757a141c541cc8f0a2ffd85e68561.jpg",
             "image_caption_en": "Photo: Sixth Tone",
-            "image_caption_zh": "配图：Sixth Tone"
+            "image_caption_zh": "配图：Sixth Tone",
+            "paragraphs": [
+              "Two months ago, Chen Jingfu was cleaning floors at a shopping mall in northeastern China. Now, the 54-year-old is one of the country’s unlikely heartthrobs, attracting crowds of admirers, rubbing shoulders with local dignitaries, and landing deals with major brands.",
+              "His rise to fame began in October, when a video of him riding a floor-cleaning machine through an upscale mall in Shenyang, capital of Liaoning province, went viral. Admirers singled out his prominent nose, dark eyes, and defined jawline, comparing him to everyone from movie star Hu Ge, who played Ah Bao in “ Blossoms Shanghai ,” directed by Wong Kar-wai, to Theodore “T-Bag” Bagwell, the notorious villain in the American television series “Prison Break.”",
+              "Since then, Chen, dubbed “Shenyang Janitor Uncle” online, has sat alongside Shenyang’s mayor at a local football match and appeared in an anti-scam campaign for local police. This month, he began collaborating with coffee chain Luckin Coffee and skincare brand Dabao.",
+              "As of Monday, hashtags related to Chen have attracted over 35 million views on microblogging platform Weibo, while his photoshoot promoting Luckin Coffee has drawn over 22 million views — comparable to those of high-profile celebrities. Hundreds reportedly visited the mall where he was discovered each day hoping to meet Chen and take photos with him."
+            ],
+            "paragraphs_zh": [
+              "两个月前，陈景富正在东北一家商场打扫地板。现在，这位 54 岁的年轻人成为了这个国家意想不到的万人迷之一，吸引了大批崇拜者，与当地政要交往，并与各大品牌达成了交易。",
+              "他的成名始于十月份，当时一段他骑着洗地机穿过辽宁省省会沉阳市一家高档购物中心的视频在网上疯传。崇拜者们特别关注他突出的鼻子、黑眼睛和轮廓分明的下巴轮廓，将他与王家卫导演的《花海上海》中饰演阿宝的电影明星胡歌，以及美国电视剧《越狱》中臭名昭著的反派西奥多·“T-Bag”·巴格韦尔等人相提并论。",
+              "此后，被网称为“沉阳清洁工大叔”的陈先生与沉阳市长一起观看了当地的一场足球比赛，并出现在当地警方的反诈骗活动中。 This month, he began collaborating with coffee chain Luckin Coffee and skincare brand Dabao.",
+              "截至周一，与陈相关的标签在微博平台微博上吸引了超过 3500 万次浏览，而他宣传瑞幸咖啡的照片吸引了超过 2200 万次浏览——与知名名人的浏览量相当。 Hundreds reportedly visited the mall where he was discovered each day hoping to meet Chen and take photos with him."
+            ]
           },
           {
             "id": "np-7d44b8e6ab35",
@@ -337,7 +361,13 @@
             "url": "https://cn.nytimes.com/business/20261224/us-manufacturers-rare-earths-china/?utm_source=RSS",
             "image_url": "https://static01.nyt.com/images/2026/12/23/multimedia/00biz-rare-earths-01-jgbh/00biz-rare-earths-01-jgbh-articleLarge.jpg",
             "image_caption_en": "Photo: NYT 中文 — 中国国家博物馆展出的稀土材料。美国制造商正在落实替代来源，以应对中国可能切断稀土和磁体出口的情况。 Maxim Shemetov/Reuters",
-            "image_caption_zh": "配图：NYT 中文"
+            "image_caption_zh": "配图：NYT 中文",
+            "paragraphs": [
+              "免费下载 纽约时报中文网 iOS 和 Android App"
+            ],
+            "paragraphs_zh": [
+              "免费下载 纽约时报中文网 iOS 和 Android App"
+            ]
           },
           {
             "id": "np-34226eba0e51",
@@ -347,13 +377,25 @@
             "published_label": "13h ago",
             "lang": "zh",
             "title": "晶片管制法案若通過 紐時：美中技術差距將從半年擴大逾2個月",
-            "title_zh": "晶片管制法案若通過 紐時：美中技術差距將從半年擴大逾2個月",
+            "title_zh": "芯片管制法案若通過 紐时：美中技术差距將從半年擴大逾2个月",
             "summary": "（中央社台北28日電）美國聯邦參眾兩院日前通過晶片出口管制法案，進一步限制中國取得美國先進AI晶片及相關運算資源。紐約時報分析，若法案正式生效，美國在AI技術上對中國的領先優勢，可能從目前的6個月再擴大2至2.5個月，重新拉開與中國的競爭差距。 參眾兩院上週先後通過包裹形式的「現代化出口管制法案」（Export Controls Modernization Act），內容整合人工智慧監督法案（AI Overwatch Act）、硬體技術管制多邊協調法案（MATCH Act）及晶片安全法案（Chip Security Act）等3大配套，目前已送交美國總統川普（Donald Trump）等待簽署。 AI監督法案將美國禁止向中國、伊朗、古巴及北韓等對手國出口最先進AI晶片的措施法制化，並賦予國會審查及否決特定出口許可的權力；MATCH法案禁止向「對手國家」境內的企業銷售晶片製造設備，並要求美國盟友一同配合；晶片安全法案則要求加裝安全機制，以偵測晶片是否遭非法轉運。 報導指出，新法將限制輝達（Nvidia）Blackwell系列等高性能晶片出口，並要求美國貿易夥伴採取一致的管制措施，進一步限制中國取得晶片製造設備。此外，法案也將加強對違規行為的處罰，並設法阻止中國透過各種管道取得美國先進AI模型及相關技術。",
-            "summary_zh": "（中央社台北28日電）美國聯邦參眾兩院日前通過晶片出口管制法案，進一步限制中國取得美國先進AI晶片及相關運算資源。紐約時報分析，若法案正式生效，美國在AI技術上對中國的領先優勢，可能從目前的6個月再擴大2至2.5個月，重新拉開與中國的競爭差距。 參眾兩院上週先後通過包裹形式的「現代化出口管制法案」（Export Controls Modernization Act），內容整合人工智慧監督法案（AI Overwatch Act）、硬體技術管制多邊協調法案（MATCH Act）及晶片安全法案（Chip Security Act）等3大配套，目前已送交美國總統川普（Donald Trump）等待簽署。 AI監督法案將美國禁止向中國、伊朗、古巴及北韓等對手國出口最先進AI晶片的措施法制化，並賦予國會審查及否決特定出口許可的權力；MATCH法案禁止向「對手國家」境內的企業銷售晶片製造設備，並要求美國盟友一同配合；晶片安全法案則要求加裝安全機制，以偵測晶片是否遭非法轉運。 報導指出，新法將限制輝達（Nvidia）Blackwell系列等高性能晶片出口，並要求美國貿易夥伴採取一致的管制措施，進一步限制中國取得晶片製造設備。此外，法案也將加強對違規行為的處罰，並設法阻止中國透過各種管道取得美國先進AI模型及相關技術。",
+            "summary_zh": "（中央社台北28日电）美国联邦參眾两院日前通過芯片出口管制法案，进一步限制中国取得美国先进AI芯片及相关運算資源。紐約时报分析，若法案正式生效，美国在AI技术上对中国的領先優勢，可能從目前的6个月再擴大2至2.5个月，重新拉开与中国的競爭差距。 參眾两院上週先后通過包裹形式的「現代化出口管制法案」（Export Controls Modernization Act），內容整合人工智慧監督法案（AI Overwatch Act）、硬体技术管制多邊協調法案（MATCH Act）及芯片安全法案（Chip Security Act）等3大配套，目前已送交美国总统特朗普（Donald Trump）等待簽署。 AI監督法案將美国禁止向中国、伊朗、古巴及北韓等对手国出口最先进AI芯片的措施法制化，並賦予国会審查及否决特定出口許可的權力；MATCH法案禁止向「对手国家」境內的企业銷售芯片製造设備，並要求美国盟友一同配合；芯片安全法案則要求加裝安全机制，以偵測芯片是否遭非法轉運。 报导指出，新法將限制輝達（Nvidia）Blackwell系列等高性能芯片出口，並要求美国貿易夥伴採取一致的管制措施，进一步限制中国取得芯片製造设備。此外，法案也將加強对違規行为的處罰，並设法阻止中国透過各種管道取得美国先进AI模型及相关技术。",
             "url": "https://www.cna.com.tw/news/acn/202612280112.aspx",
             "image_url": "https://imgcdn.cna.com.tw/www/webphotos/WebCover/800/20261228/1067x799_559358323070.jpg",
             "image_caption_en": "Photo: 中央社 · 两岸",
-            "image_caption_zh": "配图：中央社 · 两岸"
+            "image_caption_zh": "配图：中央社 · 两岸",
+            "paragraphs": [
+              "（中央社台北28日電）美國聯邦參眾兩院日前通過晶片出口管制法案，進一步限制中國取得美國先進AI晶片及相關運算資源。紐約時報分析，若法案正式生效，美國在AI技術上對中國的領先優勢，可能從目前的6個月再擴大2至2.5個月，重新拉開與中國的競爭差距。",
+              "參眾兩院上週先後通過包裹形式的「現代化出口管制法案」（Export Controls Modernization Act），內容整合人工智慧監督法案（AI Overwatch Act）、硬體技術管制多邊協調法案（MATCH Act）及晶片安全法案（Chip Security Act）等3大配套，目前已送交美國總統川普（Donald Trump）等待簽署。",
+              "AI監督法案將美國禁止向中國、伊朗、古巴及北韓等對手國出口最先進AI晶片的措施法制化，並賦予國會審查及否決特定出口許可的權力；MATCH法案禁止向「對手國家」境內的企業銷售晶片製造設備，並要求美國盟友一同配合；晶片安全法案則要求加裝安全機制，以偵測晶片是否遭非法轉運。",
+              "報導指出，新法將限制輝達（Nvidia）Blackwell系列等高性能晶片出口，並要求美國貿易夥伴採取一致的管制措施，進一步限制中國取得晶片製造設備。此外，法案也將加強對違規行為的處罰，並設法阻止中國透過各種管道取得美國先進AI模型及相關技術。"
+            ],
+            "paragraphs_zh": [
+              "（中央社台北28日电）美国联邦參眾两院日前通過芯片出口管制法案，进一步限制中国取得美国先进AI芯片及相关運算資源。紐約时报分析，若法案正式生效，美国在AI技术上对中国的領先優勢，可能從目前的6个月再擴大2至2.5个月，重新拉开与中国的競爭差距。",
+              "參眾两院上週先后通過包裹形式的「現代化出口管制法案」（Export Controls Modernization Act），內容整合人工智慧監督法案（AI Overwatch Act）、硬体技术管制多邊協調法案（MATCH Act）及芯片安全法案（Chip Security Act）等3大配套，目前已送交美国总统特朗普（Donald Trump）等待簽署。",
+              "AI監督法案將美国禁止向中国、伊朗、古巴及北韓等对手国出口最先进AI芯片的措施法制化，並賦予国会審查及否决特定出口許可的權力；MATCH法案禁止向「对手国家」境內的企业銷售芯片製造设備，並要求美国盟友一同配合；芯片安全法案則要求加裝安全机制，以偵測芯片是否遭非法轉運。",
+              "报导指出，新法將限制輝達（Nvidia）Blackwell系列等高性能芯片出口，並要求美国貿易夥伴採取一致的管制措施，进一步限制中国取得芯片製造设備。此外，法案也將加強对違規行为的處罰，並设法阻止中国透過各種管道取得美国先进AI模型及相关技术。"
+            ]
           }
         ],
         "asia": [
@@ -362,12 +404,12 @@
             "section": "asia",
             "region": "SG",
             "source": "CNA Asia",
-            "published_label": "5h ago",
+            "published_label": "6h ago",
             "lang": "en",
             "title": "Multiple people injured after car 'accident' in China's Hangzhou, local police say",
-            "title_zh": "Multiple people injured after car 'accident' in China's Hangzhou, local police say",
+            "title_zh": "杭州警方称，杭州发生车祸，多人受伤",
             "summary": "Videos circulating on social media showed a car ploughing through a busy pedestrian crossing in the eastern Chinese city of Hangzhou.",
-            "summary_zh": "Videos circulating on social media showed a car ploughing through a busy pedestrian crossing in the eastern Chinese city of Hangzhou.",
+            "summary_zh": "社交媒体上流传的视频显示，一辆汽车冲过中国东部城市杭州一个繁忙的人行横道。",
             "url": "https://www.channelnewsasia.com/east-asia/hangzhou-china-car-accident-pedestrian-crossing-6739776",
             "image_url": "https://dam.mediacorp.sg/image/upload/s--q-Gh8kBg--/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/28/x-taipingjiezong.mp4_.00_00_02_12.still002.jpg?itok=-WtMuu1U",
             "image_caption_en": "Photo: CNA Asia",
@@ -378,7 +420,7 @@
             "section": "asia",
             "region": "APAC",
             "source": "BBC Asia",
-            "published_label": "8h ago",
+            "published_label": "9h ago",
             "lang": "en",
             "title": "Indian-administered Kashmir sees heaviest snowfall in a decade",
             "title_zh": "印控克什米尔遭遇十年来最大降雪",
@@ -397,13 +439,25 @@
             "published_label": "10h ago",
             "lang": "zh",
             "title": "香港資料外洩事故激增，AI如何改變網絡攻擊？",
-            "title_zh": "香港資料外洩事故激增，AI如何改變網絡攻擊？",
+            "title_zh": "香港資料外洩事故激增，AI如何改變网络攻击？",
             "summary": "圖像來源， Vernon Yuen/Nexpher Images via Getty Images 自2026年年末，香港多個機構接連出現個人資料外洩事故，涉及數十間公私營機構、數百萬的個人資料遭到外洩。 資料顯示，接獲通報的外洩事故較去年同期增加逾五成，有接近一半涉及黑客入侵。 專家向BBC中文分析，自人工智能代理（AI Agent，又稱AI智能體）於今年開始盛行後，使用者只需要下達簡單指令，便可自動執行網絡攻擊的工作，使成本急劇降低。",
-            "summary_zh": "圖像來源， Vernon Yuen/Nexpher Images via Getty Images 自2026年年末，香港多個機構接連出現個人資料外洩事故，涉及數十間公私營機構、數百萬的個人資料遭到外洩。 資料顯示，接獲通報的外洩事故較去年同期增加逾五成，有接近一半涉及黑客入侵。 專家向BBC中文分析，自人工智能代理（AI Agent，又稱AI智能體）於今年開始盛行後，使用者只需要下達簡單指令，便可自動執行網絡攻擊的工作，使成本急劇降低。",
+            "summary_zh": "图像来源， Vernon Yuen/Nexpher Images via Getty Images 自2026年年末，香港多个机構接連出現个人資料外洩事故，涉及數十間公私營机構、數百万的个人資料遭到外洩。 資料顯示，接獲通报的外洩事故較去年同期增加逾五成，有接近一半涉及黑客入侵。 專家向BBC中文分析，自人工智能代理（AI Agent，又称AI智能体）於今年开始盛行后，使用者只需要下達簡單指令，便可自动執行网络攻击的工作，使成本急劇降低。",
             "url": "https://www.bbc.com/zhongwen/articles/c9zrrlmk304yo/trad?at_medium=RSS&at_campaign=rss",
             "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/39bb/live/94e80810-026a-11f2-a480-7960d0b593a5.jpg",
             "image_caption_en": "Photo: BBC 中文",
-            "image_caption_zh": "配图：BBC 中文"
+            "image_caption_zh": "配图：BBC 中文",
+            "paragraphs": [
+              "圖像來源， Vernon Yuen/Nexpher Images via Getty Images",
+              "自2026年年末，香港多個機構接連出現個人資料外洩事故，涉及數十間公私營機構、數百萬的個人資料遭到外洩。",
+              "資料顯示，接獲通報的外洩事故較去年同期增加逾五成，有接近一半涉及黑客入侵。",
+              "專家向BBC中文分析，自人工智能代理（AI Agent，又稱AI智能體）於今年開始盛行後，使用者只需要下達簡單指令，便可自動執行網絡攻擊的工作，使成本急劇降低。"
+            ],
+            "paragraphs_zh": [
+              "图像来源， Vernon Yuen/Nexpher Images via Getty Images",
+              "自2026年年末，香港多个机構接連出現个人資料外洩事故，涉及數十間公私營机構、數百万的个人資料遭到外洩。",
+              "資料顯示，接獲通报的外洩事故較去年同期增加逾五成，有接近一半涉及黑客入侵。",
+              "專家向BBC中文分析，自人工智能代理（AI Agent，又称AI智能体）於今年开始盛行后，使用者只需要下達簡單指令，便可自动執行网络攻击的工作，使成本急劇降低。"
+            ]
           }
         ],
         "europe": [
@@ -428,32 +482,32 @@
             "section": "europe",
             "region": "EU",
             "source": "Euronews",
-            "published_label": "18m ago",
+            "published_label": "35m ago",
             "lang": "en",
             "title": "Leverkusen apartment building collapse leaves at least two dead",
-            "title_zh": "Leverkusen apartment building collapse leaves at least two dead",
+            "title_zh": "勒沃库森公寓楼倒塌造成至少两人死亡",
             "summary": "After the collapse of a block of flats in Leverkusen, emergency services are mounting a major operation.",
-            "summary_zh": "After the collapse of a block of flats in Leverkusen, emergency services are mounting a major operation.",
+            "summary_zh": "勒沃库森一栋公寓倒塌后，紧急服务部门正在开展大规模行动。",
             "url": "https://www.euronews.com/2026/12/28/leverkusen-apartment-building-collapse-leaves-at-least-two-dead",
             "image_url": "https://images.euronews.com/articles/stories/10/05/01/07/1200x675_cmsv2_7f751d63-ad24-5bab-a9b1-5cbec6e28d35-10050107.jpg",
             "image_caption_en": "Photo: Euronews",
             "image_caption_zh": "配图：Euronews"
           },
           {
-            "id": "np-d319eb6293f1",
+            "id": "np-a8386a8df2b4",
             "section": "europe",
             "region": "EU",
-            "source": "BBC Europe",
-            "published_label": "4d ago",
+            "source": "Euronews",
+            "published_label": "35m ago",
             "lang": "en",
-            "title": "Belgium's king uses Christmas message to call for end to political crisis",
-            "title_zh": "Belgium's king uses Christmas message to call for end to political crisis",
-            "summary": "King Philippe accuses \"partisan interests\" of prevailing over \"the common good\" in his speech following the resignation of the prime minister.",
-            "summary_zh": "King Philippe accuses \"partisan interests\" of prevailing over \"the common good\" in his speech following the resignation of the prime minister.",
-            "url": "https://www.bbc.co.uk/news/articles/c65yyrjn18vno?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/1155/live/9e1df120-ffb2-11f1-8339-b1ccc0a8b0b9.jpg",
-            "image_caption_en": "Photo: BBC Europe",
-            "image_caption_zh": "配图：BBC Europe"
+            "title": "Cameroon: Death toll rises to 21 after crowd crush before French rap star’s concert",
+            "title_zh": "喀麦隆：法国说唱明星演唱会前人群拥挤，死亡人数上升至21人",
+            "summary": "Abandoned shoes and personal belongings lay scattered outside Yaoundé’s Military Stadium on Sunday 27 December 2026, the day after a deadly crowd crush ahead of a concert by a French rap star. At least 21 people were killed and 31 others injured, according to a provisional government toll.",
+            "summary_zh": "2026 年 12 月 27 日星期日，在法国说唱明星的一场音乐会前，人群拥挤不堪，导致雅温得军事体育场外散落着被遗弃的鞋子和个人物品。据政府临时统计，至少 21 人死亡、31 人受伤。",
+            "url": "https://www.euronews.com/video/2026/12/28/cameroon-death-toll-rises-to-21-after-crowd-crush-before-french-rap-stars-concert",
+            "image_url": "https://images.euronews.com/articles/stories/10/05/08/92/1200x675_cmsv2_4b2c7829-d4eb-5395-913f-51ba9b2827b2-10050892.jpg",
+            "image_caption_en": "Photo: Euronews",
+            "image_caption_zh": "配图：Euronews"
           }
         ],
         "americas": [
@@ -481,9 +535,9 @@
             "published_label": "8h ago",
             "lang": "en",
             "title": "Sask. residents still grappling with aftermath of spring, summer floods",
-            "title_zh": "Sask. residents still grappling with aftermath of spring, summer floods",
+            "title_zh": "萨斯克。居民仍在努力应对春季和夏季洪水的后果",
             "summary": "Flooding impacted several communities in Saskatchewan this spring and summer, damaging homes and businesses, and isolating some communities due to washed out roads. Some are still dealing with the aftermath months after the waters receded.",
-            "summary_zh": "Flooding impacted several communities in Saskatchewan this spring and summer, damaging homes and businesses, and isolating some communities due to washed out roads. Some are still dealing with the aftermath months after the waters receded.",
+            "summary_zh": "今年春天和夏天，洪水影响了萨斯喀彻温省的几个社区，损坏了房屋和企业，并因道路被冲毁而孤立了一些社区。洪水退去几个月后，一些人仍在处理后果。",
             "url": "https://www.cbc.ca/news/canada/saskatchewan/sask-residents-still-grappling-with-aftermath-of-floods-9.7462623?cmp=rss",
             "image_url": "https://i.cbc.ca/ais/dd6b9b70-6df2-4f2b-a9c3-5add69e33e26,1797359208176/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C809%2C1536%2C864%29%3B",
             "image_caption_en": "Photo: CBC Canada — The aftermath of flooding damage at Sydney Bassingthwaites pet grooming and boarding business in the RM of Connaught. The flooding forced t…",
@@ -503,7 +557,19 @@
             "url": "https://www.cbc.ca/sports/olympics/winter/alpine-skiing/ski-world-cup-cam-alexander-silver-downhill-bormio-9.7475560?cmp=rss",
             "image_url": "https://i.cbc.ca/ais/76a3472d-269b-4998-b327-ef0ff414083c,1798465757232/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C195%2C3744%2C2106%29%3B",
             "image_caption_en": "Photo: CBC World — A skier celebrates.",
-            "image_caption_zh": "配图：CBC World"
+            "image_caption_zh": "配图：CBC World",
+            "paragraphs": [
+              "Canada's Cameron Alexander finished second in a World Cup downhill Monday for his first podium in nearly two years.",
+              "The North Vancouver, B.C., skier was first out of the gate on the Stelvio course and set the early pace in one minute 53.57 seconds.",
+              "Switzerland's Marco Odermatt, the eighth starter, beat Alexander by 0.33 seconds for his first World Cup downhill victory on the course that hosted the men's downhill at the Milan Cortina Olympics in February.",
+              "Fellow Swiss skier Alexis Monney, who won in Bormio in December 2024, finished third, half a second behind Odermatt."
+            ],
+            "paragraphs_zh": [
+              "加拿大选手卡梅伦·亚历山大周一在世界杯速降比赛中获得第二名，这是他近两年来首次登上领奖台。",
+              "这位不列颠哥伦比亚省北温哥华的滑雪运动员在斯泰尔维奥赛道上第一个冲出大门，并以 1 分 53.57 秒的成绩领先。",
+              "瑞士选手马尔科·奥德马特（Marco Odermatt）是第八位首发选手，他在二月份米兰科尔蒂纳奥运会男子速降赛的赛道上以 0.33 秒的优势击败亚历山大，获得了他在世界杯速降赛上的首个胜利。",
+              "2024 年 12 月在博尔米奥获胜的瑞士滑雪运动员亚历克西斯·莫尼 (Alexis Monney) 获得第三名，落后奥德马特半秒。"
+            ]
           }
         ],
         "business_tech": [
@@ -528,7 +594,7 @@
             "section": "business_tech",
             "region": "UK",
             "source": "BBC Business",
-            "published_label": "9h ago",
+            "published_label": "10h ago",
             "lang": "en",
             "title": "'I'm not a size 10!' - Your rights to return Christmas presents",
             "title_zh": "“我不是 10 号！” - 您退回圣诞礼物的权利",
@@ -616,9 +682,9 @@
           "published_label": "7h ago",
           "lang": "fr",
           "title": "Liban: après les frappes israéliennes, le Hezbollah reprend sa mobilisation",
-          "title_zh": "Liban: après les frappes israéliennes, le Hezbollah reprend sa mobilisation",
+          "title_zh": "黎巴嫩：以色列袭击后真主党恢复动员",
           "summary": "Après un répit de plusieurs mois, l’aviation israélienne a mené une série de raids dans l’est du Liban et dans le sud de Beyrouth, samedi 26 et dimanche 27 décembre, tuant notamment le chef militaire du Hezbollah, Mohammad Ali Charaf. Juste après la fin des funérailles, le mouvement de protestation du Hezbollah, suspendu pendant quelques heures le temps de ces célébrations, a repris de plus belle dans plusieurs régions du pays.",
-          "summary_zh": "Après un répit de plusieurs mois, l’aviation israélienne a mené une série de raids dans l’est du Liban et dans le sud de Beyrouth, samedi 26 et dimanche 27 décembre, tuant notamment le chef militaire du Hezbollah, Mohammad Ali Charaf. Juste après la fin des funérailles, le mouvement de protestation du Hezbollah, suspendu pendant quelques heures le temps de ces célébrations, a repris de plus belle dans plusieurs régions du pays.",
+          "summary_zh": "休整几个月后，以色列空军于12月26日星期六和12月27日星期日对黎巴嫩东部和贝鲁特南部进行了一系列袭击，特别杀死了真主党军事领导人穆罕默德·阿里·查拉夫。葬礼结束后，在庆祝活动期间暂停了几个小时的真主党抗议运动又在该国多个地区卷土重来。",
           "url": "https://www.rfi.fr/fr/moyen-orient/20261228-liban-apr%C3%A8s-les-frappes-isra%C3%A9liennes-le-hezbollah-reprend-sa-mobilisation",
           "kicker": "FR · RFI",
           "image_url": "https://s.rfi.fr/media/display/04b43eba-02a8-11f2-be08-c96e65c7c051/w:1024/p:16x9/AFP-20261227-AA-27122026-3100272-v1-MidRes-HezbollahSupportersSuspendRoadBlocka.jpg",
@@ -628,6 +694,14 @@
             {
               "fr": "frappes",
               "zh": "打击 / 袭击"
+            },
+            {
+              "fr": "israéliennes",
+              "zh": "以色列"
+            },
+            {
+              "fr": "hezbollah",
+              "zh": "真主党"
             }
           ]
         },
@@ -636,12 +710,12 @@
           "section": "french",
           "region": "CA",
           "source": "Radio-Canada",
-          "published_label": "11m ago",
+          "published_label": "27m ago",
           "lang": "fr",
           "title": "Le bilan des morts à Gaza atteint 75 000, selon le ministère de la Santé",
-          "title_zh": "Le bilan des morts à Gaza atteint 75 000, selon le ministère de la Santé",
+          "title_zh": "卫生部称加沙死亡人数已达75,000人",
           "summary": "Ces morts sont « toutes directement liées aux opérations militaires menées par Israël », affirme-t-il.",
-          "summary_zh": "Ces morts sont « toutes directement liées aux opérations militaires menées par Israël », affirme-t-il.",
+          "summary_zh": "他断言，这些死亡“都与以色列实施的军事行动直接相关”。",
           "url": "https://ici.radio-canada.ca/article/info/2309876/palestine-gaza-hamas-israel-bilan",
           "kicker": "FR · Radio-Canada",
           "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/gaza-bilan-palestine.jpg",
@@ -655,44 +729,12 @@
             {
               "fr": "bilan",
               "zh": "统计 / 伤亡结果"
+            },
+            {
+              "fr": "atteint",
+              "zh": "达到"
             }
           ]
-        },
-        {
-          "id": "np-8688c2cc3f38",
-          "section": "french",
-          "region": "FR",
-          "source": "Franceinfo",
-          "published_label": "5m ago",
-          "lang": "fr",
-          "title": "Avec la suspicion de cyberattaque du système de traitement des contraventions, un \"délai de tolérance\" sera mis en place pour le paiement des amendes en ligne",
-          "title_zh": "Avec la suspicion de cyberattaque du système de traitement des contraventions, un \"délai de tolérance\" sera mis en place pour le paiement des amendes en ligne",
-          "summary": "\"La DGFiP et l'Agence nationale de traitement automatisé des infractions (ANTAI) travaillent de concert pour que les redevables ne soient pas pénalisés\", précise la Direction générale des finances publiques, sans mentionner la durée de ce délai.",
-          "summary_zh": "\"La DGFiP et l'Agence nationale de traitement automatisé des infractions (ANTAI) travaillent de concert pour que les redevables ne soient pas pénalisés\", précise la Direction générale des finances publiques, sans mentionner la durée de ce délai.",
-          "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/avec-la-suspicion-de-cyberattaque-du-systeme-de-traitement-des-contraventions-un-delai-de-tolerance-sera-mis-en-place-pour-le-paiement-des-amendes-en-ligne_8347574.html#xtor=RSS-3-[lestitres]",
-          "kicker": "FR · Franceinfo",
-          "image_url": "https://www.franceinfo.fr/pictures/w062-7WsCrnaBaBjJ9oHv66MQjY/0x195:4250x2584/432x243/filters:format(jpg)/2022/03/26/phpLKLZyG.jpg",
-          "image_caption_en": "Photo: Franceinfo",
-          "image_caption_zh": "配图：Franceinfo",
-          "vocab": []
-        },
-        {
-          "id": "np-5685caa17648",
-          "section": "french",
-          "region": "CA",
-          "source": "Radio-Canada (Canada)",
-          "published_label": "6h ago",
-          "lang": "fr",
-          "title": "Comment une banque de lait maternel utilise l’IA pour améliorer la nutrition des bébés",
-          "title_zh": "Comment une banque de lait maternel utilise l’IA pour améliorer la nutrition des bébés",
-          "summary": "Une banque de lait de Toronto utilise l'IA pour personnaliser la nutrition des bébés prématurés.",
-          "summary_zh": "Une banque de lait de Toronto utilise l'IA pour personnaliser la nutrition des bébés prématurés.",
-          "url": "https://ici.radio-canada.ca/article/info/2309756/lait-maternel-allaitement-toronto-ia",
-          "kicker": "FR · Radio-Canada (Canada)",
-          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/lait-maternel-remue-menage-2.png",
-          "image_caption_en": "Photo: Radio-Canada (Canada)",
-          "image_caption_zh": "配图：Radio-Canada (Canada)",
-          "vocab": []
         },
         {
           "id": "np-3b3dcb82beae",
@@ -702,9 +744,9 @@
           "published_label": "1h ago",
           "lang": "fr",
           "title": "Missile russe abattu en Finlande : Vladimir Poutine reconnaît la « responsabilité » de la Russie et évoque une erreur technique",
-          "title_zh": "Missile russe abattu en Finlande : Vladimir Poutine reconnaît la « responsabilité » de la Russie et évoque une erreur technique",
+          "title_zh": "俄罗斯导弹在芬兰被击落：弗拉基米尔·普京承认俄罗斯的“责任”并引发技术错误",
           "summary": "Lors d’un appel à son initiative avec son homologue finlandais, Alexandre Stubb, le président de la Russie a « présenté ses excuses » à la Finlande. Le missile identifié comme russe par Helsinki, avait été abattu dans son espace aérien le 23 décembre.",
-          "summary_zh": "Lors d’un appel à son initiative avec son homologue finlandais, Alexandre Stubb, le président de la Russie a « présenté ses excuses » à la Finlande. Le missile identifié comme russe par Helsinki, avait été abattu dans son espace aérien le 23 décembre.",
+          "summary_zh": "在与芬兰总统亚历山大·斯塔布呼吁其倡议时，俄罗斯总统向芬兰“道歉”。这枚导弹被赫尔辛基确认为俄罗斯导弹，于 12 月 23 日在赫尔辛基领空被击落。",
           "url": "https://www.lemonde.fr/international/article/2026/12/28/missile-russe-abattu-en-finlande-vladimir-poutine-reconnait-la-responsabilite-de-la-russie-et-evoque-une-erreur-technique_6826073_3211.html",
           "kicker": "FR · Le Monde",
           "image_url": "https://img.lemde.fr/2026/12/25/218/0/2599/1299/644/322/60/0/1feb9e9_ftp-1-i2ciyvt7i6ys-2026-12-25t112831z-1875917162-rc2qdpazcqn9-rtrmadp-3-ukraine-crisis-finland-russia.JPG",
@@ -714,6 +756,76 @@
             {
               "fr": "président",
               "zh": "总统"
+            },
+            {
+              "fr": "missile",
+              "zh": "导弹"
+            },
+            {
+              "fr": "abattu",
+              "zh": "垂头丧气"
+            }
+          ]
+        },
+        {
+          "id": "np-5685caa17648",
+          "section": "french",
+          "region": "CA",
+          "source": "Radio-Canada (Canada)",
+          "published_label": "6h ago",
+          "lang": "fr",
+          "title": "Comment une banque de lait maternel utilise l’IA pour améliorer la nutrition des bébés",
+          "title_zh": "母乳库如何利用人工智能改善婴儿营养",
+          "summary": "Une banque de lait de Toronto utilise l'IA pour personnaliser la nutrition des bébés prématurés.",
+          "summary_zh": "多伦多一家母乳银行正在利用人工智能为早产儿提供个性化营养。",
+          "url": "https://ici.radio-canada.ca/article/info/2309756/lait-maternel-allaitement-toronto-ia",
+          "kicker": "FR · Radio-Canada (Canada)",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/lait-maternel-remue-menage-2.png",
+          "image_caption_en": "Photo: Radio-Canada (Canada)",
+          "image_caption_zh": "配图：Radio-Canada (Canada)",
+          "vocab": [
+            {
+              "fr": "comment",
+              "zh": "如何"
+            },
+            {
+              "fr": "banque",
+              "zh": "银行"
+            },
+            {
+              "fr": "maternel",
+              "zh": "母亲的"
+            }
+          ]
+        },
+        {
+          "id": "np-8688c2cc3f38",
+          "section": "french",
+          "region": "FR",
+          "source": "Franceinfo",
+          "published_label": "21m ago",
+          "lang": "fr",
+          "title": "Avec la suspicion de cyberattaque du système de traitement des contraventions, un \"délai de tolérance\" sera mis en place pour le paiement des amendes en ligne",
+          "title_zh": "由于罚款处理系统涉嫌网络攻击，将对在线支付罚款实行“宽容期”",
+          "summary": "\"La DGFiP et l'Agence nationale de traitement automatisé des infractions (ANTAI) travaillent de concert pour que les redevables ne soient pas pénalisés\", précise la Direction générale des finances publiques, sans mentionner la durée de ce délai.",
+          "summary_zh": "公共财政总局指出，“DGFiP 和国家犯罪自动处理机构 (ANTAI) 共同努力，确保责任人不会受到惩罚”，但没有提及这一期限。",
+          "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/avec-la-suspicion-de-cyberattaque-du-systeme-de-traitement-des-contraventions-un-delai-de-tolerance-sera-mis-en-place-pour-le-paiement-des-amendes-en-ligne_8347574.html#xtor=RSS-3-[lestitres]",
+          "kicker": "FR · Franceinfo",
+          "image_url": "https://www.franceinfo.fr/pictures/w062-7WsCrnaBaBjJ9oHv66MQjY/0x195:4250x2584/432x243/filters:format(jpg)/2022/03/26/phpLKLZyG.jpg",
+          "image_caption_en": "Photo: Franceinfo",
+          "image_caption_zh": "配图：Franceinfo",
+          "vocab": [
+            {
+              "fr": "suspicion",
+              "zh": "怀疑"
+            },
+            {
+              "fr": "cyberattaque",
+              "zh": "网络攻击"
+            },
+            {
+              "fr": "système",
+              "zh": "系统"
             }
           ]
         },
@@ -733,7 +845,12 @@
           "image_url": "https://mobile-img.lpcdn.ca/v2/924x/r3996/34c55be0/006334e2-9183-11ea-b33c-02fe89184577.jpg",
           "image_caption_en": "Photo: La Presse",
           "image_caption_zh": "配图：La Presse",
-          "vocab": []
+          "vocab": [
+            {
+              "fr": "palmarès",
+              "zh": "奖品清单"
+            }
+          ]
         }
       ]
     },
