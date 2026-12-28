@@ -2476,6 +2476,11 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
   let activeListenId = "";
   let listenAudio = null;
   let listenSpeed = 1.0;
+  let transcriptMode = "bilingual"; // "bilingual" | "fr" | "hidden"
+  let autoFollowTranscript = true;
+  let transcriptOffsetSec = 0;
+  let revealedZhIndices = new Set();
+  let activeCueIndex = -1;
 
   function fmtAudioTime(sec) {
     const n = Number(sec);
@@ -2483,6 +2488,39 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     const m = Math.floor(n / 60);
     const s = Math.floor(n % 60);
     return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function getActiveListeningEpisode() {
+    if (!listeningEpisodes.length) return null;
+    return listeningEpisodes.find((x) => x.id === activeListenId) || listeningEpisodes[0];
+  }
+
+  function syncActiveTranscriptCue(currentSec) {
+    const ep = getActiveListeningEpisode();
+    const cues = Array.isArray(ep?.transcript) ? ep.transcript : [];
+    const body = document.getElementById("fr-transcript-body");
+    if (!cues.length || !body || transcriptMode === "hidden") return;
+
+    const adj = Number(currentSec || 0) + transcriptOffsetSec;
+    let found = -1;
+    for (let i = 0; i < cues.length; i += 1) {
+      const c = cues[i];
+      if (adj >= Number(c.start || 0) && adj < Number(c.end || 0)) {
+        found = i;
+        break;
+      }
+      if (adj >= Number(c.start || 0)) found = i;
+    }
+    if (found === activeCueIndex) return;
+    activeCueIndex = found;
+
+    const rows = body.querySelectorAll(".fr-cue");
+    rows.forEach((row, idx) => row.classList.toggle("is-active", idx === found));
+    if (autoFollowTranscript && found >= 0 && rows[found]) {
+      const target = rows[found];
+      const nextTop = Math.max(0, target.offsetTop - body.clientHeight * 0.35);
+      body.scrollTo({ top: nextTop, behavior: "smooth" });
+    }
   }
 
   function saveKiosqueVocabItem(fr, zh) {
@@ -2543,6 +2581,60 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       })
       .join("");
 
+    const cues = Array.isArray(active.transcript) ? active.transcript : [];
+    let transcriptHtml = "";
+    if (cues.length > 0) {
+      const offsetLabel = transcriptOffsetSec === 0 ? "" : `<span class="fr-tr-offset-badge">${transcriptOffsetSec > 0 ? `+${transcriptOffsetSec}s` : `${transcriptOffsetSec}s`}</span>`;
+      const cuesListHtml = transcriptMode === "hidden"
+        ? `<div class="muted-text fr-tr-hidden-note">已开启盲听模式，点击上方「仅法语」或「双语」展开实时文本。</div>`
+        : `<div id="fr-transcript-body" class="fr-transcript-body">${cues.map((c, idx) => {
+            const showZh = transcriptMode === "bilingual" || revealedZhIndices.has(idx);
+            const isAct = idx === activeCueIndex;
+            const peekBtn = transcriptMode === "fr" && c.zh
+              ? `<button type="button" class="fr-cue-peek-btn" data-fr-cue-peek="${idx}" title="查看 / 隐藏本句译文">${revealedZhIndices.has(idx) ? "隐" : "译"}</button>`
+              : "";
+            return `
+              <div class="fr-cue ${isAct ? "is-active" : ""}" data-fr-cue-idx="${idx}" data-fr-cue-start="${c.start}">
+                <span class="fr-cue-time">${fmtAudioTime(c.start)}</span>
+                <div class="fr-cue-content">
+                  <div class="fr-cue-fr-row">
+                    <span class="fr-cue-fr">${escapeHtml(c.fr)}</span>
+                    ${peekBtn}
+                  </div>
+                  ${showZh && c.zh ? `<div class="fr-cue-zh">${escapeHtml(c.zh)}</div>` : ""}
+                </div>
+              </div>
+            `;
+          }).join("")}</div>`;
+
+      transcriptHtml = `
+        <div class="fr-transcript-panel">
+          <div class="fr-transcript-head">
+            <div class="fr-tr-title-group">
+              <strong>📜 实时同步文本</strong>
+              <span class="muted-text">共 ${cues.length} 段 · 点击任意句子跳转</span>
+            </div>
+            <div class="fr-tr-controls">
+              <div class="chip-group">
+                <button type="button" class="chip ${transcriptMode === "bilingual" ? "active" : ""}" data-fr-tr-mode="bilingual">双语</button>
+                <button type="button" class="chip ${transcriptMode === "fr" ? "active" : ""}" data-fr-tr-mode="fr">仅法语</button>
+                <button type="button" class="chip ${transcriptMode === "hidden" ? "active" : ""}" data-fr-tr-mode="hidden">盲听</button>
+              </div>
+              <div class="fr-tr-util-btns">
+                <button type="button" class="btn btn-ghost btn-sm" data-fr-tr-offset="-3" title="字幕提前 3 秒">-3s</button>
+                ${offsetLabel}
+                <button type="button" class="btn btn-ghost btn-sm" data-fr-tr-offset="3" title="字幕延后 3 秒">+3s</button>
+                <button type="button" class="btn btn-ghost btn-sm ${autoFollowTranscript ? "is-on" : ""}" id="btn-fr-tr-follow" title="播放时自动滚动跟随">${autoFollowTranscript ? "🎯 跟随中" : "🎯 跟随关"}</button>
+              </div>
+            </div>
+          </div>
+          ${cuesListHtml}
+        </div>
+      `;
+    } else if (active.page_url) {
+      transcriptHtml = `<div class="fr-tr-empty-note muted-text">本期暂无站内同步文本，可点击右上角「📖 原文与练习 ↗」查看官方逐字稿（下期更新将自动抓取）。</div>`;
+    }
+
     const epListHtml = pool
       .slice(0, 6)
       .map((ep) => {
@@ -2552,7 +2644,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
             <span class="fr-listen-ep-region">${ep.region === "CA" ? "🇨🇦" : "🇫🇷"}</span>
             <span class="fr-listen-ep-main">
               <strong>${escapeHtml(ep.title_zh || ep.title)}</strong>
-              <span class="muted-text">${escapeHtml(ep.show)} · ${escapeHtml(ep.published_label || "")}${ep.duration ? ` · ${escapeHtml(ep.duration)}` : ""}</span>
+              <span class="muted-text">${escapeHtml(ep.show)} · ${escapeHtml(ep.published_label || "")}${ep.duration ? ` · ${escapeHtml(ep.duration)}` : ""}${ep.transcript?.length ? " · 含字幕" : ""}</span>
             </span>
           </button>
         `;
@@ -2567,7 +2659,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       <div class="card-header" style="margin-bottom:10px;">
         <div>
           <h2>🎧 每日法语慢速听力</h2>
-          <p class="muted-text">RFI <em>Journal en français facile</em>（慢速 10 分钟） · Radio-Canada 魁北克原声</p>
+          <p class="muted-text">RFI <em>Journal en français facile</em>（慢速 10 分钟 · 实时双语文本） · Radio-Canada 魁北克原声</p>
         </div>
         <div class="chip-group">
           <button type="button" class="chip ${listeningFilter === "all" ? "active" : ""}" data-fr-listen-filter="all">全部</button>
@@ -2602,6 +2694,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
           <div class="speed-group">${speedBtns}</div>
         </div>
         ${vocabHtml ? `<div class="fr-listen-vocab-row">${vocabHtml}</div>` : ""}
+        ${transcriptHtml}
       </div>
 
       <div class="fr-listen-ep-list">${epListHtml}</div>
@@ -2635,15 +2728,60 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       if (seekEl && Number.isFinite(listenAudio.duration) && listenAudio.duration > 0) {
         seekEl.value = String((listenAudio.currentTime / listenAudio.duration) * 100);
       }
+      syncActiveTranscriptCue(listenAudio.currentTime);
     });
 
     const host = document.getElementById("french-listening-card");
     host?.addEventListener("input", (e) => {
       if (e.target.id === "fr-listen-seek" && listenAudio && Number.isFinite(listenAudio.duration)) {
         listenAudio.currentTime = (Number(e.target.value) / 100) * listenAudio.duration;
+        syncActiveTranscriptCue(listenAudio.currentTime);
       }
     });
     host?.addEventListener("click", (e) => {
+      const peekBtn = e.target.closest("[data-fr-cue-peek]");
+      if (peekBtn) {
+        const idx = Number(peekBtn.dataset.frCuePeek);
+        if (revealedZhIndices.has(idx)) revealedZhIndices.delete(idx);
+        else revealedZhIndices.add(idx);
+        renderListeningCard();
+        return;
+      }
+      const modeBtn = e.target.closest("[data-fr-tr-mode]");
+      if (modeBtn) {
+        transcriptMode = modeBtn.dataset.frTrMode || "bilingual";
+        renderListeningCard();
+        return;
+      }
+      const offsetBtn = e.target.closest("[data-fr-tr-offset]");
+      if (offsetBtn) {
+        const delta = Number(offsetBtn.dataset.frTrOffset || 0);
+        transcriptOffsetSec = Math.max(-30, Math.min(30, transcriptOffsetSec + delta));
+        activeCueIndex = -1;
+        renderListeningCard();
+        if (listenAudio) syncActiveTranscriptCue(listenAudio.currentTime);
+        return;
+      }
+      if (e.target.closest("#btn-fr-tr-follow")) {
+        autoFollowTranscript = !autoFollowTranscript;
+        renderListeningCard();
+        return;
+      }
+      const cueRow = e.target.closest("[data-fr-cue-start]");
+      if (cueRow && listenAudio) {
+        const ep = getActiveListeningEpisode();
+        if (!ep) return;
+        const startSec = Math.max(0, Number(cueRow.dataset.frCueStart || 0) - transcriptOffsetSec);
+        if (listenAudio.dataset.epId !== ep.id) {
+          listenAudio.src = ep.audio_url;
+          listenAudio.dataset.epId = ep.id;
+          listenAudio.playbackRate = listenSpeed;
+        }
+        listenAudio.currentTime = startSec;
+        listenAudio.play().catch(() => {});
+        syncActiveTranscriptCue(startSec);
+        return;
+      }
       const filterBtn = e.target.closest("[data-fr-listen-filter]");
       if (filterBtn) {
         listeningFilter = filterBtn.dataset.frListenFilter || "all";
@@ -2653,6 +2791,9 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       const epBtn = e.target.closest("[data-fr-listen-ep]");
       if (epBtn) {
         activeListenId = epBtn.dataset.frListenEp;
+        activeCueIndex = -1;
+        transcriptOffsetSec = 0;
+        revealedZhIndices.clear();
         const ep = listeningEpisodes.find((x) => x.id === activeListenId);
         if (ep && listenAudio) {
           listenAudio.src = ep.audio_url;
@@ -2664,7 +2805,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
         return;
       }
       if (e.target.closest("#btn-fr-listen-toggle")) {
-        const ep = listeningEpisodes.find((x) => x.id === activeListenId) || listeningEpisodes[0];
+        const ep = getActiveListeningEpisode();
         if (!ep || !listenAudio) return;
         if (listenAudio.dataset.epId !== ep.id) {
           listenAudio.src = ep.audio_url;
@@ -2682,6 +2823,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       if (skipBtn && listenAudio) {
         const delta = Number(skipBtn.dataset.frListenSkip || 0);
         listenAudio.currentTime = Math.max(0, (listenAudio.currentTime || 0) + delta);
+        syncActiveTranscriptCue(listenAudio.currentTime);
         return;
       }
       const spBtn = e.target.closest("[data-fr-listen-speed]");

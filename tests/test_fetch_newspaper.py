@@ -433,6 +433,44 @@ class TestFetchNewspaper(unittest.TestCase):
         fallback = fn.merge_editions({"id": "2026-12-29-evening"}, merged, now, french_listening=[])
         self.assertEqual(fallback["french_listening"], [ep])
 
+    def test_extract_rfi_transcript_paragraphs_and_build_cues(self):
+        sample_html = """
+        <div class="m-transcription">
+          <div class="m-transcription__content">
+            <div class="m-box-expand">
+              <div class="m-box-expand__content" data-box-expand-content>
+                <p>[Cette transcription restitue fidèlement les propos tenus.]</p>
+                <p>Bonjour à toutes et à tous.</p>
+                <p>Nous sommes le lundi 28 décembre. Il est 17 heures à Paris.</p>
+                <p>""" + ("Le gouvernement annonce une réforme importante pour le climat. " * 6) + """</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        """
+        paras = fn.extract_rfi_transcript_paragraphs(sample_html)
+        self.assertGreaterEqual(len(paras), 4)
+        self.assertFalse(any("Cette transcription" in p for p in paras))
+        cues = fn.build_synced_transcript_cues(paras, 600.0)
+        self.assertEqual(len(cues), len(paras))
+        self.assertEqual(cues[0]["start"], 3.0)
+        self.assertEqual(cues[-1]["end"], 596.0)
+        for i in range(len(cues) - 1):
+            self.assertLessEqual(cues[i]["end"], cues[i + 1]["start"] + 0.2)
+
+        def fake_batch_tx(text: str, lang: str) -> str:
+            parts = text.split("\n§§§\n")
+            return "\n§§§\n".join(f"译文{idx + 1}" for idx in range(len(parts)))
+
+        translated = fn.translate_transcript_cues(cues, fake_batch_tx)
+        self.assertEqual(translated[0]["zh"], "译文1")
+        self.assertEqual(len(translated), len(cues))
+
+        # Fallback when separator is dropped by translator
+        fallback = fn.translate_transcript_cues(cues[:2], lambda txt, lang: "单句译文")
+        self.assertEqual(fallback[0]["zh"], "单句译文")
+        self.assertEqual(fallback[1]["zh"], "单句译文")
+
 
 if __name__ == "__main__":
     unittest.main()

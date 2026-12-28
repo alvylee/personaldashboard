@@ -1697,13 +1697,153 @@ def parse_french_listening_xml(
     return out
 
 
+def _parse_duration_to_seconds(raw_dur: str, default: float = 600.0) -> float:
+    txt = str(raw_dur or "").strip()
+    if not txt:
+        return default
+    if txt.isdigit():
+        return max(10.0, float(int(txt)))
+    parts = [p.strip() for p in txt.split(":")]
+    if len(parts) == 3 and all(p.isdigit() for p in parts):
+        return max(10.0, float(int(parts[0]) * 3600 + int(parts[1]) * 60 + int(parts[2])))
+    if len(parts) == 2 and all(p.isdigit() for p in parts):
+        return max(10.0, float(int(parts[0]) * 60 + int(parts[1])))
+    return default
+
+
+def extract_rfi_transcript_paragraphs(html_text: str) -> list[str]:
+    """Extract verbatim French transcript paragraphs from RFI's public episode page."""
+    if not html_text:
+        return []
+    m = re.search(
+        r'<div[^>]+class=["\'][^"\']*m-transcription__content[^"\']*["\'][^>]*>([\s\S]*?)</div>\s*</div>\s*</div>',
+        html_text,
+        re.IGNORECASE,
+    )
+    chunk = m.group(1) if m else ""
+    if not chunk:
+        m2 = re.search(
+            r'data-box-expand-content[^>]*>([\s\S]*?)</div>',
+            html_text,
+            re.IGNORECASE,
+        )
+        chunk = m2.group(1) if m2 else ""
+    if not chunk:
+        return []
+
+    raw_ps = re.findall(r"<p[^>]*>([\s\S]*?)</p>", chunk, re.IGNORECASE)
+    cleaned: list[str] = []
+    for p in raw_ps:
+        txt = html.unescape(_TAG_RE.sub(" ", p))
+        txt = _WS_RE.sub(" ", txt).strip()
+        if not txt:
+            continue
+        if txt.startswith("[Cette transcription") or (txt.startswith("[") and txt.endswith("]")):
+            continue
+        if len(txt) <= 280:
+            cleaned.append(txt)
+        else:
+            sents = [s.strip() for s in re.split(r"(?<=[.!?…])\s+", txt) if s.strip()]
+            buf = ""
+            for s in sents:
+                if not buf:
+                    buf = s
+                elif len(buf) + 1 + len(s) <= 240:
+                    buf = f"{buf} {s}"
+                else:
+                    cleaned.append(buf)
+                    buf = s
+            if buf:
+                cleaned.append(buf)
+    return cleaned
+
+
+def build_synced_transcript_cues(
+    paragraphs: list[str],
+    duration_sec: float = 600.0,
+) -> list[dict[str, Any]]:
+    """Build monotonically increasing character-weighted timeline cues."""
+    clean = [str(p or "").strip() for p in paragraphs if str(p or "").strip()]
+    if not clean:
+        return []
+    start_floor = 3.0
+    end_ceil = max(start_floor + 12.0, float(duration_sec) - 4.0)
+    span = end_ceil - start_floor
+    weights = [max(10, len(p)) for p in clean]
+    total_w = float(sum(weights))
+    cues: list[dict[str, Any]] = []
+    cursor = start_floor
+    for p, w in zip(clean, weights):
+        seg_dur = span * (w / total_w)
+        c_end = min(end_ceil, cursor + seg_dur)
+        cues.append({
+            "start": round(cursor, 1),
+            "end": round(c_end, 1),
+            "fr": p,
+        })
+        cursor = c_end
+    if cues:
+        cues[-1]["end"] = round(end_ceil, 1)
+    return cues
+
+
+def translate_transcript_cues(
+    cues: list[dict[str, Any]],
+    translate_fn: Callable[[str, str], str],
+) -> list[dict[str, Any]]:
+    """Translate transcript cues in compact batches, falling back per-cue if needed."""
+    if not cues:
+        return []
+    sep = "\n§§§\n"
+    sep_re = re.compile(r"\s*§§§\s*")
+    batches: list[list[int]] = []
+    cur_batch: list[int] = []
+    cur_len = 0
+    for idx, cue in enumerate(cues):
+        seg_len = len(cue.get("fr", ""))
+        if cur_batch and (len(cur_batch) >= 6 or cur_len + seg_len + len(sep) > 1400):
+            batches.append(cur_batch)
+            cur_batch = []
+            cur_len = 0
+        cur_batch.append(idx)
+        cur_len += seg_len + len(sep)
+    if cur_batch:
+        batches.append(cur_batch)
+
+    out = [dict(c) for c in cues]
+    for batch in batches:
+        joined = sep.join(out[i]["fr"] for i in batch)
+        try:
+            translated = translate_fn(joined, "fr")
+        except Exception:
+            translated = ""
+        parts = [p.strip() for p in sep_re.split(translated)] if translated else []
+        if len(parts) == len(batch) and all(parts):
+            for i, zh in zip(batch, parts):
+                out[i]["zh"] = zh
+        else:
+            for i in batch:
+                try:
+                    zh = translate_fn(out[i]["fr"], "fr")
+                except Exception:
+                    zh = ""
+                out[i]["zh"] = zh.strip() if zh and zh.strip() != out[i]["fr"] else ""
+    return out
+
+
 def fetch_french_listening(
     now: datetime,
     translate_cache: dict[tuple[str, str], str] | None = None,
     translate_fetcher: Callable[[str, str], str] | None = None,
+    existing_listening: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Best-effort fetch of daily slow French news audio feeds."""
+    """Best-effort fetch of daily slow French news audio feeds + RFI transcripts."""
     cache = translate_cache if translate_cache is not None else {}
+    prev_by_id = {
+        str(x["id"]): x
+        for x in (existing_listening or [])
+        if isinstance(x, dict) and x.get("id")
+    }
 
     def t_fn(txt: str, lang: str) -> str:
         return translate_to_zh(txt, lang, cache, fetcher=translate_fetcher)
@@ -1714,6 +1854,24 @@ def fetch_french_listening(
             xml_text = fetch_text(cfg["url"], timeout=14)
             eps = parse_french_listening_xml(xml_text, cfg, now=now, translate_fn=t_fn)
             if eps:
+                if cfg["id"] == "rfi-jff":
+                    for ep in eps:
+                        prev_ep = prev_by_id.get(ep["id"])
+                        if prev_ep and isinstance(prev_ep.get("transcript"), list) and prev_ep["transcript"]:
+                            ep["transcript"] = prev_ep["transcript"]
+                            continue
+                        if not ep.get("page_url"):
+                            continue
+                        try:
+                            page_html = fetch_text(ep["page_url"], timeout=12, max_bytes=524288)
+                            paras = extract_rfi_transcript_paragraphs(page_html)
+                            if paras:
+                                dur_sec = _parse_duration_to_seconds(ep.get("duration", ""), 600.0)
+                                cues = build_synced_transcript_cues(paras, dur_sec)
+                                ep["transcript"] = translate_transcript_cues(cues, t_fn)
+                                print(f"[newspaper] RFI_TRANSCRIPT OK {ep['id']}: {len(ep['transcript'])} cues")
+                        except Exception as exc:
+                            print(f"[newspaper] RFI_TRANSCRIPT FAIL {ep['id']}: {exc}")
                 collected.extend(eps)
                 print(f"[newspaper] FRENCH_LISTEN OK {cfg['name']}: {len(eps)} episodes")
             else:
@@ -1838,7 +1996,11 @@ def main(argv: list[str] | None = None) -> int:
         outlet_count=ok_outlets,
     )
     _gemini_polish_edition(edition)
-    french_listening = fetch_french_listening(now, translate_cache=cache)
+    french_listening = fetch_french_listening(
+        now,
+        translate_cache=cache,
+        existing_listening=existing_data.get("french_listening") if isinstance(existing_data, dict) else None,
+    )
     payload = merge_editions(
         edition,
         existing_data,

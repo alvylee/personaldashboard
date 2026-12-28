@@ -19,11 +19,11 @@ import { createPodcastManagerModule } from "./podcast_manager.js?v=45";
 import { createWeatherModule } from "./weather.js?v=45";
 import { createQuickLinksModule } from "./quick_links.js?v=45";
 import { createScratchpadModule } from "./scratchpad.js?v=45";
-import { createFrenchModule } from "./french.js?v=49";
+import { createFrenchModule } from "./french.js?v=50";
 import { createFreeGamesModule } from "./free_games.js?v=45";
 import { createWorldClockModule } from "./world_clock.js?v=49";
 import { createReadLaterModule } from "./read_later.js?v=49";
-import { createDiaryModule } from "./diary.js?v=49";
+import { createDiaryModule } from "./diary.js?v=50";
 
 const THEME_STORAGE_KEY = "daily_hub_theme_v1";
 

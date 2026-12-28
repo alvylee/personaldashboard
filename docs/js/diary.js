@@ -99,6 +99,7 @@ export function createDiaryModule({ showToast, onStateChange, onOpenSettings, ge
     locked: document.getElementById("diary-locked"),
     unlockBtn: document.getElementById("btn-unlock-diary"),
     body: document.getElementById("diary-body"),
+    scratchpadPane: document.getElementById("diary-scratchpad-pane"),
     historyModal: document.getElementById("diary-history-modal"),
     closeHistoryBtn: document.getElementById("btn-close-diary-history"),
     historyDoneBtn: document.getElementById("btn-diary-history-done"),
@@ -329,18 +330,20 @@ export function createDiaryModule({ showToast, onStateChange, onOpenSettings, ge
 
   function render() {
     const unlocked = isGitHubConnected();
-    els.locked?.classList.toggle("hidden", unlocked);
-    els.body?.classList.toggle("hidden", !unlocked);
+    const isSp = subTab === "scratchpad";
+    els.locked?.classList.toggle("hidden", unlocked || isSp);
+    els.body?.classList.toggle("hidden", !unlocked || isSp);
+    els.scratchpadPane?.classList.toggle("hidden", !isSp);
     if (els.openHistoryBtn) els.openHistoryBtn.disabled = !unlocked;
     if (els.meta) {
       els.meta.textContent = unlocked
-        ? "私人微日记与周报 · 仅存 Private Gist"
+        ? "微日记 · 每周回顾 · 便签 · 仅存 Private Gist"
         : "已锁定 · 仅存 Private Gist";
     }
     els.subtabs?.querySelectorAll("[data-diary-tab]").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.diaryTab === subTab);
     });
-    if (!unlocked || !els.body) return;
+    if (isSp || !unlocked || !els.body) return;
 
     // Avoid clobbering focused textarea during background re-renders
     const activeId = document.activeElement?.id;

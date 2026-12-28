@@ -13,10 +13,12 @@
   <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png?v=2" />
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2" />
-  <link rel="stylesheet" href="styles.css?v=49" />
+  <link rel="stylesheet" href="styles.css?v=50" />
 </head>
 <body>
   <div class="app-shell">
+    <div id="world-clock-strip" class="world-clock-strip" aria-label="世界时钟与目标倒计时"></div>
+
     <header class="top-header">
       <div class="header-left">
         <div class="brand-badge">
@@ -45,8 +47,6 @@
         </div>
       </div>
     </header>
-
-    <div id="world-clock-strip" class="world-clock-strip" aria-label="世界时钟与目标倒计时"></div>
 
     <nav class="main-nav" aria-label="主导航">
       <button class="nav-tab active" data-tab="overview" type="button">今日概览</button>
@@ -82,7 +82,7 @@
           <div id="overview-np-body" class="overview-np-body"></div>
         </section>
 
-        <section class="card weather-card">
+        <section class="card card-strip weather-card">
           <div class="weather-bar-head">
             <div class="weather-bar-title">
               <h2>🌤️ 天气</h2>
@@ -97,7 +97,7 @@
           <div id="weather-detail-panel" class="weather-detail-panel hidden"></div>
         </section>
 
-        <section id="quick-links-card" class="card quick-links-card">
+        <section id="quick-links-card" class="card card-strip quick-links-card">
           <div class="weather-bar-head">
             <div class="weather-bar-title">
               <h2>⚡ 常用直达</h2>
@@ -171,13 +171,14 @@
             <section id="diary-card" class="card diary-card">
               <div class="card-header">
                 <div>
-                  <h2>✍️ 每日几句话</h2>
-                  <p id="diary-meta" class="muted-text">私人微日记与周报 · 仅存 Private Gist</p>
+                  <h2>✍️ 随手记录</h2>
+                  <p id="diary-meta" class="muted-text">微日记 · 每周回顾 · 便签 · 仅存 Private Gist</p>
                 </div>
                 <div class="toolbar-actions">
                   <div id="diary-subtabs" class="chip-group">
                     <button class="chip active" data-diary-tab="today" type="button">今日日记</button>
-                    <button class="chip" data-diary-tab="weekly" type="button">📅 本周回顾</button>
+                    <button class="chip" data-diary-tab="weekly" type="button">📅 周报</button>
+                    <button class="chip" data-diary-tab="scratchpad" type="button">📝 便签</button>
                   </div>
                   <button id="btn-diary-history" class="btn btn-ghost btn-sm" type="button">📖 往日</button>
                 </div>
@@ -187,25 +188,21 @@
                 <button id="btn-unlock-diary" class="btn btn-secondary btn-sm" type="button">连接解锁</button>
               </div>
               <div id="diary-body" class="hidden"></div>
-            </section>
-
-            <section id="scratchpad-card" class="card scratchpad-card">
-              <div class="card-header">
-                <div>
-                  <h2>📝 云端随手便签</h2>
+              <div id="diary-scratchpad-pane" class="hidden">
+                <div class="diary-sp-head">
                   <p id="scratchpad-meta" class="muted-text">自动保存至 Private Gist</p>
+                  <div class="toolbar-actions">
+                    <button id="btn-scratchpad-copy" class="btn btn-ghost btn-sm" type="button">复制</button>
+                    <button id="btn-scratchpad-clear" class="btn btn-ghost btn-sm" type="button">清空</button>
+                  </div>
                 </div>
-                <div class="toolbar-actions">
-                  <button id="btn-scratchpad-copy" class="btn btn-ghost btn-sm" type="button">复制</button>
-                  <button id="btn-scratchpad-clear" class="btn btn-ghost btn-sm" type="button">清空</button>
+                <div id="scratchpad-locked" class="weather-inline-notice">
+                  <span>🔒 连接右上角 GitHub Token 后解锁随手便签（多端自动同步）</span>
+                  <button id="btn-unlock-scratchpad" class="btn btn-secondary btn-sm" type="button">连接解锁</button>
                 </div>
-              </div>
-              <div id="scratchpad-locked" class="weather-inline-notice">
-                <span>🔒 连接右上角 GitHub Token 后解锁随手便签（多端自动同步）</span>
-                <button id="btn-unlock-scratchpad" class="btn btn-secondary btn-sm" type="button">连接解锁</button>
-              </div>
-              <div id="scratchpad-body" class="hidden">
-                <textarea id="scratchpad-input" class="textarea scratchpad-textarea" rows="5" placeholder="随手记下临时灵感、快递单号、待查事项…（停止输入即自动同步到 Private Gist，Cmd/Ctrl+S 立即保存）"></textarea>
+                <div id="scratchpad-body" class="hidden">
+                  <textarea id="scratchpad-input" class="textarea scratchpad-textarea" rows="5" placeholder="随手记下临时灵感、快递单号、待查事项…（停止输入即自动同步到 Private Gist，Cmd/Ctrl+S 立即保存）"></textarea>
+                </div>
               </div>
             </section>
 
@@ -1276,6 +1273,6 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=49"></script>
+  <script type="module" src="js/app.js?v=50"></script>
 </body>
 </html>
