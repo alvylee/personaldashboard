@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-28T04:47:44+08:00",
+  "generated_at": "2026-12-28T14:58:07+08:00",
   "is_seed": false,
   "counts": {
-    "active": 39,
+    "active": 40,
     "upcoming": 1,
-    "total": 40
+    "total": 41
   },
   "sources": [
     {
@@ -18,7 +18,7 @@
       "id": "gamerpower",
       "name": "GamerPower",
       "status": "ok",
-      "count": 35,
+      "count": 36,
       "error": ""
     },
     {
@@ -140,6 +140,20 @@
       "description": "Download Wondering Heart for free via Epic Games Store! Wondering Heart is a 2d casual picture puzzle game with 21 illustrated scenes, Check it out!",
       "start_at": "2026-12-10T04:50:37+08:00",
       "end_at": "2027-01-10T07:59:00+08:00",
+      "source": "GamerPower"
+    },
+    {
+      "id": "fa09f58741cd",
+      "title": "Two Skateboards Driving Simulator",
+      "platform": "epic",
+      "platform_label": "Epic Games",
+      "status": "active",
+      "original_price": "$1.79",
+      "url": "https://www.gamerpower.com/open/two-skateboards-driving-simulator-epic-games-giveaway",
+      "image_url": "https://www.gamerpower.com/offers/1b/6b319c067c7f1.jpg",
+      "description": "Two Skateboards Driving Simulator is free on the Epic Games Store right now. Yes, you drive two skateboards at once — a small little driving sim that's exactly as chaotic as it sounds. Claim it before January 10, 2027 an",
+      "start_at": "2026-12-28T02:24:52+08:00",
+      "end_at": "2027-01-11T07:59:00+08:00",
       "source": "GamerPower"
     },
     {
