@@ -307,6 +307,60 @@ class TestFetchNewspaper(unittest.TestCase):
         self.assertEqual(ed["lead"]["image_url"], "https://cdn.eu.ex/photo.jpg")
         self.assertEqual(ed["lead"]["summary"], long_excerpt)
 
+    def test_edition_wide_dedup_eliminates_cross_section_and_cross_language_duplicates(self):
+        now = datetime(2026, 12, 29, 3, 0, tzinfo=CST)
+        ts = now.timestamp()
+
+        def mk(i, sid, src, sec, reg, lang, title):
+            return {
+                "id": f"dd-{i}", "source_id": sid, "source": src, "section": sec, "region": reg,
+                "lang": lang, "weight": 10, "title": title, "summary": f"Summary {i}",
+                "url": f"https://dd.ex/{i}", "image_url": "https://img/dd.jpg", "image_caption_raw": "",
+                "published_at": now.isoformat(timespec="seconds"), "published_ts": ts - i * 60,
+                "published_label": "1h ago",
+            }
+
+        items = [
+            # Cuba strike cluster across EN, ZH, FR (must appear ONLY ONCE as lead)
+            mk(1, "nyt-world", "NYT", "world", "US", "en", "Live Updates: Trump Says U.S. Has Launched Military Strike on Cuba"),
+            mk(2, "france24-en", "France 24", "europe", "FR", "en", "Havana port strikes: Trump talks of 'freeing Cuba'"),
+            mk(3, "bbc-zh", "BBC 中文", "asia", "APAC", "zh", "特朗普稱美軍「精準攻擊」哈瓦那設施 古巴斥違反國際法"),
+            mk(4, "radio-canada", "Radio-Canada", "french", "CA", "fr", "Trump annonce une frappe de précision contre Cuba"),
+            mk(5, "lefigaro", "Le Figaro", "french", "FR", "fr", "Cuba : la classe politique française condamne les frappes américaines"),
+            # Distinct Trump stories (must NOT be falsely merged with Cuba)
+            mk(6, "cbc-world", "CBC World", "americas", "CA", "en", "Trump says chips export control bill can become law"),
+            mk(7, "scmp-china", "SCMP China", "china", "HK", "en", "In U-turn, Trump won't sign China chip bill"),
+            # Meta glasses cluster (must appear ONLY ONCE)
+            mk(8, "bbc-europe", "BBC Europe", "europe", "EU", "en", "Sale of Meta smart glasses banned in Netherlands"),
+            mk(9, "cbc-business", "CBC Business", "business_tech", "CA", "en", "Dutch court bans sale of Meta glasses in the Netherlands"),
+            # Fresh unique stories
+            mk(10, "cbc-canada", "CBC Canada", "americas", "CA", "en", "Powerful B.C. storm topples Haida Gwaii Balance Rock"),
+            mk(11, "lapresse", "La Presse", "french", "CA", "fr", "Bilan des meurtres 2026 : une année record au Québec"),
+            mk(12, "rfi-fr", "RFI", "french", "FR", "fr", "Liban : des explosions retentissent au sud de Beyrouth"),
+        ]
+        ed = fn.compose_edition(items, now=now, translate_fetcher=lambda t, l: f"译:{t}")
+        all_cards = (
+            ([ed["lead"]] if ed["lead"] else [])
+            + ed["sub_leads"]
+            + ed["world_wire"]
+            + ed["analysis"]
+            + [x for dlist in ed["desks"].values() for x in dlist]
+            + ed["french_kiosque"]
+        )
+        ids = {x["id"] for x in all_cards}
+        # Only 1 Cuba story (lead) should appear across the entire edition
+        cuba_ids = ids & {"dd-1", "dd-2", "dd-3", "dd-4", "dd-5"}
+        self.assertEqual(len(cuba_ids), 1)
+        self.assertEqual(ed["lead"]["id"], "dd-1")
+        # Only 1 China chip bill story
+        self.assertEqual(len(ids & {"dd-6", "dd-7"}), 1)
+        # Only 1 Meta glasses story
+        self.assertEqual(len(ids & {"dd-8", "dd-9"}), 1)
+        # Distinct fresh stories kept
+        self.assertIn("dd-10", ids)
+        self.assertIn("dd-11", ids)
+        self.assertIn("dd-12", ids)
+
 
 if __name__ == "__main__":
     unittest.main()

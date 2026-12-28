@@ -662,16 +662,138 @@ def _strip_accents(text: str) -> str:
     )
 
 
+_TRAD_TO_SIMP = str.maketrans({
+    "臺": "台", "灣": "湾", "國": "国", "稱": "称", "軍": "军", "擊": "击",
+    "設": "设", "施": "施", "醜": "丑", "聞": "闻", "訴": "诉", "關": "关",
+    "稅": "税", "總": "总", "統": "统", "聯": "联", "儲": "储", "歐": "欧",
+    "烏": "乌", "蘭": "兰", "東": "东", "華": "华", "電": "电", "車": "车",
+    "經": "经", "濟": "济", "銀": "银", "與": "与", "為": "为", "對": "对",
+    "會": "会", "長": "长", "黨": "党", "導": "导", "彈": "弹", "機": "机",
+    "進": "进", "這": "这", "個": "个", "們": "们", "說": "说", "時": "时",
+    "開": "开", "發": "发", "場": "场", "線": "线", "圖": "图", "書": "书",
+    "術": "术", "體": "体", "實": "实", "無": "无", "後": "后", "來": "来",
+    "動": "动", "點": "点", "應": "应", "網": "网", "絡": "络", "廣": "广",
+    "業": "业", "產": "产", "報": "报", "條": "条", "決": "决", "議": "议",
+    "選": "选", "舉": "举", "黨": "党", "兩": "两", "岸": "岸", "僑": "侨",
+    "轎": "轿", "衝": "冲", "搶": "抢", "陸": "陆", "萬": "万", "億": "亿",
+})
+
+_ZH_FILLER = set("的了在是和与为对将被称说表示报道中上下个也都不有这那到从以于及就但而或吗呢啊吧")
+
+_JOURNALISM_STOP = {
+    "live", "updates", "update", "direct", "says", "said", "calls", "called",
+    "talks", "talk", "chance", "free", "freeing", "warn", "warns", "warning",
+    "annonce", "condamne", "classe", "politique", "francaise", "americaines",
+    "amid", "over", "after", "before", "will", "wont", "become", "sign", "let",
+    "turn", "former", "ousted", "exile", "party", "says", "attempt", "attempts",
+    "attempting", "try", "tries", "news", "world", "story", "today", "watch",
+    "video", "opinion", "analysis", "report", "reports", "questions", "needs",
+    "ask", "make", "makes", "take", "takes", "get", "gets", "back", "return",
+    "retour", "impossible", "pour", "sans", "dans", "avec", "plus", "chez",
+}
+
+_MULTILINGUAL_ALIASES: list[tuple[str, tuple[str, ...]]] = [
+    ("cuba", ("cuba", "cuban", "cubain", "havana", "la havane", "古巴", "哈瓦那")),
+    ("trump", ("trump", "特朗普", "川普")),
+    ("bangladesh", ("bangladesh", "孟加拉")),
+    ("hasina", ("hasina", "哈西娜")),
+    ("fed", ("federal reserve", "fed", "美联储", "联储")),
+    ("chip", ("chip", "chips", "semiconductor", "semiconducteur", "芯片", "晶片", "半导体")),
+    ("strike", ("strike", "strikes", "attack", "attacks", "invad", "invasion", "frappe", "frappes", "bomb", "打击", "攻击", "袭击", "空袭", "入侵")),
+    ("netherlands", ("netherlands", "dutch", "pays-bas", "neerlandais", "荷兰")),
+    ("meta", ("meta", "facebook")),
+    ("glasses", ("glasses", "lunettes", "眼镜")),
+    ("nvidia", ("nvidia", "英伟达", "辉达")),
+    ("tariff", ("tariff", "tariffs", "droits de douane", "douane", "关税")),
+    ("china", ("china", "chinese", "beijing", "chine", "chinois", "pekin", "中国", "北京")),
+    ("taiwan", ("taiwan", "台湾")),
+    ("canada", ("canada", "canadian", "canadien", "ottawa", "quebec", "加拿大", "渥太华", "魁北克")),
+    ("ukraine", ("ukraine", "ukrainian", "ukrainien", "kyiv", "乌克兰")),
+    ("russia", ("russia", "russian", "russe", "moscow", "moscou", "俄罗斯", "莫斯科")),
+    ("israel", ("israel", "israeli", "以色列")),
+    ("gaza", ("gaza", "加沙")),
+    ("lebanon", ("lebanon", "liban", "beirut", "beyrouth", "hezbollah", "黎巴嫩", "贝鲁特", "真主党")),
+    ("iran", ("iran", "iranian", "tehran", "teheran", "伊朗")),
+    ("serbia", ("serbia", "serbie", "塞尔维亚")),
+    ("cameroon", ("cameroon", "cameroun", "喀麦隆")),
+    ("singapore", ("singapore", "singapour", "新加坡")),
+    ("pope", ("pope", "pape", "教宗", "教皇")),
+    ("ban", ("ban", "bans", "banned", "interdit", "interdiction", "禁止", "禁令")),
+    ("bill", ("bill", "legislation", "法案")),
+    ("storm", ("storm", "snowfall", "tempete", "neige", "风暴", "暴雪", "降雪")),
+    ("election", ("election", "elections", "vote", "presidential", "选举", "大选")),
+]
+
+
+def _stem_latin(word: str) -> str:
+    if len(word) >= 5 and word.endswith("ies"):
+        return word[:-3] + "y"
+    if len(word) >= 6 and word.endswith("ing"):
+        return word[:-3]
+    if len(word) >= 5 and word.endswith("ed"):
+        return word[:-2]
+    if len(word) >= 5 and word.endswith("es"):
+        return word[:-2]
+    if len(word) >= 5 and word.endswith("s") and not word.endswith("ss"):
+        return word[:-1]
+    return word
+
+
+def canonical_tokens(title: str, lang: str = "en") -> set[str]:
+    """Extract normalized, stemmed, cross-language canonical event tokens from a headline."""
+    raw = str(title or "").translate(_TRAD_TO_SIMP)
+    norm_latin = _strip_accents(raw.lower())
+    out: set[str] = set()
+
+    # 1. Cross-language entity/event aliases (EN / FR / ZH -> single canonical key)
+    combined = norm_latin
+    for canon, terms in _MULTILINGUAL_ALIASES:
+        for term in terms:
+            if any("\u4e00" <= ch <= "\u9fff" for ch in term):
+                if term in raw:
+                    out.add(canon)
+                    break
+            elif " " in term or "-" in term:
+                if term in combined:
+                    out.add(canon)
+                    break
+            else:
+                if re.search(rf"\b{re.escape(term)}\b", combined):
+                    out.add(canon)
+                    break
+
+    # 2. Stemmed Latin content words
+    stop = (_FR_STOP if lang == "fr" else _EN_STOP) | _JOURNALISM_STOP
+    for word in re.findall(r"[a-z0-9]{3,}", norm_latin):
+        if word in stop:
+            continue
+        stemmed = _stem_latin(word)
+        if stemmed in stop or len(stemmed) < 3:
+            continue
+        out.add(stemmed)
+
+    # 3. CJK content bigrams for Chinese-to-Chinese event matching
+    for run in re.findall(r"[\u4e00-\u9fff]{2,}", raw):
+        if len(run) == 2:
+            if not all(c in _ZH_FILLER for c in run):
+                out.add(run)
+        else:
+            for idx in range(len(run) - 1):
+                bg = run[idx : idx + 2]
+                if bg[0] in _ZH_FILLER or bg[1] in _ZH_FILLER:
+                    continue
+                out.add(bg)
+
+    return out
+
+
 def tokenize_title(title: str, lang: str = "en") -> set[str]:
-    norm = _strip_accents(str(title or "").lower())
-    words = re.findall(r"[a-z0-9]{4,}", norm)
-    stop = _FR_STOP if lang == "fr" else _EN_STOP
-    return {w for w in words if w not in stop}
+    return canonical_tokens(title, lang=lang)
 
 
 def cluster_stories(stories: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
     """Map story id -> sibling stories from distinct outlets covering the same topic."""
-    tokens = {s["id"]: tokenize_title(s.get("title", ""), s.get("lang", "en")) for s in stories}
+    tokens = {s["id"]: canonical_tokens(s.get("title", ""), s.get("lang", "en")) for s in stories}
     clusters: dict[str, list[dict[str, Any]]] = {}
 
     for i, a in enumerate(stories):
@@ -692,7 +814,7 @@ def cluster_stories(stories: list[dict[str, Any]]) -> dict[str, list[dict[str, A
             union = len(ta | tb)
             jaccard = inter / union if union else 0.0
             overlap = inter / min(len(ta), len(tb))
-            if jaccard >= 0.25 or overlap >= 0.45:
+            if inter >= 3 or jaccard >= 0.20 or overlap >= 0.35:
                 siblings.append(b)
                 seen_outlets.add(b.get("source", ""))
         if siblings:
@@ -866,9 +988,9 @@ def compose_edition(
         deduped.append(dict(s))
 
     clusters = cluster_stories(deduped)
-    title_tokens = {s["id"]: tokenize_title(s.get("title", ""), s.get("lang", "en")) for s in deduped}
+    title_tokens = {s["id"]: canonical_tokens(s.get("title", ""), s.get("lang", "en")) for s in deduped}
     used_ids: set[str] = set()
-    front_page_stories: list[dict[str, Any]] = []
+    edition_stories: list[dict[str, Any]] = []
 
     def is_same_event(candidate: dict[str, Any], existing_list: list[dict[str, Any]]) -> bool:
         cid = candidate["id"]
@@ -888,7 +1010,7 @@ def compose_edition(
             union = len(ctok | etok)
             jaccard = inter / union if union else 0.0
             overlap = inter / min(len(ctok), len(etok))
-            if jaccard >= 0.22 or overlap >= 0.40:
+            if inter >= 3 or jaccard >= 0.20 or overlap >= 0.35:
                 return True
         return False
 
@@ -912,7 +1034,7 @@ def compose_edition(
                 break
             if prefer_distinct_outlets and s.get("source") in used_outlets:
                 continue
-            if avoid_same_event and is_same_event(s, front_page_stories + chosen):
+            if avoid_same_event and is_same_event(s, edition_stories + chosen):
                 continue
             chosen.append(s)
             used_ids.add(s["id"])
@@ -923,7 +1045,7 @@ def compose_edition(
                     break
                 if s["id"] in used_ids:
                     continue
-                if avoid_same_event and is_same_event(s, front_page_stories + chosen):
+                if avoid_same_event and is_same_event(s, edition_stories + chosen):
                     continue
                 chosen.append(s)
                 used_ids.add(s["id"])
@@ -940,7 +1062,7 @@ def compose_edition(
     lead_raw = lead_candidates[0] if lead_candidates else (deduped[0] if deduped else None)
     if lead_raw:
         used_ids.add(lead_raw["id"])
-        front_page_stories.append(lead_raw)
+        edition_stories.append(lead_raw)
 
     # 2. Sub-leads (full-width 3-col strip): prefer 1 Canada/CBC + 2 World/Asia/Europe/Business
     sub_leads_raw: list[dict[str, Any]] = []
@@ -952,7 +1074,7 @@ def compose_edition(
             avoid_same_event=True,
         )
     )
-    front_page_stories.extend(sub_leads_raw)
+    edition_stories.extend(sub_leads_raw)
     more_subs = pick_from(
         lambda s: s.get("section") in {"world", "asia", "europe", "business_tech"} and s.get("lang") == "en",
         3 - len(sub_leads_raw),
@@ -960,7 +1082,7 @@ def compose_edition(
         avoid_same_event=True,
     )
     sub_leads_raw.extend(more_subs)
-    front_page_stories.extend(more_subs)
+    edition_stories.extend(more_subs)
 
     # 3. World wire (6 concise dispatches matching lead column height, no duplicate events)
     wire_raw = pick_from(
@@ -968,7 +1090,7 @@ def compose_edition(
         6,
         avoid_same_event=True,
     )
-    front_page_stories.extend(wire_raw)
+    edition_stories.extend(wire_raw)
 
     # 4. Analysis & essays (2 items matching left/center height, no duplicate events)
     analysis_raw = pick_from(
@@ -976,7 +1098,7 @@ def compose_edition(
         2,
         avoid_same_event=True,
     )
-    front_page_stories.extend(analysis_raw)
+    edition_stories.extend(analysis_raw)
     if len(analysis_raw) < 2:
         more_ana = pick_from(
             lambda s: s.get("section") in {"culture", "business_tech"},
@@ -984,7 +1106,7 @@ def compose_edition(
             avoid_same_event=True,
         )
         analysis_raw.extend(more_ana)
-        front_page_stories.extend(more_ana)
+        edition_stories.extend(more_ana)
 
     # 5. Multi-perspective China desk (6 stories across HK/UK/US/FR/TW/CN, non-Mainland majority)
     def pick_china_desk(count: int = 6, max_mainland: int = 2) -> list[dict[str, Any]]:
@@ -1009,7 +1131,7 @@ def compose_edition(
                 continue
             if reg == "CN" and cn_count >= max_mainland:
                 continue
-            if is_same_event(s, chosen):
+            if is_same_event(s, edition_stories + chosen):
                 continue
             chosen.append(s)
             used_ids.add(s["id"])
@@ -1031,7 +1153,7 @@ def compose_edition(
                     continue
                 if not allow_extra_cn and reg == "CN" and cn_count >= max_mainland:
                     continue
-                if is_same_event(s, chosen):
+                if is_same_event(s, edition_stories + chosen):
                     continue
                 chosen.append(s)
                 used_ids.add(s["id"])
@@ -1057,7 +1179,7 @@ def compose_edition(
                 break
             reg = s.get("region", "")
             src = s.get("source", "")
-            if src in used_outlets or is_same_event(s, picked_all):
+            if src in used_outlets or is_same_event(s, edition_stories + picked_all):
                 continue
             if reg == "FR" and len(fr_picks) < max_per_region:
                 fr_picks.append(s)
@@ -1084,7 +1206,7 @@ def compose_edition(
                     break
                 if s["id"] in used_ids:
                     continue
-                if s.get("source", "") in used_outlets or is_same_event(s, interleaved):
+                if s.get("source", "") in used_outlets or is_same_event(s, edition_stories + interleaved):
                     continue
                 interleaved.append(s)
                 used_ids.add(s["id"])
@@ -1093,12 +1215,22 @@ def compose_edition(
         return interleaved[:count]
 
     # Regional & topic desks (china first with 6 balanced multi-region stories, others 3 each)
+    # Every desk enforces edition-wide cross-language deduplication against edition_stories.
     desks_raw: dict[str, list[dict[str, Any]]] = {"china": pick_china_desk(6, max_mainland=2)}
+    edition_stories.extend(desks_raw["china"])
     for desk_key in ("asia", "europe", "americas", "business_tech", "culture"):
-        desks_raw[desk_key] = pick_from(lambda s, dk=desk_key: s.get("section") == dk, 3, prefer_photo=True)
+        picked_desk = pick_from(
+            lambda s, dk=desk_key: s.get("section") == dk,
+            3,
+            prefer_photo=True,
+            avoid_same_event=True,
+        )
+        desks_raw[desk_key] = picked_desk
+        edition_stories.extend(picked_desk)
 
-    # 6. French Kiosque (6 original French articles balanced FR + CA)
+    # 6. French Kiosque (6 original French articles balanced FR + CA, no duplicate events)
     french_raw = pick_french_kiosque(count=6, max_per_region=3)
+    edition_stories.extend(french_raw)
 
     # Optional og:image + excerpt enrichment for cards lacking photos or with short summaries (cap at 24)
     if og_fetcher is not None:
