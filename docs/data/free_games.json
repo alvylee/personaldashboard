@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-28T14:58:07+08:00",
+  "generated_at": "2026-12-29T03:15:39+08:00",
   "is_seed": false,
   "counts": {
-    "active": 40,
+    "active": 38,
     "upcoming": 1,
-    "total": 41
+    "total": 39
   },
   "sources": [
     {
@@ -18,30 +18,30 @@
       "id": "gamerpower",
       "name": "GamerPower",
       "status": "ok",
-      "count": 36,
+      "count": 35,
       "error": ""
     },
     {
       "id": "steam",
       "name": "Steam",
       "status": "ok",
-      "count": 4,
+      "count": 3,
       "error": ""
     }
   ],
   "items": [
     {
-      "id": "085831de3b37",
-      "title": "Monument Valley 3",
+      "id": "88f7cfb86f74",
+      "title": "Alien: Isolation",
       "platform": "epic",
       "platform_label": "Epic Games",
       "status": "active",
-      "original_price": "$14.99",
-      "url": "https://store.epicgames.com/zh-CN/p/monument-valley-3-e8f642",
-      "image_url": "https://cdn1.epicgames.com/spt-assets/4b555b48044646f78cb7a98425cc083e/monument-valley-3-128ta.png",
-      "description": "Monument Valley 3 is the next chapter of the beautiful puzzle series, and it's free on the Epic Games Store for 24 hours. Guide Noor through impossible architecture and optical-illusion puzzles. Claim it before December ",
-      "start_at": "2026-12-28T00:00:00+08:00",
-      "end_at": "2026-12-29T00:00:00+08:00",
+      "original_price": "$39.99",
+      "url": "https://store.epicgames.com/zh-CN/p/alien-isolation",
+      "image_url": "https://cdn1.epicgames.com/df37f065c3f14eadbf011177396e2966/offer/EGS_AlienIsolation_CreativeAssembly_S5-1920x1080-1cf3b9a86adcefeebf903451b1b3fb49.jpg",
+      "description": "Epic Games Store is back with another giveaway! Claim Alien: Isolation for free and keep it forever on your Epic Games Store library! Alien: Isolation is a single-player survival horror game developed by Creative Assembl",
+      "start_at": "2026-12-29T00:00:00+08:00",
+      "end_at": "2026-12-30T00:00:00+08:00",
       "source": "Epic Games 官方"
     },
     {
@@ -157,20 +157,6 @@
       "source": "GamerPower"
     },
     {
-      "id": "2150cf7a933a",
-      "title": "Avatar Legends: The Fighting Game - Tagah Character Pack",
-      "platform": "steam",
-      "platform_label": "Steam",
-      "status": "active",
-      "original_price": "",
-      "url": "https://store.steampowered.com/app/5557680/",
-      "image_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5557680/header.jpg",
-      "description": "Steam 商店限时免费（100% Off）",
-      "start_at": "",
-      "end_at": "",
-      "source": "Steam 官方"
-    },
-    {
       "id": "ac20333b429c",
       "title": "Dwarven Realms (Steam) Key",
       "platform": "steam",
@@ -225,20 +211,6 @@
       "start_at": "",
       "end_at": "",
       "source": "Steam 官方"
-    },
-    {
-      "id": "3763b362b1c9",
-      "title": "Memoria",
-      "platform": "gog",
-      "platform_label": "GOG",
-      "status": "active",
-      "original_price": "$19.99",
-      "url": "https://www.gamerpower.com/open/memoria-gog-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/6b2e7f484d570.jpg",
-      "description": "Memoria is free on GOG right now, DRM-free to keep. Memoria is a point-and-click fantasy adventure set in The Dark Eye universe, following two heroes separated by 500 years.",
-      "start_at": "2026-12-25T17:38:18+08:00",
-      "end_at": "2026-12-29T07:59:00+08:00",
-      "source": "GamerPower"
     },
     {
       "id": "2791471a12f6",
@@ -591,8 +563,8 @@
       "source": "GamerPower"
     },
     {
-      "id": "4753491bddf1",
-      "title": "Mystery Game 13 - Holiday Sale 2026",
+      "id": "6ce62dc37a58",
+      "title": "Mystery Game 14 - Holiday Sale 2026",
       "platform": "epic",
       "platform_label": "Epic Games",
       "status": "upcoming",
@@ -600,8 +572,8 @@
       "url": "https://store.epicgames.com/zh-CN/free-games",
       "image_url": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
       "description": "即将限时免费（敬请期待）",
-      "start_at": "2026-12-29T00:00:00+08:00",
-      "end_at": "2026-12-30T00:00:00+08:00",
+      "start_at": "2026-12-30T00:00:00+08:00",
+      "end_at": "2026-12-31T00:00:00+08:00",
       "source": "Epic Games 官方"
     }
   ]
