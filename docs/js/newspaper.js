@@ -278,6 +278,7 @@ function initNewspaper() {
 
   function renderFrontPage(edition) {
     const wireHtml = (edition.world_wire || [])
+      .slice(0, 6)
       .map(
         (item) => `
         <article class="np-wire-item np-story-clickable" data-story-id="${escapeHtml(item.id)}">
@@ -302,11 +303,24 @@ function initNewspaper() {
     const perspHtml =
       Array.isArray(lead?.perspectives) && lead.perspectives.length > 0
         ? `
-          <div class="np-perspectives-strip">
-            <span class="np-perspectives-label">多方视角 · ${lead.perspectives.length + 1} 家媒体共报：</span>
-            ${lead.perspectives
-              .map((p) => `<span class="np-persp-chip">${escapeHtml(p.region)} · ${escapeHtml(p.source)}</span>`)
-              .join("")}
+          <div class="np-perspectives-box">
+            <div class="np-perspectives-head">
+              <span class="np-perspectives-label">🌍 多方视角 · ${lead.perspectives.length + 1} 家媒体共报</span>
+              <span class="np-perspectives-hint">点击直达原媒体视角</span>
+            </div>
+            <div class="np-perspectives-grid">
+              ${lead.perspectives
+                .slice(0, 4)
+                .map(
+                  (p) => `
+                <a class="np-persp-card" href="${escapeHtml(p.url || "#")}" target="_blank" rel="noopener noreferrer">
+                  <span class="np-persp-meta">${escapeHtml(p.region)} · ${escapeHtml(p.source)} ↗</span>
+                  <span class="np-persp-angle">${escapeHtml(p.angle_zh || "")}</span>
+                </a>
+              `
+                )
+                .join("")}
+            </div>
           </div>
         `
         : "";
@@ -343,6 +357,7 @@ function initNewspaper() {
       .join("");
 
     const analysisHtml = (edition.analysis || [])
+      .slice(0, 2)
       .map(
         (item) => `
         <article class="np-analysis-item np-story-clickable" data-story-id="${escapeHtml(item.id)}">
@@ -466,6 +481,29 @@ function initNewspaper() {
       french: "🇫🇷 Le Kiosque Français · 法语报刊亭"
     };
     const isFr = sectionKey === "french";
+    const richItems = items
+      .filter((it) => Boolean(it?.image_url) || String(it?.summary || "").trim().length >= 100)
+      .sort((a, b) => (b?.image_url ? 1 : 0) - (a?.image_url ? 1 : 0));
+    const briefItems = items.filter((it) => !it?.image_url && String(it?.summary || "").trim().length < 100);
+    const briefsHtml = briefItems.length
+      ? `
+        <div class="np-briefs-strip">
+          <h3 class="np-col-heading"><span>📰 简讯速览 · In Brief</span></h3>
+          <div class="np-briefs-grid">
+            ${briefItems
+              .map(
+                (item) => `
+              <article class="np-brief-card np-story-clickable" data-story-id="${escapeHtml(item.id)}">
+                ${renderHeadlineBlock(item, isFr ? "original" : langMode, "h4")}
+                ${renderMetaLine(item)}
+              </article>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+      `
+      : "";
     return `
       <section class="${isFr ? "np-french-band" : "np-desk-band"}" style="margin-top:0;">
         <div class="np-desk-band-header">
@@ -473,7 +511,7 @@ function initNewspaper() {
           <span class="np-desk-band-sub">共 ${items.length} 篇</span>
         </div>
         <div class="np-desk-grid-3" style="row-gap:22px;">
-          ${items
+          ${richItems
             .map(
               (item) => `
             <article class="np-desk-card ${cardClasses(item, isFr || langMode === "original")} np-story-clickable" data-story-id="${escapeHtml(item.id)}" data-lang="${escapeHtml(isFr ? "fr" : item.lang || "en")}">
@@ -488,6 +526,7 @@ function initNewspaper() {
             )
             .join("")}
         </div>
+        ${briefsHtml}
       </section>
     `;
   }
@@ -662,6 +701,7 @@ function initNewspaper() {
   els.readerBody?.addEventListener("error", handleImageError, true);
 
   els.paper?.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
     const card = e.target.closest("[data-story-id]");
     if (!card) return;
     openReader(card.dataset.storyId);

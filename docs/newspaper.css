@@ -939,33 +939,100 @@ a {
   color: var(--crimson);
 }
 
-.np-perspectives-strip {
-  margin-top: 12px;
-  padding: 9px 12px;
-  border-top: 1px solid var(--rule);
+.np-perspectives-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-top: 2px solid var(--rule-strong);
   border-bottom: 1px solid var(--rule);
   background: var(--paper-tint);
+}
+
+.np-perspectives-head {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
   gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
   font-family: var(--font-sans);
-  font-size: 0.73rem;
 }
 
 .np-perspectives-label {
+  font-size: 0.74rem;
   font-weight: 800;
   color: var(--ink);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
 }
 
-.np-persp-chip {
-  padding: 2px 7px;
+.np-perspectives-hint {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.np-perspectives-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.np-persp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 10px;
   border: 1px solid var(--rule);
-  border-radius: 999px;
   background: var(--paper);
+  text-decoration: none;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+
+.np-persp-card:hover {
+  border-color: var(--crimson);
+}
+
+.np-persp-meta {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--crimson);
+}
+
+.np-persp-angle {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.42;
   color: var(--ink-soft);
-  font-weight: 600;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.np-briefs-strip {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.np-briefs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+}
+
+.np-brief-card {
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.np-brief-card .np-hl-primary {
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.np-brief-card .np-hl-secondary {
+  font-size: 0.8rem;
 }
 
 /* Full-Width Sub-Leads Strip */
@@ -1628,7 +1695,9 @@ a {
   .np-front-grid,
   .np-subleads-grid,
   .np-subleads-grid.np-subleads-cols-2,
-  .np-desk-grid-3 {
+  .np-desk-grid-3,
+  .np-perspectives-grid,
+  .np-briefs-grid {
     grid-template-columns: 1fr;
   }
 

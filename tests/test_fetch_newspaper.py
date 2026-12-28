@@ -183,8 +183,8 @@ class TestFetchNewspaper(unittest.TestCase):
         ]
         ed = fn.compose_edition(items, now=now, translate_fetcher=lambda t, l: f"译:{t}")
         self.assertEqual(len(ed["sub_leads"]), 3)
-        self.assertEqual(len(ed["world_wire"]), 7)
-        self.assertEqual(len(ed["analysis"]), 3)
+        self.assertEqual(len(ed["world_wire"]), 6)
+        self.assertEqual(len(ed["analysis"]), 2)
         lead_persp_sources = {p["source"] for p in ed["lead"]["perspectives"]}
         self.assertIn("NPR", lead_persp_sources)
         self.assertIn("CNA", lead_persp_sources)

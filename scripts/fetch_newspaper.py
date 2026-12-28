@@ -962,25 +962,25 @@ def compose_edition(
     sub_leads_raw.extend(more_subs)
     front_page_stories.extend(more_subs)
 
-    # 3. World wire (7 concise dispatches matching lead column height, no duplicate events)
+    # 3. World wire (6 concise dispatches matching lead column height, no duplicate events)
     wire_raw = pick_from(
         lambda s: s.get("section") in {"world", "europe", "asia", "americas"},
-        7,
+        6,
         avoid_same_event=True,
     )
     front_page_stories.extend(wire_raw)
 
-    # 4. Analysis & essays (3 items matching left/center height, no duplicate events)
+    # 4. Analysis & essays (2 items matching left/center height, no duplicate events)
     analysis_raw = pick_from(
         lambda s: s.get("source_id") in {"aeon", "atlantic", "mit-tech", "bbc-science", "nyt-arts"},
-        3,
+        2,
         avoid_same_event=True,
     )
     front_page_stories.extend(analysis_raw)
-    if len(analysis_raw) < 3:
+    if len(analysis_raw) < 2:
         more_ana = pick_from(
             lambda s: s.get("section") in {"culture", "business_tech"},
-            3 - len(analysis_raw),
+            2 - len(analysis_raw),
             avoid_same_event=True,
         )
         analysis_raw.extend(more_ana)
@@ -1100,11 +1100,13 @@ def compose_edition(
     # 6. French Kiosque (6 original French articles balanced FR + CA)
     french_raw = pick_french_kiosque(count=6, max_per_region=3)
 
-    # Optional og:image + excerpt enrichment for cards lacking photos or with short summaries (cap at 16)
+    # Optional og:image + excerpt enrichment for cards lacking photos or with short summaries (cap at 24)
     if og_fetcher is not None:
         visible_pool = (
             ([lead_raw] if lead_raw else [])
             + sub_leads_raw
+            + wire_raw
+            + analysis_raw
             + desks_raw.get("china", [])
             + desks_raw.get("asia", [])
             + desks_raw.get("europe", [])
@@ -1116,11 +1118,15 @@ def compose_edition(
         need_enrich = [
             s
             for s in visible_pool
-            if s and (not s.get("image_url") or len(s.get("summary") or "") < 220)
+            if s
+            and (
+                not s.get("image_url")
+                or len(s.get("summary") or "") < (360 if lead_raw and s["id"] == lead_raw["id"] else 240)
+            )
         ]
         # Prioritize no-photo cards first, then shortest summaries
         need_enrich.sort(key=lambda s: (0 if not s.get("image_url") else 1, len(s.get("summary") or "")))
-        need_enrich = need_enrich[:16]
+        need_enrich = need_enrich[:24]
 
         def _enrich_one(story: dict[str, Any]) -> None:
             try:
@@ -1139,7 +1145,7 @@ def compose_edition(
                 return
 
         if need_enrich:
-            with ThreadPoolExecutor(max_workers=6) as ex:
+            with ThreadPoolExecutor(max_workers=8) as ex:
                 list(ex.map(_enrich_one, need_enrich))
 
     # Collect all stories to translate concurrently
@@ -1217,8 +1223,8 @@ def compose_edition(
         ]
 
     sub_leads_out = [fmt(s, kicker=_DESK_NAMES.get(s["section"], "DISPATCH"), keep_photo=True) for s in sub_leads_raw]
-    wire_out = [fmt(s, keep_photo=False) for s in wire_raw]
-    analysis_out = [fmt(s, kicker="ANALYSIS · ESSAY", keep_photo=False) for s in analysis_raw]
+    wire_out = [fmt(s, keep_photo=True) for s in wire_raw]
+    analysis_out = [fmt(s, kicker="ANALYSIS · ESSAY", keep_photo=True) for s in analysis_raw]
     desks_out = {
         dk: [fmt(s, keep_photo=True) for s in dlist]
         for dk, dlist in desks_raw.items()
