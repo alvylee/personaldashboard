@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta id="np-meta-theme" name="theme-color" content="#f8f5ee" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>The Daily Dispatch · 全球日报（样例版）</title>
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Playfair+Display:ital,wght@0,700;0,800;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="newspaper.css?v=1" />
+</head>
+<body>
+  <div class="np-page-wrap">
+    <!-- Archival Utility Topbar -->
+    <div class="np-topbar" role="region" aria-label="报纸控制栏">
+      <div class="np-topbar-left">
+        <a href="./index.html" class="np-back-link">← 返回每日入口</a>
+        <span class="np-sample-pill" title="当前展示为静态设计样例，后续可接入全球 RSS 与双语自动编排">样例版 · SAMPLE</span>
+      </div>
+      <div class="np-topbar-right">
+        <label class="sr-only" for="np-edition-select">选择版次</label>
+        <select id="np-edition-select" class="np-select" aria-label="选择版次"></select>
+
+        <div id="np-lang-group" class="np-segmented" role="group" aria-label="语言显示模式">
+          <button class="np-seg-btn active" data-lang-mode="bilingual" type="button">双语</button>
+          <button class="np-seg-btn" data-lang-mode="original" type="button">原文</button>
+          <button class="np-seg-btn" data-lang-mode="zh" type="button">中文</button>
+        </div>
+
+        <button id="btn-np-clippings" class="np-util-btn" type="button" title="查看已收藏剪报">
+          📌 剪报 <span id="np-clip-count" class="np-count-badge">0</span>
+        </button>
+        <button id="btn-np-print" class="np-util-btn" type="button" title="打印或导出 PDF">🖨 打印</button>
+        <button id="btn-np-theme" class="np-util-btn" type="button" title="切换暖纸/夜读模式">🌙 夜读</button>
+      </div>
+    </div>
+
+    <!-- Broadsheet Sheet -->
+    <div class="np-sheet">
+      <header class="np-masthead">
+        <div class="np-masthead-meta">
+          <div id="np-ear-left" class="np-ear np-ear-left">VOL. I · NO. 001</div>
+          <div id="np-date-center" class="np-date-center">MONDAY, DECEMBER 28, 2026</div>
+          <div id="np-ear-right" class="np-ear np-ear-right">07:00 CST · 18 OUTLETS</div>
+        </div>
+
+        <div class="np-masthead-title-wrap">
+          <h1 class="np-masthead-title">The Daily Dispatch</h1>
+          <div class="np-masthead-sub">全 球 日 报 · INTERNATIONAL BILINGUAL EDITION</div>
+        </div>
+
+        <div class="np-double-rule"></div>
+      </header>
+
+      <nav id="np-section-nav" class="np-section-nav" aria-label="报纸版面">
+        <button class="np-sec-btn active" data-section="all" type="button">头版全览</button>
+        <button class="np-sec-btn" data-section="world" type="button">国际</button>
+        <button class="np-sec-btn" data-section="asia" type="button">亚太</button>
+        <button class="np-sec-btn" data-section="europe" type="button">欧洲</button>
+        <button class="np-sec-btn" data-section="americas" type="button">美洲 · 加拿大</button>
+        <button class="np-sec-btn" data-section="business_tech" type="button">商业与科技</button>
+        <button class="np-sec-btn" data-section="culture" type="button">文化与思想</button>
+        <button class="np-sec-btn np-sec-btn-fr" data-section="french" type="button">🇫🇷 Le Kiosque</button>
+      </nav>
+
+      <main id="np-paper" class="np-paper" aria-live="polite">
+        <div class="np-loading">正在排印今日版面…</div>
+      </main>
+
+      <footer class="np-colophon">
+        <div class="np-double-rule"></div>
+        <div class="np-colophon-inner">
+          <div>
+            <strong>THE DAILY DISPATCH · 全球日报</strong> — Warm Archival Bilingual Prototype（静态样例版）
+          </div>
+          <div>
+            确认版式与栏目后，即可接入定时 GitHub Actions（全球 RSS 聚合 + 去重聚类 + 可选 AI 双语翻译/简报），每日早晚自动发刊。
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Article Reader Modal -->
+  <div id="np-reader-modal" class="np-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="np-reader-title">
+    <div class="np-modal-sheet">
+      <div class="np-modal-head">
+        <span id="np-reader-kicker" class="np-kicker">WORLD</span>
+        <button id="btn-np-close-reader" class="np-icon-close" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div id="np-reader-body" class="np-reader-body"></div>
+      <div class="np-modal-actions">
+        <button id="btn-np-toggle-clip" class="np-action-btn" type="button">📌 收藏剪报</button>
+        <a id="np-reader-ext-link" class="np-action-btn np-action-primary" href="#" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Clippings Modal -->
+  <div id="np-clippings-modal" class="np-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="np-clippings-title">
+    <div class="np-modal-sheet">
+      <div class="np-modal-head">
+        <h2 id="np-clippings-title" class="np-modal-title">📌 已收藏剪报 · Clippings</h2>
+        <button id="btn-np-close-clips" class="np-icon-close" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div id="np-clippings-list" class="np-clippings-list"></div>
+      <div class="np-modal-actions">
+        <button id="btn-np-clips-done" class="np-action-btn np-action-primary" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="np-toast-container" class="np-toast-container" aria-live="polite"></div>
+
+  <script type="module" src="js/newspaper.js?v=1"></script>
+</body>
+</html>

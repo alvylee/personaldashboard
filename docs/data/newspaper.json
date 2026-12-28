@@ -1,0 +1,686 @@
+{
+  "is_sample": true,
+  "generated_at": "2026-12-28T07:00:00+08:00",
+  "editions": [
+    {
+      "id": "2026-12-28-morning",
+      "label": "2026-12-28 早报 · Morning Edition",
+      "vol": "VOL. I · NO. 001",
+      "date_en": "MONDAY, DECEMBER 28, 2026",
+      "date_zh": "2026年12月28日 星期一 · 早报",
+      "edition_time": "07:00 CST",
+      "outlet_count": 18,
+      "briefing": [
+        {
+          "tag": "GLOBAL · 国际",
+          "en": "Major economies finalize a joint grid-interconnection framework aimed at stabilizing cross-border renewable supply through 2035.",
+          "zh": "多国就跨境可再生能源电网互联框架达成一致，计划在 2035 年前提升清洁电力调配稳定性。"
+        },
+        {
+          "tag": "MARKETS · 财经",
+          "en": "Shipping insurers trim Red Sea surcharge forecasts as maritime corridors report steadier year-end transit volumes.",
+          "zh": "随着年底主要航道通行趋稳，多家航运保险机构下调了来年部分航线的附加保费预期。"
+        },
+        {
+          "tag": "CANADA & FR · 加拿大与法语区",
+          "en": "Ottawa expands bilingual regional rail funding while Paris pilots low-noise electric river freight along the Seine.",
+          "zh": "渥太华追加双语区域铁路拨款；巴黎则在塞纳河启动静音电动内河货运试点。"
+        }
+      ],
+      "lead": {
+        "id": "lead-20261228",
+        "section": "world",
+        "region": "GLOBAL",
+        "kicker": "WORLD · CROSS-REGION CONSENSUS",
+        "source": "Reuters",
+        "published_label": "2h ago",
+        "lang": "en",
+        "title": "Nations Agree on Shared Blueprint for Cross-Border Clean Power Grids",
+        "title_zh": "多国签署跨境清洁电网互联蓝图，打通洲际绿电调配",
+        "summary": "Energy ministers from Asia, Europe, and North America endorsed a voluntary technical standard on Sunday designed to let wind and solar surpluses flow across national borders during winter demand peaks. Officials described the framework as a pragmatic step toward lowering household power bills while reducing reliance on backup fossil plants.",
+        "summary_zh": "来自亚洲、欧洲与北美的能源部长于周日共同签署一项自愿性技术标准，旨在冬季用电高峰期实现风电与光伏富余电力的跨境调配。官员表示，该框架是压低居民电价、减少化石能源备用机组的务实一步。",
+        "image_caption_en": "Illustration: Archival meridian schematic depicting proposed inter-regional high-voltage corridors. (Sample Edition Artwork)",
+        "image_caption_zh": "图示：拟议中跨区域高压清洁电力走廊示意图（样例版插图）",
+        "url": "https://www.reuters.com/world/",
+        "perspectives": [
+          {
+            "source": "BBC World",
+            "region": "UK",
+            "angle_zh": "聚焦欧洲北海风电如何通过海底电缆向中欧冬季供暖地区输送",
+            "url": "https://www.bbc.com/news/world"
+          },
+          {
+            "source": "France 24",
+            "region": "EU",
+            "angle_zh": "强调法德两国在核电与可再生能源并网标准上的妥协细节",
+            "url": "https://www.france24.com/en/"
+          },
+          {
+            "source": "CBC News",
+            "region": "CA",
+            "angle_zh": "分析加拿大水电省份向美国东北部与本土西部联网的收益与成本",
+            "url": "https://www.cbc.ca/news/world"
+          },
+          {
+            "source": "CNA",
+            "region": "SG",
+            "angle_zh": "关注东盟电网升级对新加坡与周边制造业成本的长期影响",
+            "url": "https://www.channelnewsasia.com/world"
+          }
+        ]
+      },
+      "sub_leads": [
+        {
+          "id": "sub-20261228-1",
+          "section": "americas",
+          "region": "CA",
+          "kicker": "CANADA · TRANSIT",
+          "source": "CBC News",
+          "published_label": "3h ago",
+          "lang": "en",
+          "title": "High-Frequency Rail Corridor Moves Toward Environmental Review in Quebec and Ontario",
+          "title_zh": "魁北克至安大略高频铁路走廊进入环评新阶段",
+          "summary": "Transport planners released updated station blueprints linking Toronto, Ottawa, Montreal, and Quebec City with dedicated passenger tracks.",
+          "summary_zh": "交通规划部门公布了连接多伦多、渥太华、蒙特利尔与魁北克市的最新车站蓝图，计划建设客运专用线。",
+          "url": "https://www.cbc.ca/news/canada"
+        },
+        {
+          "id": "sub-20261228-2",
+          "section": "asia",
+          "region": "APAC",
+          "kicker": "ASIA-PACIFIC · DEMOGRAPHICS",
+          "source": "NHK World",
+          "published_label": "4h ago",
+          "lang": "en",
+          "title": "Regional Cities Experiment With Co-Working Libraries to Attract Young Remote Workers",
+          "title_zh": "日本多座地方城市改造“共享办公图书馆”，吸引远程办公年轻人",
+          "summary": "Municipal governments are converting quiet reading halls into hybrid workspaces equipped with childcare corners and fiber links.",
+          "summary_zh": "多地政府将传统安静阅览室改造为兼具光纤网络与托育角的复合办公空间，以缓解人口外流。",
+          "url": "https://www3.nhk.or.jp/nhkworld/en/news/"
+        }
+      ],
+      "world_wire": [
+        {
+          "id": "wire-20261228-1",
+          "section": "europe",
+          "region": "EU",
+          "source": "Deutsche Welle",
+          "published_label": "1h ago",
+          "lang": "en",
+          "title": "Alpine Rail Operators Expand Overnight Sleeper Routes for 2027",
+          "title_zh": "阿尔卑斯铁路运营商宣布 2027 年新增多条夜间卧铺航线",
+          "summary": "New low-energy sleeper carriages will connect Zurich, Vienna, and Milan directly.",
+          "summary_zh": "新一代低能耗卧铺列车将直连苏黎世、维也纳与米兰。",
+          "url": "https://www.dw.com/en/top-stories/s-9097"
+        },
+        {
+          "id": "wire-20261228-2",
+          "section": "world",
+          "region": "ME",
+          "source": "Al Jazeera",
+          "published_label": "2h ago",
+          "lang": "en",
+          "title": "Solar Desalination Hubs Cut Coastal Water Costs by a Fifth",
+          "title_zh": "太阳能海水淡化站令沿海城市淡水成本下降约两成",
+          "summary": "Modular plants paired with battery storage are operating steadily through peak summer heat.",
+          "summary_zh": "搭配储能的模块化淡化装置在高温季保持稳定输出。",
+          "url": "https://www.aljazeera.com/news/"
+        },
+        {
+          "id": "wire-20261228-3",
+          "section": "asia",
+          "region": "SG",
+          "source": "联合早报",
+          "published_label": "3h ago",
+          "lang": "zh",
+          "title": "东南亚港口推进无纸化通关，区域中小出口商周转时间缩短",
+          "title_zh": "东南亚港口推进无纸化通关，区域中小出口商周转时间缩短",
+          "summary": "新一批电子提单试点覆盖新加坡、马来西亚与印尼主要集装箱码头。",
+          "summary_zh": "新一批电子提单试点覆盖新加坡、马来西亚与印尼主要集装箱码头。",
+          "url": "https://www.zaobao.com.sg/news/world"
+        },
+        {
+          "id": "wire-20261228-4",
+          "section": "americas",
+          "region": "LATAM",
+          "source": "AP News",
+          "published_label": "5h ago",
+          "lang": "en",
+          "title": "Andean Seed Vault Doubles Collection of Drought-Hardy Potatoes",
+          "title_zh": "安第斯种子库将抗旱马铃薯种质资源馆藏扩大一倍",
+          "summary": "Researchers say indigenous mountain varieties offer vital resilience for global agriculture.",
+          "summary_zh": "研究人员称高山原生品种为全球粮食安全提供关键韧性。",
+          "url": "https://apnews.com/world-news"
+        },
+        {
+          "id": "wire-20261228-5",
+          "section": "europe",
+          "region": "UK",
+          "source": "The Guardian",
+          "published_label": "6h ago",
+          "lang": "en",
+          "title": "Independent Bookshops Post Fifth Straight Year of Modest Growth",
+          "title_zh": "英国独立书店连续第五年实现温和增长",
+          "summary": "Evening reading clubs and curated translated fiction drew younger neighborhood patrons.",
+          "summary_zh": "晚间读书会与精选译著吸引大批年轻社区读者回归纸质书店。",
+          "url": "https://www.theguardian.com/world"
+        }
+      ],
+      "analysis": [
+        {
+          "id": "ana-20261228-1",
+          "section": "business_tech",
+          "region": "GLOBAL",
+          "kicker": "ANALYSIS · ECONOMICS",
+          "source": "Financial Times",
+          "published_label": "4h ago",
+          "lang": "en",
+          "title": "Why Mid-Sized Cities Are Quietly Winning the Industrial Productivity Race",
+          "title_zh": "为什么中等城市正在悄然赢下工业生产率竞赛？",
+          "summary": "Lower housing friction, reliable local power grids, and shorter commutes are tilting precision manufacturing outside traditional megacity cores.",
+          "summary_zh": "更低的居住成本、稳定的区域电网与更短通勤，正把精密制造推向传统超大城市圈之外。",
+          "url": "https://www.ft.com/world"
+        },
+        {
+          "id": "ana-20261228-2",
+          "section": "culture",
+          "region": "GLOBAL",
+          "kicker": "ESSAY · ATTENTION",
+          "source": "Aeon",
+          "published_label": "7h ago",
+          "lang": "en",
+          "title": "The Case for Finite Morning Editions in an Age of Infinite Scroll",
+          "title_zh": "在无限刷新的时代，为什么我们重新需要“有尽头的早报”？",
+          "summary": "Psychologists and archivists note that a newspaper with a final page frees readers from the anxiety of missing out on the next algorithmic refresh.",
+          "summary_zh": "心理学家与档案学者指出，一份拥有“最后一页”的报纸，能把读者从不断刷新的信息焦虑中解放出来。",
+          "url": "https://aeon.co/"
+        }
+      ],
+      "desks": {
+        "asia": [
+          {
+            "id": "asia-20261228-1",
+            "section": "asia",
+            "region": "SG",
+            "source": "CNA",
+            "published_label": "2h ago",
+            "lang": "en",
+            "title": "ASEAN Cities Test Shared Cooling Networks for Dense Public Housing",
+            "title_zh": "东盟多座城市在高密度公屋区试点集中区域供冷系统",
+            "summary": "Engineers report double-digit drops in peak electricity draw compared with standalone window units.",
+            "summary_zh": "工程团队数据显示，相比独立空调外机，集中供冷可显著降低峰值耗电。",
+            "url": "https://www.channelnewsasia.com/asia"
+          },
+          {
+            "id": "asia-20261228-2",
+            "section": "asia",
+            "region": "JP",
+            "source": "NHK World",
+            "published_label": "5h ago",
+            "lang": "en",
+            "title": "Museum Night Passes Draw Record Winter Crowds in Kyoto and Kanazawa",
+            "title_zh": "京都与金泽“博物馆夜间通票”创下冬季客流新高",
+            "summary": "Late-evening hours ease daytime congestion while supporting local craft restaurants.",
+            "summary_zh": "延长夜场开放既分流了白昼客流，也带动了周边手工艺与餐饮街区。",
+            "url": "https://www3.nhk.or.jp/nhkworld/en/news/"
+          },
+          {
+            "id": "asia-20261228-3",
+            "section": "asia",
+            "region": "APAC",
+            "source": "联合早报",
+            "published_label": "6h ago",
+            "lang": "zh",
+            "title": "亚太航线冬季增班，多地机场启用智能行李追踪",
+            "title_zh": "亚太航线冬季增班，多地机场启用智能行李追踪",
+            "summary": "旅客可通过航空公司应用实时查看托运行李装卸节点。",
+            "summary_zh": "旅客可通过航空公司应用实时查看托运行李装卸节点。",
+            "url": "https://www.zaobao.com.sg/news/world"
+          }
+        ],
+        "europe": [
+          {
+            "id": "eu-20261228-1",
+            "section": "europe",
+            "region": "FR",
+            "source": "France 24",
+            "published_label": "3h ago",
+            "lang": "en",
+            "title": "Paris Expands Low-Noise Electric Barges for Early-Morning Urban Deliveries",
+            "title_zh": "巴黎扩大塞纳河静音电动货船规模，承接清晨城市配送",
+            "summary": "Officials estimate the river shuttle removes hundreds of diesel van trips from central boulevards each week.",
+            "summary_zh": "市政部门预计，此举每周可为中心城区干道减少数百趟柴油货车通行。",
+            "url": "https://www.france24.com/en/europe/"
+          },
+          {
+            "id": "eu-20261228-2",
+            "section": "europe",
+            "region": "EU",
+            "source": "Euronews",
+            "published_label": "5h ago",
+            "lang": "en",
+            "title": "European Libraries Standardize Open-Access Digitized Newspapers",
+            "title_zh": "欧洲多家图书馆联合推进历史报纸免费数字化标准",
+            "summary": "Millions of archival pages spanning two centuries are becoming full-text searchable for students and historians.",
+            "summary_zh": "跨越两百年的数百万版历史旧报正在实现全文检索，免费向公众开放。",
+            "url": "https://www.euronews.com/"
+          },
+          {
+            "id": "eu-20261228-3",
+            "section": "europe",
+            "region": "DE",
+            "source": "Deutsche Welle",
+            "published_label": "7h ago",
+            "lang": "en",
+            "title": "Municipal Repair Cafes Receive Grants Under Right-to-Repair Push",
+            "title_zh": "德国多地社区“维修咖啡馆”获得“维修权”专项资助",
+            "summary": "Volunteer technicians help residents mend appliances, bicycles, and laptops instead of discarding them.",
+            "summary_zh": "志愿者技师协助居民修复小家电、自行车与笔记本电脑，延长耐用消费品寿命。",
+            "url": "https://www.dw.com/en/top-stories/s-9097"
+          }
+        ],
+        "americas": [
+          {
+            "id": "am-20261228-1",
+            "section": "americas",
+            "region": "CA",
+            "source": "CBC News",
+            "published_label": "2h ago",
+            "lang": "en",
+            "title": "Federal Language Hubs Expand Free Evening French Practice Across Five Provinces",
+            "title_zh": "加拿大五个省份扩建免费晚间法语口语练习中心",
+            "summary": "Program organizers say newcomer demand for structured conversation circles has doubled over the past year.",
+            "summary_zh": "项目方表示，新移民对系统化法语会话小组的需求在过去一年翻了一番。",
+            "url": "https://www.cbc.ca/news/canada"
+          },
+          {
+            "id": "am-20261228-2",
+            "section": "americas",
+            "region": "US",
+            "source": "NPR News",
+            "published_label": "4h ago",
+            "lang": "en",
+            "title": "Community Colleges See Enrollment Surge in Hands-On Grid and HVAC Programs",
+            "title_zh": "北美社区学院电网与暖通技术实操专业报名人数激增",
+            "summary": "Employers are partnering directly with local schools to fund paid apprenticeships before graduation.",
+            "summary_zh": "雇主正与地方院校直接合作，在毕业前即提供带薪学徒岗位。",
+            "url": "https://www.npr.org/sections/news/"
+          },
+          {
+            "id": "am-20261228-3",
+            "section": "americas",
+            "region": "CA",
+            "source": "The Guardian US",
+            "published_label": "6h ago",
+            "lang": "en",
+            "title": "Great Lakes Cities Restore Shoreline Wetlands to Buffer Winter Storms",
+            "title_zh": "五大湖沿岸多座城市修复滨水湿地以缓冲冬季风暴",
+            "summary": "Naturalized marshes absorb surge energy and create year-round walking corridors along former industrial piers.",
+            "summary_zh": "生态化湿地既能吸收风暴潮能量，也在旧工业码头旁开辟了全年开放的步道。",
+            "url": "https://www.theguardian.com/us-news"
+          }
+        ],
+        "business_tech": [
+          {
+            "id": "bt-20261228-1",
+            "section": "business_tech",
+            "region": "GLOBAL",
+            "source": "MIT Tech Review",
+            "published_label": "3h ago",
+            "lang": "en",
+            "title": "Compact On-Device Speech Models Close the Gap in Multilingual Transcription",
+            "title_zh": "轻量化端侧语音模型显著缩小多语种转写准确率差距",
+            "summary": "New quantization recipes let laptops transcribe mixed-language interviews offline with far lower memory draw.",
+            "summary_zh": "新的量化方案使普通笔记本电脑即可在离线状态下完成多语种访谈转写。",
+            "url": "https://www.technologyreview.com/"
+          },
+          {
+            "id": "bt-20261228-2",
+            "section": "business_tech",
+            "region": "GLOBAL",
+            "source": "Nature News",
+            "published_label": "5h ago",
+            "lang": "en",
+            "title": "Solid-State Battery Pilot Lines Report Stronger Cold-Weather Retention",
+            "title_zh": "固态电池中试线发布低温容量保持率新突破",
+            "summary": "Engineers observed improved charging stability below freezing during extended urban fleet tests.",
+            "summary_zh": "在零下环境的城市车队实测中，新型电芯展现出更稳定的充电性能。",
+            "url": "https://www.nature.com/news"
+          },
+          {
+            "id": "bt-20261228-3",
+            "section": "business_tech",
+            "region": "EU",
+            "source": "Financial Times",
+            "published_label": "8h ago",
+            "lang": "en",
+            "title": "Rail Freight Startups Turn to Automated Yard Shunting to Cut Delays",
+            "title_zh": "欧洲铁路货运初创公司引入自动化编组以减少晚点",
+            "summary": "Small electric shunting locomotives reduce dwell times at crowded intermodal terminals.",
+            "summary_zh": "小型电动调车机车有效缩短了多式联运枢纽的车辆等待时间。",
+            "url": "https://www.ft.com/technology"
+          }
+        ],
+        "culture": [
+          {
+            "id": "cul-20261228-1",
+            "section": "culture",
+            "region": "GLOBAL",
+            "source": "NPR Culture",
+            "published_label": "4h ago",
+            "lang": "en",
+            "title": "Long-Form Audio Documentaries Find a Loyal Weekend Audience Again",
+            "title_zh": "长篇音频纪录片重新赢得周末深度听众",
+            "summary": "Listeners fatigued by breaking-news clips are returning to single-topic storytelling episodes.",
+            "summary_zh": "厌倦了碎片化快讯切片的听众，正在回归聚焦单一主题的深度叙事播客。",
+            "url": "https://www.npr.org/sections/culture/"
+          },
+          {
+            "id": "cul-20261228-2",
+            "section": "culture",
+            "region": "GLOBAL",
+            "source": "The Atlantic",
+            "published_label": "6h ago",
+            "lang": "en",
+            "title": "Why Hand-Bound Notebooks Outlast Every Productivity App Trend",
+            "title_zh": "为什么纸质缝线笔记本总能熬过每一轮效率应用浪潮？",
+            "summary": "Tactile friction slows thinking just enough to turn fleeting notes into durable ideas.",
+            "summary_zh": "纸笔书写的适度阻力让思考慢下来，反而更容易把零碎笔记沉淀成持久想法。",
+            "url": "https://www.theatlantic.com/culture/"
+          },
+          {
+            "id": "cul-20261228-3",
+            "section": "culture",
+            "region": "EU",
+            "source": "The Guardian",
+            "published_label": "9h ago",
+            "lang": "en",
+            "title": "Winter Film Retrospectives Celebrate Restored 1960s French New Wave Prints",
+            "title_zh": "多地冬季影展放映修复版 1960 年代法国新浪潮胶片经典",
+            "summary": "Curators paired screenings with bilingual program essays for first-time young viewers.",
+            "summary_zh": "策展团队为首次观影的年轻观众配套了双语导览小册。",
+            "url": "https://www.theguardian.com/film"
+          }
+        ]
+      },
+      "french_kiosque": [
+        {
+          "id": "fr-20261228-1",
+          "section": "french",
+          "region": "FR",
+          "source": "Le Monde",
+          "published_label": "3h ago",
+          "lang": "fr",
+          "title": "Énergie : un accord pour interconnecter les réseaux propres d'ici 2035",
+          "title_zh": "能源：多国达成 2035 年前互联清洁电网协议",
+          "summary": "Les ministres ont salué une étape pragmatique permettant d'échanger les surplus éoliens et solaires lors des pics hivernaux.",
+          "summary_zh": "各国部长称赞这是务实一步，可在冬季用电高峰实现风电与光伏余电互济。",
+          "vocab": [
+            { "fr": "un accord", "zh": "协议" },
+            { "fr": "d'ici 2035", "zh": "到 2035 年前" },
+            { "fr": "le surplus", "zh": "盈余 / 富余" }
+          ],
+          "url": "https://www.lemonde.fr/"
+        },
+        {
+          "id": "fr-20261228-2",
+          "section": "french",
+          "region": "CA",
+          "source": "Radio-Canada",
+          "published_label": "4h ago",
+          "lang": "fr",
+          "title": "Les centres de conversation française s'étendent dans cinq provinces",
+          "title_zh": "加拿大五省扩建法语口语会话中心",
+          "summary": "Face à une demande en forte hausse, les nouveaux arrivants disposeront de créneaux en soirée et la fin de semaine.",
+          "summary_zh": "面对快速增长的需求，新移民将获得更多晚间与周末练习时段。",
+          "vocab": [
+            { "fr": "en forte hausse", "zh": "大幅上升" },
+            { "fr": "un créneau", "zh": "时间段 / 档期" },
+            { "fr": "la fin de semaine", "zh": "周末（魁北克用法）" }
+          ],
+          "url": "https://ici.radio-canada.ca/"
+        },
+        {
+          "id": "fr-20261228-3",
+          "section": "french",
+          "region": "FR",
+          "source": "France 24 (FR)",
+          "published_label": "5h ago",
+          "lang": "fr",
+          "title": "À Paris, le fret fluvial électrique gagne du terrain sur la Seine",
+          "title_zh": "在巴黎，电动内河货运正在塞纳河上稳步扩展",
+          "summary": "Silencieuses et sans émissions locales, ces péniches remplacent déjà des centaines de trajets de camionnettes chaque semaine.",
+          "summary_zh": "这些静音且零局地排放的货船每周已替代数百趟城区货车运输。",
+          "vocab": [
+            { "fr": "gagner du terrain", "zh": "取得进展 / 逐步普及" },
+            { "fr": "le trajet", "zh": "行程 / 路程" },
+            { "fr": "sans émissions", "zh": "零排放" }
+          ],
+          "url": "https://www.france24.com/fr/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-evening",
+      "label": "2026-12-27 晚报 · Evening Edition",
+      "vol": "VOL. I · NO. 000",
+      "date_en": "SUNDAY, DECEMBER 27, 2026",
+      "date_zh": "2026年12月27日 星期日 · 晚报",
+      "edition_time": "20:00 CST",
+      "outlet_count": 16,
+      "briefing": [
+        {
+          "tag": "GLOBAL · 国际",
+          "en": "Global aviation regulators update winter de-icing guidelines to cut ground turnaround delays.",
+          "zh": "全球民航监管机构更新冬季除冰指引，以缩短地面周转延误。"
+        },
+        {
+          "tag": "CULTURE · 文化",
+          "en": "Public museums across three continents record stronger holiday turnout among local families.",
+          "zh": "三大洲多家公立博物馆在假期迎来本地家庭参观高峰。"
+        }
+      ],
+      "lead": {
+        "id": "lead-20261227",
+        "section": "world",
+        "region": "EU",
+        "kicker": "WORLD · ARCHIVE & SCIENCE",
+        "source": "BBC World",
+        "published_label": "Yesterday",
+        "lang": "en",
+        "title": "Arctic Research Station Marks 30 Years of Uninterrupted Winter Weather Logs",
+        "title_zh": "北极科考站迎来连续 30 年不间断冬季气象观测里程碑",
+        "summary": "Scientists celebrated three decades of manual and automated ice-shelf readings that have reshaped global seasonal forecasting models. The archive is freely open to universities and weather agencies worldwide.",
+        "summary_zh": "科研人员庆祝连续三十年的冰架人工与自动观测记录，这些数据重塑了全球季节性天气预报模型，并面向各国高校与气象机构免费开放。",
+        "image_caption_en": "Illustration: Polar meridian observation grid honoring three decades of continuous climate logs. (Sample Edition Artwork)",
+        "image_caption_zh": "图示：极地经纬观测网格示意图（样例版插图）",
+        "url": "https://www.bbc.com/news/science_and_environment",
+        "perspectives": [
+          {
+            "source": "CBC News",
+            "region": "CA",
+            "angle_zh": "关注加拿大北部气象站与北极网络的数据互补作用",
+            "url": "https://www.cbc.ca/news/science"
+          },
+          {
+            "source": "Nature News",
+            "region": "UK",
+            "angle_zh": "详解长期地面观测为何仍是校验卫星模型不可或缺的基石",
+            "url": "https://www.nature.com/news"
+          }
+        ]
+      },
+      "sub_leads": [
+        {
+          "id": "sub-20261227-1",
+          "section": "business_tech",
+          "region": "GLOBAL",
+          "kicker": "TECH · OPEN SOURCE",
+          "source": "MIT Tech Review",
+          "published_label": "Yesterday",
+          "lang": "en",
+          "title": "Small Nonprofits Adopt Self-Hosted Static Publishing to Keep Archives Online",
+          "title_zh": "多家小型公益机构转向静态自托管发布，确保档案长期可访问",
+          "summary": "Lightweight web pages with zero database overhead are thriving as durable digital archives.",
+          "summary_zh": "零数据库负担的轻量静态网页正在成为耐久数字档案的首选。",
+          "url": "https://www.technologyreview.com/"
+        },
+        {
+          "id": "sub-20261227-2",
+          "section": "asia",
+          "region": "SG",
+          "kicker": "ASIA · MOBILITY",
+          "source": "CNA",
+          "published_label": "Yesterday",
+          "lang": "en",
+          "title": "Shaded Cycling Corridors Link Suburban Parks to Commuter Rail Hubs",
+          "title_zh": "东南亚城市新增林荫骑行绿道，串联郊区公园与轨道站点",
+          "summary": "Tree-lined paths lower afternoon surface temperatures and shorten last-mile trips.",
+          "summary_zh": "成荫绿道显著降低午后路面温度，缩短通勤最后一公里。",
+          "url": "https://www.channelnewsasia.com/"
+        }
+      ],
+      "world_wire": [
+        {
+          "id": "wire-20261227-1",
+          "section": "americas",
+          "region": "CA",
+          "source": "CBC News",
+          "published_label": "Yesterday",
+          "lang": "en",
+          "title": "Winter Botanical Conservatories Welcome Record Weekend Visitors",
+          "title_zh": "加拿大冬季室内植物温室周末客流创新高",
+          "summary": "Warm glasshouses double as quiet reading and sketching retreats during cold snaps.",
+          "summary_zh": "寒潮期间，温暖玻璃温室成为静谧阅读与写生去处。",
+          "url": "https://www.cbc.ca/news/canada"
+        },
+        {
+          "id": "wire-20261227-2",
+          "section": "europe",
+          "region": "EU",
+          "source": "France 24",
+          "published_label": "Yesterday",
+          "lang": "en",
+          "title": "Regional Bakeries Revive Heritage Grain Sourdough Varieties",
+          "title_zh": "欧洲多地社区烘焙坊复兴古老谷物酸种面包",
+          "summary": "Short local supply chains help preserve biodiversity in regional wheat farming.",
+          "summary_zh": "本地化短供应链助力保护区域小麦品种多样性。",
+          "url": "https://www.france24.com/en/"
+        }
+      ],
+      "analysis": [
+        {
+          "id": "ana-20261227-1",
+          "section": "culture",
+          "region": "GLOBAL",
+          "kicker": "WEEKEND ESSAY",
+          "source": "Aeon",
+          "published_label": "Yesterday",
+          "lang": "en",
+          "title": "Reading Slowly Across Languages as a Daily Cognitive Habit",
+          "title_zh": "跨语种慢阅读：一种值得坚持的每日思维习惯",
+          "summary": "Pairing brief original dispatches with concise translations lowers friction without losing nuance.",
+          "summary_zh": "将简短原文消息与精炼译文并置，既降低阅读门槛又保留语言质感。",
+          "url": "https://aeon.co/"
+        }
+      ],
+      "desks": {
+        "asia": [
+          {
+            "id": "asia-20261227-1",
+            "section": "asia",
+            "region": "APAC",
+            "source": "联合早报",
+            "published_label": "Yesterday",
+            "lang": "zh",
+            "title": "跨年季亚洲多城主打低碳灯光展，减少一次性舞台耗材",
+            "title_zh": "跨年季亚洲多城主打低碳灯光展，减少一次性舞台耗材",
+            "summary": "策展方改用可重复拆装的 LED 模块与投影装置。",
+            "summary_zh": "策展方改用可重复拆装的 LED 模块与投影装置。",
+            "url": "https://www.zaobao.com.sg/news/world"
+          }
+        ],
+        "europe": [
+          {
+            "id": "eu-20261227-1",
+            "section": "europe",
+            "region": "UK",
+            "source": "The Guardian",
+            "published_label": "Yesterday",
+            "lang": "en",
+            "title": "Coastal Footpath Volunteers Complete 500 Kilometers of Trail Signposting",
+            "title_zh": "英国海岸步道志愿者完成 500 公里标识翻新",
+            "summary": "Recycled timber markers replace faded plastic posts along windy headlands.",
+            "summary_zh": "再生木材路标替代了多风海岬上老化的塑料立柱。",
+            "url": "https://www.theguardian.com/uk"
+          }
+        ],
+        "americas": [
+          {
+            "id": "am-20261227-1",
+            "section": "americas",
+            "region": "CA",
+            "source": "CBC News",
+            "published_label": "Yesterday",
+            "lang": "en",
+            "title": "Public Libraries Expand Weekend Board-Game and Language Lending Kits",
+            "title_zh": "加拿大公共图书馆扩充周末桌游与语言学习借阅包",
+            "summary": "Families can borrow curated starter packs for two weeks alongside books.",
+            "summary_zh": "居民可随图书一并借阅两周入门学习套装。",
+            "url": "https://www.cbc.ca/news/canada"
+          }
+        ],
+        "business_tech": [
+          {
+            "id": "bt-20261227-1",
+            "section": "business_tech",
+            "region": "GLOBAL",
+            "source": "Financial Times",
+            "published_label": "Yesterday",
+            "lang": "en",
+            "title": "Battery Recycling Plants Near Urban Centers Reach Commercial Scale",
+            "title_zh": "靠近城市群的动力电池回收工厂迈入规模化运营",
+            "summary": "Shorter transport legs improve both recovery economics and safety compliance.",
+            "summary_zh": "更短的转运半径同时提升了回收经济性与安全合规水平。",
+            "url": "https://www.ft.com/"
+          }
+        ],
+        "culture": [
+          {
+            "id": "cul-20261227-1",
+            "section": "culture",
+            "region": "GLOBAL",
+            "source": "NPR Culture",
+            "published_label": "Yesterday",
+            "lang": "en",
+            "title": "Why Sunday Morning Radio Still Anchors Millions of Kitchen Tables",
+            "title_zh": "为什么周日晨间广播依然陪伴着无数家庭的餐桌？",
+            "summary": "Human pacing and familiar voices offer warmth no autoplay queue can replicate.",
+            "summary_zh": "从容的节奏与熟悉的主播声音，带来了自动播放列表无法替代的陪伴感。",
+            "url": "https://www.npr.org/sections/culture/"
+          }
+        ]
+      },
+      "french_kiosque": [
+        {
+          "id": "fr-20261227-1",
+          "section": "french",
+          "region": "FR",
+          "source": "RFI",
+          "published_label": "Yesterday",
+          "lang": "fr",
+          "title": "Climat : trente ans de relevés hivernaux continus en Arctique",
+          "title_zh": "气候：北极迎连续三十年冬季气象观测记录",
+          "summary": "Ces archives ouvertes permettent d'affiner les prévisions saisonnières pour de nombreux pays.",
+          "summary_zh": "这些开放档案有助于多个国家更精准地改进季节性天气预报。",
+          "vocab": [
+            { "fr": "les relevés", "zh": "观测记录 / 读数" },
+            { "fr": "affiner", "zh": "精细化 / 改进" },
+            { "fr": "les prévisions", "zh": "预报" }
+          ],
+          "url": "https://www.rfi.fr/fr/"
+        }
+      ]
+    }
+  ]
+}
