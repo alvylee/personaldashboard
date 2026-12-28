@@ -992,9 +992,16 @@ def compose_edition(
     used_ids: set[str] = set()
     edition_stories: list[dict[str, Any]] = []
 
+    # Dynamic breaking-event anchor tokens: any specific country/person alias that
+    # appears in 3+ distinct outlets (a hot breaking story) is limited to 1 card per edition.
+    _SPECIFIC_ANCHORS = {
+        "cuba", "hasina", "bangladesh", "serbia", "cameroon", "lebanon", "gaza",
+        "iran", "israel", "ukraine", "nvidia", "pope",
+    }
     def is_same_event(candidate: dict[str, Any], existing_list: list[dict[str, Any]]) -> bool:
         cid = candidate["id"]
         ctok = title_tokens.get(cid, set())
+        c_anchors = ctok & _SPECIFIC_ANCHORS
         for ex in existing_list:
             eid = ex["id"]
             if any(sib["id"] == cid for sib in clusters.get(eid, [])):
@@ -1002,6 +1009,8 @@ def compose_edition(
             if any(sib["id"] == eid for sib in clusters.get(cid, [])):
                 return True
             etok = title_tokens.get(eid, set())
+            if c_anchors & etok:
+                return True
             if len(ctok) < 2 or len(etok) < 2:
                 continue
             inter = len(ctok & etok)
