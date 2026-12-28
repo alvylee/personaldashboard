@@ -1,6 +1,6 @@
 {
   "is_sample": false,
-  "generated_at": "2026-12-29T04:32:46+08:00",
+  "generated_at": "2026-12-29T05:10:28+08:00",
   "editions": [
     {
       "id": "2026-12-29-morning",
@@ -8,13 +8,13 @@
       "vol": "VOL. I · NO. 002",
       "date_en": "TUESDAY, DECEMBER 29, 2026",
       "date_zh": "2026年12月29日 星期二 · 早报",
-      "edition_time": "04:32 CST",
+      "edition_time": "05:10 CST",
       "outlet_count": 42,
       "briefing": [
         {
           "tag": "GLOBAL · 国际头条",
-          "en": "Live Updates: Trump Claims Cuba Poses ‘Direct’ Threat as He Seeks to Justify Attack",
-          "zh": "实时追踪：特朗普声称古巴构成“直接”威胁，并试图为袭击辩护"
+          "en": "Live Updates: Trump Claims U.S. Faced ‘Direct’ Threat While Warning Cuba’s Leaders",
+          "zh": "实时追踪：特朗普声称美国面临“直接”威胁，同时警告古巴领导人"
         },
         {
           "tag": "CANADA & FR · 加拿大与法语区",
@@ -28,45 +28,45 @@
         }
       ],
       "lead": {
-        "id": "np-966b6e7eedb6",
+        "id": "np-153a2270f38e",
         "section": "world",
         "region": "US",
         "source": "New York Times",
-        "published_label": "just now",
+        "published_label": "6m ago",
         "lang": "en",
-        "title": "Live Updates: Trump Claims Cuba Poses ‘Direct’ Threat as He Seeks to Justify Attack",
-        "title_zh": "实时追踪：特朗普声称古巴构成“直接”威胁，并试图为袭击辩护",
-        "summary": "The U.S. strikes on a Cuban military installation were a dramatic escalation of President Trump’s campaign to bring down the Communist government. Cuba said it posed no threat and vowed to defend its sovereignty.",
-        "summary_zh": "美国对古巴军事设施的袭击是特朗普总统推翻共产党政府的行动的急剧升级。古巴表示不构成威胁，并誓言捍卫其主权。",
+        "title": "Live Updates: Trump Claims U.S. Faced ‘Direct’ Threat While Warning Cuba’s Leaders",
+        "title_zh": "实时追踪：特朗普声称美国面临“直接”威胁，同时警告古巴领导人",
+        "summary": "The U.S. strikes on a Cuban military installation were a dramatic escalation of President Trump’s campaign to bring down the Communist government. Cuba said it posed no danger and vowed to defend its sovereignty.",
+        "summary_zh": "美国对古巴军事设施的袭击是特朗普总统推翻共产党政府的行动的急剧升级。古巴表示，这不构成危险，并誓言捍卫其主权。",
         "url": "https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military",
         "kicker": "WORLD · LEAD DISPATCH",
-        "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/28int-cuba-live-promo2p-wqhb/28int-cuba-live-promo2p-wqhb-mediumSquareAt3X.jpg",
+        "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/28int-cuba-live-promo330p-fmgt/28int-cuba-live-promo330p-fmgt-mediumSquareAt3X.jpg",
         "image_caption_en": "Photo: New York Times",
         "image_caption_zh": "配图：New York Times",
         "perspectives": [
           {
-            "source": "Radio-Canada",
-            "region": "CA",
-            "angle_zh": "美国对古巴的袭击：特朗普威胁要“到底”",
-            "url": "https://ici.radio-canada.ca/info/en-direct/1014768/trump-frappe-cuba-etats-unis-missile-drone"
-          },
-          {
-            "source": "Le Monde",
+            "source": "France 24",
             "region": "FR",
-            "angle_zh": "古巴：唐纳德·特朗普努力澄清他的战略并对新袭击的可能性表示怀疑",
-            "url": "https://www.lemonde.fr/international/article/2026/12/28/cuba-donald-trump-peine-a-clarifier-sa-strategie-et-laisse-planer-le-doute-sur-la-possibilite-de-nouvelles-frappes_6826089_3210.html"
+            "angle_zh": "特朗普称古巴拥有“令人难以置信的先进”武器",
+            "url": "https://www.france24.com/en/video/20261228-trump-says-cuba-had-unbelievably-sophisticated-weapons"
           },
           {
-            "source": "NPR World",
+            "source": "The Atlantic",
             "region": "US",
-            "angle_zh": "特朗普援引门罗主义为攻击古巴辩护。这是它的历史",
-            "url": "https://www.npr.org/2026/12/28/nx-s1-6094127/trump-cuba-monroe-doctrine"
+            "angle_zh": "特朗普为什么现在袭击古巴？",
+            "url": "https://www.theatlantic.com/ideas/2026/12/five-explanations-what-trump-just-did-cuba/689983/?utm_source=feed"
           },
           {
-            "source": "Al Jazeera",
-            "region": "ME",
-            "angle_zh": "“背信弃义的袭击”：古巴与美国断绝外交关系",
-            "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/treacherous-attack-cuba-severs-diplomatic-ties-with-us?traffic_source=rss"
+            "source": "CNA",
+            "region": "SG",
+            "angle_zh": "特朗普下令连夜袭击哈瓦那后称古巴对美国构成“直接威胁”",
+            "url": "https://www.channelnewsasia.com/world/trump-calls-cuba-direct-threat-us-after-ordering-overnight-attacks-havana-6739996"
+          },
+          {
+            "source": "CBC World",
+            "region": "CA",
+            "angle_zh": "特朗普称美国对古巴进行了“精确打击”",
+            "url": "https://www.cbc.ca/news/world/trump-us-cuba-9.7475509?cmp=rss"
           }
         ]
       },
@@ -75,7 +75,7 @@
           "id": "np-d0e912afc75b",
           "section": "americas",
           "region": "CA",
-          "source": "CBC World",
+          "source": "CBC News",
           "published_label": "1h ago",
           "lang": "en",
           "title": "Putin apologizes to Finland president for Russian missile incursion, blames technical fault",
@@ -85,15 +85,15 @@
           "url": "https://www.cbc.ca/news/world/russia-putin-russian-cruise-missile-finland-9.7475785?cmp=rss",
           "kicker": "AMERICAS & CANADA · DISPATCH",
           "image_url": "https://i.cbc.ca/ais/d52789cd-c532-4721-bf53-4917176be459,1798482954496/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C519%2C6144%2C3456%29%3B",
-          "image_caption_en": "Photo: CBC World — A man speaks as he stands behind a podium and next to three blue flags.",
-          "image_caption_zh": "配图：CBC World"
+          "image_caption_en": "Photo: CBC News — A man speaks as he stands behind a podium and next to three blue flags.",
+          "image_caption_zh": "配图：CBC News"
         },
         {
           "id": "np-2aeb3cfdf430",
           "section": "europe",
           "region": "FR",
           "source": "France 24",
-          "published_label": "3h ago",
+          "published_label": "4h ago",
           "lang": "en",
           "title": "Russian strikes on Ukraine kill at least 4, cut power in Kyiv ahead of planned holiday ceasefire",
           "title_zh": "俄罗斯对乌克兰的袭击造成至少4人死亡，并在计划的假期停火之前切断了基辅的电力",
@@ -124,22 +124,6 @@
         }
       ],
       "world_wire": [
-        {
-          "id": "np-41681ddcc4df",
-          "section": "asia",
-          "region": "FR",
-          "source": "RFI 中文",
-          "published_label": "7h ago",
-          "lang": "zh",
-          "title": "中国谴责美国管制芯片出口立法“严重损害双边关系”重申“坚决反制”",
-          "title_zh": "中国谴责美国管制芯片出口立法“严重损害双边关系”重申“坚决反制”",
-          "summary": "美国国会本月通过了一项旨在收紧半导体出口规定的法案后，中国政府周一表示，华盛顿的贸易政策不仅损害了其自身盟友的利益，还扰乱了全球供应链。美国总统特朗普周日表示，他不会签署该法案，但会任由其生效。他形容该法案“具有敌意和侮辱性”，可能重燃中美贸易战。",
-          "summary_zh": "美国国会本月通过了一项旨在收紧半导体出口规定的法案后，中国政府周一表示，华盛顿的贸易政策不仅损害了其自身盟友的利益，还扰乱了全球供应链。美国总统特朗普周日表示，他不会签署该法案，但会任由其生效。他形容该法案“具有敌意和侮辱性”，可能重燃中美贸易战。",
-          "url": "https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261228-%E4%B8%AD%E5%9B%BD%E8%B0%B4%E8%B4%A3%E7%BE%8E%E5%9B%BD%E7%AE%A1%E5%88%B6%E8%8A%AF%E7%89%87%E5%87%BA%E5%8F%A3%E7%AB%8B%E6%B3%95-%E4%B8%A5%E9%87%8D%E6%8D%9F%E5%AE%B3%E5%8F%8C%E8%BE%B9%E5%85%B3%E7%B3%BB-%E9%87%8D%E7%94%B3-%E5%9D%9A%E5%86%B3%E5%8F%8D%E5%88%B6",
-          "image_url": "https://s.rfi.fr/media/display/eb68bac2-ed6b-11f1-9bda-1991d4929b54/w:1024/p:16x9/AP23096307315136.jpg",
-          "image_caption_en": "Photo: RFI 中文",
-          "image_caption_zh": "配图：RFI 中文"
-        },
         {
           "id": "np-96e20c08b630",
           "section": "world",
@@ -177,7 +161,7 @@
           "section": "world",
           "region": "US",
           "source": "New York Times",
-          "published_label": "4h ago",
+          "published_label": "5h ago",
           "lang": "en",
           "title": "Attacks on Arab Citizens by Israeli Protesters Create Climate of Fear",
           "title_zh": "以色列抗议者袭击阿拉伯公民造成恐惧气氛",
@@ -189,11 +173,27 @@
           "image_caption_zh": "配图：New York Times"
         },
         {
+          "id": "np-347b7efb064d",
+          "section": "americas",
+          "region": "CA",
+          "source": "CBC News",
+          "published_label": "5h ago",
+          "lang": "en",
+          "title": "Canadian musician Donnie Walsh, Downchild co-founder who inspired the Blues Brothers, dead at 79",
+          "title_zh": "加拿大音乐家唐尼·沃尔什 (Donnie Walsh) 去世，享年 79 岁，Downchild 联合创始人，布鲁斯兄弟 (Blues Brothers) 的灵感来源",
+          "summary": "Canadian musician Donnie Walsh, the co-founder and longtime leader of the Downchild Blues Band, has died at 79. Walsh, an Order of Canada appointee, won two Juno Awards with Downchild and was instrumental in the creation of the comedy music duo the Blues Brothers.",
+          "summary_zh": "加拿大音乐家唐尼·沃尔什 (Donnie Walsh) 是 Downchild 布鲁斯乐队 (Downchild Blues Band) 的联合创始人和长期领导者，现已去世，享年 79 岁。沃尔什 (Downchild Blues Band) 获加拿大勋章任命，曾凭借 Downchild 乐队荣获两项朱诺奖，并在喜剧音乐二人组 Blues Brothers 的创作中发挥了重要作用。",
+          "url": "https://www.cbc.ca/news/entertainment/donnie-walsh-dies-at-79-9.7475603?cmp=rss",
+          "image_url": "https://i.cbc.ca/ais/4fdaac07-23f1-411a-9a91-c972b29bfdec,1798471394140/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C126%2C2400%2C1350%29%3B",
+          "image_caption_en": "Photo: CBC News — A man playing a guitar.",
+          "image_caption_zh": "配图：CBC News"
+        },
+        {
           "id": "np-ed0b6903f9f1",
           "section": "europe",
           "region": "EU",
           "source": "Euronews",
-          "published_label": "24m ago",
+          "published_label": "1h ago",
           "lang": "en",
           "title": "Kashmir hit by heaviest snowfall in a decade, disrupting travel",
           "title_zh": "克什米尔遭遇十年来最严重降雪，交通中断",
@@ -205,20 +205,20 @@
           "image_caption_zh": "配图：Euronews"
         },
         {
-          "id": "np-9224e1f5a4e9",
-          "section": "americas",
-          "region": "CA",
-          "source": "CBC Canada",
-          "published_label": "5m ago",
-          "lang": "en",
-          "title": "Canadian tourist found dead, three Canadians arrested in Mexico",
-          "title_zh": "加拿大游客被发现死亡，三名加拿大人在墨西哥被捕",
-          "summary": "Global Affairs Canada confirmed news of the death of a Canadian in Mexico in a statement Monday. The federal department also said it was aware that three Canadian citizens had been detained in Mexico.",
-          "summary_zh": "加拿大全球事务部周一在一份声明中证实了一名加拿大人在墨西哥死亡的消息。联邦部门还表示，据悉三名加拿大公民在墨西哥被拘留。",
-          "url": "https://www.cbc.ca/news/canada/canadian-tourist-found-dead-mexico-arrests-9.7475844?cmp=rss",
-          "image_url": "https://i.cbc.ca/ais/a56e99af-8c73-4a18-8397-7f658367d6b0,1798489089753/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C0%2C8192%2C4608%29%3B",
-          "image_caption_en": "Photo: CBC Canada — A large building seen from a distance in winter.",
-          "image_caption_zh": "配图：CBC Canada"
+          "id": "np-746fe6d548d7",
+          "section": "asia",
+          "region": "FR",
+          "source": "RFI 中文",
+          "published_label": "21m ago",
+          "lang": "zh",
+          "title": "俄导弹被芬兰击落：普京承认有责，并称是“技术故障”",
+          "title_zh": "俄导弹被芬兰击落：普京承认有责，并称是“技术故障”",
+          "summary": "就12月23日俄罗斯导弹被芬兰击落一事，俄罗斯总统普京周一承认，俄罗斯对此事件负有责任。",
+          "summary_zh": "就12月23日俄罗斯导弹被芬兰击落一事，俄罗斯总统普京周一承认，俄罗斯对此事件负有责任。",
+          "url": "https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261228-%E4%BF%84%E5%AF%BC%E5%BC%B9%E8%A2%AB%E8%8A%AC%E5%85%B0%E5%87%BB%E8%90%BD-%E6%99%AE%E4%BA%AC%E6%89%BF%E8%AE%A4%E6%9C%89%E8%B4%A3%EF%BC%8C%E5%B9%B6%E7%A7%B0%E6%98%AF-%E6%8A%80%E6%9C%AF%E6%95%85%E9%9A%9C",
+          "image_url": "https://s.rfi.fr/media/display/9dc80508-0061-11f2-973d-dda51d11c6f2/w:1024/p:16x9/AFP-20261225-E3E62Y4-v1-HighRes-FinlandRussiaPoliticsDefence.jpg",
+          "image_caption_en": "Photo: RFI 中文",
+          "image_caption_zh": "配图：RFI 中文"
         }
       ],
       "analysis": [
@@ -227,7 +227,7 @@
           "section": "culture",
           "region": "US",
           "source": "The Atlantic",
-          "published_label": "14m ago",
+          "published_label": "52m ago",
           "lang": "en",
           "title": "Trump’s One Moment of Inadvertent Candor",
           "title_zh": "特朗普不经意的坦诚时刻",
@@ -244,7 +244,7 @@
           "section": "culture",
           "region": "US",
           "source": "NYT Arts",
-          "published_label": "19m ago",
+          "published_label": "57m ago",
           "lang": "en",
           "title": "And the Winner Is … a Greek Odyssey at the Met Museum",
           "title_zh": "获胜者是......大都会博物馆的希腊奥德赛",
@@ -259,6 +259,28 @@
       ],
       "desks": {
         "china": [
+          {
+            "id": "np-ccf8a6a46c9b",
+            "section": "china",
+            "region": "US",
+            "source": "NYT 中文",
+            "published_label": "5d ago",
+            "lang": "zh",
+            "title": "美国芯片出口法案可能重塑贸易格局，并招致报复",
+            "title_zh": "美国芯片出口法案可能重塑贸易格局，并招致报复",
+            "summary": "虽然特朗普尚未表明是否会签署收紧芯片出口管制的法案，但这项得到两党广泛支持的法案已引发多国不满，中国威胁采取反制措施。美国芯片股周二大幅下跌。 Manuel Orbegozo for The New York Times 美国国会通过了由五项议案组成的一揽子法案，其中包含一系列限制向中国出口先进人工智能芯片和芯片制造设备的措施。",
+            "summary_zh": "虽然特朗普尚未表明是否会签署收紧芯片出口管制的法案，但这项得到两党广泛支持的法案已引发多国不满，中国威胁采取反制措施。美国芯片股周二大幅下跌。 Manuel Orbegozo for The New York Times 美国国会通过了由五项议案组成的一揽子法案，其中包含一系列限制向中国出口先进人工智能芯片和芯片制造设备的措施。",
+            "url": "https://cn.nytimes.com/business/20261223/chip-export-trade-markets-retaliation/?utm_source=RSS",
+            "image_url": "https://static01.nyt.com/images/2026/12/22/multimedia/22dc-trump-chips-01-plzw/22dc-trump-chips-01-plzw-articleLarge.jpg",
+            "image_caption_en": "Photo: NYT 中文 — 美国国会通过了由五项议案组成的一揽子法案，其中包含一系列限制向中国出口先进人工智能芯片和芯片制造设备的措施。 Manuel Orbegozo for The New York Times",
+            "image_caption_zh": "配图：NYT 中文",
+            "paragraphs": [
+              "免费下载 纽约时报中文网 iOS 和 Android App"
+            ],
+            "paragraphs_zh": [
+              "免费下载 纽约时报中文网 iOS 和 Android App"
+            ]
+          },
           {
             "id": "np-bba94c30c7b5",
             "section": "china",
@@ -280,7 +302,7 @@
             "section": "china",
             "region": "FR",
             "source": "RFI 中国",
-            "published_label": "6h ago",
+            "published_label": "7h ago",
             "lang": "zh",
             "title": "中国杭州一名男青年驾车冲向人群致多人受伤",
             "title_zh": "中国杭州一名男青年驾车冲向人群致多人受伤",
@@ -316,77 +338,71 @@
               "两个月前，陈景富正在东北一家商场打扫地板。现在，这位 54 岁的年轻人成为了这个国家意想不到的万人迷之一，吸引了大批崇拜者，与当地政要交往，并与各大品牌达成了交易。",
               "他的成名始于十月份，当时一段他骑着洗地机穿过辽宁省省会沉阳市一家高档购物中心的视频在网上疯传。崇拜者们特别关注他突出的鼻子、黑眼睛和轮廓分明的下巴轮廓，将他与王家卫导演的《花海上海》中饰演阿宝的电影明星胡歌，以及美国电视剧《越狱》中臭名昭著的反派西奥多·“T-Bag”·巴格韦尔等人相提并论。",
               "此后，被网称为“沉阳清洁工大叔”的陈先生与沉阳市长一起观看了当地的一场足球比赛，并出现在当地警方的反诈骗活动中。本月，他开始与咖啡连锁店瑞幸咖啡和护肤品牌大宝合作。",
-              "截至周一，与陈相关的标签在微博平台微博上吸引了超过 3500 万次浏览，而他宣传瑞幸咖啡的照片吸引了超过 2200 万次浏览——与知名名人的浏览量相当。 Hundreds reportedly visited the mall where he was discovered each day hoping to meet Chen and take photos with him."
+              "截至周一，与陈相关的标签在微博平台微博上吸引了超过 3500 万次浏览，而他宣传瑞幸咖啡的照片吸引了超过 2200 万次浏览——与知名名人的浏览量相当。据报道，每天都有数百人参观他被发现的购物中心，希望见到陈并与他合影。"
             ]
           },
           {
-            "id": "np-7d44b8e6ab35",
+            "id": "np-b499bbc06839",
             "section": "china",
             "region": "UK",
             "source": "BBC China",
-            "published_label": "3d ago",
+            "published_label": "13d ago",
             "lang": "en",
-            "title": "China warns of global economic chaos over US chip law",
-            "title_zh": "中国警告美国芯片法可能导致全球经济混乱",
-            "summary": "Trump has acknowledged that the legislation would \"likely cause a large-scale trade war, and worse\".",
-            "summary_zh": "特朗普承认，该立法“可能会引发大规模贸易战，甚至更糟”。",
-            "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/e9b7/live/60f9b700-006d-11f2-857b-116d6e26972c.jpg",
+            "title": "Beijing to Balmoral: Is UK entering a new era with China?",
+            "title_zh": "北京到巴尔莫勒尔堡：英国是否与中国一起进入新时代？",
+            "summary": "Burnham's first meeting with Xi seemed to signal that Britain is ready for a more predictable relationship with Beijing, writes the BBC's Laura Bicker.",
+            "summary_zh": "英国广播公司 (BBC) 的劳拉·比克 (Laura Bicker) 写道，伯纳姆与习近平的首次会面似乎表明英国已准备好与北京建立更可预测的关系。",
+            "url": "https://www.bbc.co.uk/news/articles/cje396zeqydeo?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7f76/live/f2aae700-f898-11f1-a11e-7d1d67700488.jpg",
             "image_caption_en": "Photo: BBC China",
             "image_caption_zh": "配图：BBC China"
           },
           {
-            "id": "np-a0e5925d78e6",
-            "section": "china",
-            "region": "US",
-            "source": "NYT 中文",
-            "published_label": "4d ago",
-            "lang": "zh",
-            "title": "美国企业担心中国会再次切断稀土供应",
-            "title_zh": "美国企业担心中国会再次切断稀土供应",
-            "summary": "美国国会通过收紧芯片出口的法案，让美中之间脆弱的贸易休战面临考验。北京威胁若该法案正式成为法律将“予以反制”，一些美国企业担忧中国可能会再次切断稀土供应。 Maxim Shemetov/Reuters 中国国家博物馆展出的稀土材料。美国制造商正在落实替代来源，以应对中国可能切断稀土和磁体出口的情况。",
-            "summary_zh": "美国国会通过收紧芯片出口的法案，让美中之间脆弱的贸易休战面临考验。北京威胁若该法案正式成为法律将“予以反制”，一些美国企业担忧中国可能会再次切断稀土供应。 Maxim Shemetov/Reuters 中国国家博物馆展出的稀土材料。美国制造商正在落实替代来源，以应对中国可能切断稀土和磁体出口的情况。",
-            "url": "https://cn.nytimes.com/business/20261224/us-manufacturers-rare-earths-china/?utm_source=RSS",
-            "image_url": "https://static01.nyt.com/images/2026/12/23/multimedia/00biz-rare-earths-01-jgbh/00biz-rare-earths-01-jgbh-articleLarge.jpg",
-            "image_caption_en": "Photo: NYT 中文 — 中国国家博物馆展出的稀土材料。美国制造商正在落实替代来源，以应对中国可能切断稀土和磁体出口的情况。 Maxim Shemetov/Reuters",
-            "image_caption_zh": "配图：NYT 中文",
-            "paragraphs": [
-              "免费下载 纽约时报中文网 iOS 和 Android App"
-            ],
-            "paragraphs_zh": [
-              "免费下载 纽约时报中文网 iOS 和 Android App"
-            ]
-          },
-          {
-            "id": "np-34226eba0e51",
+            "id": "np-c1ef5128ab8b",
             "section": "china",
             "region": "TW",
             "source": "中央社 · 两岸",
-            "published_label": "14h ago",
+            "published_label": "6h ago",
             "lang": "zh",
-            "title": "晶片管制法案若通過 紐時：美中技術差距將從半年擴大逾2個月",
-            "title_zh": "芯片管制法案若通過 紐时：美中技术差距將從半年擴大逾2个月",
-            "summary": "（中央社台北28日電）美國聯邦參眾兩院日前通過晶片出口管制法案，進一步限制中國取得美國先進AI晶片及相關運算資源。紐約時報分析，若法案正式生效，美國在AI技術上對中國的領先優勢，可能從目前的6個月再擴大2至2.5個月，重新拉開與中國的競爭差距。 參眾兩院上週先後通過包裹形式的「現代化出口管制法案」（Export Controls Modernization Act），內容整合人工智慧監督法案（AI Overwatch Act）、硬體技術管制多邊協調法案（MATCH Act）及晶片安全法案（Chip Security Act）等3大配套，目前已送交美國總統川普（Donald Trump）等待簽署。 AI監督法案將美國禁止向中國、伊朗、古巴及北韓等對手國出口最先進AI晶片的措施法制化，並賦予國會審查及否決特定出口許可的權力；MATCH法案禁止向「對手國家」境內的企業銷售晶片製造設備，並要求美國盟友一同配合；晶片安全法案則要求加裝安全機制，以偵測晶片是否遭非法轉運。 報導指出，新法將限制輝達（Nvidia）Blackwell系列等高性能晶片出口，並要求美國貿易夥伴採取一致的管制措施，進一步限制中國取得晶片製造設備。此外，法案也將加強對違規行為的處罰，並設法阻止中國透過各種管道取得美國先進AI模型及相關技術。",
-            "summary_zh": "（中央社台北28日电）美国联邦參眾两院日前通過芯片出口管制法案，进一步限制中国取得美国先进AI芯片及相关運算資源。紐約时报分析，若法案正式生效，美国在AI技术上对中国的領先優勢，可能從目前的6个月再擴大2至2.5个月，重新拉开与中国的競爭差距。 參眾两院上週先后通過包裹形式的「現代化出口管制法案」（Export Controls Modernization Act），內容整合人工智慧監督法案（AI Overwatch Act）、硬体技术管制多邊協調法案（MATCH Act）及芯片安全法案（Chip Security Act）等3大配套，目前已送交美国总统特朗普（Donald Trump）等待簽署。 AI監督法案將美国禁止向中国、伊朗、古巴及北韓等对手国出口最先进AI芯片的措施法制化，並賦予国会審查及否决特定出口許可的權力；MATCH法案禁止向「对手国家」境內的企业銷售芯片製造设備，並要求美国盟友一同配合；芯片安全法案則要求加裝安全机制，以偵測芯片是否遭非法轉運。 报导指出，新法將限制輝達（Nvidia）Blackwell系列等高性能芯片出口，並要求美国貿易夥伴採取一致的管制措施，进一步限制中国取得芯片製造设備。此外，法案也將加強对違規行为的處罰，並设法阻止中国透過各種管道取得美国先进AI模型及相关技术。",
-            "url": "https://www.cna.com.tw/news/acn/202612280112.aspx",
-            "image_url": "https://imgcdn.cna.com.tw/www/webphotos/WebCover/800/20261228/1067x799_559358323070.jpg",
+            "title": "中國建商萬科處理境內債 陸媒：二次展期不順利",
+            "title_zh": "中国建商万科處理境內債 陆媒：二次展期不順利",
+            "summary": "（中央社台北28日電）經歷一年多單筆債務展期後，國際信評機構惠譽信評日前將中國大型住宅建商萬科公司長期發行人違約評等調降至RD（限制性違約）。萬科今晚公告表示為妥善處理境內債券，正積極研究解決方案。但陸媒報導，萬科二次展期不順利。 惠譽信評（Fitch Ratings）17日在官網公布，將中國萬科企業股份有限公司的長期外幣及本地貨幣發行人違約評等（IDR）由CC（瀕臨違約）調降至RD，並確認中國萬科全資子公司萬科房地產（香港）有限公司（Vanke HK）的長期IDR評級為CC。 惠譽表示，此次調降是因為中國萬科於2026年12月15日到期的人民幣12億元境內債本金及利息未支付。 陸媒第一財經報導，萬科今晚發布「關於債務融資工具相關事項的提示性公告」，表示為妥善處理境內債券（包括公司債券、中期票據）相關事宜，結合當前經營現狀及存量債券情況，正積極研究境內債券整體解決方案。",
+            "summary_zh": "（中央社台北28日电）经歷一年多單筆債務展期后，国際信評机構惠譽信評日前將中国大型住宅建商万科公司长期发行人違約評等調降至RD（限制性違約）。万科今晚公告表示为妥善處理境內債券，正積極研究解决方案。但陆媒报导，万科二次展期不順利。 惠譽信評（Fitch Ratings）17日在官网公布，將中国万科企业股份有限公司的长期外幣及本地貨幣发行人違約評等（IDR）由CC（瀕臨違約）調降至RD，並確認中国万科全資子公司万科房地产（香港）有限公司（Vanke HK）的长期IDR評級为CC。 惠譽表示，此次調降是因为中国万科於2026年12月15日到期的人民幣12亿元境內債本金及利息未支付。 陆媒第一財经报导，万科今晚发布「关於債務融資工具相关事項的提示性公告」，表示为妥善處理境內債券（包括公司債券、中期票據）相关事宜，結合當前经營現狀及存量債券情況，正積極研究境內債券整体解决方案。",
+            "url": "https://www.cna.com.tw/news/acn/202612280314.aspx",
+            "image_url": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
             "image_caption_en": "Photo: 中央社 · 两岸",
             "image_caption_zh": "配图：中央社 · 两岸",
             "paragraphs": [
-              "（中央社台北28日電）美國聯邦參眾兩院日前通過晶片出口管制法案，進一步限制中國取得美國先進AI晶片及相關運算資源。紐約時報分析，若法案正式生效，美國在AI技術上對中國的領先優勢，可能從目前的6個月再擴大2至2.5個月，重新拉開與中國的競爭差距。",
-              "參眾兩院上週先後通過包裹形式的「現代化出口管制法案」（Export Controls Modernization Act），內容整合人工智慧監督法案（AI Overwatch Act）、硬體技術管制多邊協調法案（MATCH Act）及晶片安全法案（Chip Security Act）等3大配套，目前已送交美國總統川普（Donald Trump）等待簽署。",
-              "AI監督法案將美國禁止向中國、伊朗、古巴及北韓等對手國出口最先進AI晶片的措施法制化，並賦予國會審查及否決特定出口許可的權力；MATCH法案禁止向「對手國家」境內的企業銷售晶片製造設備，並要求美國盟友一同配合；晶片安全法案則要求加裝安全機制，以偵測晶片是否遭非法轉運。",
-              "報導指出，新法將限制輝達（Nvidia）Blackwell系列等高性能晶片出口，並要求美國貿易夥伴採取一致的管制措施，進一步限制中國取得晶片製造設備。此外，法案也將加強對違規行為的處罰，並設法阻止中國透過各種管道取得美國先進AI模型及相關技術。"
+              "（中央社台北28日電）經歷一年多單筆債務展期後，國際信評機構惠譽信評日前將中國大型住宅建商萬科公司長期發行人違約評等調降至RD（限制性違約）。萬科今晚公告表示為妥善處理境內債券，正積極研究解決方案。但陸媒報導，萬科二次展期不順利。",
+              "惠譽信評（Fitch Ratings）17日在官網公布，將中國萬科企業股份有限公司的長期外幣及本地貨幣發行人違約評等（IDR）由CC（瀕臨違約）調降至RD，並確認中國萬科全資子公司萬科房地產（香港）有限公司（Vanke HK）的長期IDR評級為CC。",
+              "惠譽表示，此次調降是因為中國萬科於2026年12月15日到期的人民幣12億元境內債本金及利息未支付。",
+              "陸媒第一財經報導，萬科今晚發布「關於債務融資工具相關事項的提示性公告」，表示為妥善處理境內債券（包括公司債券、中期票據）相關事宜，結合當前經營現狀及存量債券情況，正積極研究境內債券整體解決方案。"
             ],
             "paragraphs_zh": [
-              "（中央社台北28日电）美国联邦參眾两院日前通過芯片出口管制法案，进一步限制中国取得美国先进AI芯片及相关運算資源。紐約时报分析，若法案正式生效，美国在AI技术上对中国的領先優勢，可能從目前的6个月再擴大2至2.5个月，重新拉开与中国的競爭差距。",
-              "參眾两院上週先后通過包裹形式的「現代化出口管制法案」（Export Controls Modernization Act），內容整合人工智慧監督法案（AI Overwatch Act）、硬体技术管制多邊協調法案（MATCH Act）及芯片安全法案（Chip Security Act）等3大配套，目前已送交美国总统特朗普（Donald Trump）等待簽署。",
-              "AI監督法案將美国禁止向中国、伊朗、古巴及北韓等对手国出口最先进AI芯片的措施法制化，並賦予国会審查及否决特定出口許可的權力；MATCH法案禁止向「对手国家」境內的企业銷售芯片製造设備，並要求美国盟友一同配合；芯片安全法案則要求加裝安全机制，以偵測芯片是否遭非法轉運。",
-              "报导指出，新法將限制輝達（Nvidia）Blackwell系列等高性能芯片出口，並要求美国貿易夥伴採取一致的管制措施，进一步限制中国取得芯片製造设備。此外，法案也將加強对違規行为的處罰，並设法阻止中国透過各種管道取得美国先进AI模型及相关技术。"
+              "（中央社台北28日电）经歷一年多單筆債務展期后，国際信評机構惠譽信評日前將中国大型住宅建商万科公司长期发行人違約評等調降至RD（限制性違約）。万科今晚公告表示为妥善處理境內債券，正積極研究解决方案。但陆媒报导，万科二次展期不順利。",
+              "惠譽信評（Fitch Ratings）17日在官网公布，將中国万科企业股份有限公司的长期外幣及本地貨幣发行人違約評等（IDR）由CC（瀕臨違約）調降至RD，並確認中国万科全資子公司万科房地产（香港）有限公司（Vanke HK）的长期IDR評級为CC。",
+              "惠譽表示，此次調降是因为中国万科於2026年12月15日到期的人民幣12亿元境內債本金及利息未支付。",
+              "陆媒第一財经报导，万科今晚发布「关於債務融資工具相关事項的提示性公告」，表示为妥善處理境內債券（包括公司債券、中期票據）相关事宜，結合當前经營現狀及存量債券情況，正積極研究境內債券整体解决方案。"
             ]
           }
         ],
         "asia": [
+          {
+            "id": "np-7f3a1e6ed490",
+            "section": "asia",
+            "region": "FR",
+            "source": "RFI 中文",
+            "published_label": "35m ago",
+            "lang": "zh",
+            "title": "非洲:法广特派记者赴西撒哈拉",
+            "title_zh": "非洲:法广特派记者赴西撒哈拉",
+            "summary": "在非洲西北部大西洋沿岸地区，始于35年前1991年04月29日安理会第690号决议通过后设立的联合国西撒哈拉全民投票特派团的使命因否决票未能延续。联合国这一维和任务的授权期已于大约两个月前的2026年10月31日午夜届满。简称[西撒特派团]（MINURSO）的联合国维和人员已不再对冲突双方的分界线进行监测，并开始撤离，预计将于2027年01月31日前完成撤出工作。那么，这一变化将会带来怎样的后果？围绕这一话题，本台法广非洲组（RFI Afrique）法语特派记者（Matthias R，Envoyé Spécial）从2026年12月26号上周六开始至12月28号本周一连续三天自摩洛哥实际控制区内第一大城市阿尤恩(Laâyoune)发回的实地采访报道。",
+            "summary_zh": "在非洲西北部大西洋沿岸地区，始于35年前1991年04月29日安理会第690号决议通过后设立的联合国西撒哈拉全民投票特派团的使命因否决票未能延续。联合国这一维和任务的授权期已于大约两个月前的2026年10月31日午夜届满。简称[西撒特派团]（MINURSO）的联合国维和人员已不再对冲突双方的分界线进行监测，并开始撤离，预计将于2027年01月31日前完成撤出工作。那么，这一变化将会带来怎样的后果？围绕这一话题，本台法广非洲组（RFI Afrique）法语特派记者（Matthias R，Envoyé Spécial）从2026年12月26号上周六开始至12月28号本周一连续三天自摩洛哥实际控制区内第一大城市阿尤恩(Laâyoune)发回的实地采访报道。",
+            "url": "https://www.rfi.fr/cn/%E9%9D%9E%E6%B4%B2/20261228-rfi-%E6%B3%95%E5%B9%BF-%E4%B8%AD%E6%96%87-%E5%B0%BC%E5%8F%A4%E6%8B%89-%E9%9D%9E%E6%B4%B2-%E6%B3%95%E5%B9%BF%E7%89%B9%E6%B4%BE%E8%AE%B0%E8%80%85%E8%B5%B4%E8%A5%BF%E6%92%92%E5%93%88%E6%8B%89",
+            "image_url": "https://s.rfi.fr/media/display/72f553be-02f8-11f2-8a97-c96e65c7c051/w:1024/p:16x9/2026-12-28-J-FMM-Image-Afrique-Sahara-occidental-La%C3%A2youne-archive-RFI.jpg",
+            "image_caption_en": "Photo: RFI 中文",
+            "image_caption_zh": "配图：RFI 中文"
+          },
           {
             "id": "np-484f0334a551",
             "section": "asia",
@@ -408,7 +424,7 @@
             "section": "asia",
             "region": "APAC",
             "source": "BBC 中文",
-            "published_label": "11h ago",
+            "published_label": "12h ago",
             "lang": "zh",
             "title": "香港資料外洩事故激增，AI如何改變網絡攻擊？",
             "title_zh": "香港資料外洩事故激增，AI如何改變网络攻击？",
@@ -430,57 +446,9 @@
               "資料顯示，接獲通报的外洩事故較去年同期增加逾五成，有接近一半涉及黑客入侵。",
               "專家向BBC中文分析，自人工智能代理（AI Agent，又称AI智能体）於今年开始盛行后，使用者只需要下達簡單指令，便可自动執行网络攻击的工作，使成本急劇降低。"
             ]
-          },
-          {
-            "id": "np-8df79c7d4d34",
-            "section": "asia",
-            "region": "APAC",
-            "source": "BBC Asia",
-            "published_label": "20h ago",
-            "lang": "en",
-            "title": "Indian courts have more than 50 million pending cases - can AI help?",
-            "title_zh": "印度法院有超过 5000 万个待决案件 - 人工智能可以提供帮助吗？",
-            "summary": "Adalat AI, Nyaay AI: Can AI help unclog India's courts and deliver quicker justice?",
-            "summary_zh": "Adalat AI、Nyaay AI：人工智能能否帮助疏通印度法院并更快地伸张正义？",
-            "url": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/5028/live/08dc2880-ec79-11f1-b727-2d378a913087.jpg",
-            "image_caption_en": "Photo: BBC Asia",
-            "image_caption_zh": "配图：BBC Asia"
           }
         ],
         "europe": [
-          {
-            "id": "np-2bd33f48ddc6",
-            "section": "europe",
-            "region": "EU",
-            "source": "BBC Europe",
-            "published_label": "4d ago",
-            "lang": "en",
-            "title": "Sale of Meta smart glasses banned in Netherlands",
-            "title_zh": "荷兰禁止​​销售 Meta 智能眼镜",
-            "summary": "Meta said it would appeal, saying the decision was based on \"an incorrect assessment\" of its products and privacy protections.",
-            "summary_zh": "Meta 表示将上诉，称这一决定是基于对其产品和隐私保护的“错误评估”。",
-            "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7a21/live/09aacc20-ff9e-11f1-857b-116d6e26972c.jpg",
-            "image_caption_en": "Photo: BBC Europe",
-            "image_caption_zh": "配图：BBC Europe"
-          },
-          {
-            "id": "np-52a4377a6047",
-            "section": "europe",
-            "region": "EU",
-            "source": "Euronews",
-            "published_label": "47m ago",
-            "lang": "en",
-            "title": "11-storey building collapses onto busy Istanbul highway",
-            "title_zh": "11层楼倒塌在繁忙的伊斯坦布尔高速公路上",
-            "summary": "An 11-storey building toppled towards Istanbul's busy E-5 highway during a demolition operation on Monday 28 December 2026. Several vehicles were damaged, but no injuries were reported.",
-            "summary_zh": "2026 年 12 月 28 日星期一，在一次拆除行动中，一栋 11 层建筑向伊斯坦布尔繁忙的 E-5 高速公路倒塌。多辆车辆受损，但没有人员伤亡报告。",
-            "url": "https://www.euronews.com/video/2026/12/28/11-storey-building-collapses-onto-busy-istanbul-highway",
-            "image_url": "https://images.euronews.com/articles/stories/10/05/09/56/1200x675_cmsv2_0959405f-c8be-5c75-9c57-b1eddf09b5b4-10050956.jpg",
-            "image_caption_en": "Photo: Euronews",
-            "image_caption_zh": "配图：Euronews"
-          },
           {
             "id": "np-d319eb6293f1",
             "section": "europe",
@@ -496,6 +464,38 @@
             "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/1155/live/9e1df120-ffb2-11f1-8339-b1ccc0a8b0b9.jpg",
             "image_caption_en": "Photo: BBC Europe",
             "image_caption_zh": "配图：BBC Europe"
+          },
+          {
+            "id": "np-d2cb343f848f",
+            "section": "europe",
+            "region": "EU",
+            "source": "Euronews",
+            "published_label": "2h ago",
+            "lang": "en",
+            "title": "Leverkusen apartment building collapse leaves at least two dead",
+            "title_zh": "勒沃库森公寓楼倒塌造成至少两人死亡",
+            "summary": "After the collapse of a block of flats in Leverkusen, emergency services are mounting a major operation.",
+            "summary_zh": "勒沃库森一栋公寓倒塌后，紧急服务部门正在开展大规模行动。",
+            "url": "https://www.euronews.com/2026/12/28/leverkusen-apartment-building-collapse-leaves-at-least-two-dead",
+            "image_url": "https://images.euronews.com/articles/stories/10/05/01/07/1200x675_cmsv2_7f751d63-ad24-5bab-a9b1-5cbec6e28d35-10050107.jpg",
+            "image_caption_en": "Photo: Euronews",
+            "image_caption_zh": "配图：Euronews"
+          },
+          {
+            "id": "np-f192cd932d47",
+            "section": "europe",
+            "region": "EU",
+            "source": "BBC Europe",
+            "published_label": "5d ago",
+            "lang": "en",
+            "title": "Greek PM's nephew briefly detained over refusal to testify in wiretap scandal",
+            "title_zh": "希腊总理侄子因拒绝在窃听丑闻中作证而被短暂拘留",
+            "summary": "Grigoris Dimitriadis repeatedly refused to testify in a trial involving a scandal surrounding Predator spyware.",
+            "summary_zh": "格里戈里斯·迪米特里亚迪斯 (Grigoris Dimitriadis) 多次拒绝在涉及 Predator 间谍软件丑闻的审判中作证。",
+            "url": "https://www.bbc.co.uk/news/articles/ck622rypgmezo?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/ab03/live/b431aeb0-fefa-11f1-b2da-2b3f653cd9b4.jpg",
+            "image_caption_en": "Photo: BBC Europe",
+            "image_caption_zh": "配图：BBC Europe"
           }
         ],
         "americas": [
@@ -503,8 +503,8 @@
             "id": "np-9fdd3accd274",
             "section": "americas",
             "region": "CA",
-            "source": "CBC Canada",
-            "published_label": "35m ago",
+            "source": "CBC News",
+            "published_label": "1h ago",
             "lang": "en",
             "title": "1 pedestrian dead, child and driver seriously hurt in Montreal after car veers into park",
             "title_zh": "蒙特利尔汽车驶入公园导致1名行人死亡，儿童和司机受重伤",
@@ -512,7 +512,23 @@
             "summary_zh": "蒙特利尔警方表示，一名 85 岁的司机在驾车驶入该市 Côte-des-Neiges-Notre-Dame-de-Grace 区的 Macdonald 公园后，撞到了两名行人、一名 36 岁男子和一名 4 岁儿童。这名36岁男子当场身亡。这名儿童和85岁的司机目前在医院，情况危急。",
             "url": "https://www.cbc.ca/news/canada/montreal/collision-pedestrian-cote-des-neiges-9.7475820?cmp=rss",
             "image_url": "https://i.cbc.ca/ais/6791ee00-00a1-44aa-b3f6-1f27e4688b32,1798487329222/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C1%2C5472%2C3078%29%3B",
-            "image_caption_en": "Photo: CBC Canada — Car crash in a green space",
+            "image_caption_en": "Photo: CBC News — Car crash in a green space",
+            "image_caption_zh": "配图：CBC News"
+          },
+          {
+            "id": "np-65b130e63543",
+            "section": "americas",
+            "region": "CA",
+            "source": "CBC Canada",
+            "published_label": "5h ago",
+            "lang": "en",
+            "title": "PWHL star Marie-Philip Poulin named The Canadian Press female athlete of the year",
+            "title_zh": "PWHL 明星玛丽-菲利普·普林 (Marie-Philip Poulin) 被加拿大新闻社评为年度最佳女运动员",
+            "summary": "Marie-Philip Poulin, dubbed \"Captain Clutch\" for her performances in championship hockey games, has been named female athlete of the year by The Canadian Press.",
+            "summary_zh": "玛丽·菲利普·波林 (Marie-Philip Poulin) 因在曲棍球锦标赛中的出色表现而被称为“离合器队长”，被加拿大新闻社评为年度最佳女运动员。",
+            "url": "https://www.cbc.ca/sports/hockey/cp-female-athlete-of-year-marie-philip-poulin-9.7475623?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/7fa970fd-3967-417b-9d6f-ba5697618bca,1798470886711/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C410%2C5557%2C3125%29%3B",
+            "image_caption_en": "Photo: CBC Canada — A hockey player celebrates.",
             "image_caption_zh": "配图：CBC Canada"
           },
           {
@@ -520,7 +536,7 @@
             "section": "americas",
             "region": "CA",
             "source": "CBC News",
-            "published_label": "11h ago",
+            "published_label": "12h ago",
             "lang": "en",
             "title": "Why Canada was 'that girl' in 2026",
             "title_zh": "为什么加拿大是 2026 年的“那个女孩”",
@@ -530,34 +546,6 @@
             "image_url": "https://i.cbc.ca/ais/bb4b401a-3436-4d5b-bf87-4c80bfa1e1e8,1797436243576/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C0%2C1920%2C1080%29%3B",
             "image_caption_en": "Photo: CBC News — A collage of rounded rectangular images featuring various celebrities and entertainers. Each photo is outlined in white and laid over a nav…",
             "image_caption_zh": "配图：CBC News"
-          },
-          {
-            "id": "np-3a136c2ca7c5",
-            "section": "americas",
-            "region": "CA",
-            "source": "CBC World",
-            "published_label": "6h ago",
-            "lang": "en",
-            "title": "Canada's Cameron Alexander takes World Cup downhill silver in Bormio, Italy",
-            "title_zh": "加拿大选手卡梅伦·亚历山大在意大利博尔米奥获得速降世界杯银牌",
-            "summary": "Canada's Cameron Alexander finished second in a World Cup downhill Monday for his first podium in nearly two years. The North Vancouver, B.C., skier was first out of the gate on the Stelvio course and set the early pace in one minute 53.57 seconds. Switzerland's Marco Odermatt, the eighth starter, beat Alexander by 0.33 seconds for his first World Cup downhill victory on the course that hosted the men's downhill at the Milan Cortina Olympics in February. Fellow Swiss skier Alexis Monney, who won in Bormio in December 2024, finished third, half a second behind Odermatt.",
-            "summary_zh": "加拿大选手卡梅伦·亚历山大周一在世界杯速降比赛中获得第二名，这是他近两年来首次登上领奖台。这位不列颠哥伦比亚省北温哥华的滑雪运动员在斯泰尔维奥赛道上第一个冲出大门，并以 1 分 53.57 秒的成绩领先。瑞士选手马尔科·奥德马特（Marco Odermatt）是第八位首发选手，他在二月份米兰科尔蒂纳奥运会男子速降赛的赛道上以 0.33 秒的优势击败亚历山大，获得了他在世界杯速降赛上的首个胜利。 2024 年 12 月在博尔米奥获胜的瑞士滑雪运动员亚历克西斯·莫尼 (Alexis Monney) 获得第三名，落后奥德马特半秒。",
-            "url": "https://www.cbc.ca/sports/olympics/winter/alpine-skiing/ski-world-cup-cam-alexander-silver-downhill-bormio-9.7475560?cmp=rss",
-            "image_url": "https://i.cbc.ca/ais/76a3472d-269b-4998-b327-ef0ff414083c,1798465757232/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C195%2C3744%2C2106%29%3B",
-            "image_caption_en": "Photo: CBC World — A skier celebrates.",
-            "image_caption_zh": "配图：CBC World",
-            "paragraphs": [
-              "Canada's Cameron Alexander finished second in a World Cup downhill Monday for his first podium in nearly two years.",
-              "The North Vancouver, B.C., skier was first out of the gate on the Stelvio course and set the early pace in one minute 53.57 seconds.",
-              "Switzerland's Marco Odermatt, the eighth starter, beat Alexander by 0.33 seconds for his first World Cup downhill victory on the course that hosted the men's downhill at the Milan Cortina Olympics in February.",
-              "Fellow Swiss skier Alexis Monney, who won in Bormio in December 2024, finished third, half a second behind Odermatt."
-            ],
-            "paragraphs_zh": [
-              "加拿大选手卡梅伦·亚历山大周一在世界杯速降比赛中获得第二名，这是他近两年来首次登上领奖台。",
-              "这位不列颠哥伦比亚省北温哥华的滑雪运动员在斯泰尔维奥赛道上第一个冲出大门，并以 1 分 53.57 秒的成绩领先。",
-              "瑞士选手马尔科·奥德马特（Marco Odermatt）是第八位首发选手，他在二月份米兰科尔蒂纳奥运会男子速降赛的赛道上以 0.33 秒的优势击败亚历山大，获得了他在世界杯速降赛上的首个胜利。",
-              "2024 年 12 月在博尔米奥获胜的瑞士滑雪运动员亚历克西斯·莫尼 (Alexis Monney) 获得第三名，落后奥德马特半秒。"
-            ]
           }
         ],
         "business_tech": [
@@ -594,7 +582,7 @@
             "section": "business_tech",
             "region": "US",
             "source": "MIT Tech Review",
-            "published_label": "10h ago",
+            "published_label": "11h ago",
             "lang": "en",
             "title": "What’s next in space for 2027",
             "title_zh": "2027 年太空的下一步是什么",
@@ -628,7 +616,7 @@
             "section": "culture",
             "region": "US",
             "source": "The Atlantic",
-            "published_label": "7h ago",
+            "published_label": "8h ago",
             "lang": "en",
             "title": "America at a Turning Point",
             "title_zh": "美国正处于转折点",
@@ -644,7 +632,7 @@
             "section": "culture",
             "region": "US",
             "source": "NPR Culture",
-            "published_label": "8h ago",
+            "published_label": "9h ago",
             "lang": "en",
             "title": "10 mystery, thriller, and horror books from 2026 to keep your heart pounding",
             "title_zh": "2026 年的 10 本悬疑、惊悚和恐怖书籍，让你心跳加速",
@@ -660,7 +648,7 @@
             "section": "culture",
             "region": "US",
             "source": "NYT Arts",
-            "published_label": "18h ago",
+            "published_label": "19h ago",
             "lang": "en",
             "title": "New Basquiat Exhibition in Miami Illuminates Hidden Imagery in His Paintings",
             "title_zh": "巴斯奎特在迈阿密举办的新展览揭示了他画作中隐藏的意象",
@@ -679,7 +667,7 @@
           "section": "french",
           "region": "FR",
           "source": "RFI",
-          "published_label": "41m ago",
+          "published_label": "1h ago",
           "lang": "fr",
           "title": "Missile abattu en Finlande: Vladimir Poutine reconnaît la responsabilité de la Russie",
           "title_zh": "芬兰导弹被击落：弗拉基米尔·普京承认俄罗斯的责任",
@@ -706,95 +694,33 @@
           ]
         },
         {
-          "id": "np-2a45a206a29b",
+          "id": "np-1ed957c01f5a",
           "section": "french",
           "region": "CA",
-          "source": "Radio-Canada (Canada)",
-          "published_label": "5h ago",
+          "source": "La Presse",
+          "published_label": "16m ago",
           "lang": "fr",
-          "title": "Paiement électronique et cyberattaque, quels sont les dangers?",
-          "title_zh": "电子支付和网络攻击，有哪些危险？",
-          "summary": "Il y a quelques semaines, le gouvernement fédéral a recommandé aux Canadiens de conserver de l’argent comptant en cas de cyberattaques basées sur l’IA. Mais où en sont les habitudes des consommateurs canadiens en matière de paiement et quels en sont les dangers? Vincent Grégoire, professeur titulaire en finance au HEC Montréal, explore ces questions.",
-          "summary_zh": "几周前，联邦政府建议加拿大人保留现金，以防遭受基于人工智能的网络攻击。但加拿大消费者的支付习惯在哪里，存在哪些危险？蒙特利尔 HEC 商学院金融学教授 Vincent Grégoire 探讨了这些问题。",
-          "url": "https://ici.radio-canada.ca/ohdio/premiere/emissions/phare-ouest/segments/rattrapage/2565292/pourquoi-a-t-on-abandonne-paiements-en-especes-vincent-gregoire",
-          "kicker": "FR · Radio-Canada (Canada)",
-          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/machine-carte-debit-banque-royale.png",
-          "image_caption_en": "Photo: Radio-Canada (Canada)",
-          "image_caption_zh": "配图：Radio-Canada (Canada)",
+          "title": "Montréal | Une collision fait un mort et deux blessés graves, dont un enfant de 4 ans",
+          "title_zh": "蒙特利尔 |碰撞造成一人死亡、两人重伤，其中包括一名 4 岁儿童",
+          "summary": "Un homme est mort et un enfant se trouve dans un état critique après qu’une voiture a percuté des piétons lundi, à Montréal, dans l’arrondissement de Côte-des-Neiges–Notre-Dame-de-Grâce.",
+          "summary_zh": "周一，蒙特利尔 Côte-des-Neiges-Notre-Dame-de-Grâce 区一辆汽车撞倒行人，造成一名男子死亡，一名儿童情况危急。",
+          "url": "https://www.lapresse.ca/actualites/justice-et-faits-divers/2026-12-28/montreal/une-collision-fait-un-mort-et-deux-blesses-graves-dont-un-enfant-de-4-ans.php?utm_source=rss&utm_medium=fil&utm_campaign=actualites",
+          "kicker": "FR · La Presse",
+          "image_url": "https://mobile-img.lpcdn.ca/v2/924x/r3996/f2c1e04e2a9e35a1899bffef9679b183.jpg",
+          "image_caption_en": "Photo: La Presse",
+          "image_caption_zh": "配图：La Presse",
           "vocab": [
             {
-              "fr": "gouvernement",
-              "zh": "政府"
+              "fr": "montréal",
+              "zh": "蒙特利尔"
             },
             {
-              "fr": "paiement",
-              "zh": "支付"
+              "fr": "collision",
+              "zh": "碰撞"
             },
             {
-              "fr": "électronique",
-              "zh": "电子的"
-            }
-          ]
-        },
-        {
-          "id": "np-b7aafa9a1a1a",
-          "section": "french",
-          "region": "FR",
-          "source": "Le Monde",
-          "published_label": "3h ago",
-          "lang": "fr",
-          "title": "L’actualité scientifique 2026 vue par « Le Monde » : retrouvez les 24 faits marquants et cinq personnalités de l’année",
-          "title_zh": "《世界报》看到的 2026 年科学新闻：找出年度 24 个关键事实和 5 个人物",
-          "summary": "L’espoir d’un vaccin contre le cancer, le survol de la Lune par Artemis-2, des fossiles préhumains au Maroc… (Re)découvrez les temps forts de l’actualité scientifique et médicale, ainsi que les personnalités qui ont laissé leur empreinte sur l’année écoulée.",
-          "summary_zh": "抗癌疫苗的希望、阿耳忒弥斯二号飞越月球、摩洛哥的前人类化石……（重新）发现科学和医学新闻的亮点，以及在过去一年中留下印记的人物。",
-          "url": "https://www.lemonde.fr/sciences/article/2026/12/28/l-actualite-scientifique-2026-vue-par-le-monde-retrouvez-les-24-faits-marquants-et-cinq-personnalites-de-l-annee_6826075_1650684.html",
-          "kicker": "FR · Le Monde",
-          "image_url": "https://img.lemde.fr/2026/09/16/594/190/3637/1819/644/322/60/0/7a0cf40_upload-1-3kgnjthew8eg-image-1.png",
-          "image_caption_en": "Photo: Le Monde",
-          "image_caption_zh": "配图：Le Monde",
-          "vocab": [
-            {
-              "fr": "actualité",
-              "zh": "消息"
-            },
-            {
-              "fr": "scientifique",
-              "zh": "科学家"
-            },
-            {
-              "fr": "retrouvez",
-              "zh": "寻找"
-            }
-          ]
-        },
-        {
-          "id": "np-dae0719775da",
-          "section": "french",
-          "region": "CA",
-          "source": "Radio-Canada",
-          "published_label": "10h ago",
-          "lang": "fr",
-          "title": "Crise des drogues au Canada : pourquoi une solution unique ne fonctionne pas",
-          "title_zh": "加拿大的毒品危机：为什么一种解决方案不起作用",
-          "summary": "Opioïdes dans l’Ouest et en Ontario, stimulants au Québec : la crise des drogues varie selon la région.",
-          "summary_zh": "西部和安大略省的阿片类药物，魁北克省的兴奋剂：毒品危机因地区而异。",
-          "url": "https://ici.radio-canada.ca/article/info/2309081/crise-drogues-canada-opioides-stimulants-etude-fentanyl-",
-          "kicker": "FR · Radio-Canada",
-          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/surdose-paramedics-vancouver-crise-drogues.jpg",
-          "image_caption_en": "Photo: Radio-Canada",
-          "image_caption_zh": "配图：Radio-Canada",
-          "vocab": [
-            {
-              "fr": "québec",
-              "zh": "魁北克"
-            },
-            {
-              "fr": "crise",
-              "zh": "危机"
-            },
-            {
-              "fr": "drogues",
-              "zh": "药物"
+              "fr": "blessés",
+              "zh": "受伤的"
             }
           ]
         },
@@ -830,33 +756,95 @@
           ]
         },
         {
-          "id": "np-3588293da5f7",
+          "id": "np-dae0719775da",
           "section": "french",
           "region": "CA",
-          "source": "La Presse",
+          "source": "Radio-Canada",
           "published_label": "10h ago",
           "lang": "fr",
-          "title": "SPCA de Montréal | Un refuge pour les animaux des victimes de violence conjugale",
-          "title_zh": "蒙特利尔防止虐待动物协会 |家庭暴力受害者动物收容所",
-          "summary": "C’est une fin d’année spéciale pour Sylvie Bourbonnière, qui soufflera en janvier sa première bougie à la tête de la SPCA de Montréal. En 2026, elle a donné un élan à un programme de soutien aux animaux des victimes de violence conjugale, mais aussi des gens qui traversent une période difficile.",
-          "summary_zh": "对于西尔维·波旁尼埃尔 (Sylvie Bourbonnière) 来说，今年是一个特殊的年末，她将于一月份在蒙特利尔防止虐待动物协会 (SPCA) 的负责人处庆祝她的一周岁生日。 2026 年，她推动了一项为家庭暴力受害者以及正在经历困难时期的人们提供动物支持的计划。",
-          "url": "https://www.lapresse.ca/actualites/2026-12-28/spca-de-montreal/un-refuge-pour-les-animaux-des-victimes-de-violence-conjugale.php?utm_source=rss&utm_medium=fil&utm_campaign=actualites",
-          "kicker": "FR · La Presse",
-          "image_url": "https://mobile-img.lpcdn.ca/v2/924x/r3996/2cb93b44858134dd8ce266b6997b86a9.jpg",
-          "image_caption_en": "Photo: La Presse",
-          "image_caption_zh": "配图：La Presse",
+          "title": "Crise des drogues au Canada : pourquoi une solution unique ne fonctionne pas",
+          "title_zh": "加拿大的毒品危机：为什么一种解决方案不起作用",
+          "summary": "Opioïdes dans l’Ouest et en Ontario, stimulants au Québec : la crise des drogues varie selon la région.",
+          "summary_zh": "西部和安大略省的阿片类药物，魁北克省的兴奋剂：毒品危机因地区而异。",
+          "url": "https://ici.radio-canada.ca/article/info/2309081/crise-drogues-canada-opioides-stimulants-etude-fentanyl-",
+          "kicker": "FR · Radio-Canada",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/surdose-paramedics-vancouver-crise-drogues.jpg",
+          "image_caption_en": "Photo: Radio-Canada",
+          "image_caption_zh": "配图：Radio-Canada",
           "vocab": [
             {
-              "fr": "soutien",
-              "zh": "支持"
+              "fr": "québec",
+              "zh": "魁北克"
             },
             {
-              "fr": "montréal",
-              "zh": "蒙特利尔"
+              "fr": "crise",
+              "zh": "危机"
             },
             {
-              "fr": "refuge",
-              "zh": "避难所"
+              "fr": "drogues",
+              "zh": "药物"
+            }
+          ]
+        },
+        {
+          "id": "np-b7aafa9a1a1a",
+          "section": "french",
+          "region": "FR",
+          "source": "Le Monde",
+          "published_label": "4h ago",
+          "lang": "fr",
+          "title": "L’actualité scientifique 2026 vue par « Le Monde » : retrouvez les 24 faits marquants et cinq personnalités de l’année",
+          "title_zh": "《世界报》看到的 2026 年科学新闻：找出年度 24 个关键事实和 5 个人物",
+          "summary": "L’espoir d’un vaccin contre le cancer, le survol de la Lune par Artemis-2, des fossiles préhumains au Maroc… (Re)découvrez les temps forts de l’actualité scientifique et médicale, ainsi que les personnalités qui ont laissé leur empreinte sur l’année écoulée.",
+          "summary_zh": "抗癌疫苗的希望、阿耳忒弥斯二号飞越月球、摩洛哥的前人类化石……（重新）发现科学和医学新闻的亮点，以及在过去一年中留下印记的人物。",
+          "url": "https://www.lemonde.fr/sciences/article/2026/12/28/l-actualite-scientifique-2026-vue-par-le-monde-retrouvez-les-24-faits-marquants-et-cinq-personnalites-de-l-annee_6826075_1650684.html",
+          "kicker": "FR · Le Monde",
+          "image_url": "https://img.lemde.fr/2026/09/16/594/190/3637/1819/644/322/60/0/7a0cf40_upload-1-3kgnjthew8eg-image-1.png",
+          "image_caption_en": "Photo: Le Monde",
+          "image_caption_zh": "配图：Le Monde",
+          "vocab": [
+            {
+              "fr": "actualité",
+              "zh": "消息"
+            },
+            {
+              "fr": "scientifique",
+              "zh": "科学家"
+            },
+            {
+              "fr": "retrouvez",
+              "zh": "寻找"
+            }
+          ]
+        },
+        {
+          "id": "np-2a45a206a29b",
+          "section": "french",
+          "region": "CA",
+          "source": "Radio-Canada (Canada)",
+          "published_label": "6h ago",
+          "lang": "fr",
+          "title": "Paiement électronique et cyberattaque, quels sont les dangers?",
+          "title_zh": "电子支付和网络攻击，有哪些危险？",
+          "summary": "Il y a quelques semaines, le gouvernement fédéral a recommandé aux Canadiens de conserver de l’argent comptant en cas de cyberattaques basées sur l’IA. Mais où en sont les habitudes des consommateurs canadiens en matière de paiement et quels en sont les dangers? Vincent Grégoire, professeur titulaire en finance au HEC Montréal, explore ces questions.",
+          "summary_zh": "几周前，联邦政府建议加拿大人保留现金，以防遭受基于人工智能的网络攻击。但加拿大消费者的支付习惯在哪里，存在哪些危险？蒙特利尔 HEC 商学院金融学教授 Vincent Grégoire 探讨了这些问题。",
+          "url": "https://ici.radio-canada.ca/ohdio/premiere/emissions/phare-ouest/segments/rattrapage/2565292/pourquoi-a-t-on-abandonne-paiements-en-especes-vincent-gregoire",
+          "kicker": "FR · Radio-Canada (Canada)",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/machine-carte-debit-banque-royale.png",
+          "image_caption_en": "Photo: Radio-Canada (Canada)",
+          "image_caption_zh": "配图：Radio-Canada (Canada)",
+          "vocab": [
+            {
+              "fr": "gouvernement",
+              "zh": "政府"
+            },
+            {
+              "fr": "paiement",
+              "zh": "支付"
+            },
+            {
+              "fr": "électronique",
+              "zh": "电子的"
             }
           ]
         }
@@ -1669,7 +1657,7 @@
       "summary": "Le Journal en français facile du lundi 28 décembre 2026, 17 h 00 à Paris.",
       "published_at": "2026-12-29T01:54:27+08:00",
       "published_ts": 1798480467.0,
-      "published_label": "2h ago",
+      "published_label": "3h ago",
       "duration": "10:00",
       "audio_url": "https://audio.audiomeans.fr/pfx/b035a7c4-de15-11ef-9e7b-cfc4fb0c91f4/aod-rfi.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261228.mp3?guid=7f6cbd22-02d9-11f2-99b6-7b1a83a2ad58&source=PcNCvtcnHj",
       "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261228-cuba-donald-trump-se-dit-pr%C3%AAt-%C3%A0-aller-jusqu-au-bout-cameroun-enqu%C3%AAte-ouverte-apr%C3%A8s-21-morts-au-concert-de-tiakola-climat-de-nouvelles-couleurs-sur-les-cartes-m%C3%A9t%C3%A9o?PcNCvtcnHj",
