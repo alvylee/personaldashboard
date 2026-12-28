@@ -1,6 +1,6 @@
 {
   "is_sample": false,
-  "generated_at": "2026-12-29T03:15:55+08:00",
+  "generated_at": "2026-12-29T03:18:11+08:00",
   "editions": [
     {
       "id": "2026-12-29-morning",
@@ -8,18 +8,18 @@
       "vol": "VOL. I · NO. 002",
       "date_en": "TUESDAY, DECEMBER 29, 2026",
       "date_zh": "2026年12月29日 星期二 · 早报",
-      "edition_time": "03:15 CST",
-      "outlet_count": 42,
+      "edition_time": "03:18 CST",
+      "outlet_count": 41,
       "briefing": [
         {
           "tag": "GLOBAL · 国际头条",
-          "en": "Live Updates: Trump Claims Cuba Poses ‘Direct’ Threat as He Seeks to Justify Attack",
-          "zh": "实时更新：特朗普声称古巴构成“直接”威胁，并试图为袭击辩护"
+          "en": "Putin apologizes to Finland president for Russian missile incursion, blames technical fault",
+          "zh": "普京就俄罗斯导弹入侵向芬兰总统道歉，归咎于技术故障"
         },
         {
           "tag": "CANADA & FR · 加拿大与法语区",
-          "en": "Putin apologizes to Finland president for Russian missile incursion, blames technical fault",
-          "zh": "普京就俄罗斯导弹入侵向芬兰总统道歉，归咎于技术故障"
+          "en": "What's the 'Donroe Doctrine,' the policy underpinning Trump's Cuba strikes?",
+          "zh": "What's the 'Donroe Doctrine,' the policy underpinning Trump's Cuba strikes?"
         },
         {
           "tag": "BUSINESS & TECH · 财经与科技",
@@ -28,64 +28,64 @@
         }
       ],
       "lead": {
-        "id": "np-966b6e7eedb6",
-        "section": "world",
-        "region": "US",
-        "source": "New York Times",
-        "published_label": "8m ago",
+        "id": "np-d0e912afc75b",
+        "section": "americas",
+        "region": "CA",
+        "source": "CBC News",
+        "published_label": "just now",
         "lang": "en",
-        "title": "Live Updates: Trump Claims Cuba Poses ‘Direct’ Threat as He Seeks to Justify Attack",
-        "title_zh": "实时更新：特朗普声称古巴构成“直接”威胁，并试图为袭击辩护",
-        "summary": "The U.S. strikes on a Cuban military installation were a dramatic escalation of President Trump’s campaign to bring down the Communist government. Cuba said it posed no threat and vowed to defend its sovereignty.",
-        "summary_zh": "美国对古巴军事设施的袭击是特朗普总统推翻共产党政府的行动的急剧升级。古巴表示不构成威胁，并誓言捍卫其主权。",
-        "url": "https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military",
-        "kicker": "WORLD · LEAD DISPATCH",
-        "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/28int-cuba-live-promo2p-wqhb/28int-cuba-live-promo2p-wqhb-mediumSquareAt3X.jpg",
-        "image_caption_en": "Photo: New York Times",
-        "image_caption_zh": "配图：New York Times",
+        "title": "Putin apologizes to Finland president for Russian missile incursion, blames technical fault",
+        "title_zh": "普京就俄罗斯导弹入侵向芬兰总统道歉，归咎于技术故障",
+        "summary": "Russian President Vladimir Putin admitted on Monday that a Russian missile had violated Finland's airspace last week and he blamed the incident on a technical malfunction, the two nations said.",
+        "summary_zh": "两国表示，俄罗斯总统弗拉基米尔·普京周一承认，一枚俄罗斯导弹上周侵犯了芬兰领空，并将这一事件归咎于技术故障。",
+        "url": "https://www.cbc.ca/news/world/russia-putin-russian-cruise-missile-finland-9.7475785?cmp=rss",
+        "kicker": "AMERICAS & CANADA · DISPATCH",
+        "image_url": "https://i.cbc.ca/ais/d52789cd-c532-4721-bf53-4917176be459,1798482954496/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C519%2C6144%2C3456%29%3B",
+        "image_caption_en": "Photo: CBC News — A man speaks as he stands behind a podium and next to three blue flags.",
+        "image_caption_zh": "配图：CBC News",
         "perspectives": [
+          {
+            "source": "CNA",
+            "region": "SG",
+            "angle_zh": "Russia's Putin admits Finland missile incursion, blames technical fault",
+            "url": "https://www.channelnewsasia.com/world/russias-putin-admits-finland-missile-incursion-blames-technical-fault-6740201"
+          },
           {
             "source": "Al Jazeera",
             "region": "ME",
-            "angle_zh": "“背信弃义的袭击”：古巴与美国断绝外交关系",
-            "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/treacherous-attack-cuba-severs-diplomatic-ties-with-us?traffic_source=rss"
+            "angle_zh": "Russian strikes kill 8 in Ukraine as Putin confirms missile entered Finland",
+            "url": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland?traffic_source=rss"
           },
           {
-            "source": "France 24 (FR)",
-            "region": "FR",
-            "angle_zh": "对古巴的袭击：唐纳德·特朗普吹嘘取得了全面成功",
-            "url": "https://www.france24.com/fr/vid%C3%A9o/20261228-frappes-sur-cuba-donald-trump-se-vante-d-un-succ%C3%A8s-total"
-          },
-          {
-            "source": "Radio-Canada",
-            "region": "CA",
-            "angle_zh": "美国袭击古巴：特朗普威胁要“到底”",
-            "url": "https://ici.radio-canada.ca/info/en-direct/1014768/trump-frappe-cuba-etats-unis-missile-drone"
+            "source": "Euronews",
+            "region": "EU",
+            "angle_zh": "Putin blames Finland missile incursion on 'technical malfunction,' Finnish president says",
+            "url": "https://www.euronews.com/2026/12/28/putin-blames-finland-missile-incursion-on-technical-malfunction-finnish-president-says"
           },
           {
             "source": "France 24",
             "region": "FR",
-            "angle_zh": "特朗普为袭击古巴提供了不断变化的理由",
-            "url": "https://www.france24.com/en/americas/20261228-trump-gives-shifting-justifications-for-cuba-strikes"
+            "angle_zh": "Putin blames 'malfunction', accepts 'responsibility' for Russian missile incursion into Finland",
+            "url": "https://www.france24.com/en/europe/20261228-putin-blames-technical-malfunction-russian-missile-finland-airspace-president-says"
           }
         ]
       },
       "sub_leads": [
         {
-          "id": "np-d0e912afc75b",
+          "id": "np-826555a120aa",
           "section": "americas",
           "region": "CA",
           "source": "CBC World",
-          "published_label": "just now",
+          "published_label": "2h ago",
           "lang": "en",
-          "title": "Putin apologizes to Finland president for Russian missile incursion, blames technical fault",
-          "title_zh": "普京就俄罗斯导弹入侵向芬兰总统道歉，归咎于技术故障",
-          "summary": "Russian President Vladimir Putin admitted on Monday that a Russian missile had violated Finland's airspace last week and he blamed the incident on a technical malfunction, the two nations said.",
-          "summary_zh": "两国表示，俄罗斯总统弗拉基米尔·普京周一承认，一枚俄罗斯导弹上周侵犯了芬兰领空，并将这一事件归咎于技术故障。",
-          "url": "https://www.cbc.ca/news/world/russia-putin-russian-cruise-missile-finland-9.7475785?cmp=rss",
+          "title": "What's the 'Donroe Doctrine,' the policy underpinning Trump's Cuba strikes?",
+          "title_zh": "What's the 'Donroe Doctrine,' the policy underpinning Trump's Cuba strikes?",
+          "summary": "As world leaders react to U.S. military strikes on Cuba, U.S. President Donald Trump has cited his administration's push to exert American dominance in the western hemisphere as part of his reasoning for the attack.",
+          "summary_zh": "As world leaders react to U.S. military strikes on Cuba, U.S. President Donald Trump has cited his administration's push to exert American dominance in the western hemisphere as part of his reasoning for the attack.",
+          "url": "https://www.cbc.ca/news/world/us-strikes-cuba-donroe-doctrine-9.7475552?cmp=rss",
           "kicker": "AMERICAS & CANADA · DISPATCH",
-          "image_url": "https://i.cbc.ca/ais/d52789cd-c532-4721-bf53-4917176be459,1798482954496/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C519%2C6144%2C3456%29%3B",
-          "image_caption_en": "Photo: CBC World — A man speaks as he stands behind a podium and next to three blue flags.",
+          "image_url": "https://i.cbc.ca/ais/bb6bf26e-de53-49c8-becc-a871a8b87b42,1798465504181/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C542%2C5532%2C3111%29%3B",
+          "image_caption_en": "Photo: CBC World — People inspect damage to a shipyard.",
           "image_caption_zh": "配图：CBC World"
         },
         {
@@ -106,69 +106,53 @@
           "image_caption_zh": "配图：France 24"
         },
         {
-          "id": "np-77c3df5bfded",
+          "id": "np-47b10329d22b",
           "section": "world",
           "region": "US",
-          "source": "NPR World",
-          "published_label": "2h ago",
+          "source": "New York Times",
+          "published_label": "6h ago",
           "lang": "en",
-          "title": "Photos: See the aftermath and reaction to U.S. strikes on Cuba",
-          "title_zh": "照片：了解美国袭击古巴的后果和反应",
-          "summary": "President Trump said the U.S. military attacked and destroyed a Cuban drone facility and naval shipyard at the port of Havana.",
-          "summary_zh": "特朗普总统表示，美国军方袭击并摧毁了古巴位于哈瓦那港的无人机设施和海军造船厂。",
-          "url": "https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba",
+          "title": "Bangladesh’s Former Leader Sheikh Hasina Attempts Return From Exile, Her Party Says",
+          "title_zh": "孟加拉国前领导人谢赫哈西娜试图从流亡中返回，她的政党称",
+          "summary": "Sheikh Hasina, who fled to India in 2024 following a student-led revolution, arrived at a border town with great fanfare but could not cross into her homeland.",
+          "summary_zh": "Sheikh Hasina, who fled to India in 2024 following a student-led revolution, arrived at a border town with great fanfare but could not cross into her homeland.",
+          "url": "https://www.nytimes.com/2026/12/28/world/asia/bangladesh-sheikh-hasina-prime-minister-return.html",
           "kicker": "WORLD · LEAD DISPATCH",
-          "image_url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/4574x3050+0+0/resize/4574x3050!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F4c%2F63%2F3ef3fc804aef9fbb5a528e470cc0%2Fap26362465235142.jpg",
-          "image_caption_en": "Photo: NPR World — Military personnel inspect the damage at a naval shipyard hit by U.S. strikes in Havana, Cuba, on Monday.",
-          "image_caption_zh": "配图：NPR World"
+          "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/28int-bangladesh-hasina-clmz/28int-bangladesh-hasina-clmz-mediumSquareAt3X.jpg",
+          "image_caption_en": "Photo: New York Times",
+          "image_caption_zh": "配图：New York Times"
         }
       ],
       "world_wire": [
         {
-          "id": "np-71403aed6563",
-          "section": "world",
-          "region": "US",
-          "source": "New York Times",
-          "published_label": "4h ago",
-          "lang": "en",
-          "title": "Why Trump has Struggled to Find a Compliant New Leader in Cuba",
-          "title_zh": "特朗普为何难以在古巴寻找顺从的新领导人",
-          "summary": "Administration officials have pressed spy agencies to identify a potential leader who could take power.",
-          "summary_zh": "政府官员已向间谍机构施压，要求找出一位可能掌权的潜在领导人。",
-          "url": "https://www.nytimes.com/2026/12/28/world/americas/trump-cuba-leader.html",
-          "image_url": "https://static01.nyt.com/images/2026/12/28/world/28int-cuba-live-whos-next-0001/28int-cuba-live-whos-next-0001-mediumSquareAt3X.jpg",
-          "image_caption_en": "Photo: New York Times",
-          "image_caption_zh": "配图：New York Times"
-        },
-        {
-          "id": "np-73322dbf8b1e",
+          "id": "np-41681ddcc4df",
           "section": "asia",
           "region": "FR",
           "source": "RFI 中文",
-          "published_label": "2h ago",
+          "published_label": "6h ago",
           "lang": "zh",
-          "title": "特朗普:古巴是外国势力针对美国进行间谍等威胁活动的\"基地\"",
-          "title_zh": "特朗普:古巴是外国势力针对美国进行间谍等威胁活动的\"基地\"",
-          "summary": "周一，唐纳德·特朗普在其下令对古巴实施空袭数小时后，于海湖庄园举行记者会时称，多年来，古巴已成为“外国势力针对美国进行间谍活动及其他威胁性活动的基地”。",
-          "summary_zh": "周一，唐纳德·特朗普在其下令对古巴实施空袭数小时后，于海湖庄园举行记者会时称，多年来，古巴已成为“外国势力针对美国进行间谍活动及其他威胁性活动的基地”。",
-          "url": "https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261228-%E7%89%B9%E6%9C%97%E6%99%AE-%E5%8F%A4%E5%B7%B4%E6%98%AF%E5%A4%96%E5%9B%BD%E5%8A%BF%E5%8A%9B%E9%92%88%E5%AF%B9%E7%BE%8E%E5%9B%BD%E8%BF%9B%E8%A1%8C%E9%97%B4%E8%B0%8D%E7%AD%89%E5%A8%81%E8%83%81%E6%B4%BB%E5%8A%A8%E7%9A%84-%E5%9F%BA%E5%9C%B0",
-          "image_url": "https://s.rfi.fr/media/display/6591a120-02ce-11f2-bbf8-b345180e84f4/w:1024/p:16x9/Capture-d-%C3%A9cran-2026-12-28-155127.png",
+          "title": "中国谴责美国管制芯片出口立法“严重损害双边关系”重申“坚决反制”",
+          "title_zh": "中国谴责美国管制芯片出口立法“严重损害双边关系”重申“坚决反制”",
+          "summary": "美国国会本月通过了一项旨在收紧半导体出口规定的法案后，中国政府周一表示，华盛顿的贸易政策不仅损害了其自身盟友的利益，还扰乱了全球供应链。美国总统特朗普周日表示，他不会签署该法案，但会任由其生效。他形容该法案“具有敌意和侮辱性”，可能重燃中美贸易战。",
+          "summary_zh": "美国国会本月通过了一项旨在收紧半导体出口规定的法案后，中国政府周一表示，华盛顿的贸易政策不仅损害了其自身盟友的利益，还扰乱了全球供应链。美国总统特朗普周日表示，他不会签署该法案，但会任由其生效。他形容该法案“具有敌意和侮辱性”，可能重燃中美贸易战。",
+          "url": "https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261228-%E4%B8%AD%E5%9B%BD%E8%B0%B4%E8%B4%A3%E7%BE%8E%E5%9B%BD%E7%AE%A1%E5%88%B6%E8%8A%AF%E7%89%87%E5%87%BA%E5%8F%A3%E7%AB%8B%E6%B3%95-%E4%B8%A5%E9%87%8D%E6%8D%9F%E5%AE%B3%E5%8F%8C%E8%BE%B9%E5%85%B3%E7%B3%BB-%E9%87%8D%E7%94%B3-%E5%9D%9A%E5%86%B3%E5%8F%8D%E5%88%B6",
+          "image_url": "https://s.rfi.fr/media/display/eb68bac2-ed6b-11f1-9bda-1991d4929b54/w:1024/p:16x9/AP23096307315136.jpg",
           "image_caption_en": "Photo: RFI 中文",
           "image_caption_zh": "配图：RFI 中文"
         },
         {
-          "id": "np-3a75c22c9bab",
+          "id": "np-96e20c08b630",
           "section": "world",
           "region": "UK",
           "source": "BBC World",
-          "published_label": "8h ago",
+          "published_label": "10h ago",
           "lang": "en",
-          "title": "Ousted PM Sheikh Hasina vows to try again after failed attempt to return to Bangladesh",
-          "title_zh": "被驱逐的总理谢赫·哈西娜在试图返回孟加拉国失败后发誓要再次尝试",
-          "summary": "Despite facing a death sentence, the 79-year-old leader has said she wants to return from exile.",
-          "summary_zh": "尽管面临死刑，这位79岁的领导人仍表示她想结束流亡归来。",
-          "url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss",
-          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/c338/live/5db2aeb0-02a4-11f2-842d-97e6dbca8917.jpg",
+          "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+          "title_zh": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+          "summary": "Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.",
+          "summary_zh": "Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.",
+          "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/200f/live/e2ddc060-0241-11f2-8b00-e3013bf1b2ff.jpg",
           "image_caption_en": "Photo: BBC World",
           "image_caption_zh": "配图：BBC World"
         },
@@ -189,33 +173,52 @@
           "image_caption_zh": "配图：CBC News"
         },
         {
-          "id": "np-bc2195dcea85",
-          "section": "europe",
-          "region": "FR",
-          "source": "France 24",
+          "id": "np-d847c2c510d9",
+          "section": "world",
+          "region": "US",
+          "source": "New York Times",
           "published_label": "3h ago",
           "lang": "en",
-          "title": "🔴 Live: Trump says US military objective ‘has been accomplished’, warns Cuba not to retaliate",
-          "title_zh": "🔴直播：特朗普称美国军事目标“已经完成”，警告古巴不要报复",
-          "summary": "",
-          "summary_zh": "",
-          "url": "https://www.france24.com/en/americas/20261228-us-military-launches-a-precision-strike-against-cuba-trump-announces"
+          "title": "Attacks on Arab Citizens by Israeli Protesters Create Climate of Fear",
+          "title_zh": "Attacks on Arab Citizens by Israeli Protesters Create Climate of Fear",
+          "summary": "A spate of violence, mostly during antigovernment protests encouraged by former Prime Minister Benjamin Netanyahu, has left some Arabs afraid for their lives.",
+          "summary_zh": "A spate of violence, mostly during antigovernment protests encouraged by former Prime Minister Benjamin Netanyahu, has left some Arabs afraid for their lives.",
+          "url": "https://www.nytimes.com/2026/12/28/world/middleeast/arab-citizen-attacks-israeli-protesters.html",
+          "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/28int-israel-protests-arab-top-lwbq/28int-israel-protests-arab-top-lwbq-mediumSquareAt3X.jpg",
+          "image_caption_en": "Photo: New York Times",
+          "image_caption_zh": "配图：New York Times"
         },
         {
-          "id": "np-3f31eb846175",
+          "id": "np-fc8b9e2f9f08",
           "section": "world",
-          "region": "SG",
-          "source": "CNA",
-          "published_label": "7h ago",
+          "region": "US",
+          "source": "NPR World",
+          "published_label": "9h ago",
           "lang": "en",
-          "title": "Cuban President Diaz-Canel rejects US justification for strike, says military ready to respond",
-          "title_zh": "古巴总统迪亚斯-卡内尔拒绝美国发动袭击的理由，称军方已做好回应准备",
-          "summary": "Cuba’s armed forces are “fully combat-ready and prepared to repel any aggression\", says President Miguel Diaz-Canel.",
-          "summary_zh": "总统米格尔·迪亚斯-卡内尔表示，古巴武装部队“已做好充分战斗准备，准备击退任何侵略”。",
-          "url": "https://www.channelnewsasia.com/world/cuba-rejects-united-states-military-strikes-respond-6739606",
-          "image_url": "https://dam.mediacorp.sg/image/upload/s--qrcpdXqQ--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/28/2026-12-28t104101z_1072041147_rc2ygpa5p6vt_rtrmadp_3_cuba-crisis-usa.JPG?itok=88JmMhJe",
-          "image_caption_en": "Photo: CNA",
-          "image_caption_zh": "配图：CNA"
+          "title": "War-weary Americans grow less willing to defend Taiwan against a possible Chinese attack",
+          "title_zh": "War-weary Americans grow less willing to defend Taiwan against a possible Chinese attack",
+          "summary": "Amid the wars, data shows Americans' support for direct intervention in a potential Chinese invasion of Taiwan dropped this year. Though overall support stays high, experts cite conflict fatigue.",
+          "summary_zh": "Amid the wars, data shows Americans' support for direct intervention in a potential Chinese invasion of Taiwan dropped this year. Though overall support stays high, experts cite conflict fatigue.",
+          "url": "https://www.npr.org/2026/12/28/nx-s1-6085695/poll-americans-support-for-u-s-involvement-in-china-taiwan-conflict-has-dropped",
+          "image_url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/6000x4000+0+0/resize/6000x4000!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F84%2Fd1%2Ffe401bb749bd872973d321837246%2Freservist-military-drills-2.png",
+          "image_caption_en": "Photo: NPR World — FILE - Taiwanese reservists participate in Han Kuang annual military exercises across Taiwan in 2025.",
+          "image_caption_zh": "配图：NPR World"
+        },
+        {
+          "id": "np-a8386a8df2b4",
+          "section": "europe",
+          "region": "EU",
+          "source": "Euronews",
+          "published_label": "19m ago",
+          "lang": "en",
+          "title": "Cameroon: Death toll rises to 21 after crowd crush before French rap star’s concert",
+          "title_zh": "喀麦隆：法国说唱明星演唱会前人群拥挤，死亡人数上升至21人",
+          "summary": "Abandoned shoes and personal belongings lay scattered outside Yaoundé’s Military Stadium on Sunday 27 December 2026, the day after a deadly crowd crush ahead of a concert by a French rap star. At least 21 people were killed and 31 others injured, according to a provisional government toll.",
+          "summary_zh": "2026 年 12 月 27 日星期日，在法国说唱明星的一场音乐会前，人群拥挤不堪，导致雅温得军事体育场外散落着被遗弃的鞋子和个人物品。据政府临时统计，至少 21 人死亡、31 人受伤。",
+          "url": "https://www.euronews.com/video/2026/12/28/cameroon-death-toll-rises-to-21-after-crowd-crush-before-french-rap-stars-concert",
+          "image_url": "https://images.euronews.com/articles/stories/10/05/08/92/1200x675_cmsv2_4b2c7829-d4eb-5395-913f-51ba9b2827b2-10050892.jpg",
+          "image_caption_en": "Photo: Euronews",
+          "image_caption_zh": "配图：Euronews"
         }
       ],
       "analysis": [
@@ -241,7 +244,7 @@
           "section": "business_tech",
           "region": "GLOBAL",
           "source": "BBC Science",
-          "published_label": "4h ago",
+          "published_label": "5h ago",
           "lang": "en",
           "title": "'Fireball' meteor shower to end the year and start 2027",
           "title_zh": "“火球”流星雨将于今年结束并于 2027 年开始",
@@ -257,34 +260,34 @@
       "desks": {
         "china": [
           {
-            "id": "np-6ebbf363b6bc",
+            "id": "np-bba94c30c7b5",
             "section": "china",
             "region": "HK",
             "source": "SCMP China",
-            "published_label": "5h ago",
+            "published_label": "11h ago",
             "lang": "en",
-            "title": "US chip bill poised to test China ties, with or without Trump’s signature: analysts",
-            "title_zh": "分析人士认为，无论特朗普签署与否，美国芯片法案都将考验中国关系",
-            "summary": "A new American chip export control law will test the Sino-US strategic stability built over four summits this year, even if it does not derail bilateral ties in the short term, according to Chinese observers. And US President Donald Trump’s vow not to sign the bill to avoid a clash with Congress and shift the blame to lawmakers would not soften Beijing’s response if the law was enforced, they added. On Sunday, Trump wrote on social media that he would “allow” the Export Controls Modernisation...",
-            "summary_zh": "中国观察人士表示，美国新的芯片出口管制法将考验今年四次峰会所建立的中美战略稳定性，即使它不会在短期内破坏双边关系。他们补充说，美国总统唐纳德·特朗普誓言不签署该法案，以避免与国会发生冲突，并将责任归咎于立法者，如果该法律得到执行，北京的反应不会软化。周日，特朗普在社交媒体上写道，他将“允许”出口管制现代化……",
-            "url": "https://www.scmp.com/news/china/diplomacy/article/3379581/us-chip-bill-poised-test-china-ties-or-without-trumps-signature-analysts",
-            "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/28/74209278-b479-4ef8-9462-e42139ec12e6_cdd62ff3.jpg?itok=KmCr4n-U&v=1798460276",
+            "title": "SCMP Plus’ year in review 2026: US-China relations",
+            "title_zh": "SCMP Plus’ year in review 2026: US-China relations",
+            "summary": "An unprecedented four face-to-face meetings between US President Donald Trump and Chinese President Xi Jinping anchored bilateral relations in 2026. The two leaders preserved a fragile trade truce brokered in Busan, South Korea, in October 2025 but deferred the resolution of disputes on core issues, from tariffs to frontier artificial intelligence (AI) models and energy markets. The impact of the Iran war and curbs on Chinese companies’ use of advanced Nvidia chips tested ties. While a...",
+            "summary_zh": "An unprecedented four face-to-face meetings between US President Donald Trump and Chinese President Xi Jinping anchored bilateral relations in 2026. The two leaders preserved a fragile trade truce brokered in Busan, South Korea, in October 2025 but deferred the resolution of disputes on core issues, from tariffs to frontier artificial intelligence (AI) models and energy markets. The impact of the Iran war and curbs on Chinese companies’ use of advanced Nvidia chips tested ties. While a...",
+            "url": "https://www.scmp.com/plus/news/china/diplomacy/article/3379535/scmp-plus-year-review-2026-us-china-relations",
+            "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/28/cc123fcd-81fc-4ca2-bd3f-5b2794b2a790_28d603da.jpg?itok=LTHU5Ftd&v=1798443917",
             "image_caption_en": "Photo: SCMP China",
             "image_caption_zh": "配图：SCMP China"
           },
           {
-            "id": "np-4082e4abe97d",
+            "id": "np-943f7d0caa9c",
             "section": "china",
             "region": "FR",
             "source": "RFI 中国",
-            "published_label": "21h ago",
+            "published_label": "5h ago",
             "lang": "zh",
-            "title": "美国芯片出口限制下 中国AI企业加快采用华为芯片",
-            "title_zh": "美国芯片出口限制下 中国AI企业加快采用华为芯片",
-            "summary": "随着美国持续收紧对华先进芯片出口限制，深度求索（DeepSeek）、月之暗面（Moonshot）等中国人工智能企业正加强与国内芯片供应商的合作，加快采用华为芯片开展人工智能技术研发，以减少对美国芯片的依赖。不过，中国企业在芯片性能和生产规模方面与美国业界仍存在显著差距。",
-            "summary_zh": "随着美国持续收紧对华先进芯片出口限制，深度求索（DeepSeek）、月之暗面（Moonshot）等中国人工智能企业正加强与国内芯片供应商的合作，加快采用华为芯片开展人工智能技术研发，以减少对美国芯片的依赖。不过，中国企业在芯片性能和生产规模方面与美国业界仍存在显著差距。",
-            "url": "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261227-%E7%BE%8E%E5%9B%BD%E8%8A%AF%E7%89%87%E5%87%BA%E5%8F%A3%E9%99%90%E5%88%B6%E4%B8%8B-%E4%B8%AD%E5%9B%BDai%E4%BC%81%E4%B8%9A%E5%8A%A0%E5%BF%AB%E9%87%87%E7%94%A8%E5%8D%8E%E4%B8%BA%E8%8A%AF%E7%89%87",
-            "image_url": "https://s.rfi.fr/media/display/28a0c45e-023c-11f2-b280-c96e65c7c051/w:1024/p:16x9/2026-12-18T052504Z-1884232556-RC2GFMAV79AK-RTRMADP-3-HUAWEI-CHIPS.jpg",
+            "title": "中国杭州一名男青年驾车冲向人群致多人受伤",
+            "title_zh": "中国杭州一名男青年驾车冲向人群致多人受伤",
+            "summary": "法新社12月28日消息，中国杭州当天发生一起汽车冲撞人群事件，造成多人受伤，其中两人伤势严重。",
+            "summary_zh": "法新社12月28日消息，中国杭州当天发生一起汽车冲撞人群事件，造成多人受伤，其中两人伤势严重。",
+            "url": "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261228-%E4%B8%AD%E5%9B%BD%E6%9D%AD%E5%B7%9E%E4%B8%80%E5%90%8D%E7%94%B7%E9%9D%92%E5%B9%B4%E9%A9%BE%E8%BD%A6%E5%86%B2%E5%90%91%E4%BA%BA%E7%BE%A4%E8%87%B4%E5%A4%9A%E4%BA%BA%E5%8F%97%E4%BC%A4",
+            "image_url": "https://s.rfi.fr/media/display/1b84bc42-02c5-11f2-bcc1-dda51d11c6f2/w:1024/p:16x9/Chine-Hangzhou-la-voiture-b%C3%A9lier-a-fait-des-bless%C3%A9s-2026-12-28-144019.png",
             "image_caption_en": "Photo: RFI 中国",
             "image_caption_zh": "配图：RFI 中国"
           },
@@ -305,22 +308,6 @@
             "image_caption_zh": "配图：Sixth Tone"
           },
           {
-            "id": "np-6299c3bf9b5a",
-            "section": "china",
-            "region": "US",
-            "source": "NYT 中文",
-            "published_label": "6d ago",
-            "lang": "zh",
-            "title": "袭击美军的伊朗无人机中发现英伟达芯片",
-            "title_zh": "袭击美军的伊朗无人机中发现英伟达芯片",
-            "summary": "美国在1995年就禁止向伊朗出售芯片。调查发现这些芯片由中间商通过东南亚和中国的销售网络于今年运往伊朗。这一发现再次凸显了芯片走私猖獗的程度，加剧了担忧。 Nicole Tung for The New York Times 这是一块曾用于乌克兰战场上俄罗斯人工智能无人机的英伟达Jetson Orin模块。尽管美国禁止向伊朗出售芯片，伊朗制造的无人机中还是发现了英伟达芯片。",
-            "summary_zh": "美国在1995年就禁止向伊朗出售芯片。调查发现这些芯片由中间商通过东南亚和中国的销售网络于今年运往伊朗。这一发现再次凸显了芯片走私猖獗的程度，加剧了担忧。 Nicole Tung for The New York Times 这是一块曾用于乌克兰战场上俄罗斯人工智能无人机的英伟达Jetson Orin模块。尽管美国禁止向伊朗出售芯片，伊朗制造的无人机中还是发现了英伟达芯片。",
-            "url": "https://cn.nytimes.com/technology/20261223/us-chips-iranian-drones/?utm_source=RSS",
-            "image_url": "https://static01.nyt.com/images/2026/12/23/multimedia/IRAN-CHIPS-1-ljwq/IRAN-CHIPS-1-ljwq-articleLarge.jpg",
-            "image_caption_en": "Photo: NYT 中文 — 这是一块曾用于乌克兰战场上俄罗斯人工智能无人机的英伟达Jetson Orin模块。尽管美国禁止向伊朗出售芯片，伊朗制造的无人机中还是发现了英伟达芯片。 Nicole Tung for The New York Times",
-            "image_caption_zh": "配图：NYT 中文"
-          },
-          {
             "id": "np-7d44b8e6ab35",
             "section": "china",
             "region": "UK",
@@ -335,6 +322,22 @@
             "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/e9b7/live/60f9b700-006d-11f2-857b-116d6e26972c.jpg",
             "image_caption_en": "Photo: BBC China",
             "image_caption_zh": "配图：BBC China"
+          },
+          {
+            "id": "np-a0e5925d78e6",
+            "section": "china",
+            "region": "US",
+            "source": "NYT 中文",
+            "published_label": "4d ago",
+            "lang": "zh",
+            "title": "美国企业担心中国会再次切断稀土供应",
+            "title_zh": "美国企业担心中国会再次切断稀土供应",
+            "summary": "美国国会通过收紧芯片出口的法案，让美中之间脆弱的贸易休战面临考验。北京威胁若该法案正式成为法律将“予以反制”，一些美国企业担忧中国可能会再次切断稀土供应。 Maxim Shemetov/Reuters 中国国家博物馆展出的稀土材料。美国制造商正在落实替代来源，以应对中国可能切断稀土和磁体出口的情况。",
+            "summary_zh": "美国国会通过收紧芯片出口的法案，让美中之间脆弱的贸易休战面临考验。北京威胁若该法案正式成为法律将“予以反制”，一些美国企业担忧中国可能会再次切断稀土供应。 Maxim Shemetov/Reuters 中国国家博物馆展出的稀土材料。美国制造商正在落实替代来源，以应对中国可能切断稀土和磁体出口的情况。",
+            "url": "https://cn.nytimes.com/business/20261224/us-manufacturers-rare-earths-china/?utm_source=RSS",
+            "image_url": "https://static01.nyt.com/images/2026/12/23/multimedia/00biz-rare-earths-01-jgbh/00biz-rare-earths-01-jgbh-articleLarge.jpg",
+            "image_caption_en": "Photo: NYT 中文 — 中国国家博物馆展出的稀土材料。美国制造商正在落实替代来源，以应对中国可能切断稀土和磁体出口的情况。 Maxim Shemetov/Reuters",
+            "image_caption_zh": "配图：NYT 中文"
           },
           {
             "id": "np-34226eba0e51",
@@ -355,87 +358,55 @@
         ],
         "asia": [
           {
-            "id": "np-9dc0ae9eccf5",
-            "section": "asia",
-            "region": "FR",
-            "source": "RFI 中文",
-            "published_label": "3h ago",
-            "lang": "zh",
-            "title": "孟加拉国被罢黜的前总理谢赫·哈西娜抵印度边境试图步行过境返国",
-            "title_zh": "孟加拉国被罢黜的前总理谢赫·哈西娜抵印度边境试图步行过境返国",
-            "summary": "孟加拉国被罢黜的前总理谢赫·哈西娜承诺结束在印度的流亡返回祖国，并于今天周一抵达印度边境，准备徒步进入孟加拉国，尽管她已被本国法院缺席判处死刑。这一前景加剧了孟加拉国的政治紧张局势，并引发了暴力动乱。",
-            "summary_zh": "孟加拉国被罢黜的前总理谢赫·哈西娜承诺结束在印度的流亡返回祖国，并于今天周一抵达印度边境，准备徒步进入孟加拉国，尽管她已被本国法院缺席判处死刑。这一前景加剧了孟加拉国的政治紧张局势，并引发了暴力动乱。",
-            "url": "https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261228-%E5%AD%9F%E5%8A%A0%E6%8B%89%E5%9B%BD%E8%A2%AB%E7%BD%A2%E9%BB%9C%E7%9A%84%E5%89%8D%E6%80%BB%E7%90%86%E8%B0%A2%E8%B5%AB%C2%B7%E5%93%88%E8%A5%BF%E5%A8%9C%E6%8A%B5%E5%8D%B0%E5%BA%A6%E8%BE%B9%E5%A2%83%E8%AF%95%E5%9B%BE%E6%AD%A5%E8%A1%8C%E8%BF%87%E5%A2%83%E8%BF%94%E5%9B%BD",
-            "image_url": "https://s.rfi.fr/media/display/1332f10a-029b-11f2-b7fd-93f4f5b28d02/w:1024/p:16x9/2026-12-28T061013Z-53267704-RC2TGPAFULFB-RTRMADP-3-BANGLADESH-POLITICS-HASINA.jpg",
-            "image_caption_en": "Photo: RFI 中文",
-            "image_caption_zh": "配图：RFI 中文"
-          },
-          {
-            "id": "np-68acddfdac8d",
+            "id": "np-484f0334a551",
             "section": "asia",
             "region": "SG",
             "source": "CNA Asia",
-            "published_label": "15h ago",
+            "published_label": "5h ago",
             "lang": "en",
-            "title": "Hundreds gather in Indian city ahead of Hasina's planned return to Bangladesh",
-            "title_zh": "在哈西娜计划返回孟加拉国之前，数百人聚集在印度城市",
-            "summary": "Fakir Mohammad Shahin, an Awami League activist, said that her supporters were willing to lay down their lives for the sake of their \"motherland\".",
-            "summary_zh": "人民联盟活动人士法基尔·穆罕默德·沙欣表示，她的支持者愿意为了“祖国”而献出生命。",
-            "url": "https://www.channelnewsasia.com/asia/sheikh-hasina-planned-return-bangladesh-india-6738931",
-            "image_url": "https://dam.mediacorp.sg/image/upload/s--lYrs_Rmx--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-28T054932Z_4_LYNXMPEMBR04E_RTROPTP_3_BANGLADESH-POLITICS-HASINA.JPG?itok=uvK79jvJ",
+            "title": "Multiple people injured after car 'accident' in China's Hangzhou, local police say",
+            "title_zh": "Multiple people injured after car 'accident' in China's Hangzhou, local police say",
+            "summary": "Videos circulating on social media showed a car ploughing through a busy pedestrian crossing in the eastern Chinese city of Hangzhou.",
+            "summary_zh": "Videos circulating on social media showed a car ploughing through a busy pedestrian crossing in the eastern Chinese city of Hangzhou.",
+            "url": "https://www.channelnewsasia.com/east-asia/hangzhou-china-car-accident-pedestrian-crossing-6739776",
+            "image_url": "https://dam.mediacorp.sg/image/upload/s--q-Gh8kBg--/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/28/x-taipingjiezong.mp4_.00_00_02_12.still002.jpg?itok=-WtMuu1U",
             "image_caption_en": "Photo: CNA Asia",
             "image_caption_zh": "配图：CNA Asia"
           },
           {
-            "id": "np-3651bbfa1807",
+            "id": "np-f530917aa2bd",
+            "section": "asia",
+            "region": "APAC",
+            "source": "BBC Asia",
+            "published_label": "8h ago",
+            "lang": "en",
+            "title": "Indian-administered Kashmir sees heaviest snowfall in a decade",
+            "title_zh": "印控克什米尔遭遇十年来最大降雪",
+            "summary": "Snowfall in Indian-administered Kashmir has exceeded the total recorded in any winter over the past decade, the weather department says.",
+            "summary_zh": "气象部门表示，印控克什米尔地区的降雪量已超过过去十年中任何一个冬季的降雪总量。",
+            "url": "https://www.bbc.co.uk/news/videos/cqj9914kk88ko?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/3778/live/f7066630-028e-11f2-857b-116d6e26972c.jpg",
+            "image_caption_en": "Photo: BBC Asia",
+            "image_caption_zh": "配图：BBC Asia"
+          },
+          {
+            "id": "np-bcb3862d3f62",
             "section": "asia",
             "region": "APAC",
             "source": "BBC 中文",
-            "published_label": "18h ago",
+            "published_label": "10h ago",
             "lang": "zh",
-            "title": "2026中國年終回顧：高層反腐、習特會晤、經濟與就業",
-            "title_zh": "2026中國年終回顧：高層反腐、習特會晤、經濟與就業",
-            "summary": "2026年，中國在內政與外交上經歷多重變化。 國內，國家主席習近平持續推進反腐運動，整肅深入軍隊及地方高層；經濟方面，中國出口和高技術產業保持韌性，房地產和內需疲弱、青年就業壓力仍然突出。 外交上，習近平與美國總統特朗普（Donald Trump；川普）四度會晤，中美關係在緩和與競爭之間拉鋸，在關稅、芯片及台灣等問題上仍存在分歧。 2026年是 「十五五」 規劃開局之年，北京加快推動科技自主及產業升級，尋找新的經濟增長動力。",
-            "summary_zh": "2026年，中國在內政與外交上經歷多重變化。 國內，國家主席習近平持續推進反腐運動，整肅深入軍隊及地方高層；經濟方面，中國出口和高技術產業保持韌性，房地產和內需疲弱、青年就業壓力仍然突出。 外交上，習近平與美國總統特朗普（Donald Trump；川普）四度會晤，中美關係在緩和與競爭之間拉鋸，在關稅、芯片及台灣等問題上仍存在分歧。 2026年是 「十五五」 規劃開局之年，北京加快推動科技自主及產業升級，尋找新的經濟增長動力。",
-            "url": "https://www.bbc.com/zhongwen/articles/cmlyyv9ekldno/trad?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/5e59/live/dbc10ef0-fe99-11f1-a986-a1980be45793.jpg",
+            "title": "香港資料外洩事故激增，AI如何改變網絡攻擊？",
+            "title_zh": "香港資料外洩事故激增，AI如何改變網絡攻擊？",
+            "summary": "圖像來源， Vernon Yuen/Nexpher Images via Getty Images 自2026年年末，香港多個機構接連出現個人資料外洩事故，涉及數十間公私營機構、數百萬的個人資料遭到外洩。 資料顯示，接獲通報的外洩事故較去年同期增加逾五成，有接近一半涉及黑客入侵。 專家向BBC中文分析，自人工智能代理（AI Agent，又稱AI智能體）於今年開始盛行後，使用者只需要下達簡單指令，便可自動執行網絡攻擊的工作，使成本急劇降低。",
+            "summary_zh": "圖像來源， Vernon Yuen/Nexpher Images via Getty Images 自2026年年末，香港多個機構接連出現個人資料外洩事故，涉及數十間公私營機構、數百萬的個人資料遭到外洩。 資料顯示，接獲通報的外洩事故較去年同期增加逾五成，有接近一半涉及黑客入侵。 專家向BBC中文分析，自人工智能代理（AI Agent，又稱AI智能體）於今年開始盛行後，使用者只需要下達簡單指令，便可自動執行網絡攻擊的工作，使成本急劇降低。",
+            "url": "https://www.bbc.com/zhongwen/articles/c9zrrlmk304yo/trad?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/39bb/live/94e80810-026a-11f2-a480-7960d0b593a5.jpg",
             "image_caption_en": "Photo: BBC 中文",
             "image_caption_zh": "配图：BBC 中文"
           }
         ],
         "europe": [
-          {
-            "id": "np-b0155cd323fc",
-            "section": "europe",
-            "region": "FR",
-            "source": "France 24",
-            "published_label": "2h ago",
-            "lang": "en",
-            "title": "No, Israel isn’t getting ready to ban Christianity",
-            "title_zh": "不，以色列还没有准备好禁止基督教",
-            "summary": "A series of posts that garnered more than a million views on X and Facebook after they were posted in early December 2026 claimed that Israel was planning to sentence people to prison for promoting Christianity. The posts featured a clip from a news report broadcast by the US TV channel Newsmax. However, these claims are lacking important context.",
-            "summary_zh": "2026 年 12 月初发布的一系列帖子在 X 和 Facebook 上获得了超过 100 万的浏览量，声称以色列计划对宣扬基督教的人判处监禁。这些帖子摘自美国电视频道 Newsmax 播出的新闻报道片段。然而，这些说法缺乏重要的背景。",
-            "url": "https://www.france24.com/en/middle-east/20261228-israel-ready-ban-christianity",
-            "image_url": "https://s.france24.com/media/display/2a31216c-02c1-11f2-b70c-216aed18483f/w:1024/p:16x9/bill-en-1.jpg",
-            "image_caption_en": "Photo: France 24",
-            "image_caption_zh": "配图：France 24"
-          },
-          {
-            "id": "np-a8386a8df2b4",
-            "section": "europe",
-            "region": "EU",
-            "source": "Euronews",
-            "published_label": "17m ago",
-            "lang": "en",
-            "title": "Cameroon: Death toll rises to 21 after crowd crush before French rap star’s concert",
-            "title_zh": "喀麦隆：法国说唱明星演唱会前人群拥挤，死亡人数上升至21人",
-            "summary": "Abandoned shoes and personal belongings lay scattered outside Yaoundé’s Military Stadium on Sunday 27 December 2026, the day after a deadly crowd crush ahead of a concert by a French rap star. At least 21 people were killed and 31 others injured, according to a provisional government toll.",
-            "summary_zh": "2026 年 12 月 27 日星期日，在法国说唱明星的一场音乐会前，人群拥挤不堪，导致雅温得军事体育场外散落着被遗弃的鞋子和个人物品。据政府临时统计，至少 21 人死亡、31 人受伤。",
-            "url": "https://www.euronews.com/video/2026/12/28/cameroon-death-toll-rises-to-21-after-crowd-crush-before-french-rap-stars-concert",
-            "image_url": "https://images.euronews.com/articles/stories/10/05/08/92/1200x675_cmsv2_4b2c7829-d4eb-5395-913f-51ba9b2827b2-10050892.jpg",
-            "image_caption_en": "Photo: Euronews",
-            "image_caption_zh": "配图：Euronews"
-          },
           {
             "id": "np-2bd33f48ddc6",
             "section": "europe",
@@ -449,6 +420,38 @@
             "summary_zh": "Meta 表示将上诉，称这一决定是基于对其产品和隐私保护的“错误评估”。",
             "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
             "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7a21/live/09aacc20-ff9e-11f1-857b-116d6e26972c.jpg",
+            "image_caption_en": "Photo: BBC Europe",
+            "image_caption_zh": "配图：BBC Europe"
+          },
+          {
+            "id": "np-d2cb343f848f",
+            "section": "europe",
+            "region": "EU",
+            "source": "Euronews",
+            "published_label": "18m ago",
+            "lang": "en",
+            "title": "Leverkusen apartment building collapse leaves at least two dead",
+            "title_zh": "Leverkusen apartment building collapse leaves at least two dead",
+            "summary": "After the collapse of a block of flats in Leverkusen, emergency services are mounting a major operation.",
+            "summary_zh": "After the collapse of a block of flats in Leverkusen, emergency services are mounting a major operation.",
+            "url": "https://www.euronews.com/2026/12/28/leverkusen-apartment-building-collapse-leaves-at-least-two-dead",
+            "image_url": "https://images.euronews.com/articles/stories/10/05/01/07/1200x675_cmsv2_7f751d63-ad24-5bab-a9b1-5cbec6e28d35-10050107.jpg",
+            "image_caption_en": "Photo: Euronews",
+            "image_caption_zh": "配图：Euronews"
+          },
+          {
+            "id": "np-d319eb6293f1",
+            "section": "europe",
+            "region": "EU",
+            "source": "BBC Europe",
+            "published_label": "4d ago",
+            "lang": "en",
+            "title": "Belgium's king uses Christmas message to call for end to political crisis",
+            "title_zh": "Belgium's king uses Christmas message to call for end to political crisis",
+            "summary": "King Philippe accuses \"partisan interests\" of prevailing over \"the common good\" in his speech following the resignation of the prime minister.",
+            "summary_zh": "King Philippe accuses \"partisan interests\" of prevailing over \"the common good\" in his speech following the resignation of the prime minister.",
+            "url": "https://www.bbc.co.uk/news/articles/c65yyrjn18vno?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/1155/live/9e1df120-ffb2-11f1-8339-b1ccc0a8b0b9.jpg",
             "image_caption_en": "Photo: BBC Europe",
             "image_caption_zh": "配图：BBC Europe"
           }
@@ -471,19 +474,19 @@
             "image_caption_zh": "配图：CBC News"
           },
           {
-            "id": "np-65b130e63543",
+            "id": "np-27cb5b2e5267",
             "section": "americas",
             "region": "CA",
             "source": "CBC Canada",
-            "published_label": "3h ago",
+            "published_label": "8h ago",
             "lang": "en",
-            "title": "PWHL star Marie-Philip Poulin named The Canadian Press female athlete of the year",
-            "title_zh": "PWHL 明星玛丽-菲利普·普林 (Marie-Philip Poulin) 被加拿大新闻社评为年度最佳女运动员",
-            "summary": "Marie-Philip Poulin, dubbed \"Captain Clutch\" for her performances in championship hockey games, has been named female athlete of the year by The Canadian Press.",
-            "summary_zh": "玛丽·菲利普·波林 (Marie-Philip Poulin) 因在曲棍球锦标赛中的出色表现而被称为“离合器队长”，被加拿大新闻社评为年度最佳女运动员。",
-            "url": "https://www.cbc.ca/sports/hockey/cp-female-athlete-of-year-marie-philip-poulin-9.7475623?cmp=rss",
-            "image_url": "https://i.cbc.ca/ais/7fa970fd-3967-417b-9d6f-ba5697618bca,1798470886711/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C410%2C5557%2C3125%29%3B",
-            "image_caption_en": "Photo: CBC Canada — A hockey player celebrates.",
+            "title": "Sask. residents still grappling with aftermath of spring, summer floods",
+            "title_zh": "Sask. residents still grappling with aftermath of spring, summer floods",
+            "summary": "Flooding impacted several communities in Saskatchewan this spring and summer, damaging homes and businesses, and isolating some communities due to washed out roads. Some are still dealing with the aftermath months after the waters receded.",
+            "summary_zh": "Flooding impacted several communities in Saskatchewan this spring and summer, damaging homes and businesses, and isolating some communities due to washed out roads. Some are still dealing with the aftermath months after the waters receded.",
+            "url": "https://www.cbc.ca/news/canada/saskatchewan/sask-residents-still-grappling-with-aftermath-of-floods-9.7462623?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/dd6b9b70-6df2-4f2b-a9c3-5add69e33e26,1797359208176/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C809%2C1536%2C864%29%3B",
+            "image_caption_en": "Photo: CBC Canada — The aftermath of flooding damage at Sydney Bassingthwaites pet grooming and boarding business in the RM of Connaught. The flooding forced t…",
             "image_caption_zh": "配图：CBC Canada"
           },
           {
@@ -606,157 +609,111 @@
       },
       "french_kiosque": [
         {
-          "id": "np-09d9adfaa7c1",
-          "section": "french",
-          "region": "FR",
-          "source": "Le Figaro",
-          "published_label": "just now",
-          "lang": "fr",
-          "title": "EN DIRECT - Cuba : le président cubain affirme qu’il «n’attaquera jamais» les États-Unis et accuse Trump de vouloir «exterminer» son pays",
-          "title_zh": "直播 - 古巴：古巴总统表示他“永远不会攻击”美国，并指责特朗普想要“消灭”他的国家",
-          "summary": "Les États-Unis ont frappé des cibles militaires dans le port de La Havane en pleine nuit, cherchant à éliminer un «important programme de drones», a annoncé lundi Donald Trump. Le président cubain a accusé lundi le gouvernement américain de chercher à «exterminer» son pays.",
-          "summary_zh": "唐纳德·特朗普周一宣布，美国半夜袭击了哈瓦那港的军事目标，试图消除“重大无人机计划”。古巴总统周一指责美国政府试图“消灭”他的国家。",
-          "url": "https://www.lefigaro.fr/international/en-direct-cuba-les-etats-unis-lance-une-premiere-frappe-a-la-havane-et-menacent-d-une-attaque-plus-puissante-20261228",
-          "kicker": "FR · Le Figaro",
-          "image_url": "https://i.f1g.fr/media/cms/3000x2000_crop/2026/12/28/ca23026146d10311a9c5c80cc296f56fb164374002aae6e927a74b92fe149a17.jpg",
-          "image_caption_en": "Photo: Le Figaro",
-          "image_caption_zh": "配图：Le Figaro",
-          "vocab": [
-            {
-              "fr": "gouvernement",
-              "zh": "政府"
-            },
-            {
-              "fr": "président",
-              "zh": "总统"
-            },
-            {
-              "fr": "direct",
-              "zh": "直接的"
-            }
-          ]
-        },
-        {
-          "id": "np-584c7448e1ae",
-          "section": "french",
-          "region": "CA",
-          "source": "Radio-Canada",
-          "published_label": "3h ago",
-          "lang": "fr",
-          "title": "Washington frappe des cibles militaires à La Havane et met en garde contre une riposte",
-          "title_zh": "华盛顿袭击哈瓦那军事目标并警告进行报复",
-          "summary": "Les États-Unis ont frappé des cibles militaires dans le port de La Havane à Cuba en pleine nuit.",
-          "summary_zh": "美国半夜袭击了古巴哈瓦那港的军事目标。",
-          "url": "https://ici.radio-canada.ca/article/info/2309729/cuba-etats-unis-attaque-cible-missile-drone-trump",
-          "kicker": "FR · Radio-Canada",
-          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/cuba-frappe-etats-unis-militaires-trump-havane-70765.jpg",
-          "image_caption_en": "Photo: Radio-Canada",
-          "image_caption_zh": "配图：Radio-Canada",
-          "vocab": [
-            {
-              "fr": "frappe",
-              "zh": "打击 / 袭击"
-            },
-            {
-              "fr": "washington",
-              "zh": "华盛顿"
-            },
-            {
-              "fr": "cibles",
-              "zh": "目标"
-            }
-          ]
-        },
-        {
-          "id": "np-587062bf9751",
+          "id": "np-f964b5ee23ad",
           "section": "french",
           "region": "FR",
           "source": "RFI",
-          "published_label": "1h ago",
+          "published_label": "7h ago",
           "lang": "fr",
-          "title": "Frappes américaines sur Cuba: «Le gouvernement cubain est prêt à tout négocier sauf sur sa domination politique»",
-          "title_zh": "美国对古巴的打击：“古巴政府已准备好进行一切谈判，除了政治统治”",
-          "summary": "Après des mois de menaces, les États-Unis ont annoncé lundi 28 décembre avoir mené plusieurs frappes aériennes sur Cuba. Selon Donald Trump, les frappes visaient à éliminer un « important programme de drones et de missiles ». Le président américain a indiqué quelques heures plus tard que son chef de la diplomatie, Marco Rubio, allait mener des discussions avec les dirigeants de Cuba. RFI a joint Thomas Posado, maître de conférences à l'université de Rouen Normandie et spécialiste de Cuba.",
-          "summary_zh": "经过数月的威胁后，美国于 12 月 28 日星期一宣布对古巴进行了数次空袭。唐纳德·特朗普表示，此次袭击的目的是消除“重大无人机和导弹计划”。几个小时后，美国总统表示，他的外交主管马可·卢比奥将与古巴领导人进行讨论。 RFI 联系了诺曼底鲁昂大学讲师、古巴问题专家托马斯·波萨多 (Thomas Posado)。",
-          "url": "https://www.rfi.fr/fr/%C3%A9conomie/20261228-frappes-am%C3%A9ricaines-sur-cuba-le-gouvernement-cubain-est-pr%C3%AAt-%C3%A0-tout-n%C3%A9gocier-sauf-sur-sa-domination-politique",
+          "title": "Liban: après les frappes israéliennes, le Hezbollah reprend sa mobilisation",
+          "title_zh": "Liban: après les frappes israéliennes, le Hezbollah reprend sa mobilisation",
+          "summary": "Après un répit de plusieurs mois, l’aviation israélienne a mené une série de raids dans l’est du Liban et dans le sud de Beyrouth, samedi 26 et dimanche 27 décembre, tuant notamment le chef militaire du Hezbollah, Mohammad Ali Charaf. Juste après la fin des funérailles, le mouvement de protestation du Hezbollah, suspendu pendant quelques heures le temps de ces célébrations, a repris de plus belle dans plusieurs régions du pays.",
+          "summary_zh": "Après un répit de plusieurs mois, l’aviation israélienne a mené une série de raids dans l’est du Liban et dans le sud de Beyrouth, samedi 26 et dimanche 27 décembre, tuant notamment le chef militaire du Hezbollah, Mohammad Ali Charaf. Juste après la fin des funérailles, le mouvement de protestation du Hezbollah, suspendu pendant quelques heures le temps de ces célébrations, a repris de plus belle dans plusieurs régions du pays.",
+          "url": "https://www.rfi.fr/fr/moyen-orient/20261228-liban-apr%C3%A8s-les-frappes-isra%C3%A9liennes-le-hezbollah-reprend-sa-mobilisation",
           "kicker": "FR · RFI",
-          "image_url": "https://s.rfi.fr/media/display/f6cc9bbc-02e3-11f2-a293-216aed18483f/w:1024/p:16x9/2026-12-28T171753Z-247831630-RC25HPAB0W73-RTRMADP-3-CUBA-CRISIS-USA.jpg",
+          "image_url": "https://s.rfi.fr/media/display/04b43eba-02a8-11f2-be08-c96e65c7c051/w:1024/p:16x9/AFP-20261227-AA-27122026-3100272-v1-MidRes-HezbollahSupportersSuspendRoadBlocka.jpg",
           "image_caption_en": "Photo: RFI",
           "image_caption_zh": "配图：RFI",
           "vocab": [
             {
-              "fr": "gouvernement",
-              "zh": "政府"
-            },
-            {
               "fr": "frappes",
               "zh": "打击 / 袭击"
-            },
-            {
-              "fr": "politique",
-              "zh": "政治 / 政策"
             }
           ]
         },
         {
-          "id": "np-2a45a206a29b",
+          "id": "np-c730ca2f310e",
+          "section": "french",
+          "region": "CA",
+          "source": "Radio-Canada",
+          "published_label": "11m ago",
+          "lang": "fr",
+          "title": "Le bilan des morts à Gaza atteint 75 000, selon le ministère de la Santé",
+          "title_zh": "Le bilan des morts à Gaza atteint 75 000, selon le ministère de la Santé",
+          "summary": "Ces morts sont « toutes directement liées aux opérations militaires menées par Israël », affirme-t-il.",
+          "summary_zh": "Ces morts sont « toutes directement liées aux opérations militaires menées par Israël », affirme-t-il.",
+          "url": "https://ici.radio-canada.ca/article/info/2309876/palestine-gaza-hamas-israel-bilan",
+          "kicker": "FR · Radio-Canada",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/gaza-bilan-palestine.jpg",
+          "image_caption_en": "Photo: Radio-Canada",
+          "image_caption_zh": "配图：Radio-Canada",
+          "vocab": [
+            {
+              "fr": "santé",
+              "zh": "健康 / 医疗"
+            },
+            {
+              "fr": "bilan",
+              "zh": "统计 / 伤亡结果"
+            }
+          ]
+        },
+        {
+          "id": "np-8688c2cc3f38",
+          "section": "french",
+          "region": "FR",
+          "source": "Franceinfo",
+          "published_label": "5m ago",
+          "lang": "fr",
+          "title": "Avec la suspicion de cyberattaque du système de traitement des contraventions, un \"délai de tolérance\" sera mis en place pour le paiement des amendes en ligne",
+          "title_zh": "Avec la suspicion de cyberattaque du système de traitement des contraventions, un \"délai de tolérance\" sera mis en place pour le paiement des amendes en ligne",
+          "summary": "\"La DGFiP et l'Agence nationale de traitement automatisé des infractions (ANTAI) travaillent de concert pour que les redevables ne soient pas pénalisés\", précise la Direction générale des finances publiques, sans mentionner la durée de ce délai.",
+          "summary_zh": "\"La DGFiP et l'Agence nationale de traitement automatisé des infractions (ANTAI) travaillent de concert pour que les redevables ne soient pas pénalisés\", précise la Direction générale des finances publiques, sans mentionner la durée de ce délai.",
+          "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/avec-la-suspicion-de-cyberattaque-du-systeme-de-traitement-des-contraventions-un-delai-de-tolerance-sera-mis-en-place-pour-le-paiement-des-amendes-en-ligne_8347574.html#xtor=RSS-3-[lestitres]",
+          "kicker": "FR · Franceinfo",
+          "image_url": "https://www.franceinfo.fr/pictures/w062-7WsCrnaBaBjJ9oHv66MQjY/0x195:4250x2584/432x243/filters:format(jpg)/2022/03/26/phpLKLZyG.jpg",
+          "image_caption_en": "Photo: Franceinfo",
+          "image_caption_zh": "配图：Franceinfo",
+          "vocab": []
+        },
+        {
+          "id": "np-5685caa17648",
           "section": "french",
           "region": "CA",
           "source": "Radio-Canada (Canada)",
-          "published_label": "4h ago",
+          "published_label": "6h ago",
           "lang": "fr",
-          "title": "Paiement électronique et cyberattaque, quels sont les dangers?",
-          "title_zh": "电子支付和网络攻击，有哪些危险？",
-          "summary": "Il y a quelques semaines, le gouvernement fédéral a recommandé aux Canadiens de conserver de l’argent comptant en cas de cyberattaques basées sur l’IA. Mais où en sont les habitudes des consommateurs canadiens en matière de paiement et quels en sont les dangers? Vincent Grégoire, professeur titulaire en finance au HEC Montréal, explore ces questions.",
-          "summary_zh": "几周前，联邦政府建议加拿大人保留现金，以防遭受基于人工智能的网络攻击。但加拿大消费者的支付习惯在哪里，存在哪些危险？蒙特利尔 HEC 商学院金融学教授 Vincent Grégoire 探讨了这些问题。",
-          "url": "https://ici.radio-canada.ca/ohdio/premiere/emissions/phare-ouest/segments/rattrapage/2565292/pourquoi-a-t-on-abandonne-paiements-en-especes-vincent-gregoire",
+          "title": "Comment une banque de lait maternel utilise l’IA pour améliorer la nutrition des bébés",
+          "title_zh": "Comment une banque de lait maternel utilise l’IA pour améliorer la nutrition des bébés",
+          "summary": "Une banque de lait de Toronto utilise l'IA pour personnaliser la nutrition des bébés prématurés.",
+          "summary_zh": "Une banque de lait de Toronto utilise l'IA pour personnaliser la nutrition des bébés prématurés.",
+          "url": "https://ici.radio-canada.ca/article/info/2309756/lait-maternel-allaitement-toronto-ia",
           "kicker": "FR · Radio-Canada (Canada)",
-          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/machine-carte-debit-banque-royale.png",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/lait-maternel-remue-menage-2.png",
           "image_caption_en": "Photo: Radio-Canada (Canada)",
           "image_caption_zh": "配图：Radio-Canada (Canada)",
-          "vocab": [
-            {
-              "fr": "gouvernement",
-              "zh": "政府"
-            },
-            {
-              "fr": "paiement",
-              "zh": "支付"
-            },
-            {
-              "fr": "électronique",
-              "zh": "电子的"
-            }
-          ]
+          "vocab": []
         },
         {
-          "id": "np-78653a0bfead",
+          "id": "np-3b3dcb82beae",
           "section": "french",
           "region": "FR",
           "source": "Le Monde",
-          "published_label": "4h ago",
+          "published_label": "1h ago",
           "lang": "fr",
-          "title": "EN DIRECT, Cuba : Antonio Guterres qualifie l’attaque américaine de « violation du droit international »",
-          "title_zh": "古巴直播：安东尼奥·古特雷斯称美国的袭击“违反了国际法”",
-          "summary": "Le secrétaire général des Nations unies a « condamné » le bombardement par l’armée américaine, tôt lundi, d’une installation militaire et d’un chantier naval dans le port de La Havane. Lors d’une conférence de presse, Donald Trump a justifié ces bombardements et envisagé de « ne pas en rester là ».",
-          "summary_zh": "联合国秘书长“谴责”美国军队周一早些时候对哈瓦那港的一个军事设施和一个造船厂进行的轰炸。在新闻发布会上，唐纳德·特朗普为这些爆炸事件辩解，并认为“不会就此止步”。",
-          "url": "https://www.lemonde.fr/international/live/2026/12/28/en-direct-cuba-les-etats-unis-veilleront-a-ce-que-l-amerique-ne-soit-jamais-menacee-dans-son-propre-hemisphere-affirme-donald-trump-apres-les-bombardements-americains-a-la-havane_6826037_3210.html",
+          "title": "Missile russe abattu en Finlande : Vladimir Poutine reconnaît la « responsabilité » de la Russie et évoque une erreur technique",
+          "title_zh": "Missile russe abattu en Finlande : Vladimir Poutine reconnaît la « responsabilité » de la Russie et évoque une erreur technique",
+          "summary": "Lors d’un appel à son initiative avec son homologue finlandais, Alexandre Stubb, le président de la Russie a « présenté ses excuses » à la Finlande. Le missile identifié comme russe par Helsinki, avait été abattu dans son espace aérien le 23 décembre.",
+          "summary_zh": "Lors d’un appel à son initiative avec son homologue finlandais, Alexandre Stubb, le président de la Russie a « présenté ses excuses » à la Finlande. Le missile identifié comme russe par Helsinki, avait été abattu dans son espace aérien le 23 décembre.",
+          "url": "https://www.lemonde.fr/international/article/2026/12/28/missile-russe-abattu-en-finlande-vladimir-poutine-reconnait-la-responsabilite-de-la-russie-et-evoque-une-erreur-technique_6826073_3211.html",
           "kicker": "FR · Le Monde",
-          "image_url": "https://img.lemde.fr/2026/12/28/678/0/8137/4068/644/322/60/0/cdc0766_ftp-1-me1a2j2983gf-052353877eb84093b08aba7ed7b9dc1e-0-97e591ea9b014802b5ceb08cd1c52162.jpg",
+          "image_url": "https://img.lemde.fr/2026/12/25/218/0/2599/1299/644/322/60/0/1feb9e9_ftp-1-i2ciyvt7i6ys-2026-12-25t112831z-1875917162-rc2qdpazcqn9-rtrmadp-3-ukraine-crisis-finland-russia.JPG",
           "image_caption_en": "Photo: Le Monde",
           "image_caption_zh": "配图：Le Monde",
           "vocab": [
             {
-              "fr": "direct",
-              "zh": "直接的"
-            },
-            {
-              "fr": "antonio",
-              "zh": "安东尼奥"
-            },
-            {
-              "fr": "guterres",
-              "zh": "古特雷斯"
+              "fr": "président",
+              "zh": "总统"
             }
           ]
         },
@@ -776,12 +733,7 @@
           "image_url": "https://mobile-img.lpcdn.ca/v2/924x/r3996/34c55be0/006334e2-9183-11ea-b33c-02fe89184577.jpg",
           "image_caption_en": "Photo: La Presse",
           "image_caption_zh": "配图：La Presse",
-          "vocab": [
-            {
-              "fr": "palmarès",
-              "zh": "奖品清单"
-            }
-          ]
+          "vocab": []
         }
       ]
     },
