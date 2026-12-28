@@ -807,7 +807,13 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: sepia(12%) contrast(1.02);
+  filter: sepia(16%) contrast(1.04) saturate(0.86);
+  transition: filter 0.25s ease, transform 0.35s ease;
+}
+
+.np-story-clickable:hover .np-lead-art img {
+  filter: sepia(5%) contrast(1.03) saturate(0.96);
+  transform: scale(1.012);
 }
 
 .np-lead-caption {
@@ -817,6 +823,79 @@ a {
   color: var(--ink-muted);
   margin: 0 0 14px;
   line-height: 1.4;
+}
+
+/* Editorial Newsprint Photo Frames */
+.np-photo-frame {
+  margin: 0 0 10px;
+  break-inside: avoid;
+}
+
+.np-photo-reader {
+  margin: 14px 0 6px;
+}
+
+.np-photo-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--rule);
+  background: var(--paper-tint);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 252, 244, 0.22);
+}
+
+.np-photo-reader .np-photo-box {
+  aspect-ratio: 16 / 9;
+}
+
+.np-photo-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(30, 24, 16, 0.14) 0.7px, transparent 0.7px);
+  background-size: 4px 4px;
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .np-photo-box::after {
+  opacity: 0.16;
+  mix-blend-mode: screen;
+}
+
+.np-photo-box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(16%) contrast(1.04) saturate(0.86);
+  transition: filter 0.25s ease, transform 0.35s ease;
+}
+
+.np-story-clickable:hover .np-photo-box img {
+  filter: sepia(5%) contrast(1.03) saturate(0.96);
+  transform: scale(1.015);
+}
+
+[data-theme="dark"] .np-photo-box img,
+[data-theme="dark"] .np-lead-art img {
+  filter: sepia(14%) brightness(0.88) contrast(1.06) saturate(0.84);
+}
+
+[data-theme="dark"] .np-story-clickable:hover .np-photo-box img,
+[data-theme="dark"] .np-story-clickable:hover .np-lead-art img {
+  filter: sepia(6%) brightness(0.95) contrast(1.04) saturate(0.92);
+}
+
+.np-photo-caption {
+  margin-top: 5px;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-style: italic;
+  color: var(--ink-muted);
+  line-height: 1.38;
 }
 
 .np-lead-story .np-hl-primary {
@@ -1445,6 +1524,8 @@ a {
   .np-corner-curl,
   .np-side-nick,
   .np-reg-marks,
+  .np-photo-box::after,
+  .np-lead-art::after,
   .np-stack::before,
   .np-stack::after,
   .np-sheet::before,

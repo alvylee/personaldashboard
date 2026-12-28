@@ -39,8 +39,9 @@
         "title_zh": "多国签署跨境清洁电网互联蓝图，打通洲际绿电调配",
         "summary": "Energy ministers from Asia, Europe, and North America endorsed a voluntary technical standard on Sunday designed to let wind and solar surpluses flow across national borders during winter demand peaks. Officials described the framework as a pragmatic step toward lowering household power bills while reducing reliance on backup fossil plants.",
         "summary_zh": "来自亚洲、欧洲与北美的能源部长于周日共同签署一项自愿性技术标准，旨在冬季用电高峰期实现风电与光伏富余电力的跨境调配。官员表示，该框架是压低居民电价、减少化石能源备用机组的务实一步。",
-        "image_caption_en": "Illustration: Archival meridian schematic depicting proposed inter-regional high-voltage corridors. (Sample Edition Artwork)",
-        "image_caption_zh": "图示：拟议中跨区域高压清洁电力走廊示意图（样例版插图）",
+        "image_url": "./images/newspaper/lead-grid.jpg",
+        "image_caption_en": "Offshore wind turbines and coastal transmission lines at winter dawn, illustrating the new cross-border clean power blueprint. (Editorial Photo)",
+        "image_caption_zh": "冬日清晨的海上风电机组与沿海输电走廊，折射多国跨境清洁电网互联蓝图（编辑部配图）",
         "url": "https://www.reuters.com/world/",
         "perspectives": [
           {
@@ -82,6 +83,9 @@
           "title_zh": "魁北克至安大略高频铁路走廊进入环评新阶段",
           "summary": "Transport planners released updated station blueprints linking Toronto, Ottawa, Montreal, and Quebec City with dedicated passenger tracks.",
           "summary_zh": "交通规划部门公布了连接多伦多、渥太华、蒙特利尔与魁北克市的最新车站蓝图，计划建设客运专用线。",
+          "image_url": "./images/newspaper/canada-rail.jpg",
+          "image_caption_en": "A passenger rail corridor cutting through snowy Quebec countryside between Montreal and Quebec City.",
+          "image_caption_zh": "穿越魁北克冬雪原野的客运铁路走廊。",
           "url": "https://www.cbc.ca/news/canada"
         },
         {
@@ -222,6 +226,9 @@
             "title_zh": "京都与金泽“博物馆夜间通票”创下冬季客流新高",
             "summary": "Late-evening hours ease daytime congestion while supporting local craft restaurants.",
             "summary_zh": "延长夜场开放既分流了白昼客流，也带动了周边手工艺与餐饮街区。",
+            "image_url": "./images/newspaper/kyoto-night.jpg",
+            "image_caption_en": "Warm lantern light reflects across a quiet museum courtyard in Kyoto during winter evening hours.",
+            "image_caption_zh": "冬季夜场开放时分，京都博物馆庭院在暖黄灯影中静谧呈现。",
             "url": "https://www3.nhk.or.jp/nhkworld/en/news/"
           },
           {
@@ -250,6 +257,9 @@
             "title_zh": "巴黎扩大塞纳河静音电动货船规模，承接清晨城市配送",
             "summary": "Officials estimate the river shuttle removes hundreds of diesel van trips from central boulevards each week.",
             "summary_zh": "市政部门预计，此举每周可为中心城区干道减少数百趟柴油货车通行。",
+            "image_url": "./images/newspaper/paris-seine.jpg",
+            "image_caption_en": "A low-noise electric cargo barge glides past stone quays along the Seine at daybreak.",
+            "image_caption_zh": "清晨塞纳河上，静音电动货船正缓缓驶过巴黎石砌河岸。",
             "url": "https://www.france24.com/en/europe/"
           },
           {
@@ -386,6 +396,9 @@
             "title_zh": "为什么纸质缝线笔记本总能熬过每一轮效率应用浪潮？",
             "summary": "Tactile friction slows thinking just enough to turn fleeting notes into durable ideas.",
             "summary_zh": "纸笔书写的适度阻力让思考慢下来，反而更容易把零碎笔记沉淀成持久想法。",
+            "image_url": "./images/newspaper/culture-notebook.jpg",
+            "image_caption_en": "Hand-bound linen notebooks and a fountain pen on a sunlit oak desk.",
+            "image_caption_zh": "晨光书桌上的线装布面笔记本与钢笔。",
             "url": "https://www.theatlantic.com/culture/"
           },
           {
@@ -415,6 +428,9 @@
           "title_zh": "能源：多国达成 2035 年前互联清洁电网协议",
           "summary": "Les ministres ont salué une étape pragmatique permettant d'échanger les surplus éoliens et solaires lors des pics hivernaux.",
           "summary_zh": "各国部长称赞这是务实一步，可在冬季用电高峰实现风电与光伏余电互济。",
+          "image_url": "./images/newspaper/french-kiosque.jpg",
+          "image_caption_en": "Un kiosque à journaux parisien à l'aube, symbole de la presse écrite francophone.",
+          "image_caption_zh": "清晨巴黎街头的墨绿色报刊亭，法语纸媒阅读日常的缩影。",
           "vocab": [
             { "fr": "un accord", "zh": "协议" },
             { "fr": "d'ici 2035", "zh": "到 2035 年前" },
@@ -597,6 +613,9 @@
             "title_zh": "跨年季亚洲多城主打低碳灯光展，减少一次性舞台耗材",
             "summary": "策展方改用可重复拆装的 LED 模块与投影装置。",
             "summary_zh": "策展方改用可重复拆装的 LED 模块与投影装置。",
+            "image_url": "./images/newspaper/kyoto-night.jpg",
+            "image_caption_en": "Warm lantern light reflects across a quiet museum courtyard in Kyoto during winter evening hours.",
+            "image_caption_zh": "冬季夜场开放时分，京都博物馆庭院在暖黄灯影中静谧呈现。",
             "url": "https://www.zaobao.com.sg/news/world"
           }
         ],
@@ -657,6 +676,9 @@
             "title_zh": "为什么周日晨间广播依然陪伴着无数家庭的餐桌？",
             "summary": "Human pacing and familiar voices offer warmth no autoplay queue can replicate.",
             "summary_zh": "从容的节奏与熟悉的主播声音，带来了自动播放列表无法替代的陪伴感。",
+            "image_url": "./images/newspaper/culture-notebook.jpg",
+            "image_caption_en": "Hand-bound linen notebooks and a fountain pen on a sunlit oak desk.",
+            "image_caption_zh": "晨光书桌上的线装布面笔记本与钢笔。",
             "url": "https://www.npr.org/sections/culture/"
           }
         ]
@@ -673,6 +695,9 @@
           "title_zh": "气候：北极迎连续三十年冬季气象观测记录",
           "summary": "Ces archives ouvertes permettent d'affiner les prévisions saisonnières pour de nombreux pays.",
           "summary_zh": "这些开放档案有助于多个国家更精准地改进季节性天气预报。",
+          "image_url": "./images/newspaper/french-kiosque.jpg",
+          "image_caption_en": "Un kiosque à journaux parisien à l'aube, symbole de la presse écrite francophone.",
+          "image_caption_zh": "清晨巴黎街头的墨绿色报刊亭，法语纸媒阅读日常的缩影。",
           "vocab": [
             { "fr": "les relevés", "zh": "观测记录 / 读数" },
             { "fr": "affiner", "zh": "精细化 / 改进" },

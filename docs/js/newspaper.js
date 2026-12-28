@@ -47,6 +47,31 @@ function renderSummaryBlock(item, langMode = "bilingual") {
   return `<p class="np-sum-primary">${escapeHtml(orig)}</p><p class="np-sum-secondary">${escapeHtml(zh)}</p>`;
 }
 
+function renderStoryPhotoHtml(item, langMode = "bilingual", variant = "card") {
+  if (!item?.image_url) return "";
+  const enCap = String(item.image_caption_en || "").trim();
+  const zhCap = String(item.image_caption_zh || "").trim();
+  const cap =
+    variant === "reader"
+      ? langMode === "original"
+        ? enCap
+        : langMode === "zh"
+          ? zhCap || enCap
+          : [enCap, zhCap].filter(Boolean).join(" · ")
+      : langMode === "original"
+        ? enCap
+        : zhCap || enCap;
+
+  return `
+    <figure class="np-photo-frame np-photo-${escapeHtml(variant)}">
+      <div class="np-photo-box">
+        <img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title || "")}" loading="lazy" decoding="async" />
+      </div>
+      ${cap ? `<figcaption class="np-photo-caption">${escapeHtml(cap)}</figcaption>` : ""}
+    </figure>
+  `;
+}
+
 function renderArchivalGlobeSvg() {
   return `
     <svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="Archival meridian world illustration">
@@ -277,6 +302,7 @@ function initNewspaper() {
       .map(
         (item) => `
         <article class="np-sublead-card np-story-clickable" data-story-id="${escapeHtml(item.id)}">
+          ${renderStoryPhotoHtml(item, langMode, "sublead")}
           ${item.kicker ? `<span class="np-kicker">${escapeHtml(item.kicker)}</span>` : ""}
           ${renderHeadlineBlock(item, langMode, "h3")}
           ${renderSummaryBlock(item, langMode)}
@@ -329,6 +355,7 @@ function initNewspaper() {
               .map(
                 (item) => `
               <article class="np-desk-card np-story-clickable" data-story-id="${escapeHtml(item.id)}">
+                ${renderStoryPhotoHtml(item, langMode, "card")}
                 ${renderHeadlineBlock(item, langMode, "h3")}
                 ${renderSummaryBlock(item, langMode)}
                 ${renderMetaLine(item)}
@@ -354,6 +381,7 @@ function initNewspaper() {
               .map(
                 (item) => `
               <article class="np-desk-card np-story-clickable" data-story-id="${escapeHtml(item.id)}">
+                ${renderStoryPhotoHtml(item, langMode, "card")}
                 <span class="np-kicker np-kicker-fr">FR · ${escapeHtml(item.source)}</span>
                 ${renderHeadlineBlock(item, langMode, "h3")}
                 ${renderSummaryBlock(item, langMode)}
@@ -431,6 +459,7 @@ function initNewspaper() {
             .map(
               (item) => `
             <article class="np-desk-card np-story-clickable" data-story-id="${escapeHtml(item.id)}" style="border-bottom:1px solid var(--rule);padding-bottom:16px;">
+              ${renderStoryPhotoHtml(item, langMode, "card")}
               ${item.kicker ? `<span class="np-kicker ${isFr ? "np-kicker-fr" : ""}">${escapeHtml(item.kicker)}</span>` : ""}
               ${renderHeadlineBlock(item, langMode, "h3")}
               ${renderSummaryBlock(item, langMode)}
@@ -509,6 +538,7 @@ function initNewspaper() {
       els.readerBody.innerHTML = `
         ${renderHeadlineBlock(item, langMode, "h2")}
         ${renderMetaLine(item)}
+        ${renderStoryPhotoHtml(item, langMode, "reader")}
         <div style="margin-top:14px;">${renderSummaryBlock(item, "bilingual")}</div>
         ${vocabHtml}
         ${perspHtml}
@@ -642,7 +672,7 @@ function initNewspaper() {
   saveLangMode(langMode);
   saveClips();
 
-  fetch("./data/newspaper.json?v=1")
+  fetch("./data/newspaper.json?v=2")
     .then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
