@@ -2470,6 +2470,249 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     }
   });
 
+  // ---------- Daily Slow French News Listening ----------
+  let listeningEpisodes = [];
+  let listeningFilter = "all"; // "all" | "FR" | "CA"
+  let activeListenId = "";
+  let listenAudio = null;
+  let listenSpeed = 1.0;
+
+  function fmtAudioTime(sec) {
+    const n = Number(sec);
+    if (!Number.isFinite(n) || n < 0) return "00:00";
+    const m = Math.floor(n / 60);
+    const s = Math.floor(n % 60);
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function saveKiosqueVocabItem(fr, zh) {
+    if (!fr || !zh) return false;
+    const cleanFr = String(fr).trim();
+    const cleanZh = String(zh).trim();
+    if (!cleanFr || !cleanZh) return false;
+    const list = loadKiosqueVocabLocal();
+    if (list.some((v) => String(v.fr || "").toLowerCase() === cleanFr.toLowerCase())) {
+      showToast(`「${cleanFr}」已在你的法语生词卡中`);
+      return false;
+    }
+    list.unshift({ fr: cleanFr, zh: cleanZh, source: "听力", savedAt: Date.now() });
+    try {
+      localStorage.setItem(KIOSQUE_VOCAB_KEY, JSON.stringify(list));
+    } catch {
+      // ignore
+    }
+    kiosqueVocab = list;
+    render();
+    showToast(`⭐ 已加入法语翻翻卡：${cleanFr} — ${cleanZh}`);
+    return true;
+  }
+
+  function renderListeningCard() {
+    const host = document.getElementById("french-listening-card");
+    if (!host) return;
+    if (!listeningEpisodes.length) {
+      host.innerHTML = `
+        <div class="card-header" style="margin-bottom:0;">
+          <div>
+            <h2>🎧 每日法语慢速听力 · RFI & Radio-Canada</h2>
+            <p class="muted-text">每日早晚自动拉取最新一期 10 分钟慢速法语新闻，下次日报更新后即可直接收听。</p>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const filtered = listeningFilter === "all"
+      ? listeningEpisodes
+      : listeningEpisodes.filter((ep) => ep.region === listeningFilter);
+    const pool = filtered.length ? filtered : listeningEpisodes;
+    if (!pool.some((ep) => ep.id === activeListenId)) {
+      activeListenId = pool[0].id;
+    }
+    const active = pool.find((ep) => ep.id === activeListenId) || pool[0];
+    const isPlaying = Boolean(listenAudio && !listenAudio.paused && listenAudio.dataset.epId === active.id);
+    const curSec = listenAudio && listenAudio.dataset.epId === active.id ? listenAudio.currentTime || 0 : 0;
+    const durSec = listenAudio && listenAudio.dataset.epId === active.id && Number.isFinite(listenAudio.duration) ? listenAudio.duration : 0;
+    const pct = durSec > 0 ? Math.min(100, (curSec / durSec) * 100) : 0;
+
+    const vocabSet = new Set(kiosqueVocab.map((v) => String(v.fr || "").toLowerCase()));
+    const vocabHtml = (active.vocab || [])
+      .map((v) => {
+        const saved = vocabSet.has(String(v.fr || "").toLowerCase());
+        return `<button type="button" class="fr-listen-vocab-pill ${saved ? "saved" : ""}" data-fr-listen-vocab-fr="${escapeHtml(v.fr)}" data-fr-listen-vocab-zh="${escapeHtml(v.zh)}" title="点击加入法语翻翻卡">${saved ? "✓ " : "+ "}<strong>${escapeHtml(v.fr)}</strong> <span>${escapeHtml(v.zh)}</span></button>`;
+      })
+      .join("");
+
+    const epListHtml = pool
+      .slice(0, 6)
+      .map((ep) => {
+        const isAct = ep.id === active.id;
+        return `
+          <button type="button" class="fr-listen-ep-item ${isAct ? "active" : ""}" data-fr-listen-ep="${escapeHtml(ep.id)}">
+            <span class="fr-listen-ep-region">${ep.region === "CA" ? "🇨🇦" : "🇫🇷"}</span>
+            <span class="fr-listen-ep-main">
+              <strong>${escapeHtml(ep.title_zh || ep.title)}</strong>
+              <span class="muted-text">${escapeHtml(ep.show)} · ${escapeHtml(ep.published_label || "")}${ep.duration ? ` · ${escapeHtml(ep.duration)}` : ""}</span>
+            </span>
+          </button>
+        `;
+      })
+      .join("");
+
+    const speedBtns = [0.75, 0.85, 1, 1.15]
+      .map((sp) => `<button type="button" class="speed-btn ${listenSpeed === sp ? "active" : ""}" data-fr-listen-speed="${sp}">${sp}x</button>`)
+      .join("");
+
+    host.innerHTML = `
+      <div class="card-header" style="margin-bottom:10px;">
+        <div>
+          <h2>🎧 每日法语慢速听力</h2>
+          <p class="muted-text">RFI <em>Journal en français facile</em>（慢速 10 分钟） · Radio-Canada 魁北克原声</p>
+        </div>
+        <div class="chip-group">
+          <button type="button" class="chip ${listeningFilter === "all" ? "active" : ""}" data-fr-listen-filter="all">全部</button>
+          <button type="button" class="chip ${listeningFilter === "FR" ? "active" : ""}" data-fr-listen-filter="FR">🇫🇷 法国慢速</button>
+          <button type="button" class="chip ${listeningFilter === "CA" ? "active" : ""}" data-fr-listen-filter="CA">🇨🇦 魁北克原声</button>
+        </div>
+      </div>
+
+      <div class="fr-listen-player">
+        <div class="fr-listen-meta-row">
+          <span class="feed-source-tag">${escapeHtml(active.show)}</span>
+          ${active.level ? `<span class="muted-text">${escapeHtml(active.level)}</span>` : ""}
+          ${active.duration ? `<span class="muted-text">· ${escapeHtml(active.duration)}</span>` : ""}
+          ${active.page_url ? `<a href="${escapeHtml(active.page_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-link btn-sm" style="margin-left:auto;">📖 原文与练习 ↗</a>` : ""}
+        </div>
+        <h3 class="fr-listen-title">${escapeHtml(active.title)}</h3>
+        ${active.title_zh && active.title_zh !== active.title ? `<p class="fr-listen-title-zh">${escapeHtml(active.title_zh)}</p>` : ""}
+        ${active.summary ? `<p class="muted-text fr-listen-summary">${escapeHtml(active.summary)}</p>` : ""}
+
+        <div class="fr-listen-seek-row">
+          <span id="fr-listen-time-cur" class="time-label">${fmtAudioTime(curSec)}</span>
+          <input id="fr-listen-seek" class="seek-slider" type="range" min="0" max="100" value="${pct.toFixed(1)}" aria-label="法语听力进度" />
+          <span id="fr-listen-time-dur" class="time-label">${durSec > 0 ? fmtAudioTime(durSec) : active.duration || "00:00"}</span>
+        </div>
+
+        <div class="fr-listen-controls">
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-ghost btn-sm" data-fr-listen-skip="-10">⏪ -10s</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-fr-listen-toggle">${isPlaying ? "⏸ 暂停" : "▶ 播放听力"}</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-fr-listen-skip="10">⏩ +10s</button>
+          </div>
+          <div class="speed-group">${speedBtns}</div>
+        </div>
+        ${vocabHtml ? `<div class="fr-listen-vocab-row">${vocabHtml}</div>` : ""}
+      </div>
+
+      <div class="fr-listen-ep-list">${epListHtml}</div>
+    `;
+  }
+
+  function bindListeningAudio() {
+    listenAudio = document.getElementById("fr-listen-audio");
+    if (!listenAudio) return;
+
+    const podAudio = document.getElementById("podcast-audio");
+    podAudio?.addEventListener("play", () => {
+      if (listenAudio && !listenAudio.paused) listenAudio.pause();
+    });
+
+    listenAudio.addEventListener("play", () => {
+      if (podAudio && !podAudio.paused) podAudio.pause();
+      const btn = document.getElementById("btn-fr-listen-toggle");
+      if (btn) btn.textContent = "⏸ 暂停";
+    });
+    listenAudio.addEventListener("pause", () => {
+      const btn = document.getElementById("btn-fr-listen-toggle");
+      if (btn) btn.textContent = "▶ 播放听力";
+    });
+    listenAudio.addEventListener("timeupdate", () => {
+      const curEl = document.getElementById("fr-listen-time-cur");
+      const durEl = document.getElementById("fr-listen-time-dur");
+      const seekEl = document.getElementById("fr-listen-seek");
+      if (curEl) curEl.textContent = fmtAudioTime(listenAudio.currentTime);
+      if (durEl && Number.isFinite(listenAudio.duration)) durEl.textContent = fmtAudioTime(listenAudio.duration);
+      if (seekEl && Number.isFinite(listenAudio.duration) && listenAudio.duration > 0) {
+        seekEl.value = String((listenAudio.currentTime / listenAudio.duration) * 100);
+      }
+    });
+
+    const host = document.getElementById("french-listening-card");
+    host?.addEventListener("input", (e) => {
+      if (e.target.id === "fr-listen-seek" && listenAudio && Number.isFinite(listenAudio.duration)) {
+        listenAudio.currentTime = (Number(e.target.value) / 100) * listenAudio.duration;
+      }
+    });
+    host?.addEventListener("click", (e) => {
+      const filterBtn = e.target.closest("[data-fr-listen-filter]");
+      if (filterBtn) {
+        listeningFilter = filterBtn.dataset.frListenFilter || "all";
+        renderListeningCard();
+        return;
+      }
+      const epBtn = e.target.closest("[data-fr-listen-ep]");
+      if (epBtn) {
+        activeListenId = epBtn.dataset.frListenEp;
+        const ep = listeningEpisodes.find((x) => x.id === activeListenId);
+        if (ep && listenAudio) {
+          listenAudio.src = ep.audio_url;
+          listenAudio.dataset.epId = ep.id;
+          listenAudio.playbackRate = listenSpeed;
+          listenAudio.play().catch(() => {});
+        }
+        renderListeningCard();
+        return;
+      }
+      if (e.target.closest("#btn-fr-listen-toggle")) {
+        const ep = listeningEpisodes.find((x) => x.id === activeListenId) || listeningEpisodes[0];
+        if (!ep || !listenAudio) return;
+        if (listenAudio.dataset.epId !== ep.id) {
+          listenAudio.src = ep.audio_url;
+          listenAudio.dataset.epId = ep.id;
+          listenAudio.playbackRate = listenSpeed;
+        }
+        if (listenAudio.paused) {
+          listenAudio.play().catch(() => showToast("音频加载失败，请点击原文链接收听", true));
+        } else {
+          listenAudio.pause();
+        }
+        return;
+      }
+      const skipBtn = e.target.closest("[data-fr-listen-skip]");
+      if (skipBtn && listenAudio) {
+        const delta = Number(skipBtn.dataset.frListenSkip || 0);
+        listenAudio.currentTime = Math.max(0, (listenAudio.currentTime || 0) + delta);
+        return;
+      }
+      const spBtn = e.target.closest("[data-fr-listen-speed]");
+      if (spBtn) {
+        listenSpeed = Number(spBtn.dataset.frListenSpeed || 1);
+        if (listenAudio) listenAudio.playbackRate = listenSpeed;
+        renderListeningCard();
+        return;
+      }
+      const vocabBtn = e.target.closest("[data-fr-listen-vocab-fr]");
+      if (vocabBtn) {
+        saveKiosqueVocabItem(vocabBtn.dataset.frListenVocabFr, vocabBtn.dataset.frListenVocabZh);
+      }
+    });
+  }
+
+  function loadListeningEpisodes() {
+    bindListeningAudio();
+    fetch(`./data/newspaper.json?t=${Math.floor(Date.now() / 300000)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (Array.isArray(data?.french_listening)) {
+          listeningEpisodes = data.french_listening.filter((x) => x && x.audio_url);
+        }
+        renderListeningCard();
+      })
+      .catch(() => renderListeningCard());
+  }
+
+  loadListeningEpisodes();
+
   return {
     load,
     render,

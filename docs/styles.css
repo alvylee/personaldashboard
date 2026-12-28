@@ -4588,3 +4588,489 @@ body.is-dragging-sort * {
     min-height: 540px;
   }
 }
+
+/* ---------- World Clock & Private Countdowns ---------- */
+.world-clock-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  font-size: 0.82rem;
+}
+
+.clock-cities,
+.countdown-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.clock-city-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.clock-city-chip strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.clock-city-chip + .clock-city-chip::before {
+  content: "·";
+  margin-right: 4px;
+  color: var(--border);
+}
+
+.clock-day-tag {
+  font-size: 0.7rem;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--surface-muted);
+  color: var(--text-muted);
+}
+
+.countdown-pill,
+.countdown-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--text);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.countdown-pill.soon {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.countdown-pill.past {
+  opacity: 0.7;
+}
+
+.countdown-pill.locked {
+  color: var(--text-muted);
+}
+
+.countdown-add-btn {
+  color: var(--text-muted);
+  background: transparent;
+}
+
+.countdown-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.countdown-form #cd-title-input {
+  flex: 1;
+  min-width: 140px;
+}
+
+.countdown-manage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.cd-manage-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--surface-muted);
+  border-radius: var(--radius-sm);
+}
+
+.cd-manage-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ---------- Read-It-Later Inbox ---------- */
+.read-later-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.read-later-form #rl-url-input {
+  flex: 1 1 200px;
+}
+
+.read-later-form #rl-title-input {
+  flex: 1 1 140px;
+}
+
+.read-later-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.read-later-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.read-later-item.is-archived {
+  opacity: 0.65;
+}
+
+.rl-item-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rl-item-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rl-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.rl-tag-pill {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.rl-item-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* ---------- Daily Micro-Diary & Weekly Review ---------- */
+.diary-today-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  margin-bottom: 8px;
+}
+
+.diary-mood-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.diary-mood-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.diary-mood-btn.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.diary-textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 76px;
+}
+
+.diary-yesterday {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-style: italic;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+.weekly-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.weekly-stat-box {
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.weekly-stat-box strong {
+  font-size: 1.1rem;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.weekly-stat-box span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.weekly-dots-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.weekly-dot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  font-size: 0.78rem;
+}
+
+.weekly-dot-day {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.weekly-highlight-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.weekly-snippets {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.weekly-snippet-row {
+  display: flex;
+  gap: 8px;
+  font-size: 0.8rem;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: var(--surface-muted);
+}
+
+.weekly-snippet-date {
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.diary-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.diary-history-item {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.diary-history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  font-size: 0.84rem;
+}
+
+.diary-history-text {
+  margin: 0;
+  font-size: 0.88rem;
+  white-space: pre-wrap;
+}
+
+/* ---------- Daily Slow French Listening ---------- */
+.fr-listen-player {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  margin-bottom: 12px;
+}
+
+.fr-listen-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+}
+
+.fr-listen-title {
+  margin: 0 0 2px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.fr-listen-title-zh {
+  margin: 0 0 4px;
+  font-size: 0.86rem;
+  color: var(--primary);
+}
+
+.fr-listen-summary {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+}
+
+.fr-listen-seek-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.fr-listen-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fr-listen-vocab-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.fr-listen-vocab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.fr-listen-vocab-pill.saved {
+  border-color: var(--success);
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.fr-listen-ep-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+
+.fr-listen-ep-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.fr-listen-ep-item.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.fr-listen-ep-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 0.8rem;
+}
+
+.fr-listen-ep-main strong {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 680px) {
+  .weekly-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .world-clock-strip {
+    padding: 8px 10px;
+  }
+}

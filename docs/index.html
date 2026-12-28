@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png?v=2" />
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2" />
-  <link rel="stylesheet" href="styles.css?v=48" />
+  <link rel="stylesheet" href="styles.css?v=49" />
 </head>
 <body>
   <div class="app-shell">
@@ -45,6 +45,8 @@
         </div>
       </div>
     </header>
+
+    <div id="world-clock-strip" class="world-clock-strip" aria-label="世界时钟与目标倒计时"></div>
 
     <nav class="main-nav" aria-label="主导航">
       <button class="nav-tab active" data-tab="overview" type="button">今日概览</button>
@@ -120,6 +122,35 @@
               </div>
               <div id="overview-feeds-list" class="feed-preview-list"></div>
             </section>
+
+            <section id="read-later-card" class="card read-later-card">
+              <div class="card-header">
+                <div>
+                  <h2>🔖 稍后阅读箱</h2>
+                  <p id="read-later-meta" class="muted-text">私密同步 · 仅存 Private Gist</p>
+                </div>
+              </div>
+              <div id="read-later-locked" class="weather-inline-notice">
+                <span>🔒 连接右上角 GitHub Token 后解锁私人稍后阅读箱</span>
+                <button id="btn-unlock-read-later" class="btn btn-secondary btn-sm" type="button">连接解锁</button>
+              </div>
+              <div id="read-later-body" class="hidden">
+                <form id="read-later-form" class="read-later-form">
+                  <input id="rl-url-input" class="input" type="text" placeholder="粘贴链接 https://…（或按 ⌘K 直接粘贴）" required />
+                  <input id="rl-title-input" class="input" type="text" placeholder="备注标题（可选）" maxlength="80" />
+                  <select id="rl-tag-select" class="input select-sm" aria-label="分类标签">
+                    <option value="文章">文章</option>
+                    <option value="法语">法语</option>
+                    <option value="视频">视频</option>
+                    <option value="攻略">攻略</option>
+                    <option value="工具">工具</option>
+                  </select>
+                  <button class="btn btn-primary btn-sm" type="submit">+ 收藏</button>
+                </form>
+                <div id="rl-filter-chips" class="chip-group" style="margin:10px 0;"></div>
+                <div id="read-later-list" class="read-later-list"></div>
+              </div>
+            </section>
           </div>
 
           <div class="overview-col">
@@ -135,6 +166,27 @@
                 <div id="overview-todo-bar" class="progress-bar-fill" style="width: 0%"></div>
               </div>
               <div id="overview-todo-list" class="compact-list"></div>
+            </section>
+
+            <section id="diary-card" class="card diary-card">
+              <div class="card-header">
+                <div>
+                  <h2>✍️ 每日几句话</h2>
+                  <p id="diary-meta" class="muted-text">私人微日记与周报 · 仅存 Private Gist</p>
+                </div>
+                <div class="toolbar-actions">
+                  <div id="diary-subtabs" class="chip-group">
+                    <button class="chip active" data-diary-tab="today" type="button">今日日记</button>
+                    <button class="chip" data-diary-tab="weekly" type="button">📅 本周回顾</button>
+                  </div>
+                  <button id="btn-diary-history" class="btn btn-ghost btn-sm" type="button">📖 往日</button>
+                </div>
+              </div>
+              <div id="diary-locked" class="weather-inline-notice">
+                <span>🔒 连接右上角 GitHub Token 后解锁私人微日记与每周回顾</span>
+                <button id="btn-unlock-diary" class="btn btn-secondary btn-sm" type="button">连接解锁</button>
+              </div>
+              <div id="diary-body" class="hidden"></div>
             </section>
 
             <section id="scratchpad-card" class="card scratchpad-card">
@@ -388,6 +440,16 @@
 
       <!-- 法语学习进度与复习汇总 -->
       <section id="view-french" class="view-panel">
+        <audio id="fr-listen-audio" preload="metadata"></audio>
+        <section id="french-listening-card" class="card fr-listen-card">
+          <div class="card-header" style="margin-bottom:0;">
+            <div>
+              <h2>🎧 每日法语慢速听力 · RFI & Radio-Canada</h2>
+              <p class="muted-text">正在加载最新一期法语慢速新闻听力…</p>
+            </div>
+          </div>
+        </section>
+
         <section id="french-locked-card" class="card">
           <div class="notice-banner" style="margin-bottom:0;">
             <strong>🔒 私密法语学习档案已锁定</strong><br />
@@ -1156,12 +1218,56 @@
     </button>
   </div>
 
+  <!-- 目标倒计时管理弹窗 -->
+  <div id="countdown-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="countdown-modal-title">
+    <div class="modal-card">
+      <div class="card-header">
+        <div>
+          <h2 id="countdown-modal-title">⏳ 私密目标倒计时</h2>
+          <p class="muted-text">🔒 所有目标名称与日期仅保存于你的 <strong>Private Gist</strong>，公开仓库不会保存任何个人信息。</p>
+        </div>
+        <button id="btn-close-countdown-modal" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+      <form id="countdown-form" class="countdown-form">
+        <input id="cd-emoji-input" class="input" type="text" value="⏳" maxlength="4" style="width:56px;text-align:center;" aria-label="图标" />
+        <input id="cd-title-input" class="input" type="text" placeholder="目标名称（如：TCF 考试）" maxlength="32" required />
+        <input id="cd-date-input" class="input" type="date" required />
+        <button class="btn btn-primary btn-sm" type="submit">+ 添加</button>
+      </form>
+      <div id="countdown-manage-list" class="countdown-manage-list"></div>
+      <div class="modal-actions">
+        <button id="btn-countdown-done" class="btn btn-primary" type="button">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 往日日记浏览弹窗 -->
+  <div id="diary-history-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="diary-history-title">
+    <div class="modal-card modal-card-lg">
+      <div class="card-header">
+        <div>
+          <h2 id="diary-history-title">📖 往日日记记录</h2>
+          <p class="muted-text">仅保存在你的 Private Gist · 支持关键词检索与导出 Markdown</p>
+        </div>
+        <button id="btn-close-diary-history" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+      <div class="toolbar" style="margin-bottom:10px;">
+        <input id="diary-history-search" class="input search-input" type="search" placeholder="搜索日期、心情或正文…" style="flex:1;" />
+        <button id="btn-diary-export-md" class="btn btn-secondary btn-sm" type="button">⬇ 导出 Markdown</button>
+      </div>
+      <div id="diary-history-list" class="diary-history-list"></div>
+      <div class="modal-actions">
+        <button id="btn-diary-history-done" class="btn btn-primary" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Cmd+K 全站快捷搜索与指令面板 -->
   <div id="cmd-palette-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="快捷搜索与指令">
     <div class="modal-card cmd-palette-card">
       <div class="cmd-input-wrap">
         <span aria-hidden="true">⌘</span>
-        <input id="cmd-palette-input" class="cmd-input" type="search" placeholder="搜索页面、近 14 期日报、常用网址；输入「t 买牛奶」秒加待办…" autocomplete="off" />
+        <input id="cmd-palette-input" class="cmd-input" type="search" placeholder="搜索页面、日报、网址；粘贴链接存稍后阅读；「t 待办」或「d 日记」…" autocomplete="off" />
         <button id="btn-close-cmd" class="btn btn-ghost btn-sm" type="button">Esc</button>
       </div>
       <div id="cmd-palette-list" class="cmd-list"></div>
@@ -1170,6 +1276,6 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=47"></script>
+  <script type="module" src="js/app.js?v=49"></script>
 </body>
 </html>

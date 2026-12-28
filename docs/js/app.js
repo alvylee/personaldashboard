@@ -19,8 +19,11 @@ import { createPodcastManagerModule } from "./podcast_manager.js?v=45";
 import { createWeatherModule } from "./weather.js?v=45";
 import { createQuickLinksModule } from "./quick_links.js?v=45";
 import { createScratchpadModule } from "./scratchpad.js?v=45";
-import { createFrenchModule } from "./french.js?v=47";
+import { createFrenchModule } from "./french.js?v=49";
 import { createFreeGamesModule } from "./free_games.js?v=45";
+import { createWorldClockModule } from "./world_clock.js?v=49";
+import { createReadLaterModule } from "./read_later.js?v=49";
+import { createDiaryModule } from "./diary.js?v=49";
 
 const THEME_STORAGE_KEY = "daily_hub_theme_v1";
 
@@ -195,7 +198,10 @@ function initApp() {
         weather: combined.weather,
         quickLinks: combined.quickLinks,
         scratchpad: combined.scratchpad,
-        games: combined.games
+        games: combined.games,
+        countdowns: combined.countdowns,
+        readLater: combined.readLater,
+        diary: combined.diary
       });
     } catch {
       return String(Date.now());
@@ -207,9 +213,33 @@ function initApp() {
     pillSync.className = `status-pill ${cls}`;
   }
 
+  let diaryModule = null;
+
   const todosModule = createTodosModule({
     showToast,
-    onStateChange: () => scheduleGistPush()
+    onStateChange: () => {
+      scheduleGistPush();
+      diaryModule?.render();
+    }
+  });
+
+  const worldClockModule = createWorldClockModule({
+    showToast,
+    onStateChange: () => scheduleGistPush(),
+    onOpenSettings: () => openSettingsModal()
+  });
+
+  const readLaterModule = createReadLaterModule({
+    showToast,
+    onStateChange: () => scheduleGistPush(),
+    onOpenSettings: () => openSettingsModal()
+  });
+
+  diaryModule = createDiaryModule({
+    showToast,
+    onStateChange: () => scheduleGistPush(),
+    onOpenSettings: () => openSettingsModal(),
+    getTodosState: () => todosModule.getState()
   });
 
   const weatherModule = createWeatherModule({
@@ -295,6 +325,9 @@ function initApp() {
     const quickLinks = quickLinksModule.getState();
     const scratchpad = scratchpadModule.getState();
     const games = gamesModule.getPrefs();
+    const countdowns = worldClockModule.getState();
+    const readLater = readLaterModule.getState();
+    const diary = diaryModule.getState();
     return {
       updatedAt: Math.max(
         todos.updatedAt || 0,
@@ -304,6 +337,9 @@ function initApp() {
         quickLinks.updatedAt || 0,
         scratchpad.updatedAt || 0,
         games.updatedAt || 0,
+        countdowns.updatedAt || 0,
+        readLater.updatedAt || 0,
+        diary.updatedAt || 0,
         Date.now()
       ),
       todos,
@@ -312,7 +348,10 @@ function initApp() {
       weather,
       quickLinks,
       scratchpad,
-      games
+      games,
+      countdowns,
+      readLater,
+      diary
     };
   }
 
@@ -377,6 +416,21 @@ function initApp() {
           Number(remote.games.updatedAt || 0) > Number(localGames.updatedAt || 0)
         ) {
           gamesModule.applyRemotePrefs(remote.games);
+        }
+        if (
+          remote.countdowns &&
+          Number(remote.countdowns.updatedAt || 0) > Number(worldClockModule.getState().updatedAt || 0)
+        ) {
+          worldClockModule.applyRemoteState(remote.countdowns);
+        }
+        if (
+          remote.readLater &&
+          Number(remote.readLater.updatedAt || 0) > Number(readLaterModule.getState().updatedAt || 0)
+        ) {
+          readLaterModule.applyRemoteState(remote.readLater);
+        }
+        if (remote.diary && typeof remote.diary === "object") {
+          diaryModule.applyRemoteState(remote.diary);
         }
       }
       lastPushedFingerprint = computeSyncFingerprint(buildCombinedSyncState());
@@ -531,6 +585,9 @@ function initApp() {
     weatherModule.load();
     quickLinksModule.render();
     scratchpadModule.render();
+    worldClockModule.render();
+    readLaterModule.render();
+    diaryModule.render();
     frenchModule.load();
     gamesModule.load();
   });
@@ -545,6 +602,9 @@ function initApp() {
     weatherModule.load();
     quickLinksModule.render();
     scratchpadModule.render();
+    worldClockModule.render();
+    readLaterModule.render();
+    diaryModule.render();
     frenchModule.load();
     gamesModule.load();
   });
@@ -709,6 +769,41 @@ function initApp() {
       });
     }
 
+    // Quick-add diary: "d 今天天气不错" or "diary ..."
+    const diaryMatch = q.match(/^(?:d|diary)\s+(.+)$/i);
+    if (diaryMatch) {
+      const sentence = diaryMatch[1].trim();
+      items.push({
+        label: `✍️ 写入今日日记：${sentence}`,
+        sub: "Enter 私密保存",
+        run: () => diaryModule.appendQuickEntry(sentence)
+      });
+    }
+
+    // Quick-save URL to Read-It-Later
+    const rlMatch = q.match(/^(?:(?:r|read)\s+)?(https?:\/\/\S+)$/i);
+    if (rlMatch) {
+      const targetUrl = rlMatch[1].trim();
+      items.push({
+        label: `🔖 存入稍后阅读：${targetUrl}`,
+        sub: "Enter 收藏至 Private Gist",
+        run: () => readLaterModule.addQuickUrl(targetUrl)
+      });
+    }
+
+    // Search Read-It-Later items
+    if (ql && isGitHubConnected()) {
+      for (const rl of readLaterModule.getState().items.slice(0, 40)) {
+        if (`${rl.title || ""} ${rl.url || ""} ${rl.tag || ""}`.toLowerCase().includes(ql)) {
+          items.push({
+            label: `🔖 ${rl.title || rl.url}`,
+            sub: `${rl.tag || "稍后阅读"} ↗`,
+            run: () => window.open(rl.url, "_blank", "noopener,noreferrer")
+          });
+        }
+      }
+    }
+
     // Tabs
     const tabItems = [
       { id: "overview", label: "🏠 今日概览", sub: "首页" },
@@ -861,6 +956,9 @@ function initApp() {
 
   // Initial render & async data loads
   todosModule.render();
+  worldClockModule.render();
+  readLaterModule.render();
+  diaryModule.render();
   quickLinksModule.render();
   scratchpadModule.render();
   frenchModule.load();

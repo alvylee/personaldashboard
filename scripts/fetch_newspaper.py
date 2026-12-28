@@ -1530,18 +1530,199 @@ def merge_editions(
     existing_data: dict[str, Any] | None,
     now: datetime,
     max_editions: int = 14,
+    french_listening: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     prev_list: list[dict[str, Any]] = []
-    if isinstance(existing_data, dict) and not existing_data.get("is_sample"):
-        raw_prev = existing_data.get("editions")
-        if isinstance(raw_prev, list):
-            prev_list = [e for e in raw_prev if isinstance(e, dict) and e.get("id") != new_edition.get("id")]
+    prev_listening: list[dict[str, Any]] = []
+    if isinstance(existing_data, dict):
+        raw_fl = existing_data.get("french_listening")
+        if isinstance(raw_fl, list):
+            prev_listening = [x for x in raw_fl if isinstance(x, dict) and x.get("audio_url")]
+        if not existing_data.get("is_sample"):
+            raw_prev = existing_data.get("editions")
+            if isinstance(raw_prev, list):
+                prev_list = [e for e in raw_prev if isinstance(e, dict) and e.get("id") != new_edition.get("id")]
     merged = [new_edition] + prev_list
+    resolved_listening = (
+        [x for x in french_listening if isinstance(x, dict) and x.get("audio_url")]
+        if french_listening
+        else prev_listening
+    )
     return {
         "is_sample": False,
         "generated_at": now.isoformat(timespec="seconds"),
         "editions": merged[: max(1, int(max_editions))],
+        "french_listening": resolved_listening,
     }
+
+
+FRENCH_LISTENING_FEEDS: list[dict[str, Any]] = [
+    {
+        "id": "rfi-jff",
+        "name": "RFI · Journal en français facile",
+        "region": "FR",
+        "level": "慢速 A2–B2 · 10 分钟",
+        "url": "https://apis.fle.rfi.fr/products/get_product/fle_getpodcast_by_nid_author_rfi?token_application=applepodcast_fle&program.entrepriseId=WBMZ39-FLE-FR-20220627",
+        "max_items": 5,
+    },
+    {
+        "id": "rc-radiojournal",
+        "name": "Radio-Canada · Le Radiojournal",
+        "region": "CA",
+        "level": "魁北克原声 · 8–10 分钟",
+        "url": "https://feeds.feedburner.com/LeRadiojournal",
+        "max_items": 3,
+    },
+]
+
+
+def _normalize_duration_label(raw_dur: str) -> str:
+    txt = str(raw_dur or "").strip()
+    if not txt:
+        return ""
+    if txt.isdigit():
+        total_sec = int(txt)
+        h, rem = divmod(total_sec, 3600)
+        m, s = divmod(rem, 60)
+        return f"{h}:{m:02d}:{s:02d}" if h > 0 else f"{m:02d}:{s:02d}"
+    parts = [p.strip() for p in txt.split(":")]
+    if len(parts) == 3 and all(p.isdigit() for p in parts):
+        h, m, s = (int(parts[0]), int(parts[1]), int(parts[2]))
+        return f"{h}:{m:02d}:{s:02d}" if h > 0 else f"{m:02d}:{s:02d}"
+    if len(parts) == 2 and all(p.isdigit() for p in parts):
+        return f"{int(parts[0]):02d}:{int(parts[1]):02d}"
+    return txt
+
+
+def _clean_listening_summary(raw_html: str) -> str:
+    text = html.unescape(str(raw_html or ""))
+    text = re.sub(r"Retrouvez votre épisode avec la transcription[\s\S]*$", "", text, flags=re.IGNORECASE)
+    text = _TAG_RE.sub(" ", text)
+    text = _WS_RE.sub(" ", text).strip()
+    return text[:280]
+
+
+def parse_french_listening_xml(
+    xml_text: str,
+    feed_cfg: dict[str, Any],
+    now: datetime | None = None,
+    translate_fn: Callable[[str, str], str] | None = None,
+) -> list[dict[str, Any]]:
+    """Parse an RSS podcast XML feed into structured French listening items."""
+    ref_now = now or now_cst()
+    if not xml_text or not xml_text.strip():
+        return []
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        return []
+
+    max_items = int(feed_cfg.get("max_items", 5))
+    feed_id = str(feed_cfg.get("id") or "fr-listen")
+    out: list[dict[str, Any]] = []
+
+    for it in root.findall(".//item"):
+        if len(out) >= max_items:
+            break
+        enc = it.find("enclosure")
+        audio_url = (enc.attrib.get("url") or "").strip() if enc is not None else ""
+        if not re.match(r"^https?://", audio_url, re.IGNORECASE):
+            continue
+
+        title = _WS_RE.sub(" ", html.unescape(it.findtext("title") or "")).strip()
+        if not title:
+            continue
+        page_url = (it.findtext("link") or "").strip()
+        if not re.match(r"^https?://", page_url, re.IGNORECASE):
+            page_url = ""
+        pub_raw = (it.findtext("pubDate") or "").strip()
+        pub_dt = ref_now
+        if pub_raw:
+            try:
+                parsed_dt = email.utils.parsedate_to_datetime(pub_raw)
+                if parsed_dt.tzinfo is None:
+                    parsed_dt = parsed_dt.replace(tzinfo=timezone.utc)
+                pub_dt = parsed_dt.astimezone(CST)
+            except Exception:
+                pub_dt = ref_now
+        pub_ts = pub_dt.timestamp()
+        age_sec = max(0, int(ref_now.timestamp() - pub_ts))
+        if age_sec < 3600:
+            pub_label = f"{max(1, age_sec // 60)}m ago"
+        elif age_sec < 86400:
+            pub_label = f"{age_sec // 3600}h ago"
+        else:
+            pub_label = f"{age_sec // 86400}d ago"
+
+        raw_dur = ""
+        for child in it:
+            if child.tag.endswith("duration"):
+                raw_dur = (child.text or "").strip()
+                break
+        duration = _normalize_duration_label(raw_dur)
+        summary = _clean_listening_summary(it.findtext("description") or "")
+
+        item_id = hashlib.sha1(f"{feed_id}:{audio_url}".encode("utf-8")).hexdigest()[:12]
+        title_zh = title
+        vocab: list[dict[str, str]] = []
+        if translate_fn is not None:
+            try:
+                tx = translate_fn(title, "fr")
+                if tx:
+                    title_zh = tx
+            except Exception:
+                title_zh = title
+            try:
+                vocab = extract_french_vocab(title, summary, translate_fn, max_items=3)
+            except Exception:
+                vocab = []
+
+        out.append({
+            "id": item_id,
+            "feed_id": feed_id,
+            "show": str(feed_cfg.get("name") or feed_id),
+            "region": str(feed_cfg.get("region") or "FR"),
+            "level": str(feed_cfg.get("level") or ""),
+            "title": title,
+            "title_zh": title_zh,
+            "summary": summary,
+            "published_at": pub_dt.isoformat(timespec="seconds"),
+            "published_ts": pub_ts,
+            "published_label": pub_label,
+            "duration": duration,
+            "audio_url": audio_url,
+            "page_url": page_url,
+            "vocab": vocab,
+        })
+    return out
+
+
+def fetch_french_listening(
+    now: datetime,
+    translate_cache: dict[tuple[str, str], str] | None = None,
+    translate_fetcher: Callable[[str, str], str] | None = None,
+) -> list[dict[str, Any]]:
+    """Best-effort fetch of daily slow French news audio feeds."""
+    cache = translate_cache if translate_cache is not None else {}
+
+    def t_fn(txt: str, lang: str) -> str:
+        return translate_to_zh(txt, lang, cache, fetcher=translate_fetcher)
+
+    collected: list[dict[str, Any]] = []
+    for cfg in FRENCH_LISTENING_FEEDS:
+        try:
+            xml_text = fetch_text(cfg["url"], timeout=14)
+            eps = parse_french_listening_xml(xml_text, cfg, now=now, translate_fn=t_fn)
+            if eps:
+                collected.extend(eps)
+                print(f"[newspaper] FRENCH_LISTEN OK {cfg['name']}: {len(eps)} episodes")
+            else:
+                print(f"[newspaper] FRENCH_LISTEN EMPTY {cfg['name']}")
+        except Exception as exc:
+            print(f"[newspaper] FRENCH_LISTEN FAIL {cfg['name']}: {exc}")
+
+    collected.sort(key=lambda x: float(x.get("published_ts") or 0), reverse=True)
+    return collected
 
 
 def _fetch_source(source: dict[str, Any], now: datetime) -> tuple[str, list[dict[str, Any]]]:
@@ -1657,7 +1838,14 @@ def main(argv: list[str] | None = None) -> int:
         outlet_count=ok_outlets,
     )
     _gemini_polish_edition(edition)
-    payload = merge_editions(edition, existing_data, now=now, max_editions=max_editions)
+    french_listening = fetch_french_listening(now, translate_cache=cache)
+    payload = merge_editions(
+        edition,
+        existing_data,
+        now=now,
+        max_editions=max_editions,
+        french_listening=french_listening,
+    )
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = out_path.with_suffix(".json.tmp")

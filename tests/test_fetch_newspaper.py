@@ -385,6 +385,54 @@ class TestFetchNewspaper(unittest.TestCase):
         self.assertIn("First real paragraph", paras[0])
         self.assertIn("Third real paragraph", paras[2])
 
+    def test_parse_french_listening_xml_extracts_audio_duration_and_vocab(self):
+        rss = """<?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+          <channel>
+            <item>
+              <title>Climat: un accord historique sur la transition énergétique</title>
+              <link>https://francaisfacile.rfi.fr/fr/podcasts/jff/ep1</link>
+              <description><![CDATA[<p>Le Journal en français facile du lundi 28 décembre 2026.</p>Retrouvez votre épisode avec la transcription synchronisée...]]></description>
+              <pubDate>Mon, 28 Dec 2026 17:00:00 +0100</pubDate>
+              <itunes:duration>00:10:00</itunes:duration>
+              <enclosure url="https://audio.example.com/jff-1.mp3" type="audio/mpeg" />
+            </item>
+            <item>
+              <title>Radiojournal 12h</title>
+              <pubDate>Mon, 28 Dec 2026 12:00:00 -0500</pubDate>
+              <itunes:duration>605</itunes:duration>
+              <enclosure url="https://audio.example.com/rc-1.mp3" type="audio/mpeg" />
+            </item>
+            <item>
+              <title>Episode without audio</title>
+              <description>Should be skipped</description>
+            </item>
+          </channel>
+        </rss>"""
+        cfg = {"id": "rfi-jff", "name": "RFI · JFF", "region": "FR", "level": "慢速 10 分钟", "max_items": 5}
+        now = datetime(2026, 12, 29, 2, 0, tzinfo=CST)
+        eps = fn.parse_french_listening_xml(
+            rss,
+            cfg,
+            now=now,
+            translate_fn=lambda txt, lang: "气候协议" if "Climat" in txt else "",
+        )
+        self.assertEqual(len(eps), 2)
+        self.assertEqual(eps[0]["duration"], "10:00")
+        self.assertEqual(eps[0]["audio_url"], "https://audio.example.com/jff-1.mp3")
+        self.assertEqual(eps[0]["title_zh"], "气候协议")
+        self.assertNotIn("Retrouvez votre épisode", eps[0]["summary"])
+        self.assertTrue(any(v["fr"] == "accord" for v in eps[0]["vocab"]))
+        self.assertEqual(eps[1]["duration"], "10:05")
+
+    def test_merge_editions_preserves_and_falls_back_french_listening(self):
+        now = datetime(2026, 12, 29, 2, 0, tzinfo=CST)
+        ep = {"id": "e1", "title": "JFF", "audio_url": "https://audio.example.com/1.mp3"}
+        merged = fn.merge_editions({"id": "2026-12-29-morning"}, None, now, french_listening=[ep])
+        self.assertEqual(merged["french_listening"], [ep])
+        fallback = fn.merge_editions({"id": "2026-12-29-evening"}, merged, now, french_listening=[])
+        self.assertEqual(fallback["french_listening"], [ep])
+
 
 if __name__ == "__main__":
     unittest.main()
