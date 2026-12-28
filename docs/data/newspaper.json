@@ -1,6 +1,6 @@
 {
   "is_sample": false,
-  "generated_at": "2026-12-28T18:26:02+08:00",
+  "generated_at": "2026-12-28T18:57:50+08:00",
   "editions": [
     {
       "id": "2026-12-28-evening",
@@ -8,7 +8,7 @@
       "vol": "VOL. I · NO. 001",
       "date_en": "MONDAY, DECEMBER 28, 2026",
       "date_zh": "2026年12月28日 星期一 · 晚报",
-      "edition_time": "18:26 CST",
+      "edition_time": "18:57 CST",
       "outlet_count": 29,
       "briefing": [
         {
@@ -32,7 +32,7 @@
         "section": "world",
         "region": "US",
         "source": "New York Times",
-        "published_label": "just now",
+        "published_label": "6m ago",
         "lang": "en",
         "title": "Live Updates: Trump Says U.S. Has Launched Military Strike on Cuba",
         "title_zh": "实时更新：特朗普称美国已对古巴发动军事打击",
@@ -45,6 +45,18 @@
         "image_caption_zh": "配图：New York Times",
         "perspectives": [
           {
+            "source": "CNA",
+            "region": "SG",
+            "angle_zh": "世界对特朗普宣布的美国对古巴的军事打击做出反应",
+            "url": "https://www.channelnewsasia.com/world/united-states-cuba-military-strikes-trump-reaction-6739396"
+          },
+          {
+            "source": "CBC News",
+            "region": "CA",
+            "angle_zh": "特朗普称美国对古巴进行了“精确打击”",
+            "url": "https://www.cbc.ca/news/world/trump-us-cuba-9.7475509?cmp=rss"
+          },
+          {
             "source": "Radio-Canada",
             "region": "CA",
             "angle_zh": "特朗普宣布对古巴进行精准“打击”",
@@ -55,18 +67,6 @@
             "region": "US",
             "angle_zh": "特朗普称美国对古巴发动“精确打击”",
             "url": "https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike"
-          },
-          {
-            "source": "Deutsche Welle",
-            "region": "DE",
-            "angle_zh": "特朗普称美军对古巴发动袭击",
-            "url": "https://www.dw.com/en/trump-says-us-military-launched-strike-on-cuba/a-80303103?maca=en-rss-en-top-1022-rdf"
-          },
-          {
-            "source": "CNA",
-            "region": "SG",
-            "angle_zh": "特朗普称美军对古巴发动精确打击",
-            "url": "https://www.channelnewsasia.com/world/trump-us-military-strike-cuba-6739266"
           }
         ]
       },
@@ -75,8 +75,8 @@
           "id": "np-52c1e5446e21",
           "section": "americas",
           "region": "CA",
-          "source": "CBC World",
-          "published_label": "11h ago",
+          "source": "CBC News",
+          "published_label": "12h ago",
           "lang": "en",
           "title": "Trump says chips export control bill can become law, but he won't sign it",
           "title_zh": "特朗普表示芯片出口管制法案可以成为法律，但他不会签署",
@@ -85,121 +85,178 @@
           "url": "https://www.cbc.ca/news/world/trump-export-control-bill-signature-9.7475394?cmp=rss",
           "kicker": "AMERICAS & CANADA · DISPATCH",
           "image_url": "https://i.cbc.ca/ais/dc571c91-3e01-4297-8cab-0a1b8c91018d,1798409377545/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C195%2C3742%2C2104%29%3B",
-          "image_caption_en": "Photo: CBC World — Donald Trump speaks with Xi Jinping",
-          "image_caption_zh": "配图：CBC World"
+          "image_caption_en": "Photo: CBC News — Donald Trump speaks with Xi Jinping",
+          "image_caption_zh": "配图：CBC News"
         },
         {
-          "id": "np-e10b78ecd788",
+          "id": "np-886ee0adecee",
           "section": "europe",
           "region": "FR",
           "source": "France 24",
           "published_label": "1h ago",
           "lang": "en",
-          "title": "'Chance to free Cuba': Trump announces US 'precision' strike on the Port of Havana",
-          "title_zh": "“解放古巴的机会”：特朗普宣布美国对哈瓦那港进行“精确”打击",
-          "summary": "President Donald Trump said Monday the United States launched a \"precision\" strike against Cuba to destroy its offensive weapons, as his administration pushes for the communist government to leave power.",
-          "summary_zh": "美国总统唐纳德·特朗普周一表示，美国政府正在推动古巴共产党政府下台，美国对古巴发动了“精确”打击，以摧毁其进攻性武器。",
-          "url": "https://www.france24.com/en/americas/20261228-chance-to-free-cuba-trump-announces-us-precision-strike-on-the-port-of-havana",
+          "title": "Havana port strikes: Trump talks of 'freeing Cuba'",
+          "title_zh": "哈瓦那港口罢工：特朗普谈论“解放古巴”",
+          "summary": "President Donald Trump said on December 28 that the US had launched military strikes on Cuba, a dramatic escalation after months of threats against its government and an economic stranglehold on the island that has dramatically worsened living conditions for ordinary Cubans. The Guardian's bureau chief, David Smith, t…",
+          "summary_zh": "唐纳德·特朗普总统12月28日表示，美国对古巴发动了军事打击，在对古巴政府进行数月威胁以及对该岛的经济封锁后，军事打击急剧升级，导致普通古巴人的生活条件急剧恶化。 《卫报》分社社长大卫·史密斯 (David Smith)...",
+          "url": "https://www.france24.com/en/video/20261228-havana-port-strikes-trump-talks-of-freeing-cuba",
           "kicker": "EUROPE · DISPATCH",
-          "image_url": "https://s.france24.com/media/display/7649f3e6-029c-11f2-b2d0-93f4f5b28d02/w:1024/p:16x9/2026-12-28T084904Z-136372689-RC2WGPAX6F8C-RTRMADP-3-CUBA-CRISIS-USA.jpg",
+          "image_url": "https://s.france24.com/media/display/05ca2218-02a0-11f2-90f6-216aed18483f/w:1024/p:16x9/EN-20261228-100114-100736-CS.jpg",
           "image_caption_en": "Photo: France 24",
           "image_caption_zh": "配图：France 24"
-        }
-      ],
-      "world_wire": [
-        {
-          "id": "np-488b1f65e7dc",
-          "section": "world",
-          "region": "US",
-          "source": "NPR World",
-          "published_label": "2h ago",
-          "lang": "en",
-          "title": "Trump says U.S. launched 'precision strike' against Cuba",
-          "title_zh": "特朗普称美国对古巴发动“精确打击”",
-          "summary": "Trump said the U.S. struck the military facility and naval shipyard in the Port of Havana. He said the strike on Cuba \"was completely successful\" and that \"all offensive weapons\" were destroyed.",
-          "summary_zh": "特朗普表示，美国袭击了哈瓦那港的军事设施和海军造船厂。他说，对古巴的打击“完全成功”，“所有进攻性武器”都被销毁。",
-          "url": "https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike"
         },
         {
           "id": "np-47b10329d22b",
           "section": "world",
           "region": "US",
           "source": "New York Times",
-          "published_label": "3h ago",
+          "published_label": "4h ago",
           "lang": "en",
           "title": "Bangladesh’s Former Leader Sheikh Hasina Attempts Return From Exile, Her Party Says",
           "title_zh": "孟加拉国前领导人谢赫哈西娜试图从流亡中返回，她的政党称",
           "summary": "Sheikh Hasina, who fled to India in 2024 following a student-led revolution, arrived at a border town on Monday. She faces the death penalty in her homeland.",
           "summary_zh": "谢赫·哈西娜 (Sheikh Hasina) 在学生领导的革命后于 2024 年逃往印度，于周一抵达边境城镇。她在祖国面临死刑。",
-          "url": "https://www.nytimes.com/2026/12/28/world/asia/bangladesh-sheikh-hasina-prime-minister-return.html"
-        },
-        {
-          "id": "np-2f6238d3d035",
-          "section": "world",
-          "region": "SG",
-          "source": "CNA",
-          "published_label": "2h ago",
-          "lang": "en",
-          "title": "Trump says US military launched precision strike against Cuba",
-          "title_zh": "特朗普称美军对古巴发动精确打击",
-          "summary": "The US strike destroyed a military facility and naval shipyard in Havana.",
-          "summary_zh": "美国的空袭摧毁了哈瓦那的一处军事设施和海军造船厂。",
-          "url": "https://www.channelnewsasia.com/world/trump-us-military-strike-cuba-6739266"
-        },
-        {
-          "id": "np-7c1fafbeceb6",
-          "section": "europe",
-          "region": "FR",
-          "source": "France 24",
-          "published_label": "36m ago",
-          "lang": "en",
-          "title": "Bangladesh: Who is Sheikh Hasina, the former PM barred from returning to her own country?",
-          "title_zh": "孟加拉国：被禁止返回自己国家的前总理谢赫·哈西娜是谁？",
-          "summary": "Ousted Bangladeshi Prime Minister Sheikh Hasina is unlikely to make another attempt ​to return home until the government changes, her son told Reuters on December 28, after she said she was turned back from a heavily fortified land border crossing by Bangladeshi authorities.",
-          "summary_zh": "12 月 28 日，被赶下台的孟加拉国总理谢赫·哈西娜 (Sheikh Hasina) 表示，她在戒备森严的陆地过境点被孟加拉国当局拦回，她的儿子在 12 月 28 日告诉路透社，在政府发生变化之前，她不太可能再次尝试回国。",
-          "url": "https://www.france24.com/en/video/20261228-bangladesh-who-is-sheikh-hasina-the-former-pm-barred-from-returning-to-her-own-country"
-        },
+          "url": "https://www.nytimes.com/2026/12/28/world/asia/bangladesh-sheikh-hasina-prime-minister-return.html",
+          "kicker": "WORLD · LEAD DISPATCH",
+          "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/28int-bangladesh-hasina-clmz/28int-bangladesh-hasina-clmz-mediumSquareAt3X.jpg",
+          "image_caption_en": "Photo: New York Times",
+          "image_caption_zh": "配图：New York Times"
+        }
+      ],
+      "world_wire": [
         {
           "id": "np-fa6e0f396bfb",
           "section": "asia",
           "region": "APAC",
           "source": "BBC 中文",
-          "published_label": "5h ago",
+          "published_label": "6h ago",
           "lang": "zh",
           "title": "Nvidia 晶片醜聞：新加坡率先起訴 Megaspeed",
           "title_zh": "Nvidia 晶片醜聞：新加坡率先起訴 Megaspeed",
           "summary": "這家公司因涉嫌走私晶片，以及一名前高層與黃仁勳的婚外情而受到審查。",
           "summary_zh": "這家公司因涉嫌走私晶片，以及一名前高層與黃仁勳的婚外情而受到審查。",
           "url": "https://www.bbc.com/zhongwen/articles/cmy00p53r1nko/trad?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "id": "np-fcef2b4108bb",
+          "section": "europe",
+          "region": "FR",
+          "source": "France 24",
+          "published_label": "1h ago",
+          "lang": "en",
+          "title": "Student-backed professor Radomir Saicic wins Serbia presidential vote",
+          "title_zh": "学生支持的教授拉多米尔·赛西奇赢得塞尔维亚总统选举",
+          "summary": "Chemistry professor and political newcomer Radomir Saicic declared victory on December 27 in Serbia's presidential election, cementing the student-led movement's historic October triumph over the long-ruling nationalists.",
+          "summary_zh": "化学教授兼政治新人拉多米尔·赛西奇 (Radomir Saicic) 于 12 月 27 日宣布在塞尔维亚总统选举中获胜，巩固了学生领导的运动在 10 月份对长期执政的民族主义者的历史性胜利。",
+          "url": "https://www.france24.com/en/video/20261228-student-backed-professor-radomir-saicic-wins-serbia-presidential-vote"
+        },
+        {
+          "id": "np-82717f15af07",
+          "section": "world",
+          "region": "UK",
+          "source": "BBC World",
+          "published_label": "9h ago",
+          "lang": "en",
+          "title": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
+          "title_zh": "喀麦隆蒂亚科拉音乐会21人死亡 组织者被拘留",
+          "summary": "Far more concertgoers arrived at the Ngoa-Ekelle military stadium than the venue had capacity for, a government minister says.",
+          "summary_zh": "一位政府部长表示，前往恩戈阿-埃凯勒军事体育场观看音乐会的人数远远超出了该场馆的容纳能力。",
+          "url": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "id": "np-21bad68f5a92",
+          "section": "world",
+          "region": "US",
+          "source": "New York Times",
+          "published_label": "2h ago",
+          "lang": "en",
+          "title": "Taiwan Rejects Trump’s Claim that Island is Part of China",
+          "title_zh": "台湾否认特朗普关于台湾是中国一部分的说法",
+          "summary": "President Trump had referred to Taiwan as “China” as he warned that a bill that tightened controls on the sale of advanced A.I. chips to China would be dangerous.",
+          "summary_zh": "特朗普总统曾将台湾称为“中国”，他警告说，一项加强对先进人工智能销售控制的法案可能会损害台湾的利益。芯片运往中国将是危险的。",
+          "url": "https://www.nytimes.com/2026/12/28/world/asia/taiwan-trump-china-chips.html"
+        },
+        {
+          "id": "np-2b27b6d361d5",
+          "section": "world",
+          "region": "SG",
+          "source": "CNA",
+          "published_label": "8h ago",
+          "lang": "en",
+          "title": "Trump calls Fed the 'biggest' US enemy over China or Russia",
+          "title_zh": "特朗普称美联储是美国对中国或俄罗斯的“最大”敌人",
+          "summary": "",
+          "summary_zh": "",
+          "url": "https://www.channelnewsasia.com/world/trump-calls-fed-biggest-us-enemy-over-china-or-russia-6738676"
+        },
+        {
+          "id": "np-37c88516a020",
+          "section": "asia",
+          "region": "SG",
+          "source": "CNA Asia",
+          "published_label": "4h ago",
+          "lang": "en",
+          "title": "Ousted Bangladesh PM Hasina fails to return home from India amid opposition to her return",
+          "title_zh": "被赶下台的孟加拉国总理哈西娜因印度反对而未能从印度回国",
+          "summary": "Bangladesh's ousted Prime Minister Sheikh Hasina smiled and waved to reporters as she stepped out of a car at the Benapole Land Port, and was dressed in a trademark green, handwoven sari, with its loose end draped over her head.",
+          "summary_zh": "孟加拉国被驱逐的总理谢赫·哈西娜在贝纳波勒陆港走下汽车时微笑着向记者挥手，她穿着标志性的绿色手工编织纱丽，纱尾搭在头上。",
+          "url": "https://www.channelnewsasia.com/asia/bangladesh-ousted-prime-minister-hasina-reaches-india-border-6739011"
+        },
+        {
+          "id": "np-79a8df92e991",
+          "section": "world",
+          "region": "US",
+          "source": "NPR World",
+          "published_label": "13h ago",
+          "lang": "en",
+          "title": "Lawmakers warn Trump not to attack Cuba as US flexes its muscle",
+          "title_zh": "立法者警告特朗普不要攻击古巴，因为美国展示了实力",
+          "summary": "The U.S. military is conducting exercises near Cuba, and Cuban President Miguel Díaz-Canel insists his country won't surrender. Relations between the U.S. and Cuba have deteriorated due to increased U.S. sanctions and severe energy restrictions that have limited Cuban oil imports.",
+          "summary_zh": "美国军队正在古巴附近进行演习，古巴总统米格尔·迪亚斯-卡内尔坚称古巴不会投降。由于美国加大制裁力度以及限制古巴石油进口的严格能源限制，美国和古巴之间的关系恶化。",
+          "url": "https://www.npr.org/2026/12/27/nx-s1-6093325/lawmakers-warn-trump-not-to-attack-cuba-as-us-flexes-its-muscle"
         }
       ],
       "analysis": [
-        {
-          "id": "np-c99c6347b3f8",
-          "section": "culture",
-          "region": "US",
-          "source": "The Atlantic",
-          "published_label": "15h ago",
-          "lang": "en",
-          "title": "The Questions Trump Needs to Ask Before Invading Cuba",
-          "title_zh": "特朗普在入侵古巴之前需要问的问题",
-          "summary": "America appears on the brink of another reckless intervention.",
-          "summary_zh": "美国似乎正处于另一次鲁莽干预的边缘。",
-          "url": "https://www.theatlantic.com/ideas/2026/12/trump-cuba/689981/?utm_source=feed",
-          "kicker": "ANALYSIS · ESSAY"
-        },
         {
           "id": "np-4ff1491946ea",
           "section": "business_tech",
           "region": "US",
           "source": "MIT Tech Review",
-          "published_label": "26m ago",
+          "published_label": "57m ago",
           "lang": "en",
           "title": "What’s next in space for 2027",
           "title_zh": "2027 年太空的下一步是什么",
           "summary": "In 2027 the world will mark 70 years since the dawn of the space age. It was in October 1957 that the Soviet Union launched Sputnik 1, the first human-made satellite. The USSR had dashed plans for a more sophisticated satellite in lieu of the simple, beachball-size Sputnik, which survived in Earth’s orbit for only…",
           "summary_zh": "2027 年，世界将迎来太空时代到来 70 周年。 1957年10月，苏联发射了第一颗人造卫星Sputnik 1。苏联已经放弃了用更复杂的卫星来代替简单的、沙滩球大小的人造卫星的计划，后者在地球轨道上只存活了……",
           "url": "https://www.technologyreview.com/2026/12/28/1154199/whats-next-in-space-for-2027/",
+          "kicker": "ANALYSIS · ESSAY"
+        },
+        {
+          "id": "np-ab09c8b084f3",
+          "section": "culture",
+          "region": "US",
+          "source": "NYT Arts",
+          "published_label": "8h ago",
+          "lang": "en",
+          "title": "New Basquiat Exhibition in Miami Illuminates Hidden Imagery in His Paintings",
+          "title_zh": "巴斯奎特在迈阿密举办的新展览揭示了他画作中隐藏的意象",
+          "summary": "Special lighting has illuminated figures and phrases within an artwork by Jean-Michel Basquiat. Was it a first draft, or messages he obscured intentionally?",
+          "summary_zh": "特殊的灯光照亮了让·米歇尔·巴斯奎特 (Jean-Michel Basquiat) 艺术作品中的人物和短语。这是初稿，还是他故意掩盖的信息？",
+          "url": "https://www.nytimes.com/2026/12/27/arts/design/basquiat-hidden-imagery-miami.html",
+          "kicker": "ANALYSIS · ESSAY"
+        },
+        {
+          "id": "np-57fca2457ea4",
+          "section": "business_tech",
+          "region": "GLOBAL",
+          "source": "BBC Science",
+          "published_label": "12h ago",
+          "lang": "en",
+          "title": "US northeast braces for another powerful winter storm",
+          "title_zh": "美国东北部准备迎接另一场强大的冬季风暴",
+          "summary": "Major cities including New York, Philadelphia and Washington are under flood watches ahead of a powerful nor'easter forecast to sweep through the region.",
+          "summary_zh": "在强烈的东北风暴席卷该地区之前，包括纽约、费城和华盛顿在内的主要城市都处于洪水监视之下。",
+          "url": "https://www.bbc.co.uk/news/articles/c3x22jev7rpqo?at_medium=RSS&at_campaign=rss",
           "kicker": "ANALYSIS · ESSAY"
         }
       ],
@@ -222,18 +279,18 @@
             "image_caption_zh": "配图：BBC Asia"
           },
           {
-            "id": "np-37c88516a020",
+            "id": "np-68acddfdac8d",
             "section": "asia",
             "region": "SG",
             "source": "CNA Asia",
-            "published_label": "4h ago",
+            "published_label": "6h ago",
             "lang": "en",
-            "title": "Ousted Bangladesh PM Hasina fails to return home from India amid opposition to her return",
-            "title_zh": "被赶下台的孟加拉国总理哈西娜因印度反对而未能从印度回国",
-            "summary": "Bangladesh's ousted Prime Minister Sheikh Hasina smiled and waved to reporters as she stepped out of a car at the Benapole Land Port, and was dressed in a trademark green, handwoven sari, with its loose end draped over her head.",
-            "summary_zh": "孟加拉国被驱逐的总理谢赫·哈西娜在贝纳波勒陆港走下汽车时微笑着向记者挥手，她穿着标志性的绿色手工编织纱丽，纱尾搭在头上。",
-            "url": "https://www.channelnewsasia.com/asia/bangladesh-ousted-prime-minister-hasina-reaches-india-border-6739011",
-            "image_url": "https://dam.mediacorp.sg/image/upload/s--AF7czIVy--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-28T055542Z_1_LYNXMPEMBR0A4_RTROPTP_3_BANGLADESH-POLITICS-HASINA.JPG?itok=U4kfdjZ9",
+            "title": "Hundreds gather in Indian city ahead of Hasina's planned return to Bangladesh",
+            "title_zh": "在哈西娜计划返回孟加拉国之前，数百人聚集在印度城市",
+            "summary": "Fakir Mohammad Shahin, an Awami League activist, said that her supporters were willing to lay down their lives for the sake of their \"motherland\".",
+            "summary_zh": "人民联盟活动人士法基尔·穆罕默德·沙欣表示，她的支持者愿意为了“祖国”而献出生命。",
+            "url": "https://www.channelnewsasia.com/asia/sheikh-hasina-planned-return-bangladesh-india-6738931",
+            "image_url": "https://dam.mediacorp.sg/image/upload/s--lYrs_Rmx--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-28T054932Z_4_LYNXMPEMBR04E_RTROPTP_3_BANGLADESH-POLITICS-HASINA.JPG?itok=uvK79jvJ",
             "image_caption_en": "Photo: CNA Asia",
             "image_caption_zh": "配图：CNA Asia"
           },
@@ -242,7 +299,7 @@
             "section": "asia",
             "region": "APAC",
             "source": "BBC 中文",
-            "published_label": "just now",
+            "published_label": "33m ago",
             "lang": "zh",
             "title": "特朗普稱美軍「精準攻擊」哈瓦那設施 古巴斥「違反國際法」",
             "title_zh": "特朗普稱美軍「精準攻擊」哈瓦那設施 古巴斥「違反國際法」",
@@ -256,18 +313,18 @@
         ],
         "europe": [
           {
-            "id": "np-886ee0adecee",
+            "id": "np-e10b78ecd788",
             "section": "europe",
             "region": "FR",
             "source": "France 24",
-            "published_label": "44m ago",
+            "published_label": "2h ago",
             "lang": "en",
-            "title": "Havana port strikes: Trump talks of 'freeing Cuba'",
-            "title_zh": "哈瓦那港口罢工：特朗普谈论“解放古巴”",
-            "summary": "President Donald Trump said on December 28 that the US had launched military strikes on Cuba, a dramatic escalation after months of threats against its government and an economic stranglehold on the island that has dramatically worsened living conditions for ordinary Cubans. The Guardian's bureau chief, David Smith, t…",
-            "summary_zh": "唐纳德·特朗普总统12月28日表示，美国对古巴发动了军事打击，在对古巴政府进行数月威胁以及对该岛的经济封锁后，军事打击急剧升级，导致普通古巴人的生活条件急剧恶化。 《卫报》分社社长大卫·史密斯 (David Smith)...",
-            "url": "https://www.france24.com/en/video/20261228-havana-port-strikes-trump-talks-of-freeing-cuba",
-            "image_url": "https://s.france24.com/media/display/05ca2218-02a0-11f2-90f6-216aed18483f/w:1024/p:16x9/EN-20261228-100114-100736-CS.jpg",
+            "title": "'Chance to free Cuba': Trump announces US 'precision' strike on the Port of Havana",
+            "title_zh": "“解放古巴的机会”：特朗普宣布美国对哈瓦那港进行“精确”打击",
+            "summary": "President Donald Trump said Monday the United States launched a \"precision\" strike against Cuba to destroy its offensive weapons, as his administration pushes for the communist government to leave power.",
+            "summary_zh": "美国总统唐纳德·特朗普周一表示，美国政府正在推动古巴共产党政府下台，美国对古巴发动了“精确”打击，以摧毁其进攻性武器。",
+            "url": "https://www.france24.com/en/americas/20261228-chance-to-free-cuba-trump-announces-us-precision-strike-on-the-port-of-havana",
+            "image_url": "https://s.france24.com/media/display/7649f3e6-029c-11f2-b2d0-93f4f5b28d02/w:1024/p:16x9/2026-12-28T084904Z-136372689-RC2WGPAX6F8C-RTRMADP-3-CUBA-CRISIS-USA.jpg",
             "image_caption_en": "Photo: France 24",
             "image_caption_zh": "配图：France 24"
           },
@@ -292,7 +349,7 @@
             "section": "europe",
             "region": "EU",
             "source": "Euronews",
-            "published_label": "1h ago",
+            "published_label": "2h ago",
             "lang": "en",
             "title": "Singapore brings criminal charges against Megaspeed over alleged illegal transfers of Nvidia chips",
             "title_zh": "新加坡对 Megaspeed 涉嫌非法转让 Nvidia 芯片提出刑事指控",
@@ -303,19 +360,19 @@
         ],
         "americas": [
           {
-            "id": "np-4a8fcff3706a",
+            "id": "np-9eaebeaa74bb",
             "section": "americas",
             "region": "CA",
             "source": "CBC News",
-            "published_label": "1h ago",
+            "published_label": "28m ago",
             "lang": "en",
-            "title": "U.S. auto sector dreads Trump's 'catastrophic' Jan. 1 tariffs — just like Canadians",
-            "title_zh": "美国汽车行业对特朗普 1 月 1 日的“灾难性”关税感到恐惧——就像加拿大人一样",
-            "summary": "U.S. auto industry analysts, and at least one executive, warn of a manufacturing standstill if U.S. President Donald Trump hikes import duties on Canadian vehicles, automobile parts and steel to 50 per cent.",
-            "summary_zh": "美国汽车行业分析师和至少一位高管警告称，如果美国总统唐纳德·特朗普将加拿大汽车、汽车零部件和钢铁的进口关税提高至 50%，制造业将陷入停滞。",
-            "url": "https://www.cbc.ca/news/world/analysis-trump-auto-tariffs-doubling-canada-us-manufacturing-9.7474854?cmp=rss",
-            "image_url": "https://i.cbc.ca/ais/c5efecc4-86b0-466d-8603-d59c48c52785,1798213094557/full/max/0/default.jpg?im=Crop%2Crect%3D%28145%2C169%2C6118%2C3441%29%3B",
-            "image_caption_en": "Photo: CBC News — Two layers of automobiles on a truck beneath a sign saying BRIDGE TO USA",
+            "title": "Trump says the U.S. has carried out a 'precision strike' on Cuba",
+            "title_zh": "特朗普称美国对古巴进行了“精确打击”",
+            "summary": "President Donald Trump says the U.S. has launched a military strike on Cuba, a dramatic escalation after threatening its government for months and tightening an economic stranglehold on the island that has dramatically worsened living conditions for ordinary Cubans.",
+            "summary_zh": "唐纳德·特朗普总统表示，美国对古巴发动了军事打击，这是在连续数月威胁古巴政府并加强对古巴的经济控制之后，这次军事打击的急剧升级，这导致普通古巴人的生活条件急剧恶化。",
+            "url": "https://www.cbc.ca/news/world/trump-us-cuba-9.7475509?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/6fc580f8-2127-4f99-814b-5af8a0e3e8e2,1798455389261/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C23%2C4896%2C2754%29%3B",
+            "image_caption_en": "Photo: CBC News — A man in a suit.",
             "image_caption_zh": "配图：CBC News"
           },
           {
@@ -323,7 +380,7 @@
             "section": "americas",
             "region": "CA",
             "source": "CBC World",
-            "published_label": "20h ago",
+            "published_label": "21h ago",
             "lang": "en",
             "title": "At least 21 killed in stampede ahead of French rapper Tiakola's concert in Cameroon: authorities",
             "title_zh": "法国说唱歌手蒂亚科拉喀麦隆演唱会前夕发生踩踏事故，至少21人死亡",
@@ -339,7 +396,7 @@
             "section": "americas",
             "region": "CA",
             "source": "CBC Canada",
-            "published_label": "9h ago",
+            "published_label": "10h ago",
             "lang": "en",
             "title": "Powerful B.C. storm topples Haida Gwaii's beloved Balance Rock",
             "title_zh": "强大的BC省风暴摧毁了海达·瓜伊 (Haida Gwaii) 心爱的平衡岩",
@@ -369,20 +426,20 @@
             "image_caption_zh": "配图：BBC Business"
           },
           {
-            "id": "np-57fca2457ea4",
+            "id": "np-2bd33f48ddc6",
             "section": "business_tech",
-            "region": "GLOBAL",
-            "source": "BBC Science",
-            "published_label": "12h ago",
+            "region": "UK",
+            "source": "BBC Tech",
+            "published_label": "3d ago",
             "lang": "en",
-            "title": "US northeast braces for another powerful winter storm",
-            "title_zh": "美国东北部准备迎接另一场强大的冬季风暴",
-            "summary": "Major cities including New York, Philadelphia and Washington are under flood watches ahead of a powerful nor'easter forecast to sweep through the region.",
-            "summary_zh": "在强烈的东北风暴席卷该地区之前，包括纽约、费城和华盛顿在内的主要城市都处于洪水监视之下。",
-            "url": "https://www.bbc.co.uk/news/articles/c3x22jev7rpqo?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/78dc/live/c4598b20-0218-11f2-bd56-651598cca0c5.jpg",
-            "image_caption_en": "Photo: BBC Science",
-            "image_caption_zh": "配图：BBC Science"
+            "title": "Sale of Meta smart glasses banned in Netherlands",
+            "title_zh": "荷兰禁止​​销售 Meta 智能眼镜",
+            "summary": "Meta said it would appeal, saying the decision was based on \"an incorrect assessment\" of its products and privacy protections.",
+            "summary_zh": "Meta 表示将上诉，称这一决定是基于对其产品和隐私保护的“错误评估”。",
+            "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7a21/live/09aacc20-ff9e-11f1-857b-116d6e26972c.jpg",
+            "image_caption_en": "Photo: BBC Tech",
+            "image_caption_zh": "配图：BBC Tech"
           },
           {
             "id": "np-73b2b8d7ee57",
@@ -403,20 +460,20 @@
         ],
         "culture": [
           {
-            "id": "np-ab09c8b084f3",
+            "id": "np-c99c6347b3f8",
             "section": "culture",
             "region": "US",
-            "source": "NYT Arts",
-            "published_label": "8h ago",
+            "source": "The Atlantic",
+            "published_label": "15h ago",
             "lang": "en",
-            "title": "New Basquiat Exhibition in Miami Illuminates Hidden Imagery in His Paintings",
-            "title_zh": "巴斯奎特在迈阿密举办的新展览揭示了他画作中隐藏的意象",
-            "summary": "Special lighting has illuminated figures and phrases within an artwork by Jean-Michel Basquiat. Was it a first draft, or messages he obscured intentionally?",
-            "summary_zh": "特殊的灯光照亮了让·米歇尔·巴斯奎特 (Jean-Michel Basquiat) 艺术作品中的人物和短语。这是初稿，还是他故意掩盖的信息？",
-            "url": "https://www.nytimes.com/2026/12/27/arts/design/basquiat-hidden-imagery-miami.html",
-            "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/27cul-basquiat-hidden-imagery-qkgf/27cul-basquiat-hidden-imagery-qkgf-mediumSquareAt3X.jpg",
-            "image_caption_en": "Photo: NYT Arts",
-            "image_caption_zh": "配图：NYT Arts"
+            "title": "The Questions Trump Needs to Ask Before Invading Cuba",
+            "title_zh": "特朗普在入侵古巴之前需要问的问题",
+            "summary": "America appears on the brink of another reckless intervention.",
+            "summary_zh": "美国似乎正处于另一次鲁莽干预的边缘。",
+            "url": "https://www.theatlantic.com/ideas/2026/12/trump-cuba/689981/?utm_source=feed",
+            "image_url": "https://cdn.theatlantic.com/thumbor/1-5X9DoPckgRCGNxpQlu_c0C9eI=/media/img/mt/2026/12/2026_12_27_Has_Anyone_Thought_Through_an_Attack_on_Cuba_Tom_Nichols/original.jpg",
+            "image_caption_en": "Photo: The Atlantic",
+            "image_caption_zh": "配图：The Atlantic"
           },
           {
             "id": "np-9b029a82e57e",
@@ -435,20 +492,20 @@
             "image_caption_zh": "配图：NPR Culture"
           },
           {
-            "id": "np-731ece73051c",
+            "id": "np-306571157fca",
             "section": "culture",
-            "region": "US",
-            "source": "The Atlantic",
-            "published_label": "19h ago",
+            "region": "GLOBAL",
+            "source": "Aeon",
+            "published_label": "3d ago",
             "lang": "en",
-            "title": "Cityscape",
-            "title_zh": "城市景观",
-            "summary": "A poem",
-            "summary_zh": "一首诗",
-            "url": "https://www.theatlantic.com/books/2026/12/a-poem-by-georgia-san-li-cityscape/689941/?utm_source=feed",
-            "image_url": "https://cdn.theatlantic.com/thumbor/UL8RTtYdz-2c4jQZ7M2k_pURvm4=/media/img/mt/2026/12/2026_12_26_Poem_Cityscape_Georgia_San_Li/original.jpg",
-            "image_caption_en": "Photo: The Atlantic",
-            "image_caption_zh": "配图：The Atlantic"
+            "title": "Gatorville",
+            "title_zh": "加托维尔",
+            "summary": "As Lily enters her teens, she and her little brother Bodhi ponder their shifting bond and life beyond Colorado’s high desert - by Aeon Video Watch on Aeon",
+            "summary_zh": "莉莉进入青少年时期，她和弟弟菩提思考他们在科罗拉多州高沙漠之外不断变化的纽带和生活 - 由 Aeon 在 Aeon 上观看视频",
+            "url": "https://aeon.co/videos/on-an-alligator-sanctuary-two-siblings-feel-the-pangs-of-growing-up",
+            "image_url": "https://images.aeonmedia.co/images/fd976f5f-0e69-44b5-9a1f-59d22e08d81a/gatorville-landscape.jpg?width=1200&quality=75&format=auto",
+            "image_caption_en": "Photo: Aeon — Photo of two children walking in a sunlit greenhouse with plants and tanks around, creating a warm atmospheric scene.",
+            "image_caption_zh": "配图：Aeon"
           }
         ]
       },
@@ -458,15 +515,15 @@
           "section": "french",
           "region": "CA",
           "source": "Radio-Canada",
-          "published_label": "12m ago",
+          "published_label": "44m ago",
           "lang": "fr",
           "title": "Trump annonce une « frappe » de précision contre Cuba",
           "title_zh": "特朗普宣布对古巴进行精准“打击”",
-          "summary": "Le président Donald Trump a déclaré lundi que les États-Unis avaient lancé une frappe « de précision » contre une installation militaire à Cuba, où Washington fait pression pour que le gouvernement quitte le pouvoir.",
-          "summary_zh": "唐纳德·特朗普总统周一表示，美国对古巴的一处军事设施发动了“精确”打击，华盛顿正在推动古巴政府下台。",
+          "summary": "Washington fait pression pour que le gouvernement cubain quitte le pouvoir.",
+          "summary_zh": "华盛顿正在推动古巴政府下台。",
           "url": "https://ici.radio-canada.ca/article/info/2309729/cuba-etats-unis-attaque-cible-missile-drone-trump",
           "kicker": "FR · Radio-Canada",
-          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/imagerie/16x9/derniere-heure-panneau-nouvelle-actu-alerte.jpg",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/cuba-etats-unis-trump-frappe.jpg",
           "image_caption_en": "Photo: Radio-Canada",
           "image_caption_zh": "配图：Radio-Canada",
           "vocab": [
@@ -475,12 +532,12 @@
               "zh": "政府"
             },
             {
-              "fr": "président",
-              "zh": "总统"
-            },
-            {
               "fr": "frappe",
               "zh": "击中"
+            },
+            {
+              "fr": "précision",
+              "zh": "精确"
             }
           ]
         },
@@ -489,7 +546,7 @@
           "section": "french",
           "region": "FR",
           "source": "France 24 (FR)",
-          "published_label": "27m ago",
+          "published_label": "59m ago",
           "lang": "fr",
           "title": "Bangladesh : le retour impossible de l'ex-dirigeante Sheikh Hasina",
           "title_zh": "孟加拉国：前领导人谢赫·哈西娜不可能回归",
@@ -516,33 +573,33 @@
           ]
         },
         {
-          "id": "np-0a375aedf84a",
+          "id": "np-ebfc3dfdeaf2",
           "section": "french",
           "region": "FR",
           "source": "RFI",
-          "published_label": "2h ago",
+          "published_label": "7h ago",
           "lang": "fr",
-          "title": "DIRECT - Frappes américaines sur Cuba: Donald Trump assure ne pas prévoir d'autres frappes, ni d'envoi de troupes au sol",
-          "title_zh": "直播 - 美国对古巴的袭击：唐纳德·特朗普保证他不会计划其他袭击或派遣地面部队",
-          "summary": "Le président ⁠états-unien Donald Trump a annoncé lundi que l'armée ⁠américaine ​a mené ​une frappe « de précision » contre Cuba, détruisant toutes ​les ‌armes offensives ⁠de l'île. Alors que le chef de l'État américain a dit ne pas prévoir d'autres frappes, ni d'intervention terrestre, en cas d'absence de réponse de C…",
-          "summary_zh": "美国总统唐纳德·特朗普周一宣布，美军对古巴进行了“精确”打击，摧毁了该岛的所有进攻性武器。虽然美国国家元首表示，如果中国没有做出回应，他不会计划其他袭击，也不会进行任何地面干预……",
-          "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261228-les-%C3%A9tats-unis-ont-lanc%C3%A9-une-frappe-de-pr%C3%A9cision-contre-cuba-selon-le-pr%C3%A9sident-donald-trump",
+          "title": "DIRECT - Interdite de territoire au Bangladesh, l'ex-Première ministre Sheikh Hasina promet de revenir «le mois prochain»",
+          "title_zh": "直接——被禁止进入孟加拉国，前总理谢赫·哈西娜承诺“下个月”返回",
+          "summary": "L'ex-Première ministre du Bangladesh dit s'être vu refuser l'entrée sur le territoire ce lundi 28 décembre, après plus de deux ans d'exil en Inde. Condamnée à mort par contumace, elle s'exposait à une arrestation immédiate à son arrivée. Sheikh Hasina a affirmé vouloir retenter de traverser la frontière « le mois proc…",
+          "summary_zh": "孟加拉国前总理表示，在印度流亡两年多后，她于 12 月 28 日星期一被拒绝入境。她被缺席判处死刑，抵达后立即面临逮捕。谢赫·哈西娜表示，她想“下个月再次尝试穿越边境……”",
+          "url": "https://www.rfi.fr/fr/asie-pacifique/20261228-direct-le-bangladesh-en-%C3%A9tat-d-alerte-avant-le-retour-annonc%C3%A9-de-l-ex-premi%C3%A8re-ministre-sheikh-hasina",
           "kicker": "FR · RFI",
-          "image_url": "https://s.rfi.fr/media/display/f035306a-0299-11f2-84d4-dda51d11c6f2/w:1024/p:16x9/AFP-20261228-E3H96NR-v1-HighRes-CubaUsPoliticsAttack.jpg",
+          "image_url": "https://s.rfi.fr/media/display/34a09f20-0293-11f2-941f-b345180e84f4/w:1024/p:16x9/AP26362238298229.jpg",
           "image_caption_en": "Photo: RFI",
           "image_caption_zh": "配图：RFI",
           "vocab": [
             {
-              "fr": "président",
-              "zh": "总统"
+              "fr": "frontière",
+              "zh": "边境"
+            },
+            {
+              "fr": "ministre",
+              "zh": "部长"
             },
             {
               "fr": "direct",
               "zh": "直接的"
-            },
-            {
-              "fr": "frappes",
-              "zh": "罢工"
             }
           ]
         }
