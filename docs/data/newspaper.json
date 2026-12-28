@@ -1,7 +1,790 @@
 {
   "is_sample": false,
-  "generated_at": "2026-12-28T19:18:33+08:00",
+  "generated_at": "2026-12-29T03:15:55+08:00",
   "editions": [
+    {
+      "id": "2026-12-29-morning",
+      "label": "2026-12-29 早报 · Morning Edition",
+      "vol": "VOL. I · NO. 002",
+      "date_en": "TUESDAY, DECEMBER 29, 2026",
+      "date_zh": "2026年12月29日 星期二 · 早报",
+      "edition_time": "03:15 CST",
+      "outlet_count": 42,
+      "briefing": [
+        {
+          "tag": "GLOBAL · 国际头条",
+          "en": "Live Updates: Trump Claims Cuba Poses ‘Direct’ Threat as He Seeks to Justify Attack",
+          "zh": "实时更新：特朗普声称古巴构成“直接”威胁，并试图为袭击辩护"
+        },
+        {
+          "tag": "CANADA & FR · 加拿大与法语区",
+          "en": "Putin apologizes to Finland president for Russian missile incursion, blames technical fault",
+          "zh": "普京就俄罗斯导弹入侵向芬兰总统道歉，归咎于技术故障"
+        },
+        {
+          "tag": "BUSINESS & TECH · 财经与科技",
+          "en": "What’s next in space for 2027",
+          "zh": "2027 年太空的下一步是什么"
+        }
+      ],
+      "lead": {
+        "id": "np-966b6e7eedb6",
+        "section": "world",
+        "region": "US",
+        "source": "New York Times",
+        "published_label": "8m ago",
+        "lang": "en",
+        "title": "Live Updates: Trump Claims Cuba Poses ‘Direct’ Threat as He Seeks to Justify Attack",
+        "title_zh": "实时更新：特朗普声称古巴构成“直接”威胁，并试图为袭击辩护",
+        "summary": "The U.S. strikes on a Cuban military installation were a dramatic escalation of President Trump’s campaign to bring down the Communist government. Cuba said it posed no threat and vowed to defend its sovereignty.",
+        "summary_zh": "美国对古巴军事设施的袭击是特朗普总统推翻共产党政府的行动的急剧升级。古巴表示不构成威胁，并誓言捍卫其主权。",
+        "url": "https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military",
+        "kicker": "WORLD · LEAD DISPATCH",
+        "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/28int-cuba-live-promo2p-wqhb/28int-cuba-live-promo2p-wqhb-mediumSquareAt3X.jpg",
+        "image_caption_en": "Photo: New York Times",
+        "image_caption_zh": "配图：New York Times",
+        "perspectives": [
+          {
+            "source": "Al Jazeera",
+            "region": "ME",
+            "angle_zh": "“背信弃义的袭击”：古巴与美国断绝外交关系",
+            "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/treacherous-attack-cuba-severs-diplomatic-ties-with-us?traffic_source=rss"
+          },
+          {
+            "source": "France 24 (FR)",
+            "region": "FR",
+            "angle_zh": "对古巴的袭击：唐纳德·特朗普吹嘘取得了全面成功",
+            "url": "https://www.france24.com/fr/vid%C3%A9o/20261228-frappes-sur-cuba-donald-trump-se-vante-d-un-succ%C3%A8s-total"
+          },
+          {
+            "source": "Radio-Canada",
+            "region": "CA",
+            "angle_zh": "美国袭击古巴：特朗普威胁要“到底”",
+            "url": "https://ici.radio-canada.ca/info/en-direct/1014768/trump-frappe-cuba-etats-unis-missile-drone"
+          },
+          {
+            "source": "France 24",
+            "region": "FR",
+            "angle_zh": "特朗普为袭击古巴提供了不断变化的理由",
+            "url": "https://www.france24.com/en/americas/20261228-trump-gives-shifting-justifications-for-cuba-strikes"
+          }
+        ]
+      },
+      "sub_leads": [
+        {
+          "id": "np-d0e912afc75b",
+          "section": "americas",
+          "region": "CA",
+          "source": "CBC World",
+          "published_label": "just now",
+          "lang": "en",
+          "title": "Putin apologizes to Finland president for Russian missile incursion, blames technical fault",
+          "title_zh": "普京就俄罗斯导弹入侵向芬兰总统道歉，归咎于技术故障",
+          "summary": "Russian President Vladimir Putin admitted on Monday that a Russian missile had violated Finland's airspace last week and he blamed the incident on a technical malfunction, the two nations said.",
+          "summary_zh": "两国表示，俄罗斯总统弗拉基米尔·普京周一承认，一枚俄罗斯导弹上周侵犯了芬兰领空，并将这一事件归咎于技术故障。",
+          "url": "https://www.cbc.ca/news/world/russia-putin-russian-cruise-missile-finland-9.7475785?cmp=rss",
+          "kicker": "AMERICAS & CANADA · DISPATCH",
+          "image_url": "https://i.cbc.ca/ais/d52789cd-c532-4721-bf53-4917176be459,1798482954496/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C519%2C6144%2C3456%29%3B",
+          "image_caption_en": "Photo: CBC World — A man speaks as he stands behind a podium and next to three blue flags.",
+          "image_caption_zh": "配图：CBC World"
+        },
+        {
+          "id": "np-2aeb3cfdf430",
+          "section": "europe",
+          "region": "FR",
+          "source": "France 24",
+          "published_label": "2h ago",
+          "lang": "en",
+          "title": "Russian strikes on Ukraine kill at least 4, cut power in Kyiv ahead of planned holiday ceasefire",
+          "title_zh": "俄罗斯对乌克兰的袭击造成至少4人死亡，并在计划的假期停火之前切断了基辅的电力",
+          "summary": "Russian strikes on Ukraine killed at least four people and caused blackouts in the capital Kyiv, officials said Monday, ahead of the second of three planned holiday truces. Ukrainian President Volodymyr Zelensky warned that intelligence reports showed that Moscow was preparing \"a new massive strike\" later this week.",
+          "summary_zh": "官员们周一表示，在计划中的三个假期休战中的第二个之前，俄罗斯对乌克兰的袭击造成至少四人死亡，并导致首都基辅停电。乌克兰总统泽伦斯基警告说，情报报告显示莫斯科正在准备本周晚些时候“新的大规模袭击”。",
+          "url": "https://www.france24.com/en/europe/20261228-russian-strikes-ukraine-kill-at-least-4-cut-power-kyiv-ahead-planned-holiday-ceasefire",
+          "kicker": "EUROPE · DISPATCH",
+          "image_url": "https://s.france24.com/media/display/e14eaade-02dc-11f2-a311-dda51d11c6f2/w:1024/p:16x9/2026-12-28T090048Z-845741603-RC2VGPABZ0CK-RTRMADP-3-UKRAINE-CRISIS-ATTACK-KYIV.jpg",
+          "image_caption_en": "Photo: France 24",
+          "image_caption_zh": "配图：France 24"
+        },
+        {
+          "id": "np-77c3df5bfded",
+          "section": "world",
+          "region": "US",
+          "source": "NPR World",
+          "published_label": "2h ago",
+          "lang": "en",
+          "title": "Photos: See the aftermath and reaction to U.S. strikes on Cuba",
+          "title_zh": "照片：了解美国袭击古巴的后果和反应",
+          "summary": "President Trump said the U.S. military attacked and destroyed a Cuban drone facility and naval shipyard at the port of Havana.",
+          "summary_zh": "特朗普总统表示，美国军方袭击并摧毁了古巴位于哈瓦那港的无人机设施和海军造船厂。",
+          "url": "https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba",
+          "kicker": "WORLD · LEAD DISPATCH",
+          "image_url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/4574x3050+0+0/resize/4574x3050!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F4c%2F63%2F3ef3fc804aef9fbb5a528e470cc0%2Fap26362465235142.jpg",
+          "image_caption_en": "Photo: NPR World — Military personnel inspect the damage at a naval shipyard hit by U.S. strikes in Havana, Cuba, on Monday.",
+          "image_caption_zh": "配图：NPR World"
+        }
+      ],
+      "world_wire": [
+        {
+          "id": "np-71403aed6563",
+          "section": "world",
+          "region": "US",
+          "source": "New York Times",
+          "published_label": "4h ago",
+          "lang": "en",
+          "title": "Why Trump has Struggled to Find a Compliant New Leader in Cuba",
+          "title_zh": "特朗普为何难以在古巴寻找顺从的新领导人",
+          "summary": "Administration officials have pressed spy agencies to identify a potential leader who could take power.",
+          "summary_zh": "政府官员已向间谍机构施压，要求找出一位可能掌权的潜在领导人。",
+          "url": "https://www.nytimes.com/2026/12/28/world/americas/trump-cuba-leader.html",
+          "image_url": "https://static01.nyt.com/images/2026/12/28/world/28int-cuba-live-whos-next-0001/28int-cuba-live-whos-next-0001-mediumSquareAt3X.jpg",
+          "image_caption_en": "Photo: New York Times",
+          "image_caption_zh": "配图：New York Times"
+        },
+        {
+          "id": "np-73322dbf8b1e",
+          "section": "asia",
+          "region": "FR",
+          "source": "RFI 中文",
+          "published_label": "2h ago",
+          "lang": "zh",
+          "title": "特朗普:古巴是外国势力针对美国进行间谍等威胁活动的\"基地\"",
+          "title_zh": "特朗普:古巴是外国势力针对美国进行间谍等威胁活动的\"基地\"",
+          "summary": "周一，唐纳德·特朗普在其下令对古巴实施空袭数小时后，于海湖庄园举行记者会时称，多年来，古巴已成为“外国势力针对美国进行间谍活动及其他威胁性活动的基地”。",
+          "summary_zh": "周一，唐纳德·特朗普在其下令对古巴实施空袭数小时后，于海湖庄园举行记者会时称，多年来，古巴已成为“外国势力针对美国进行间谍活动及其他威胁性活动的基地”。",
+          "url": "https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261228-%E7%89%B9%E6%9C%97%E6%99%AE-%E5%8F%A4%E5%B7%B4%E6%98%AF%E5%A4%96%E5%9B%BD%E5%8A%BF%E5%8A%9B%E9%92%88%E5%AF%B9%E7%BE%8E%E5%9B%BD%E8%BF%9B%E8%A1%8C%E9%97%B4%E8%B0%8D%E7%AD%89%E5%A8%81%E8%83%81%E6%B4%BB%E5%8A%A8%E7%9A%84-%E5%9F%BA%E5%9C%B0",
+          "image_url": "https://s.rfi.fr/media/display/6591a120-02ce-11f2-bbf8-b345180e84f4/w:1024/p:16x9/Capture-d-%C3%A9cran-2026-12-28-155127.png",
+          "image_caption_en": "Photo: RFI 中文",
+          "image_caption_zh": "配图：RFI 中文"
+        },
+        {
+          "id": "np-3a75c22c9bab",
+          "section": "world",
+          "region": "UK",
+          "source": "BBC World",
+          "published_label": "8h ago",
+          "lang": "en",
+          "title": "Ousted PM Sheikh Hasina vows to try again after failed attempt to return to Bangladesh",
+          "title_zh": "被驱逐的总理谢赫·哈西娜在试图返回孟加拉国失败后发誓要再次尝试",
+          "summary": "Despite facing a death sentence, the 79-year-old leader has said she wants to return from exile.",
+          "summary_zh": "尽管面临死刑，这位79岁的领导人仍表示她想结束流亡归来。",
+          "url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss",
+          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/c338/live/5db2aeb0-02a4-11f2-842d-97e6dbca8917.jpg",
+          "image_caption_en": "Photo: BBC World",
+          "image_caption_zh": "配图：BBC World"
+        },
+        {
+          "id": "np-b4df8fc145f7",
+          "section": "americas",
+          "region": "CA",
+          "source": "CBC News",
+          "published_label": "4h ago",
+          "lang": "en",
+          "title": "Singapore brings criminal charges against Megaspeed for alleged illegal transfer of Nvidia chips",
+          "title_zh": "新加坡对 Megaspeed 提起刑事指控，指控其非法转让 Nvidia 芯片",
+          "summary": "Singapore police said the cloud-computing firm faces two charges alleging the transfer of 576 servers containing Nvidia's advanced chips to another Singapore firm, making it the seventh company to be charged. The servers were worth $161.8 million US.",
+          "summary_zh": "新加坡警方表示，这家云计算公司面临两项指控，指控其将 576 台包含 Nvidia 先进芯片的服务器转移给另一家新加坡公司，使其成为第七家受到指控的公司。这些服务器价值 1.618 亿美元。",
+          "url": "https://www.cbc.ca/news/business/singapore-megaspeed-charged-nvidia-chips-9.7475583?cmp=rss",
+          "image_url": "https://i.cbc.ca/ais/7005f065-aecd-4ce3-899d-9643b8dc54ec,1798468220796/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C0%2C7080%2C3982%29%3B",
+          "image_caption_en": "Photo: CBC News — a man with white hair in a grey suit puts his hand up to avoid microphones journalist have extended toward him",
+          "image_caption_zh": "配图：CBC News"
+        },
+        {
+          "id": "np-bc2195dcea85",
+          "section": "europe",
+          "region": "FR",
+          "source": "France 24",
+          "published_label": "3h ago",
+          "lang": "en",
+          "title": "🔴 Live: Trump says US military objective ‘has been accomplished’, warns Cuba not to retaliate",
+          "title_zh": "🔴直播：特朗普称美国军事目标“已经完成”，警告古巴不要报复",
+          "summary": "",
+          "summary_zh": "",
+          "url": "https://www.france24.com/en/americas/20261228-us-military-launches-a-precision-strike-against-cuba-trump-announces"
+        },
+        {
+          "id": "np-3f31eb846175",
+          "section": "world",
+          "region": "SG",
+          "source": "CNA",
+          "published_label": "7h ago",
+          "lang": "en",
+          "title": "Cuban President Diaz-Canel rejects US justification for strike, says military ready to respond",
+          "title_zh": "古巴总统迪亚斯-卡内尔拒绝美国发动袭击的理由，称军方已做好回应准备",
+          "summary": "Cuba’s armed forces are “fully combat-ready and prepared to repel any aggression\", says President Miguel Diaz-Canel.",
+          "summary_zh": "总统米格尔·迪亚斯-卡内尔表示，古巴武装部队“已做好充分战斗准备，准备击退任何侵略”。",
+          "url": "https://www.channelnewsasia.com/world/cuba-rejects-united-states-military-strikes-respond-6739606",
+          "image_url": "https://dam.mediacorp.sg/image/upload/s--qrcpdXqQ--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/28/2026-12-28t104101z_1072041147_rc2ygpa5p6vt_rtrmadp_3_cuba-crisis-usa.JPG?itok=88JmMhJe",
+          "image_caption_en": "Photo: CNA",
+          "image_caption_zh": "配图：CNA"
+        }
+      ],
+      "analysis": [
+        {
+          "id": "np-70dbf27ba168",
+          "section": "culture",
+          "region": "US",
+          "source": "The Atlantic",
+          "published_label": "7h ago",
+          "lang": "en",
+          "title": "The Strange Case of the First Amendment’s Press Clause",
+          "title_zh": "第一修正案新闻条款的奇怪案例",
+          "summary": "It ought to mean something above and beyond what the speech clause already protects, but courts haven’t always seen it that way.",
+          "summary_zh": "它的含义应该超出言论条款已经保护的范围，但法院并不总是这样认为。",
+          "url": "https://www.theatlantic.com/ideas/2026/12/press-clause-first-amendment/689885/?utm_source=feed",
+          "kicker": "ANALYSIS · ESSAY",
+          "image_url": "https://cdn.theatlantic.com/thumbor/cS4PbXH3GteFXVsplvYUkd5bXMo=/media/img/mt/2026/12/2026_12_22_The_Press_Clause/original.jpg",
+          "image_caption_en": "Photo: The Atlantic",
+          "image_caption_zh": "配图：The Atlantic"
+        },
+        {
+          "id": "np-36dc8e045064",
+          "section": "business_tech",
+          "region": "GLOBAL",
+          "source": "BBC Science",
+          "published_label": "4h ago",
+          "lang": "en",
+          "title": "'Fireball' meteor shower to end the year and start 2027",
+          "title_zh": "“火球”流星雨将于今年结束并于 2027 年开始",
+          "summary": "Sky watchers can expect a dazzling start to the new year as the Quadrantid meteor shower peaks between 3 and 4 January. This is one of the strongest annual meteor showers, with peak rates near 120 meteors per hour. The shooting stars are known for their bright fireball meteors which have a blue or yellow-white tinge with fine trails. Fireballs are larger explosions of light and colour that can last longer than an average meteor streak.",
+          "summary_zh": "随着象限仪流星雨在 1 月 3 日至 4 日达到顶峰，天空观察者们可以期待新的一年有一个耀眼的开始。这是最强的年度流星雨之一，峰值速率接近每小时 120 颗流星。流星以其明亮的火球流星而闻名，这些流星具有蓝色或黄白色调，并带有细小的轨迹。火球是更大的光和颜色的爆炸，比一般的流星条纹持续时间更长。",
+          "url": "https://www.bbc.co.uk/weather/articles/cmewvj7g5k0xo?at_medium=RSS&at_campaign=rss",
+          "kicker": "ANALYSIS · ESSAY",
+          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/44c3/live/94fb85f0-ee67-11f1-99a1-253766e7ad8b.jpg",
+          "image_caption_en": "Photo: BBC Science",
+          "image_caption_zh": "配图：BBC Science"
+        }
+      ],
+      "desks": {
+        "china": [
+          {
+            "id": "np-6ebbf363b6bc",
+            "section": "china",
+            "region": "HK",
+            "source": "SCMP China",
+            "published_label": "5h ago",
+            "lang": "en",
+            "title": "US chip bill poised to test China ties, with or without Trump’s signature: analysts",
+            "title_zh": "分析人士认为，无论特朗普签署与否，美国芯片法案都将考验中国关系",
+            "summary": "A new American chip export control law will test the Sino-US strategic stability built over four summits this year, even if it does not derail bilateral ties in the short term, according to Chinese observers. And US President Donald Trump’s vow not to sign the bill to avoid a clash with Congress and shift the blame to lawmakers would not soften Beijing’s response if the law was enforced, they added. On Sunday, Trump wrote on social media that he would “allow” the Export Controls Modernisation...",
+            "summary_zh": "中国观察人士表示，美国新的芯片出口管制法将考验今年四次峰会所建立的中美战略稳定性，即使它不会在短期内破坏双边关系。他们补充说，美国总统唐纳德·特朗普誓言不签署该法案，以避免与国会发生冲突，并将责任归咎于立法者，如果该法律得到执行，北京的反应不会软化。周日，特朗普在社交媒体上写道，他将“允许”出口管制现代化……",
+            "url": "https://www.scmp.com/news/china/diplomacy/article/3379581/us-chip-bill-poised-test-china-ties-or-without-trumps-signature-analysts",
+            "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/28/74209278-b479-4ef8-9462-e42139ec12e6_cdd62ff3.jpg?itok=KmCr4n-U&v=1798460276",
+            "image_caption_en": "Photo: SCMP China",
+            "image_caption_zh": "配图：SCMP China"
+          },
+          {
+            "id": "np-4082e4abe97d",
+            "section": "china",
+            "region": "FR",
+            "source": "RFI 中国",
+            "published_label": "21h ago",
+            "lang": "zh",
+            "title": "美国芯片出口限制下 中国AI企业加快采用华为芯片",
+            "title_zh": "美国芯片出口限制下 中国AI企业加快采用华为芯片",
+            "summary": "随着美国持续收紧对华先进芯片出口限制，深度求索（DeepSeek）、月之暗面（Moonshot）等中国人工智能企业正加强与国内芯片供应商的合作，加快采用华为芯片开展人工智能技术研发，以减少对美国芯片的依赖。不过，中国企业在芯片性能和生产规模方面与美国业界仍存在显著差距。",
+            "summary_zh": "随着美国持续收紧对华先进芯片出口限制，深度求索（DeepSeek）、月之暗面（Moonshot）等中国人工智能企业正加强与国内芯片供应商的合作，加快采用华为芯片开展人工智能技术研发，以减少对美国芯片的依赖。不过，中国企业在芯片性能和生产规模方面与美国业界仍存在显著差距。",
+            "url": "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261227-%E7%BE%8E%E5%9B%BD%E8%8A%AF%E7%89%87%E5%87%BA%E5%8F%A3%E9%99%90%E5%88%B6%E4%B8%8B-%E4%B8%AD%E5%9B%BDai%E4%BC%81%E4%B8%9A%E5%8A%A0%E5%BF%AB%E9%87%87%E7%94%A8%E5%8D%8E%E4%B8%BA%E8%8A%AF%E7%89%87",
+            "image_url": "https://s.rfi.fr/media/display/28a0c45e-023c-11f2-b280-c96e65c7c051/w:1024/p:16x9/2026-12-18T052504Z-1884232556-RC2GFMAV79AK-RTRMADP-3-HUAWEI-CHIPS.jpg",
+            "image_caption_en": "Photo: RFI 中国",
+            "image_caption_zh": "配图：RFI 中国"
+          },
+          {
+            "id": "np-ce5fdd67d858",
+            "section": "china",
+            "region": "CN",
+            "source": "Sixth Tone",
+            "published_label": "just now",
+            "lang": "en",
+            "title": "Prince, Spy, Vampire: Inside the Multiverse of China’s Hottest Janitor",
+            "title_zh": "王子、间谍、吸血鬼：走进中国最炙手可热的清洁工的多元宇宙",
+            "summary": "Two months ago, Chen Jingfu was cleaning floors at a shopping mall in northeastern China. Now, the 54-year-old is one of the country’s unlikely heartthrobs, attracting crowds of admirers, rubbing shoulders with local dignitaries, and landing deals with major brands. His rise to fame began in October, when a video of him riding a floor-cleaning machine through an upscale mall in Shenyang, capital of Liaoning province, went viral. Admirers singled out his prominent nose, dark eyes, and defined jawline, comparing him to everyone from movie star Hu Ge, who played Ah Bao in “ Blossoms Shanghai ,” directed by Wong Kar…",
+            "summary_zh": "两个月前，陈景富正在东北一家商场打扫地板。现在，这位 54 岁的年轻人成为了这个国家意想不到的万人迷之一，吸引了大批崇拜者，与当地政要交往，并与各大品牌达成了交易。他的成名始于十月份，当时一段他骑着洗地机穿过辽宁省省会沉阳市一家高档购物中心的视频在网上疯传。崇拜者们特别关注他突出的鼻子、黑眼睛和轮廓分明的下巴轮廓，将他与王家导演的《花开上海》中饰演阿宝的电影明星胡歌的所有人进行比较……",
+            "url": "https://www.sixthtone.com/news/1019440/Prince, Spy, Vampire: Inside the Multiverse of China’s Hottest Janitor",
+            "image_url": "https://cloud.sixthtone.com/image/202612/44f757a141c541cc8f0a2ffd85e68561.jpg",
+            "image_caption_en": "Photo: Sixth Tone",
+            "image_caption_zh": "配图：Sixth Tone"
+          },
+          {
+            "id": "np-6299c3bf9b5a",
+            "section": "china",
+            "region": "US",
+            "source": "NYT 中文",
+            "published_label": "6d ago",
+            "lang": "zh",
+            "title": "袭击美军的伊朗无人机中发现英伟达芯片",
+            "title_zh": "袭击美军的伊朗无人机中发现英伟达芯片",
+            "summary": "美国在1995年就禁止向伊朗出售芯片。调查发现这些芯片由中间商通过东南亚和中国的销售网络于今年运往伊朗。这一发现再次凸显了芯片走私猖獗的程度，加剧了担忧。 Nicole Tung for The New York Times 这是一块曾用于乌克兰战场上俄罗斯人工智能无人机的英伟达Jetson Orin模块。尽管美国禁止向伊朗出售芯片，伊朗制造的无人机中还是发现了英伟达芯片。",
+            "summary_zh": "美国在1995年就禁止向伊朗出售芯片。调查发现这些芯片由中间商通过东南亚和中国的销售网络于今年运往伊朗。这一发现再次凸显了芯片走私猖獗的程度，加剧了担忧。 Nicole Tung for The New York Times 这是一块曾用于乌克兰战场上俄罗斯人工智能无人机的英伟达Jetson Orin模块。尽管美国禁止向伊朗出售芯片，伊朗制造的无人机中还是发现了英伟达芯片。",
+            "url": "https://cn.nytimes.com/technology/20261223/us-chips-iranian-drones/?utm_source=RSS",
+            "image_url": "https://static01.nyt.com/images/2026/12/23/multimedia/IRAN-CHIPS-1-ljwq/IRAN-CHIPS-1-ljwq-articleLarge.jpg",
+            "image_caption_en": "Photo: NYT 中文 — 这是一块曾用于乌克兰战场上俄罗斯人工智能无人机的英伟达Jetson Orin模块。尽管美国禁止向伊朗出售芯片，伊朗制造的无人机中还是发现了英伟达芯片。 Nicole Tung for The New York Times",
+            "image_caption_zh": "配图：NYT 中文"
+          },
+          {
+            "id": "np-7d44b8e6ab35",
+            "section": "china",
+            "region": "UK",
+            "source": "BBC China",
+            "published_label": "3d ago",
+            "lang": "en",
+            "title": "China warns of global economic chaos over US chip law",
+            "title_zh": "中国警告美国芯片法可能导致全球经济混乱",
+            "summary": "Trump has acknowledged that the legislation would \"likely cause a large-scale trade war, and worse\".",
+            "summary_zh": "特朗普承认，该立法“可能会引发大规模贸易战，甚至更糟”。",
+            "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/e9b7/live/60f9b700-006d-11f2-857b-116d6e26972c.jpg",
+            "image_caption_en": "Photo: BBC China",
+            "image_caption_zh": "配图：BBC China"
+          },
+          {
+            "id": "np-34226eba0e51",
+            "section": "china",
+            "region": "TW",
+            "source": "中央社 · 两岸",
+            "published_label": "13h ago",
+            "lang": "zh",
+            "title": "晶片管制法案若通過 紐時：美中技術差距將從半年擴大逾2個月",
+            "title_zh": "晶片管制法案若通過 紐時：美中技術差距將從半年擴大逾2個月",
+            "summary": "（中央社台北28日電）美國聯邦參眾兩院日前通過晶片出口管制法案，進一步限制中國取得美國先進AI晶片及相關運算資源。紐約時報分析，若法案正式生效，美國在AI技術上對中國的領先優勢，可能從目前的6個月再擴大2至2.5個月，重新拉開與中國的競爭差距。 參眾兩院上週先後通過包裹形式的「現代化出口管制法案」（Export Controls Modernization Act），內容整合人工智慧監督法案（AI Overwatch Act）、硬體技術管制多邊協調法案（MATCH Act）及晶片安全法案（Chip Security Act）等3大配套，目前已送交美國總統川普（Donald Trump）等待簽署。 AI監督法案將美國禁止向中國、伊朗、古巴及北韓等對手國出口最先進AI晶片的措施法制化，並賦予國會審查及否決特定出口許可的權力；MATCH法案禁止向「對手國家」境內的企業銷售晶片製造設備，並要求美國盟友一同配合；晶片安全法案則要求加裝安全機制，以偵測晶片是否遭非法轉運。 報導指出，新法將限制輝達（Nvidia）Blackwell系列等高性能晶片出口，並要求美國貿易夥伴採取一致的管制措施，進一步限制中國取得晶片製造設備。此外，法案也將加強對違規行為的處罰，並設法阻止中國透過各種管道取得美國先進AI模型及相關技術。",
+            "summary_zh": "（中央社台北28日電）美國聯邦參眾兩院日前通過晶片出口管制法案，進一步限制中國取得美國先進AI晶片及相關運算資源。紐約時報分析，若法案正式生效，美國在AI技術上對中國的領先優勢，可能從目前的6個月再擴大2至2.5個月，重新拉開與中國的競爭差距。 參眾兩院上週先後通過包裹形式的「現代化出口管制法案」（Export Controls Modernization Act），內容整合人工智慧監督法案（AI Overwatch Act）、硬體技術管制多邊協調法案（MATCH Act）及晶片安全法案（Chip Security Act）等3大配套，目前已送交美國總統川普（Donald Trump）等待簽署。 AI監督法案將美國禁止向中國、伊朗、古巴及北韓等對手國出口最先進AI晶片的措施法制化，並賦予國會審查及否決特定出口許可的權力；MATCH法案禁止向「對手國家」境內的企業銷售晶片製造設備，並要求美國盟友一同配合；晶片安全法案則要求加裝安全機制，以偵測晶片是否遭非法轉運。 報導指出，新法將限制輝達（Nvidia）Blackwell系列等高性能晶片出口，並要求美國貿易夥伴採取一致的管制措施，進一步限制中國取得晶片製造設備。此外，法案也將加強對違規行為的處罰，並設法阻止中國透過各種管道取得美國先進AI模型及相關技術。",
+            "url": "https://www.cna.com.tw/news/acn/202612280112.aspx",
+            "image_url": "https://imgcdn.cna.com.tw/www/webphotos/WebCover/800/20261228/1067x799_559358323070.jpg",
+            "image_caption_en": "Photo: 中央社 · 两岸",
+            "image_caption_zh": "配图：中央社 · 两岸"
+          }
+        ],
+        "asia": [
+          {
+            "id": "np-9dc0ae9eccf5",
+            "section": "asia",
+            "region": "FR",
+            "source": "RFI 中文",
+            "published_label": "3h ago",
+            "lang": "zh",
+            "title": "孟加拉国被罢黜的前总理谢赫·哈西娜抵印度边境试图步行过境返国",
+            "title_zh": "孟加拉国被罢黜的前总理谢赫·哈西娜抵印度边境试图步行过境返国",
+            "summary": "孟加拉国被罢黜的前总理谢赫·哈西娜承诺结束在印度的流亡返回祖国，并于今天周一抵达印度边境，准备徒步进入孟加拉国，尽管她已被本国法院缺席判处死刑。这一前景加剧了孟加拉国的政治紧张局势，并引发了暴力动乱。",
+            "summary_zh": "孟加拉国被罢黜的前总理谢赫·哈西娜承诺结束在印度的流亡返回祖国，并于今天周一抵达印度边境，准备徒步进入孟加拉国，尽管她已被本国法院缺席判处死刑。这一前景加剧了孟加拉国的政治紧张局势，并引发了暴力动乱。",
+            "url": "https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261228-%E5%AD%9F%E5%8A%A0%E6%8B%89%E5%9B%BD%E8%A2%AB%E7%BD%A2%E9%BB%9C%E7%9A%84%E5%89%8D%E6%80%BB%E7%90%86%E8%B0%A2%E8%B5%AB%C2%B7%E5%93%88%E8%A5%BF%E5%A8%9C%E6%8A%B5%E5%8D%B0%E5%BA%A6%E8%BE%B9%E5%A2%83%E8%AF%95%E5%9B%BE%E6%AD%A5%E8%A1%8C%E8%BF%87%E5%A2%83%E8%BF%94%E5%9B%BD",
+            "image_url": "https://s.rfi.fr/media/display/1332f10a-029b-11f2-b7fd-93f4f5b28d02/w:1024/p:16x9/2026-12-28T061013Z-53267704-RC2TGPAFULFB-RTRMADP-3-BANGLADESH-POLITICS-HASINA.jpg",
+            "image_caption_en": "Photo: RFI 中文",
+            "image_caption_zh": "配图：RFI 中文"
+          },
+          {
+            "id": "np-68acddfdac8d",
+            "section": "asia",
+            "region": "SG",
+            "source": "CNA Asia",
+            "published_label": "15h ago",
+            "lang": "en",
+            "title": "Hundreds gather in Indian city ahead of Hasina's planned return to Bangladesh",
+            "title_zh": "在哈西娜计划返回孟加拉国之前，数百人聚集在印度城市",
+            "summary": "Fakir Mohammad Shahin, an Awami League activist, said that her supporters were willing to lay down their lives for the sake of their \"motherland\".",
+            "summary_zh": "人民联盟活动人士法基尔·穆罕默德·沙欣表示，她的支持者愿意为了“祖国”而献出生命。",
+            "url": "https://www.channelnewsasia.com/asia/sheikh-hasina-planned-return-bangladesh-india-6738931",
+            "image_url": "https://dam.mediacorp.sg/image/upload/s--lYrs_Rmx--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-28T054932Z_4_LYNXMPEMBR04E_RTROPTP_3_BANGLADESH-POLITICS-HASINA.JPG?itok=uvK79jvJ",
+            "image_caption_en": "Photo: CNA Asia",
+            "image_caption_zh": "配图：CNA Asia"
+          },
+          {
+            "id": "np-3651bbfa1807",
+            "section": "asia",
+            "region": "APAC",
+            "source": "BBC 中文",
+            "published_label": "18h ago",
+            "lang": "zh",
+            "title": "2026中國年終回顧：高層反腐、習特會晤、經濟與就業",
+            "title_zh": "2026中國年終回顧：高層反腐、習特會晤、經濟與就業",
+            "summary": "2026年，中國在內政與外交上經歷多重變化。 國內，國家主席習近平持續推進反腐運動，整肅深入軍隊及地方高層；經濟方面，中國出口和高技術產業保持韌性，房地產和內需疲弱、青年就業壓力仍然突出。 外交上，習近平與美國總統特朗普（Donald Trump；川普）四度會晤，中美關係在緩和與競爭之間拉鋸，在關稅、芯片及台灣等問題上仍存在分歧。 2026年是 「十五五」 規劃開局之年，北京加快推動科技自主及產業升級，尋找新的經濟增長動力。",
+            "summary_zh": "2026年，中國在內政與外交上經歷多重變化。 國內，國家主席習近平持續推進反腐運動，整肅深入軍隊及地方高層；經濟方面，中國出口和高技術產業保持韌性，房地產和內需疲弱、青年就業壓力仍然突出。 外交上，習近平與美國總統特朗普（Donald Trump；川普）四度會晤，中美關係在緩和與競爭之間拉鋸，在關稅、芯片及台灣等問題上仍存在分歧。 2026年是 「十五五」 規劃開局之年，北京加快推動科技自主及產業升級，尋找新的經濟增長動力。",
+            "url": "https://www.bbc.com/zhongwen/articles/cmlyyv9ekldno/trad?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/5e59/live/dbc10ef0-fe99-11f1-a986-a1980be45793.jpg",
+            "image_caption_en": "Photo: BBC 中文",
+            "image_caption_zh": "配图：BBC 中文"
+          }
+        ],
+        "europe": [
+          {
+            "id": "np-b0155cd323fc",
+            "section": "europe",
+            "region": "FR",
+            "source": "France 24",
+            "published_label": "2h ago",
+            "lang": "en",
+            "title": "No, Israel isn’t getting ready to ban Christianity",
+            "title_zh": "不，以色列还没有准备好禁止基督教",
+            "summary": "A series of posts that garnered more than a million views on X and Facebook after they were posted in early December 2026 claimed that Israel was planning to sentence people to prison for promoting Christianity. The posts featured a clip from a news report broadcast by the US TV channel Newsmax. However, these claims are lacking important context.",
+            "summary_zh": "2026 年 12 月初发布的一系列帖子在 X 和 Facebook 上获得了超过 100 万的浏览量，声称以色列计划对宣扬基督教的人判处监禁。这些帖子摘自美国电视频道 Newsmax 播出的新闻报道片段。然而，这些说法缺乏重要的背景。",
+            "url": "https://www.france24.com/en/middle-east/20261228-israel-ready-ban-christianity",
+            "image_url": "https://s.france24.com/media/display/2a31216c-02c1-11f2-b70c-216aed18483f/w:1024/p:16x9/bill-en-1.jpg",
+            "image_caption_en": "Photo: France 24",
+            "image_caption_zh": "配图：France 24"
+          },
+          {
+            "id": "np-a8386a8df2b4",
+            "section": "europe",
+            "region": "EU",
+            "source": "Euronews",
+            "published_label": "17m ago",
+            "lang": "en",
+            "title": "Cameroon: Death toll rises to 21 after crowd crush before French rap star’s concert",
+            "title_zh": "喀麦隆：法国说唱明星演唱会前人群拥挤，死亡人数上升至21人",
+            "summary": "Abandoned shoes and personal belongings lay scattered outside Yaoundé’s Military Stadium on Sunday 27 December 2026, the day after a deadly crowd crush ahead of a concert by a French rap star. At least 21 people were killed and 31 others injured, according to a provisional government toll.",
+            "summary_zh": "2026 年 12 月 27 日星期日，在法国说唱明星的一场音乐会前，人群拥挤不堪，导致雅温得军事体育场外散落着被遗弃的鞋子和个人物品。据政府临时统计，至少 21 人死亡、31 人受伤。",
+            "url": "https://www.euronews.com/video/2026/12/28/cameroon-death-toll-rises-to-21-after-crowd-crush-before-french-rap-stars-concert",
+            "image_url": "https://images.euronews.com/articles/stories/10/05/08/92/1200x675_cmsv2_4b2c7829-d4eb-5395-913f-51ba9b2827b2-10050892.jpg",
+            "image_caption_en": "Photo: Euronews",
+            "image_caption_zh": "配图：Euronews"
+          },
+          {
+            "id": "np-2bd33f48ddc6",
+            "section": "europe",
+            "region": "EU",
+            "source": "BBC Europe",
+            "published_label": "4d ago",
+            "lang": "en",
+            "title": "Sale of Meta smart glasses banned in Netherlands",
+            "title_zh": "荷兰禁止​​销售 Meta 智能眼镜",
+            "summary": "Meta said it would appeal, saying the decision was based on \"an incorrect assessment\" of its products and privacy protections.",
+            "summary_zh": "Meta 表示将上诉，称这一决定是基于对其产品和隐私保护的“错误评估”。",
+            "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7a21/live/09aacc20-ff9e-11f1-857b-116d6e26972c.jpg",
+            "image_caption_en": "Photo: BBC Europe",
+            "image_caption_zh": "配图：BBC Europe"
+          }
+        ],
+        "americas": [
+          {
+            "id": "np-90e9bf61439a",
+            "section": "americas",
+            "region": "CA",
+            "source": "CBC News",
+            "published_label": "10h ago",
+            "lang": "en",
+            "title": "Why Canada was 'that girl' in 2026",
+            "title_zh": "为什么加拿大是 2026 年的“那个女孩”",
+            "summary": "Here's a look at the defining Canadian pop culture moments that had the world talking in 2026.",
+            "summary_zh": "以下是 2026 年引起世界关注的加拿大流行文化的决定性时刻。",
+            "url": "https://www.cbc.ca/news/entertainment/canada-pop-culture-2026-heated-rivalry-nathan-fielder-9.7461250?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/bb4b401a-3436-4d5b-bf87-4c80bfa1e1e8,1797436243576/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C0%2C1920%2C1080%29%3B",
+            "image_caption_en": "Photo: CBC News — A collage of rounded rectangular images featuring various celebrities and entertainers. Each photo is outlined in white and laid over a nav…",
+            "image_caption_zh": "配图：CBC News"
+          },
+          {
+            "id": "np-65b130e63543",
+            "section": "americas",
+            "region": "CA",
+            "source": "CBC Canada",
+            "published_label": "3h ago",
+            "lang": "en",
+            "title": "PWHL star Marie-Philip Poulin named The Canadian Press female athlete of the year",
+            "title_zh": "PWHL 明星玛丽-菲利普·普林 (Marie-Philip Poulin) 被加拿大新闻社评为年度最佳女运动员",
+            "summary": "Marie-Philip Poulin, dubbed \"Captain Clutch\" for her performances in championship hockey games, has been named female athlete of the year by The Canadian Press.",
+            "summary_zh": "玛丽·菲利普·波林 (Marie-Philip Poulin) 因在曲棍球锦标赛中的出色表现而被称为“离合器队长”，被加拿大新闻社评为年度最佳女运动员。",
+            "url": "https://www.cbc.ca/sports/hockey/cp-female-athlete-of-year-marie-philip-poulin-9.7475623?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/7fa970fd-3967-417b-9d6f-ba5697618bca,1798470886711/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C410%2C5557%2C3125%29%3B",
+            "image_caption_en": "Photo: CBC Canada — A hockey player celebrates.",
+            "image_caption_zh": "配图：CBC Canada"
+          },
+          {
+            "id": "np-3a136c2ca7c5",
+            "section": "americas",
+            "region": "CA",
+            "source": "CBC World",
+            "published_label": "5h ago",
+            "lang": "en",
+            "title": "Canada's Cameron Alexander takes World Cup downhill silver in Bormio, Italy",
+            "title_zh": "加拿大选手卡梅伦·亚历山大在意大利博尔米奥获得速降世界杯银牌",
+            "summary": "Canada's Cameron Alexander finished second in a World Cup downhill Monday for his first podium in nearly two years. The North Vancouver, B.C., skier was first out of the gate on the Stelvio course and set the early pace in one minute 53.57 seconds. Switzerland's Marco Odermatt, the eighth starter, beat Alexander by 0.33 seconds for his first World Cup downhill victory on the course that hosted the men's downhill at the Milan Cortina Olympics in February. Fellow Swiss skier Alexis Monney, who won in Bormio in December 2024, finished third, half a second behind Odermatt.",
+            "summary_zh": "加拿大选手卡梅伦·亚历山大周一在世界杯速降比赛中获得第二名，这是他近两年来首次登上领奖台。这位不列颠哥伦比亚省北温哥华的滑雪运动员在斯泰尔维奥赛道上第一个冲出大门，并以 1 分 53.57 秒的成绩领先。瑞士选手马尔科·奥德马特（Marco Odermatt）是第八位首发选手，他在二月份米兰科尔蒂纳奥运会男子速降赛的赛道上以 0.33 秒的优势击败亚历山大，获得了他在世界杯速降赛上的首个胜利。 2024 年 12 月在博尔米奥获胜的瑞士滑雪运动员亚历克西斯·莫尼 (Alexis Monney) 获得第三名，落后奥德马特半秒。",
+            "url": "https://www.cbc.ca/sports/olympics/winter/alpine-skiing/ski-world-cup-cam-alexander-silver-downhill-bormio-9.7475560?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/76a3472d-269b-4998-b327-ef0ff414083c,1798465757232/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C195%2C3744%2C2106%29%3B",
+            "image_caption_en": "Photo: CBC World — A skier celebrates.",
+            "image_caption_zh": "配图：CBC World"
+          }
+        ],
+        "business_tech": [
+          {
+            "id": "np-4ff1491946ea",
+            "section": "business_tech",
+            "region": "US",
+            "source": "MIT Tech Review",
+            "published_label": "9h ago",
+            "lang": "en",
+            "title": "What’s next in space for 2027",
+            "title_zh": "2027 年太空的下一步是什么",
+            "summary": "In 2027 the world will mark 70 years since the dawn of the space age. It was in October 1957 that the Soviet Union launched Sputnik 1, the first human-made satellite. The USSR had dashed plans for a more sophisticated satellite in lieu of the simple, beachball-size Sputnik, which survived in Earth’s orbit for only…",
+            "summary_zh": "2027 年，世界将迎来太空时代到来 70 周年。 1957年10月，苏联发射了第一颗人造卫星Sputnik 1。苏联已经放弃了用更复杂的卫星来代替简单的、沙滩球大小的人造卫星的计划，后者在地球轨道上只存活了……",
+            "url": "https://www.technologyreview.com/2026/12/28/1154199/whats-next-in-space-for-2027/",
+            "image_url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/NHQ20260830_admin_0002origNGRT-launch.jpg?w=840",
+            "image_caption_en": "Photo: MIT Tech Review — \"\"",
+            "image_caption_zh": "配图：MIT Tech Review"
+          },
+          {
+            "id": "np-a75b5a9a3934",
+            "section": "business_tech",
+            "region": "UK",
+            "source": "BBC Business",
+            "published_label": "9h ago",
+            "lang": "en",
+            "title": "'I'm not a size 10!' - Your rights to return Christmas presents",
+            "title_zh": "“我不是 10 号！” - 您退回圣诞礼物的权利",
+            "summary": "Consumers have various rights for returns, exchanges or refunds - but shops often go the extra mile at this time of year.",
+            "summary_zh": "消费者拥有各种退货、换货或退款的权利，但商店在每年的这个时候往往会加倍努力。",
+            "url": "https://www.bbc.co.uk/news/articles/cj5y1z6kzzxro?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/3a3c/live/01c56390-f48f-11f1-95e4-7551c3b45a6e.jpg",
+            "image_caption_en": "Photo: BBC Business",
+            "image_caption_zh": "配图：BBC Business"
+          },
+          {
+            "id": "np-4a8fcff3706a",
+            "section": "business_tech",
+            "region": "CA",
+            "source": "CBC Business",
+            "published_label": "10h ago",
+            "lang": "en",
+            "title": "U.S. auto sector dreads Trump's 'catastrophic' Jan. 1 tariffs — just like Canadians",
+            "title_zh": "美国汽车行业对特朗普 1 月 1 日的“灾难性”关税感到恐惧——就像加拿大人一样",
+            "summary": "U.S. auto industry analysts, and at least one executive, warn of a manufacturing standstill if U.S. President Donald Trump hikes import duties on Canadian vehicles, automobile parts and steel to 50 per cent.",
+            "summary_zh": "美国汽车行业分析师和至少一位高管警告称，如果美国总统唐纳德·特朗普将加拿大汽车、汽车零部件和钢铁的进口关税提高至 50%，制造业将陷入停滞。",
+            "url": "https://www.cbc.ca/news/world/analysis-trump-auto-tariffs-doubling-canada-us-manufacturing-9.7474854?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/c5efecc4-86b0-466d-8603-d59c48c52785,1798213094557/full/max/0/default.jpg?im=Crop%2Crect%3D%28145%2C169%2C6118%2C3441%29%3B",
+            "image_caption_en": "Photo: CBC Business — Two layers of automobiles on a truck beneath a sign saying BRIDGE TO USA",
+            "image_caption_zh": "配图：CBC Business"
+          }
+        ],
+        "culture": [
+          {
+            "id": "np-4e76f59086d2",
+            "section": "culture",
+            "region": "US",
+            "source": "The Atlantic",
+            "published_label": "6h ago",
+            "lang": "en",
+            "title": "America at a Turning Point",
+            "title_zh": "美国正处于转折点",
+            "summary": "Looking back at the political moments that defined 2026",
+            "summary_zh": "回顾 2026 年的政治时刻",
+            "url": "https://www.theatlantic.com/podcasts/2026/12/america-turning-point-politics-2026/689802/?utm_source=feed",
+            "image_url": "https://cdn.theatlantic.com/thumbor/EjscyjVM7m1vl2_Y1jRyvlgrYec=/media/img/mt/2026/12/Radio_Atlantic_Horizontal_1/original.jpg",
+            "image_caption_en": "Photo: The Atlantic",
+            "image_caption_zh": "配图：The Atlantic"
+          },
+          {
+            "id": "np-5dd11be86260",
+            "section": "culture",
+            "region": "US",
+            "source": "NPR Culture",
+            "published_label": "7h ago",
+            "lang": "en",
+            "title": "10 mystery, thriller, and horror books from 2026 to keep your heart pounding",
+            "title_zh": "2026 年的 10 本悬疑、惊悚和恐怖书籍，让你心跳加速",
+            "summary": "It won't be just the wintery air giving you the chills as 2026 draws to a close. NPR staffers and critics picked some of their favorite suspenseful stories to curl up with by the crackling fire.",
+            "summary_zh": "2026 年即将结束，让您感到寒冷的不仅仅是冬日的空气。 NPR 的工作人员和评论家挑选了一些他们最喜欢的悬疑故事，蜷缩在噼啪作响的火堆旁。",
+            "url": "https://www.npr.org/2026/12/28/nx-s1-6044797/top-mystery-thriller-books-2026",
+            "image_url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/2000x1125+0+0/resize/2000x1125!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Faa%2Fb5%2Fab88e66947c9a1abc34c8569db42%2Fnpr-books-we-love-2026-mystery-and-thriller.png",
+            "image_caption_en": "Photo: NPR Culture — undefined",
+            "image_caption_zh": "配图：NPR Culture"
+          },
+          {
+            "id": "np-ab09c8b084f3",
+            "section": "culture",
+            "region": "US",
+            "source": "NYT Arts",
+            "published_label": "17h ago",
+            "lang": "en",
+            "title": "New Basquiat Exhibition in Miami Illuminates Hidden Imagery in His Paintings",
+            "title_zh": "巴斯奎特在迈阿密举办的新展览揭示了他画作中隐藏的意象",
+            "summary": "Special lighting has illuminated figures and phrases within an artwork by Jean-Michel Basquiat. Was it a first draft, or messages he obscured intentionally?",
+            "summary_zh": "特殊的灯光照亮了让·米歇尔·巴斯奎特 (Jean-Michel Basquiat) 艺术作品中的人物和短语。这是初稿，还是他故意掩盖的信息？",
+            "url": "https://www.nytimes.com/2026/12/27/arts/design/basquiat-hidden-imagery-miami.html",
+            "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/27cul-basquiat-hidden-imagery-qkgf/27cul-basquiat-hidden-imagery-qkgf-mediumSquareAt3X.jpg",
+            "image_caption_en": "Photo: NYT Arts",
+            "image_caption_zh": "配图：NYT Arts"
+          }
+        ]
+      },
+      "french_kiosque": [
+        {
+          "id": "np-09d9adfaa7c1",
+          "section": "french",
+          "region": "FR",
+          "source": "Le Figaro",
+          "published_label": "just now",
+          "lang": "fr",
+          "title": "EN DIRECT - Cuba : le président cubain affirme qu’il «n’attaquera jamais» les États-Unis et accuse Trump de vouloir «exterminer» son pays",
+          "title_zh": "直播 - 古巴：古巴总统表示他“永远不会攻击”美国，并指责特朗普想要“消灭”他的国家",
+          "summary": "Les États-Unis ont frappé des cibles militaires dans le port de La Havane en pleine nuit, cherchant à éliminer un «important programme de drones», a annoncé lundi Donald Trump. Le président cubain a accusé lundi le gouvernement américain de chercher à «exterminer» son pays.",
+          "summary_zh": "唐纳德·特朗普周一宣布，美国半夜袭击了哈瓦那港的军事目标，试图消除“重大无人机计划”。古巴总统周一指责美国政府试图“消灭”他的国家。",
+          "url": "https://www.lefigaro.fr/international/en-direct-cuba-les-etats-unis-lance-une-premiere-frappe-a-la-havane-et-menacent-d-une-attaque-plus-puissante-20261228",
+          "kicker": "FR · Le Figaro",
+          "image_url": "https://i.f1g.fr/media/cms/3000x2000_crop/2026/12/28/ca23026146d10311a9c5c80cc296f56fb164374002aae6e927a74b92fe149a17.jpg",
+          "image_caption_en": "Photo: Le Figaro",
+          "image_caption_zh": "配图：Le Figaro",
+          "vocab": [
+            {
+              "fr": "gouvernement",
+              "zh": "政府"
+            },
+            {
+              "fr": "président",
+              "zh": "总统"
+            },
+            {
+              "fr": "direct",
+              "zh": "直接的"
+            }
+          ]
+        },
+        {
+          "id": "np-584c7448e1ae",
+          "section": "french",
+          "region": "CA",
+          "source": "Radio-Canada",
+          "published_label": "3h ago",
+          "lang": "fr",
+          "title": "Washington frappe des cibles militaires à La Havane et met en garde contre une riposte",
+          "title_zh": "华盛顿袭击哈瓦那军事目标并警告进行报复",
+          "summary": "Les États-Unis ont frappé des cibles militaires dans le port de La Havane à Cuba en pleine nuit.",
+          "summary_zh": "美国半夜袭击了古巴哈瓦那港的军事目标。",
+          "url": "https://ici.radio-canada.ca/article/info/2309729/cuba-etats-unis-attaque-cible-missile-drone-trump",
+          "kicker": "FR · Radio-Canada",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/cuba-frappe-etats-unis-militaires-trump-havane-70765.jpg",
+          "image_caption_en": "Photo: Radio-Canada",
+          "image_caption_zh": "配图：Radio-Canada",
+          "vocab": [
+            {
+              "fr": "frappe",
+              "zh": "打击 / 袭击"
+            },
+            {
+              "fr": "washington",
+              "zh": "华盛顿"
+            },
+            {
+              "fr": "cibles",
+              "zh": "目标"
+            }
+          ]
+        },
+        {
+          "id": "np-587062bf9751",
+          "section": "french",
+          "region": "FR",
+          "source": "RFI",
+          "published_label": "1h ago",
+          "lang": "fr",
+          "title": "Frappes américaines sur Cuba: «Le gouvernement cubain est prêt à tout négocier sauf sur sa domination politique»",
+          "title_zh": "美国对古巴的打击：“古巴政府已准备好进行一切谈判，除了政治统治”",
+          "summary": "Après des mois de menaces, les États-Unis ont annoncé lundi 28 décembre avoir mené plusieurs frappes aériennes sur Cuba. Selon Donald Trump, les frappes visaient à éliminer un « important programme de drones et de missiles ». Le président américain a indiqué quelques heures plus tard que son chef de la diplomatie, Marco Rubio, allait mener des discussions avec les dirigeants de Cuba. RFI a joint Thomas Posado, maître de conférences à l'université de Rouen Normandie et spécialiste de Cuba.",
+          "summary_zh": "经过数月的威胁后，美国于 12 月 28 日星期一宣布对古巴进行了数次空袭。唐纳德·特朗普表示，此次袭击的目的是消除“重大无人机和导弹计划”。几个小时后，美国总统表示，他的外交主管马可·卢比奥将与古巴领导人进行讨论。 RFI 联系了诺曼底鲁昂大学讲师、古巴问题专家托马斯·波萨多 (Thomas Posado)。",
+          "url": "https://www.rfi.fr/fr/%C3%A9conomie/20261228-frappes-am%C3%A9ricaines-sur-cuba-le-gouvernement-cubain-est-pr%C3%AAt-%C3%A0-tout-n%C3%A9gocier-sauf-sur-sa-domination-politique",
+          "kicker": "FR · RFI",
+          "image_url": "https://s.rfi.fr/media/display/f6cc9bbc-02e3-11f2-a293-216aed18483f/w:1024/p:16x9/2026-12-28T171753Z-247831630-RC25HPAB0W73-RTRMADP-3-CUBA-CRISIS-USA.jpg",
+          "image_caption_en": "Photo: RFI",
+          "image_caption_zh": "配图：RFI",
+          "vocab": [
+            {
+              "fr": "gouvernement",
+              "zh": "政府"
+            },
+            {
+              "fr": "frappes",
+              "zh": "打击 / 袭击"
+            },
+            {
+              "fr": "politique",
+              "zh": "政治 / 政策"
+            }
+          ]
+        },
+        {
+          "id": "np-2a45a206a29b",
+          "section": "french",
+          "region": "CA",
+          "source": "Radio-Canada (Canada)",
+          "published_label": "4h ago",
+          "lang": "fr",
+          "title": "Paiement électronique et cyberattaque, quels sont les dangers?",
+          "title_zh": "电子支付和网络攻击，有哪些危险？",
+          "summary": "Il y a quelques semaines, le gouvernement fédéral a recommandé aux Canadiens de conserver de l’argent comptant en cas de cyberattaques basées sur l’IA. Mais où en sont les habitudes des consommateurs canadiens en matière de paiement et quels en sont les dangers? Vincent Grégoire, professeur titulaire en finance au HEC Montréal, explore ces questions.",
+          "summary_zh": "几周前，联邦政府建议加拿大人保留现金，以防遭受基于人工智能的网络攻击。但加拿大消费者的支付习惯在哪里，存在哪些危险？蒙特利尔 HEC 商学院金融学教授 Vincent Grégoire 探讨了这些问题。",
+          "url": "https://ici.radio-canada.ca/ohdio/premiere/emissions/phare-ouest/segments/rattrapage/2565292/pourquoi-a-t-on-abandonne-paiements-en-especes-vincent-gregoire",
+          "kicker": "FR · Radio-Canada (Canada)",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/machine-carte-debit-banque-royale.png",
+          "image_caption_en": "Photo: Radio-Canada (Canada)",
+          "image_caption_zh": "配图：Radio-Canada (Canada)",
+          "vocab": [
+            {
+              "fr": "gouvernement",
+              "zh": "政府"
+            },
+            {
+              "fr": "paiement",
+              "zh": "支付"
+            },
+            {
+              "fr": "électronique",
+              "zh": "电子的"
+            }
+          ]
+        },
+        {
+          "id": "np-78653a0bfead",
+          "section": "french",
+          "region": "FR",
+          "source": "Le Monde",
+          "published_label": "4h ago",
+          "lang": "fr",
+          "title": "EN DIRECT, Cuba : Antonio Guterres qualifie l’attaque américaine de « violation du droit international »",
+          "title_zh": "古巴直播：安东尼奥·古特雷斯称美国的袭击“违反了国际法”",
+          "summary": "Le secrétaire général des Nations unies a « condamné » le bombardement par l’armée américaine, tôt lundi, d’une installation militaire et d’un chantier naval dans le port de La Havane. Lors d’une conférence de presse, Donald Trump a justifié ces bombardements et envisagé de « ne pas en rester là ».",
+          "summary_zh": "联合国秘书长“谴责”美国军队周一早些时候对哈瓦那港的一个军事设施和一个造船厂进行的轰炸。在新闻发布会上，唐纳德·特朗普为这些爆炸事件辩解，并认为“不会就此止步”。",
+          "url": "https://www.lemonde.fr/international/live/2026/12/28/en-direct-cuba-les-etats-unis-veilleront-a-ce-que-l-amerique-ne-soit-jamais-menacee-dans-son-propre-hemisphere-affirme-donald-trump-apres-les-bombardements-americains-a-la-havane_6826037_3210.html",
+          "kicker": "FR · Le Monde",
+          "image_url": "https://img.lemde.fr/2026/12/28/678/0/8137/4068/644/322/60/0/cdc0766_ftp-1-me1a2j2983gf-052353877eb84093b08aba7ed7b9dc1e-0-97e591ea9b014802b5ceb08cd1c52162.jpg",
+          "image_caption_en": "Photo: Le Monde",
+          "image_caption_zh": "配图：Le Monde",
+          "vocab": [
+            {
+              "fr": "direct",
+              "zh": "直接的"
+            },
+            {
+              "fr": "antonio",
+              "zh": "安东尼奥"
+            },
+            {
+              "fr": "guterres",
+              "zh": "古特雷斯"
+            }
+          ]
+        },
+        {
+          "id": "np-a8aa28338e54",
+          "section": "french",
+          "region": "CA",
+          "source": "La Presse",
+          "published_label": "1d ago",
+          "lang": "fr",
+          "title": "Les palmarès de 2026",
+          "title_zh": "2026 年获奖者",
+          "summary": "2026, l’année de la suspicion. Des esprits suspicieux, comme chantait Elvis. Avant on disait : « Il faut le voir pour le croire. » Maintenant, ce n’est surtout pas parce qu’on le voit qu’on le croit. Au contraire.",
+          "summary_zh": "2026年，充满怀疑的一年。正如猫王所唱的，可疑的灵魂。我们常说：“只有亲眼所见才能相信。” » 现在，尤其不是因为我们看到它，我们才相信它。相反。",
+          "url": "https://www.lapresse.ca/actualites/chroniques/2026-12-27/les-palmares-de-2026.php?utm_source=rss&utm_medium=fil&utm_campaign=actualites",
+          "kicker": "FR · La Presse",
+          "image_url": "https://mobile-img.lpcdn.ca/v2/924x/r3996/34c55be0/006334e2-9183-11ea-b33c-02fe89184577.jpg",
+          "image_caption_en": "Photo: La Presse",
+          "image_caption_zh": "配图：La Presse",
+          "vocab": [
+            {
+              "fr": "palmarès",
+              "zh": "奖品清单"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "2026-12-28-evening",
       "label": "2026-12-28 晚报 · Evening Edition",
