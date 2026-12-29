@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png?v=2" />
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2" />
-  <link rel="stylesheet" href="styles.css?v=54" />
+  <link rel="stylesheet" href="styles.css?v=55" />
 </head>
 <body>
   <div class="app-shell">
@@ -36,6 +36,7 @@
           <span id="pill-feeds" class="status-pill" title="信息流最近更新">信息流：加载中</span>
           <button id="pill-games" class="status-pill status-pill-btn" type="button" title="点击查看当前可领免费游戏">🎁 喜加一：加载中</button>
           <button id="pill-checkins" class="status-pill status-pill-btn" type="button" data-goto-tab="checkins" title="点击管理自动打卡与凭据">打卡：已锁定 🔒</button>
+          <button id="pill-radio" class="status-pill status-pill-btn" type="button" title="打开内置无广告精选音乐电台">📻 音乐电台</button>
           <span id="pill-sync" class="status-pill" title="GitHub Gist 云同步状态">本地存储</span>
           <span id="pill-health" class="status-pill warn hidden" title="后台自动任务健康提醒"></span>
         </div>
@@ -57,6 +58,8 @@
       <button class="nav-tab" data-tab="french" type="button">🇫🇷 法语</button>
       <button class="nav-tab" data-tab="games" type="button">🎁 免费游戏</button>
     </nav>
+
+    <section id="radio-drawer" class="card radio-drawer hidden" aria-label="精选无广告音乐电台"></section>
 
     <main class="main-content">
       <!-- 今日概览 -->
@@ -1125,6 +1128,7 @@
   </div>
 
   <audio id="podcast-audio" preload="metadata"></audio>
+  <audio id="radio-audio" preload="none"></audio>
 
   <!-- 切页后继续播放的底部迷你播放器（液态玻璃悬浮栏） -->
   <div id="podcast-player-bar" class="podcast-player-bar" aria-label="播客迷你播放器">
@@ -1271,6 +1275,6 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=54"></script>
+  <script type="module" src="js/app.js?v=55"></script>
 </body>
 </html>
