@@ -5674,3 +5674,153 @@ button,
     grid-column: 1 / -1;
   }
 }
+
+/* ---------- Collapsible French Listening Mini-Bar & Live Scrolling Ticker (v54) ---------- */
+.fr-listen-card.is-collapsed {
+  padding: 10px 14px;
+}
+
+.fr-listen-mini-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.fr-listen-mini-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.fr-listen-mini-badge {
+  flex-shrink: 0;
+  font-size: 0.95rem;
+}
+
+.fr-listen-mini-title {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.fr-listen-mini-time {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.fr-listen-mini-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.fr-listen-mini-controls .btn-sm {
+  padding: 4px 8px;
+  font-size: 0.76rem;
+}
+
+.fr-listen-ticker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.fr-ticker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.fr-listen-ticker.is-playing .fr-ticker-dot {
+  background: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.fr-listen-ticker-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  mask-image: linear-gradient(to right, transparent 0, #000 8px, #000 calc(100% - 14px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8px, #000 calc(100% - 14px), transparent 100%);
+}
+
+.fr-listen-ticker-text {
+  display: inline-block;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  padding-left: 4px;
+  will-change: transform;
+}
+
+.fr-ticker-fr {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.fr-ticker-sep {
+  color: var(--border);
+  margin: 0 4px;
+}
+
+.fr-ticker-zh {
+  color: var(--text-muted);
+}
+
+@keyframes frTickerGlide {
+  0%, 10% {
+    transform: translateX(0);
+  }
+  90%, 100% {
+    transform: translateX(var(--ticker-shift, 0px));
+  }
+}
+
+.fr-listen-ticker-text.is-scrolling {
+  animation: frTickerGlide var(--ticker-dur, 8s) linear forwards;
+}
+
+.fr-listen-ticker-text.is-paused {
+  animation-play-state: paused;
+}
+
+@media (max-width: 680px) {
+  .fr-listen-mini-top {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .fr-listen-mini-info {
+    flex: 1 1 100%;
+  }
+
+  .fr-listen-mini-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .fr-listen-mini-controls #btn-fr-listen-toggle {
+    flex: 1;
+    max-width: 84px;
+  }
+}

@@ -2482,6 +2482,69 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
   let revealedZhIndices = new Set();
   let activeCueIndex = -1;
   let userScrollPauseUntil = 0;
+  const LISTEN_COLLAPSED_KEY = "daily_hub_fr_listen_collapsed_v1";
+  let listenCollapsed = (() => {
+    try {
+      return localStorage.getItem(LISTEN_COLLAPSED_KEY) === "1";
+    } catch {
+      return false;
+    }
+  })();
+
+  function setListenCollapsed(val) {
+    listenCollapsed = Boolean(val);
+    try {
+      localStorage.setItem(LISTEN_COLLAPSED_KEY, listenCollapsed ? "1" : "0");
+    } catch {
+      // ignore
+    }
+    activeCueIndex = -1;
+    renderListeningCard();
+    if (listenAudio) {
+      syncActiveTranscriptCue(listenAudio.currentTime || 0, { forceScroll: true });
+    }
+  }
+
+  function updateCollapsedTicker(cue, isPlaying) {
+    const viewport = document.getElementById("fr-listen-ticker-viewport");
+    const textEl = document.getElementById("fr-listen-ticker-text");
+    if (!viewport || !textEl) return;
+
+    if (transcriptMode === "hidden") {
+      textEl.classList.remove("is-scrolling", "is-paused");
+      textEl.style.removeProperty("--ticker-shift");
+      textEl.innerHTML = `<span class="fr-ticker-zh">🙈 盲听模式（点击右侧切换字幕）</span>`;
+      return;
+    }
+    if (!cue || !cue.fr) {
+      textEl.classList.remove("is-scrolling", "is-paused");
+      textEl.style.removeProperty("--ticker-shift");
+      const ep = getActiveListeningEpisode();
+      textEl.innerHTML = `<span class="fr-ticker-fr">${escapeHtml(ep?.title_zh || ep?.title || "点击播放开始收听")}</span>`;
+      return;
+    }
+
+    const showZh = transcriptMode === "bilingual" && cue.zh;
+    textEl.innerHTML = showZh
+      ? `<span class="fr-ticker-fr">${escapeHtml(cue.fr)}</span> <span class="fr-ticker-sep">·</span> <span class="fr-ticker-zh">${escapeHtml(cue.zh)}</span>`
+      : `<span class="fr-ticker-fr">${escapeHtml(cue.fr)}</span>`;
+
+    textEl.classList.remove("is-scrolling", "is-paused");
+    textEl.style.removeProperty("--ticker-shift");
+
+    requestAnimationFrame(() => {
+      if (!document.body.contains(textEl) || !document.body.contains(viewport)) return;
+      const overflow = textEl.scrollWidth - viewport.clientWidth;
+      if (overflow > 8) {
+        const cueDur = Math.max(3, (Number(cue.end || 0) - Number(cue.start || 0)) / (listenSpeed || 1));
+        textEl.style.setProperty("--ticker-shift", `-${overflow + 16}px`);
+        textEl.style.setProperty("--ticker-dur", `${Math.max(3.5, Math.min(16, cueDur * 0.85)).toFixed(1)}s`);
+        void textEl.offsetWidth;
+        textEl.classList.add("is-scrolling");
+        if (!isPlaying) textEl.classList.add("is-paused");
+      }
+    });
+  }
 
   function fmtAudioTime(sec) {
     const n = Number(sec);
@@ -2500,7 +2563,8 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     const ep = getActiveListeningEpisode();
     const cues = Array.isArray(ep?.transcript) ? ep.transcript : [];
     const body = document.getElementById("fr-transcript-body");
-    if (!cues.length || !body || transcriptMode === "hidden") return;
+    const tickerText = document.getElementById("fr-listen-ticker-text");
+    if (!cues.length || (!body && !tickerText)) return;
     if (!forceScroll && listenAudio && listenAudio.dataset.epId !== ep.id) return;
 
     const adj = Number(currentSec || 0) + transcriptOffsetSec;
@@ -2516,16 +2580,21 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     if (!forceScroll && found === activeCueIndex) return;
     activeCueIndex = found;
 
-    const rows = body.querySelectorAll(".fr-cue");
-    rows.forEach((row, idx) => row.classList.toggle("is-active", idx === found));
-    const canScroll = autoFollowTranscript && (forceScroll || Date.now() >= userScrollPauseUntil);
-    if (canScroll && found >= 0 && rows[found]) {
-      const target = rows[found];
-      const bodyRect = body.getBoundingClientRect();
-      const targetRect = target.getBoundingClientRect();
-      const relTop = targetRect.top - bodyRect.top + body.scrollTop;
-      const nextTop = Math.max(0, relTop - body.clientHeight * 0.32);
-      body.scrollTo({ top: nextTop, behavior: forceScroll ? "auto" : "smooth" });
+    if (body && transcriptMode !== "hidden") {
+      const rows = body.querySelectorAll(".fr-cue");
+      rows.forEach((row, idx) => row.classList.toggle("is-active", idx === found));
+      const canScroll = autoFollowTranscript && (forceScroll || Date.now() >= userScrollPauseUntil);
+      if (canScroll && found >= 0 && rows[found]) {
+        const target = rows[found];
+        const bodyRect = body.getBoundingClientRect();
+        const targetRect = target.getBoundingClientRect();
+        const relTop = targetRect.top - bodyRect.top + body.scrollTop;
+        const nextTop = Math.max(0, relTop - body.clientHeight * 0.32);
+        body.scrollTo({ top: nextTop, behavior: forceScroll ? "auto" : "smooth" });
+      }
+    }
+    if (tickerText) {
+      updateCollapsedTicker(cues[Math.max(0, found)], Boolean(listenAudio && !listenAudio.paused));
     }
   }
 
@@ -2578,6 +2647,40 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     const curSec = listenAudio && listenAudio.dataset.epId === active.id ? listenAudio.currentTime || 0 : 0;
     const durSec = listenAudio && listenAudio.dataset.epId === active.id && Number.isFinite(listenAudio.duration) ? listenAudio.duration : 0;
     const pct = durSec > 0 ? Math.min(100, (curSec / durSec) * 100) : 0;
+
+    host.classList.toggle("is-collapsed", listenCollapsed);
+    if (listenCollapsed) {
+      const cues = Array.isArray(active.transcript) ? active.transcript : [];
+      const modeLabel = transcriptMode === "bilingual" ? "双语" : transcriptMode === "fr" ? "法语" : "盲听";
+      host.innerHTML = `
+        <div class="fr-listen-mini-top">
+          <div class="fr-listen-mini-info">
+            <span class="fr-listen-mini-badge">🎧</span>
+            <span class="fr-listen-mini-title" title="${escapeHtml(active.title)}">${escapeHtml(active.title_zh || active.title)}</span>
+            <span class="fr-listen-mini-time">
+              <span id="fr-listen-time-cur">${fmtAudioTime(curSec)}</span> / <span id="fr-listen-time-dur">${durSec > 0 ? fmtAudioTime(durSec) : active.duration || "00:00"}</span>
+            </span>
+          </div>
+          <div class="fr-listen-mini-controls">
+            <button type="button" class="btn btn-ghost btn-sm" data-fr-listen-skip="-10" title="后退 10 秒">-10s</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-fr-listen-toggle" aria-label="播放或暂停">${isPlaying ? "⏸" : "▶"}</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-fr-listen-skip="10" title="前进 10 秒">+10s</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-fr-listen-speed-cycle="1" title="切换倍速">${listenSpeed}x</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-fr-listen-expand" title="展开完整听力板块">▾ 展开</button>
+          </div>
+        </div>
+        <div class="fr-listen-ticker ${isPlaying ? "is-playing" : ""}">
+          <span class="fr-ticker-dot" aria-hidden="true"></span>
+          <div id="fr-listen-ticker-viewport" class="fr-listen-ticker-viewport">
+            <span id="fr-listen-ticker-text" class="fr-listen-ticker-text"></span>
+          </div>
+          <button type="button" class="fr-cue-peek-btn" data-fr-tr-mode-cycle="1" title="切换字幕模式">${modeLabel}</button>
+        </div>
+      `;
+      const initialCue = cues.length > 0 ? cues[Math.max(0, activeCueIndex)] : null;
+      updateCollapsedTicker(initialCue, isPlaying);
+      return;
+    }
 
     const vocabSet = new Set(kiosqueVocab.map((v) => String(v.fr || "").toLowerCase()));
     const vocabHtml = (active.vocab || [])
@@ -2671,6 +2774,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
           <button type="button" class="chip ${listeningFilter === "all" ? "active" : ""}" data-fr-listen-filter="all">全部</button>
           <button type="button" class="chip ${listeningFilter === "FR" ? "active" : ""}" data-fr-listen-filter="FR">🇫🇷 法国慢速</button>
           <button type="button" class="chip ${listeningFilter === "CA" ? "active" : ""}" data-fr-listen-filter="CA">🇨🇦 魁北克原声</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-fr-listen-collapse" title="收起为单行滚动字幕条">▴ 收起</button>
         </div>
       </div>
 
@@ -2719,11 +2823,15 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     listenAudio.addEventListener("play", () => {
       if (podAudio && !podAudio.paused) podAudio.pause();
       const btn = document.getElementById("btn-fr-listen-toggle");
-      if (btn) btn.textContent = "⏸ 暂停";
+      if (btn) btn.textContent = listenCollapsed ? "⏸" : "⏸ 暂停";
+      document.querySelector(".fr-listen-ticker")?.classList.add("is-playing");
+      document.getElementById("fr-listen-ticker-text")?.classList.remove("is-paused");
     });
     listenAudio.addEventListener("pause", () => {
       const btn = document.getElementById("btn-fr-listen-toggle");
-      if (btn) btn.textContent = "▶ 播放听力";
+      if (btn) btn.textContent = listenCollapsed ? "▶" : "▶ 播放听力";
+      document.querySelector(".fr-listen-ticker")?.classList.remove("is-playing");
+      document.getElementById("fr-listen-ticker-text")?.classList.add("is-paused");
     });
     listenAudio.addEventListener("timeupdate", () => {
       const curEl = document.getElementById("fr-listen-time-cur");
@@ -2763,6 +2871,31 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       }
     });
     host?.addEventListener("click", (e) => {
+      if (e.target.closest("#btn-fr-listen-collapse")) {
+        setListenCollapsed(true);
+        return;
+      }
+      if (e.target.closest("#btn-fr-listen-expand")) {
+        setListenCollapsed(false);
+        return;
+      }
+      if (e.target.closest("[data-fr-listen-speed-cycle]")) {
+        const speeds = [0.75, 0.85, 1, 1.15];
+        const idx = speeds.indexOf(listenSpeed);
+        listenSpeed = speeds[(idx + 1) % speeds.length];
+        if (listenAudio) listenAudio.playbackRate = listenSpeed;
+        renderListeningCard();
+        return;
+      }
+      if (e.target.closest("[data-fr-tr-mode-cycle]")) {
+        const modes = ["bilingual", "fr", "hidden"];
+        const idx = modes.indexOf(transcriptMode);
+        transcriptMode = modes[(idx + 1) % modes.length];
+        activeCueIndex = -1;
+        renderListeningCard();
+        if (listenAudio) syncActiveTranscriptCue(listenAudio.currentTime, { forceScroll: true });
+        return;
+      }
       const peekBtn = e.target.closest("[data-fr-cue-peek]");
       if (peekBtn) {
         const idx = Number(peekBtn.dataset.frCuePeek);
