@@ -1,7 +1,873 @@
 {
   "is_sample": false,
-  "generated_at": "2026-12-29T14:03:59+08:00",
+  "generated_at": "2026-12-30T02:18:40+08:00",
   "editions": [
+    {
+      "id": "2026-12-30-morning",
+      "label": "2026-12-30 早报 · Morning Edition",
+      "vol": "VOL. I · NO. 003",
+      "date_en": "WEDNESDAY, DECEMBER 30, 2026",
+      "date_zh": "2026年12月30日 星期三 · 早报",
+      "edition_time": "02:18 CST",
+      "outlet_count": 42,
+      "briefing": [
+        {
+          "tag": "GLOBAL · 国际头条",
+          "en": "US strikes on Havana: What prompted the attack and why now?",
+          "zh": "美国对哈瓦那的袭击：是什么引发了这次袭击？为什么现在呢？"
+        },
+        {
+          "tag": "CANADA & FR · 加拿大与法语区",
+          "en": "Quebec's 1st big snow storm of the season causes power outages, traffic disruptions",
+          "zh": "魁北克本季第一场大暴风雪导致停电、交通中断"
+        },
+        {
+          "tag": "BUSINESS & TECH · 财经与科技",
+          "en": "Discount retailer Poundstretcher on brink of administration",
+          "zh": "折扣零售商 Poundstretcher 濒临破产边缘"
+        }
+      ],
+      "lead": {
+        "id": "np-1759ea681745",
+        "section": "europe",
+        "region": "FR",
+        "source": "France 24",
+        "published_label": "1h ago",
+        "lang": "en",
+        "title": "US strikes on Havana: What prompted the attack and why now?",
+        "title_zh": "美国对哈瓦那的袭击：是什么引发了这次袭击？为什么现在呢？",
+        "summary": "Hours ⁠after striking military facilities ​in Cuba on Monday, US President Donald Trump alleged the island's leaders had been developing sophisticated weapons and the country had been a base for espionage activities ​by US adversaries. The White House faced new pressure on Tuesday to provide evidence that Cuba ​posed a threat serious enough, as Democrats challenged President Donald Trump's rationale and American allies called for restraint. For more, FRANCE 24's Sharon Gaffney is joined by Daniel Lansberg-Rodriguez, Founding partner of Aurora Macro Strategies.",
+        "summary_zh": "周一袭击古巴军事设施数小时后，美国总统唐纳德·特朗普声称该岛领导人一直在开发尖端武器，而该国一直是美国对手间谍活动的基地。周二，白宫面临新的压力，要求提供证据证明古巴构成了足够严重的威胁，民主党人质疑唐纳德·特朗普总统的理由，美国盟友呼吁克制。如需了解更多信息，请访问 FRANCE 24 的 Sharon Gaffney 和 Aurora Macro Strategies 的创始合伙人 Daniel Lansberg-Rodriguez。",
+        "url": "https://www.france24.com/en/video/20261229-us-strikes-on-havana-what-prompted-the-attack-and-why-now",
+        "kicker": "EUROPE · DISPATCH",
+        "image_url": "https://s.france24.com/media/display/f60f9fd2-03a9-11f2-9890-c96e65c7c051/w:1024/p:16x9/EN-20261228-230456-231519-CS.jpg",
+        "image_caption_en": "Photo: France 24",
+        "image_caption_zh": "配图：France 24",
+        "perspectives": [
+          {
+            "source": "Al Jazeera",
+            "region": "ME",
+            "angle_zh": "巴西、加拿大和墨西哥联合谴责美国袭击古巴",
+            "url": "https://www.aljazeera.com/news/2026/12/29/brazil-canada-and-mexico-issue-joint-condemnation-of-us-attack-on-cuba?traffic_source=rss"
+          },
+          {
+            "source": "Euronews",
+            "region": "EU",
+            "angle_zh": "美国袭击哈瓦那后普京表示“坚定声援”古巴",
+            "url": "https://www.euronews.com/2026/12/29/putin-expresses-firm-solidarity-with-cuba-after-us-strikes-on-havana"
+          },
+          {
+            "source": "New York Times",
+            "region": "US",
+            "angle_zh": "美国对古巴的袭击是在经历了一年的经济危机和停电之后",
+            "url": "https://www.nytimes.com/2026/12/29/world/americas/cuba-strikes-blackouts-food-economy.html"
+          },
+          {
+            "source": "The Atlantic",
+            "region": "US",
+            "angle_zh": "古巴袭击的部分令人信服的理由",
+            "url": "https://www.theatlantic.com/ideas/2026/12/partly-convincing-rationale-cuba-attack/689990/?utm_source=feed"
+          }
+        ]
+      },
+      "sub_leads": [
+        {
+          "id": "np-3879d33dbad4",
+          "section": "americas",
+          "region": "CA",
+          "source": "CBC Canada",
+          "published_label": "5h ago",
+          "lang": "en",
+          "title": "Quebec's 1st big snow storm of the season causes power outages, traffic disruptions",
+          "title_zh": "魁北克本季第一场大暴风雪导致停电、交通中断",
+          "summary": "The first major winter storm of the season has finally arrived in Quebec, and it's packing a punch. At 7:15 a.m., there were more than 445 power outages affecting more than 110,000 homes across the province, according to Hydro-Québec . The majority of those affected are in the Mauricie and Montérégie regions. In Montreal, REM service was disrupted due to the weather conditions. As of 7:46 a.m., there was a service interruption between Bois-Franc and Canora in all directions. Earlier Tuesday morning, the light rail system was completely down. Environment and Climate Change Canada has issued yellow-level winter st…",
+          "summary_zh": "本季节的第一场大型冬季风暴终于抵达魁北克，而且威力巨大。据魁北克水电公司称，截至上午 7 点 15 分，全省发生超过 445 起停电事件，影响超过 11 万户家庭。大多数受影响者位于莫里西和蒙特雷吉地区。在蒙特利尔，REM 服务因天气状况而中断。截至上午 7 点 46 分，Bois-Franc 和 Canora 之间的各个方向的服务均中断。周二早上早些时候，轻轨系统完全瘫痪。加拿大环境与气候变化已发布黄色级别冬季...",
+          "url": "https://www.cbc.ca/news/canada/montreal/quebec-snow-storm-power-outage-traffic-9.7476169?cmp=rss",
+          "kicker": "AMERICAS & CANADA · DISPATCH",
+          "image_url": "https://i.cbc.ca/ais/37af850a-48df-4ecc-90c5-31f591acc039,1798552286197/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C281%2C5394%2C3034%29%3B",
+          "image_caption_en": "Photo: CBC Canada — Snow ploughs on Montreal streets",
+          "image_caption_zh": "配图：CBC Canada",
+          "paragraphs": [
+            "The first major winter storm of the season has finally arrived in Quebec, and it's packing a punch.",
+            "At 7:15 a.m., there were more than 445 power outages affecting more than 110,000 homes across the province, according to Hydro-Québec . The majority of those affected are in the Mauricie and Montérégie regions.",
+            "In Montreal, REM service was disrupted due to the weather conditions. As of 7:46 a.m., there was a service interruption between Bois-Franc and Canora in all directions. Earlier Tuesday morning, the light rail system was completely down.",
+            "Environment and Climate Change Canada has issued yellow-level winter storm warnings of heavy snow and high winds for several regions of the province, including Quebec City . Wind gusts in that area, along the St. Lawrence River, could reach between 90 and 100 kilometres per hour."
+          ],
+          "paragraphs_zh": [
+            "本季节的第一场大型冬季风暴终于抵达魁北克，而且威力巨大。",
+            "据魁北克水电公司称，截至上午 7 点 15 分，全省发生超过 445 起停电事件，影响超过 11 万户家庭。大多数受影响者位于莫里西和蒙特雷吉地区。",
+            "在蒙特利尔，REM 服务因天气状况而中断。截至上午 7 点 46 分，Bois-Franc 和 Canora 之间的各个方向的服务均中断。周二早上早些时候，轻轨系统完全瘫痪。",
+            "加拿大环境与气候变化部已对该省多个地区（包括魁北克市）发布大雪和大风黄色冬季风暴警报。该地区圣劳伦斯河沿岸的阵风可能达到每小时 90 至 100 公里。"
+          ]
+        },
+        {
+          "id": "np-c0363ce557d0",
+          "section": "world",
+          "region": "UK",
+          "source": "BBC World",
+          "published_label": "24m ago",
+          "lang": "en",
+          "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
+          "title_zh": "十一岁成为蒙古最高佛教领袖",
+          "summary": "The Dalai Lama publicly recognised the child as the latest in the Bogd lineage in 2023.",
+          "summary_zh": "2023年，达赖喇嘛公开承认这个孩子是博格达世系的最新成员。",
+          "url": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss",
+          "kicker": "WORLD · LEAD DISPATCH",
+          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/5c3c/live/861cc6f0-0395-11f2-961e-b970dd85c568.jpg",
+          "image_caption_en": "Photo: BBC World",
+          "image_caption_zh": "配图：BBC World"
+        },
+        {
+          "id": "np-6dac3ad467a8",
+          "section": "world",
+          "region": "US",
+          "source": "New York Times",
+          "published_label": "8h ago",
+          "lang": "en",
+          "title": "‘Make It Impossible’: How Ukraine’s Strikes Isolated Russian-Held Crimea",
+          "title_zh": "“让它变得不可能”：乌克兰的袭击如何孤立俄罗斯控制的克里米亚",
+          "summary": "As Russia pummels Ukraine, Kyiv has fought back by striking transport links to the occupied Crimean Peninsula, destabilizing its residents.",
+          "summary_zh": "在俄罗斯打击乌克兰之际，基辅通过打击与被占领克里米亚半岛的交通线路进行反击，破坏了当地居民的稳定。",
+          "url": "https://www.nytimes.com/2026/12/29/world/europe/crimea-isolation-bridge-strikes.html",
+          "kicker": "WORLD · LEAD DISPATCH",
+          "image_url": "https://static01.nyt.com/images/2026/12/23/multimedia/00int-crimea-1-tkzg/00int-crimea-1-tkzg-mediumSquareAt3X-v2.jpg",
+          "image_caption_en": "Photo: New York Times",
+          "image_caption_zh": "配图：New York Times"
+        }
+      ],
+      "world_wire": [
+        {
+          "id": "np-de3ab43cad52",
+          "section": "asia",
+          "region": "APAC",
+          "source": "BBC 中文",
+          "published_label": "12h ago",
+          "lang": "zh",
+          "title": "特朗普拒簽晶片管制法案：對北京示好，還是把台灣當籌碼？",
+          "title_zh": "特朗普拒簽芯片管制法案：对北京示好，還是把台湾當籌碼？",
+          "summary": "美國總統特朗普（Donald Trump；川普）27日在Truth Social發文，拒絕簽署國會幾乎全票通過的《2026年出口管制現代化法案》，卻又不願動用否決權，意圖讓法案自動成為法律。 這種「不簽也不否決」的態度在全球金融科技圈及美國政壇引發爭議。 特朗普批評這項兩黨罕見高度共識的立法「沒有必要」、「充滿敵意與侮辱性」，會嚴重損害美中關係，並讓美國農民付出「巨大代價」。而就在幾天前，特朗普還曾表示會簽署這項法案。 此外，根據美媒《華爾街日報》，白宮還在耶誕假期期間私下向部分共和黨議員示警，稱這項法案可能讓中國攻打台灣變成「無可避免」，甚至引發第三次世界大戰；特朗普本人也再次把台灣晶片說成「中國（台灣！）製造」。",
+          "summary_zh": "美国总统特朗普（Donald Trump；特朗普）27日在Truth Social发文，拒絕簽署国会幾乎全票通過的《2026年出口管制現代化法案》，卻又不願动用否决權，意图讓法案自动成为法律。 这種「不簽也不否决」的態度在全球金融科技圈及美国政壇引发爭议。 特朗普批評这項两党罕見高度共識的立法「沒有必要」、「充滿敵意与侮辱性」，会嚴重損害美中关係，並讓美国農民付出「巨大代價」。而就在幾天前，特朗普還曾表示会簽署这項法案。 此外，根據美媒《华爾街日报》，白宮還在耶誕假期期間私下向部分共和党议員示警，称这項法案可能讓中国攻打台湾變成「无可避免」，甚至引发第三次世界大戰；特朗普本人也再次把台湾芯片说成「中国（台湾！）製造」。",
+          "url": "https://www.bbc.com/zhongwen/articles/cwm22y797r2lo/trad?at_medium=RSS&at_campaign=rss",
+          "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/d9c8/live/5b5268f0-feb1-11f1-9254-ef00a0bb8b1e.jpg",
+          "image_caption_en": "Photo: BBC 中文",
+          "image_caption_zh": "配图：BBC 中文",
+          "paragraphs": [
+            "美國總統特朗普（Donald Trump；川普）27日在Truth Social發文，拒絕簽署國會幾乎全票通過的《2026年出口管制現代化法案》，卻又不願動用否決權，意圖讓法案自動成為法律。",
+            "這種「不簽也不否決」的態度在全球金融科技圈及美國政壇引發爭議。",
+            "特朗普批評這項兩黨罕見高度共識的立法「沒有必要」、「充滿敵意與侮辱性」，會嚴重損害美中關係，並讓美國農民付出「巨大代價」。而就在幾天前，特朗普還曾表示會簽署這項法案。",
+            "此外，根據美媒《華爾街日報》，白宮還在耶誕假期期間私下向部分共和黨議員示警，稱這項法案可能讓中國攻打台灣變成「無可避免」，甚至引發第三次世界大戰；特朗普本人也再次把台灣晶片說成「中國（台灣！）製造」。"
+          ],
+          "paragraphs_zh": [
+            "美国总统特朗普（Donald Trump；特朗普）27日在Truth Social发文，拒絕簽署国会幾乎全票通過的《2026年出口管制現代化法案》，卻又不願动用否决權，意图讓法案自动成为法律。",
+            "这種「不簽也不否决」的態度在全球金融科技圈及美国政壇引发爭议。",
+            "特朗普批評这項两党罕見高度共識的立法「沒有必要」、「充滿敵意与侮辱性」，会嚴重損害美中关係，並讓美国農民付出「巨大代價」。而就在幾天前，特朗普還曾表示会簽署这項法案。",
+            "此外，根據美媒《华爾街日报》，白宮還在耶誕假期期間私下向部分共和党议員示警，称这項法案可能讓中国攻打台湾變成「无可避免」，甚至引发第三次世界大戰；特朗普本人也再次把台湾芯片说成「中国（台湾！）製造」。"
+          ]
+        },
+        {
+          "id": "np-6f594bd7f034",
+          "section": "world",
+          "region": "DE",
+          "source": "Deutsche Welle",
+          "published_label": "2h ago",
+          "lang": "en",
+          "title": "What did Hasina achieve by trying to enter Bangladesh?",
+          "title_zh": "哈西娜试图进入孟加拉国取得了什么成果？",
+          "summary": "Bangladesh 's ousted Prime Minister Sheikh Hasina reached the Indian side of the Benapole-Petrapole border on Monday before being prevented from crossing into her homeland . After a student-led mass uprising ousted her from power in August 2024, Hasina fled to India . She has repeatedly denied ordering a deadly crackdown during the uprising, which a UN report estimates may have killed up to 1,400 people. She was subsequently sentenced to death in absentia in Bangladesh. \"This is my country. My father liberated the country. Now, the authority, the illegal authority actually, they didn't allow me to go,\" she told…",
+          "summary_zh": "孟加拉国被罢黜的总理谢赫·哈西娜周一抵达贝纳波勒-佩特拉波勒边境的印度一侧，但随后被阻止进入她的祖国。 2024 年 8 月，学生领导的大规模起义将她赶下台后，哈西娜逃往印度。她一再否认在起义期间下令进行致命镇压，联合国报告估计这场起义可能导致多达 1,400 人死亡。她随后在孟加拉国被缺席判处死刑。 “这是我的国家。我的父亲解放了这个国家。现在，当局，实际上是非法当局，他们不允许我去，”她告诉......",
+          "url": "https://www.dw.com/en/what-did-hasina-achieve-by-trying-to-enter-bangladesh/a-80315739?maca=en-rss-en-top-1022-rdf",
+          "image_url": "https://static.dw.com/image/80303176_6.jpg",
+          "image_caption_en": "Photo: Deutsche Welle",
+          "image_caption_zh": "配图：Deutsche Welle",
+          "paragraphs": [
+            "Bangladesh 's ousted Prime Minister Sheikh Hasina reached the Indian side of the Benapole-Petrapole border on Monday before being prevented from crossing into her homeland .",
+            "After a student-led mass uprising ousted her from power in August 2024, Hasina fled to India .",
+            "She has repeatedly denied ordering a deadly crackdown during the uprising, which a UN report estimates may have killed up to 1,400 people. She was subsequently sentenced to death in absentia in Bangladesh.",
+            "\"This is my country. My father liberated the country. Now, the authority, the illegal authority actually, they didn't allow me to go,\" she told reporters on Monday after her failed attempt."
+          ],
+          "paragraphs_zh": [
+            "孟加拉国被罢黜的总理谢赫·哈西娜周一抵达贝纳波勒-佩特拉波勒边境的印度一侧，但随后被阻止进入她的祖国。",
+            "2024 年 8 月，学生领导的大规模起义将她赶下台后，哈西娜逃往印度。",
+            "她一再否认在起义期间下令进行致命镇压，联合国报告估计这场起义可能导致多达 1,400 人死亡。她随后在孟加拉国被缺席判处死刑。",
+            "“这是我的国家。我的父亲解放了这个国家。现在，当局，实际上是非法当局，他们不允许我去，”她周一在尝试失败后告诉记者。"
+          ]
+        },
+        {
+          "id": "np-a28b93da2a6e",
+          "section": "world",
+          "region": "US",
+          "source": "New York Times",
+          "published_label": "1h ago",
+          "lang": "en",
+          "title": "Dozens Killed in Saudi Strikes on Red Sea Port City in Yemen, Houthis Say",
+          "title_zh": "胡塞武装称沙特袭击也门红海港口城市造成数十人死亡",
+          "summary": "Saudi Arabia has not commented on the Iran-backed militia’s claims. The Yemeni government began an operation months ago to retake the city, Mokha, from the Houthis, with Saudi support.",
+          "summary_zh": "沙特阿拉伯尚未对伊朗支持的民兵的说法发表评论。也门政府几个月前开始行动，在沙特的支持下从胡塞武装手中夺回莫卡市。",
+          "url": "https://www.nytimes.com/2026/12/29/world/middleeast/saudi-strikes-mokha-yemen-houthis.html",
+          "image_url": "https://static01.nyt.com/images/2026/12/29/multimedia/29int-yemen-mokha-1-wtcz/29int-yemen-mokha-1-wtcz-mediumSquareAt3X.jpg",
+          "image_caption_en": "Photo: New York Times",
+          "image_caption_zh": "配图：New York Times"
+        },
+        {
+          "id": "np-a29eaebcb8a5",
+          "section": "world",
+          "region": "US",
+          "source": "NPR World",
+          "published_label": "11h ago",
+          "lang": "en",
+          "title": "Putin admits Russian missile crossed into Finland in an 'unintentional' incident",
+          "title_zh": "普京承认俄罗斯导弹在“无意”事件中进入芬兰",
+          "summary": "Russia's President Vladimir Putin said the missile crossed into Finland last week due to a \"technical malfunction\" in a rare admission for the usually defiant Russian leader.",
+          "summary_zh": "俄罗斯总统弗拉基米尔·普京表示，这枚导弹上周进入芬兰是由于“技术故障”，这位一向目中无人的俄罗斯领导人罕见地承认了这一点。",
+          "url": "https://www.npr.org/2026/12/29/g-s1-161471/russia-finland-missile",
+          "image_url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/5177x3683+0+0/resize/5177x3683!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fdd%2F31%2F6996cf3a484893545bcf3f294d30%2Fap26362657595062.jpg",
+          "image_caption_en": "Photo: NPR World — Russian President Vladimir Putin speaks to journalists at the Kremlin in Moscow, Monday, Dec. 28, 2026.",
+          "image_caption_zh": "配图：NPR World"
+        },
+        {
+          "id": "np-e67ed8ccb993",
+          "section": "europe",
+          "region": "EU",
+          "source": "Euronews",
+          "published_label": "2h ago",
+          "lang": "en",
+          "title": "Russia planning massive attack before New Year truce, Zelenskyy warns",
+          "title_zh": "泽伦斯基警告称，俄罗斯计划在新年休战前发动大规模袭击",
+          "summary": "The US brokered three festive 48-hour ceasefires between Russia and Ukraine covering Christmas, New Year and Orthodox Christmas in early January.",
+          "summary_zh": "1月初，美国在圣诞节、新年和东正教圣诞节期间促成了俄罗斯和乌克兰之间的三项节日48小时停火。",
+          "url": "https://www.euronews.com/2026/12/29/russia-planning-massive-attack-before-new-year-truce-zelenskyy-warns",
+          "image_url": "https://images.euronews.com/articles/stories/10/05/19/28/1200x675_cmsv2_f77c0d6d-3def-5927-9684-03ca87ceeb87-10051928.jpg",
+          "image_caption_en": "Photo: Euronews",
+          "image_caption_zh": "配图：Euronews"
+        },
+        {
+          "id": "np-44e1f00d196d",
+          "section": "world",
+          "region": "UK",
+          "source": "BBC World",
+          "published_label": "1h ago",
+          "lang": "en",
+          "title": "Three dead after storms in US northeast as West Coast braces for more severe weather",
+          "title_zh": "美国东北部暴风雨造成三人死亡，西海岸准备迎接更恶劣的天气",
+          "summary": "After already being hit by severe storms last week, parts of the eastern US are struggling with power outages and flooded roads with the latest bad weather.",
+          "summary_zh": "继上周遭受严重风暴袭击后，美国东部部分地区因最近的恶劣天气而面临停电和道路被淹的困境。",
+          "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/b2e2/live/d4828c10-03a1-11f2-9391-51c9875fea60.jpg",
+          "image_caption_en": "Photo: BBC World",
+          "image_caption_zh": "配图：BBC World"
+        }
+      ],
+      "analysis": [
+        {
+          "id": "np-9121d8be28fe",
+          "section": "culture",
+          "region": "US",
+          "source": "The Atlantic",
+          "published_label": "4h ago",
+          "lang": "en",
+          "title": "The Pro-Netanyahu Mobs Are Sending a Message to Trump",
+          "title_zh": "支持内塔尼亚胡的暴民正在向特朗普发出信息",
+          "summary": "The protesters, and the politicians encouraging them, have a warning for the U.S. president.",
+          "summary_zh": "抗议者以及鼓励他们的政客向美国总统发出警告。",
+          "url": "https://www.theatlantic.com/international/2026/12/israel-netanyahu-trump/689989/?utm_source=feed",
+          "kicker": "ANALYSIS · ESSAY",
+          "image_url": "https://cdn.theatlantic.com/thumbor/ZO_q1I6OTEU19t3c1bCVO5uSlD0=/media/img/mt/2026/12/2026_12_29_The_Pro_Netanyahu_Mobs_Are_Sending_a_Message_to_Trump/original.jpg",
+          "image_caption_en": "Photo: The Atlantic",
+          "image_caption_zh": "配图：The Atlantic"
+        },
+        {
+          "id": "np-ed2177c6930b",
+          "section": "business_tech",
+          "region": "US",
+          "source": "MIT Tech Review",
+          "published_label": "8h ago",
+          "lang": "en",
+          "title": "How will we know when we’ve found life beyond Earth?",
+          "title_zh": "我们如何知道何时发现了地球以外的生命？",
+          "summary": "MIT Technology Review Explains: Let our writers untangle the complex, messy world of science and technology to help you understand what’s coming next. You can read more from the series here. Fifty years ago, an ungainly robot stood alone on the cold dry plains of Mars’s Chryse Planitia, extended its sampler arm, and scooped up a…",
+          "summary_zh": "麻省理工科技评论解释：让我们的作者解开复杂、混乱的科学技术世界，帮助您了解接下来会发生什么。您可以在此处阅读该系列的更多内容。五十年前，一个笨拙的机器人独自站在火星 Chryse Planitia 寒冷干燥的平原上，伸出采样器手臂，舀起一个……",
+          "url": "https://www.technologyreview.com/2026/12/29/1152476/biosignatures-how-will-we-know-life-beyond-earth/",
+          "kicker": "ANALYSIS · ESSAY",
+          "image_url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/1-PIA26368-Perseverance_Finds_a_Rock_with_Leopard_Spots.jpg?w=840",
+          "image_caption_en": "Photo: MIT Tech Review — \"\"",
+          "image_caption_zh": "配图：MIT Tech Review"
+        }
+      ],
+      "desks": {
+        "china": [
+          {
+            "id": "np-9d353402c21d",
+            "section": "china",
+            "region": "CN",
+            "source": "Sixth Tone",
+            "published_label": "just now",
+            "lang": "en",
+            "title": "A 450-Kilo Coffin, a Mountain Burial in China, and Four Drone Pallbearers",
+            "title_zh": "一口重达 450 公斤的棺材、中国山葬和四架无人机抬棺人",
+            "summary": "A funeral in northwestern China has captured national attention after four cargo drones took the place of traditional pallbearers, carrying a 450-kilogram coffin to a mountaintop cemetery. A video of the aerial procession, filmed Dec. 19, in Zhenba County in Shaanxi province, went viral last week, with a related hashtag drawing 12 million views on microblogging platform Weibo as of Tuesday. In many of China’s rural communities, coffins are traditionally carried up mountains by hand. But drones have emerged as an alternative, bypassing difficult terrain and snow and reducing a journey that once took several hours…",
+            "summary_zh": "中国西北部的一场葬礼引起了全国关注，四架货运无人机取代了传统的抬棺人，将一具重 450 公斤的棺材运送到山顶墓地。一段12月19日在陕西省镇巴县拍摄的空中游行视频上周在网上疯传，截至周二，相关标签在微博平台上的浏览量已达1200万次。在中国的许多农村社区，棺材传统上是用手抬上山的。但无人机已经成为一种替代方案，可以绕过困难的地形和雪地，缩短曾经需要几个小时的旅程……",
+            "url": "https://www.sixthtone.com/news/1019446/A 450-Kilo Coffin, a Mountain Burial in China, and Four Drone Pallbearers",
+            "image_url": "https://cloud.sixthtone.com/image/202612/b2657bc0dc7c4e82b96bb1d22c42e01a.jpg",
+            "image_caption_en": "Photo: Sixth Tone",
+            "image_caption_zh": "配图：Sixth Tone",
+            "paragraphs": [
+              "A funeral in northwestern China has captured national attention after four cargo drones took the place of traditional pallbearers, carrying a 450-kilogram coffin to a mountaintop cemetery.",
+              "A video of the aerial procession, filmed Dec. 19, in Zhenba County in Shaanxi province, went viral last week, with a related hashtag drawing 12 million views on microblogging platform Weibo as of Tuesday.",
+              "In many of China’s rural communities, coffins are traditionally carried up mountains by hand. But drones have emerged as an alternative, bypassing difficult terrain and snow and reducing a journey that once took several hours to just minutes. Locals say the technology is also proving useful as fewer young people are available to carry coffins.",
+              "A drone operator, surnamed Li, involved in the December operation told domestic media that the drones carried the roughly 450-kilogram coffin over 400 to 500 meters, flying below 120 meters. Li added that the operation had been cleared by authorities in advance."
+            ],
+            "paragraphs_zh": [
+              "中国西北部的一场葬礼引起了全国关注，四架货运无人机取代了传统的抬棺人，将一具重 450 公斤的棺材运送到山顶墓地。",
+              "一段12月19日在陕西省镇巴县拍摄的空中游行视频上周在网上疯传，截至周二，相关标签在微博平台上的浏览量已达1200万次。",
+              "在中国的许多农村社区，棺材传统上是用手抬上山的。但无人机已经成为一种替代方案，可以绕过困难的地形和雪地，将曾经需要几个小时的旅程缩短为几分钟。当地人表示，由于能够搬运棺材的年轻人越来越少，这项技术也被证明很有用。",
+              "参与12月行动的一名李姓无人机操作员告诉国内媒体，无人机将这具重约450公斤的棺材运载了400至500米，飞行高度低于120米。李补充说，该行动已事先得到当局许可。"
+            ]
+          },
+          {
+            "id": "np-a47884d7da3a",
+            "section": "china",
+            "region": "HK",
+            "source": "SCMP China",
+            "published_label": "5h ago",
+            "lang": "en",
+            "title": "‘More powerful than rare earths’: China has plenty of ways to hit back at the US",
+            "title_zh": "“比稀土更强大”：中国有很多方式反击美国",
+            "summary": "China has plenty of cards up its sleeve beyond rare earths in its rivalry with the US, including drug ingredients and power transformers, according to an academic who has worked as an adviser to Beijing. The expert on bilateral relations – who requested anonymity because of the sensitivity of the matter – made the remarks just days before US President Donald Trump suggested that Beijing’s retaliation against the Export Controls Modernisation Act could hit the American pharmaceutical industry. In...",
+            "summary_zh": "一位曾担任北京顾问的学者表示，在与美国的竞争中，除了稀土之外，中国还有很多牌，包括药品成分和电力变压器。这位双边关系专家——由于此事的敏感性而要求匿名——是在美国总统唐纳德·特朗普表示北京对《出口管制现代化法案》的报复可能会打击美国制药业的几天前发表上述言论的。在...",
+            "url": "https://www.scmp.com/news/china/diplomacy/article/3379655/more-powerful-rare-earths-china-has-plenty-ways-hit-back-us",
+            "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/29/b7670465-bb22-4cf3-a728-5d5228eaa0e6_3bdb3e85.jpg?itok=5a0xG-Gi&v=1798529289",
+            "image_caption_en": "Photo: SCMP China",
+            "image_caption_zh": "配图：SCMP China"
+          },
+          {
+            "id": "np-4fa1e200ac3b",
+            "section": "china",
+            "region": "FR",
+            "source": "RFI 中国",
+            "published_label": "3h ago",
+            "lang": "zh",
+            "title": "中国外交部部长助理洪磊据传升任副外长",
+            "title_zh": "中国外交部部长助理洪磊据传升任副外长",
+            "summary": "中央社29日香港消息，中国外交部部长助理、礼宾司司长洪磊传升任外交部副部长，正式晋升为副部级官员。",
+            "summary_zh": "中央社29日香港消息，中国外交部部长助理、礼宾司司长洪磊传升任外交部副部长，正式晋升为副部级官员。",
+            "url": "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261229-%E4%B8%AD%E5%9B%BD%E5%A4%96%E4%BA%A4%E9%83%A8%E9%83%A8%E9%95%BF%E5%8A%A9%E7%90%86%E6%B4%AA%E7%A3%8A%E6%8D%AE%E4%BC%A0%E5%8D%87%E4%BB%BB%E5%89%AF%E5%A4%96%E9%95%BF",
+            "image_url": "https://s.rfi.fr/media/display/f33581bc-14d9-11ea-80b2-005056a99247/w:1024/p:16x9/901c4ac198d228fe0bb7007fcd8c7ab7d3204589_0.jpg",
+            "image_caption_en": "Photo: RFI 中国",
+            "image_caption_zh": "配图：RFI 中国"
+          },
+          {
+            "id": "np-2bfed7195b7b",
+            "section": "china",
+            "region": "US",
+            "source": "NYT 中文",
+            "published_label": "1d ago",
+            "lang": "zh",
+            "title": "英伟达最古老的盟友如何成为中国芯片走私的后门",
+            "title_zh": "英伟达最古老的盟友如何成为中国芯片走私的后门",
+            "summary": "美国和台湾当局指控超微电脑员工利用接触英伟达技术的便利向中国提供芯片，新加坡另一起相关案件也围绕超微电脑的服务器展开。英伟达与超微的关系面临更多审视和质疑。 Photo Illustration by Mark Harris; Source images via Chalinee Thirasupa/Reuters; Mike Segar/Reuters; Ann Wang/Reuters; Getty; Reuters",
+            "summary_zh": "美国和台湾当局指控超微电脑员工利用接触英伟达技术的便利向中国提供芯片，新加坡另一起相关案件也围绕超微电脑的服务器展开。英伟达与超微的关系面临更多审视和质疑。 Photo Illustration by Mark Harris; Source images via Chalinee Thirasupa/Reuters; Mike Segar/Reuters; Ann Wang/Reuters; Getty; Reuters",
+            "url": "https://cn.nytimes.com/technology/20261228/nvidia-supermicro-chip-smuggling/?utm_source=RSS",
+            "image_url": "https://static01.nyt.com/images/2026/12/23/business/00biz-supermicro-SUB/00biz-supermicro-SUB-videoLarge.jpg",
+            "image_caption_en": "Photo: NYT 中文 — Photo Illustration by Mark Harris; Source images via Chalinee Thirasupa/Reuters; Mike Segar/Reuters; Ann Wang/Reuters; Getty; Reuters",
+            "image_caption_zh": "配图：NYT 中文"
+          },
+          {
+            "id": "np-a850fa773ff4",
+            "section": "china",
+            "region": "UK",
+            "source": "BBC China",
+            "published_label": "11h ago",
+            "lang": "en",
+            "title": "Chinese trail runner stripped of 100km title over missing cable",
+            "title_zh": "中国越野跑运动员因电缆丢失被剥夺100公里冠军",
+            "summary": "Chen Lin is disputing the disqualification, arguing that she had passed all mid-race gear checks.",
+            "summary_zh": "陈琳对取消资格提出异议，辩称她已经通过了所有赛中装备检查。",
+            "url": "https://www.bbc.co.uk/news/articles/ckvgg58j8rxqo?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/a3b7/live/1f153980-0348-11f2-88f8-159a9d36a6f5.png",
+            "image_caption_en": "Photo: BBC China",
+            "image_caption_zh": "配图：BBC China"
+          },
+          {
+            "id": "np-0c867f7e81a6",
+            "section": "china",
+            "region": "TW",
+            "source": "中央社 · 两岸",
+            "published_label": "3h ago",
+            "lang": "zh",
+            "title": "中國穩股市 國資委將指導央企加大股票回購增持力度",
+            "title_zh": "中国穩股市 国資委將指导央企加大股票回購增持力度",
+            "summary": "（中央社台北29日電）中國近日接連釋放穩市訊號。中國國務院國有資產監督管理委員會表示，會指導中央企業展開常態化穩市工作，包括加大股票回購增持力度、支持地方國有企業穩市等。 新華社今天報導，中國國務院國資委相關負責人就健全中央企業常態化穩定市場機制回答記者提問。國資委指出，目前共有82家央企控股403家上市公司，總市值達人民幣17.47兆元。央企控股上市公司貢獻中國上市公司46%的淨資產、38%的營業收入及51%的利潤總額，市場「基本盤」角色持續突顯。 該負責人表示，國資委在指導央企展開常態化穩市工作方面將進行5項工作，包括加大股票回購增持力度。國資委將引導中央企業把「股票回購註銷」（買回庫藏股後予以註銷）作為市值管理的重要工具，並納入長期、基礎性的投資人回報機制；在央企控股上市公司股價非理性下跌等情況下，積極增持股票；並指導央企提前規劃回購增持方案，提升穩市的效率與精準度。 此外，國資委將善用配套支持政策，指導中國誠通、中國國新及具備條件的央企運用股票回購增持貸款，並將穩市工作納入央企負責人考核機制。",
+            "summary_zh": "（中央社台北29日电）中国近日接連釋放穩市訊號。中国国務院国有資产監督管理委員会表示，会指导中央企业展开常態化穩市工作，包括加大股票回購增持力度、支持地方国有企业穩市等。 新华社今天报导，中国国務院国資委相关負責人就健全中央企业常態化穩定市场机制回答記者提問。国資委指出，目前共有82家央企控股403家上市公司，总市值達人民幣17.47兆元。央企控股上市公司貢獻中国上市公司46%的淨資产、38%的營业收入及51%的利潤总額，市场「基本盤」角色持續突顯。 該負責人表示，国資委在指导央企展开常態化穩市工作方面將进行5項工作，包括加大股票回購增持力度。国資委將引导中央企业把「股票回購註銷」（買回庫藏股后予以註銷）作为市值管理的重要工具，並納入长期、基礎性的投資人回报机制；在央企控股上市公司股價非理性下跌等情況下，積極增持股票；並指导央企提前規劃回購增持方案，提升穩市的效率与精准度。 此外，国資委將善用配套支持政策，指导中国誠通、中国国新及具備条件的央企運用股票回購增持貸款，並將穩市工作納入央企負責人考核机制。",
+            "url": "https://www.cna.com.tw/news/acn/202612290342.aspx",
+            "image_url": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
+            "image_caption_en": "Photo: 中央社 · 两岸",
+            "image_caption_zh": "配图：中央社 · 两岸",
+            "paragraphs": [
+              "（中央社台北29日電）中國近日接連釋放穩市訊號。中國國務院國有資產監督管理委員會表示，會指導中央企業展開常態化穩市工作，包括加大股票回購增持力度、支持地方國有企業穩市等。",
+              "新華社今天報導，中國國務院國資委相關負責人就健全中央企業常態化穩定市場機制回答記者提問。國資委指出，目前共有82家央企控股403家上市公司，總市值達人民幣17.47兆元。央企控股上市公司貢獻中國上市公司46%的淨資產、38%的營業收入及51%的利潤總額，市場「基本盤」角色持續突顯。",
+              "該負責人表示，國資委在指導央企展開常態化穩市工作方面將進行5項工作，包括加大股票回購增持力度。國資委將引導中央企業把「股票回購註銷」（買回庫藏股後予以註銷）作為市值管理的重要工具，並納入長期、基礎性的投資人回報機制；在央企控股上市公司股價非理性下跌等情況下，積極增持股票；並指導央企提前規劃回購增持方案，提升穩市的效率與精準度。",
+              "此外，國資委將善用配套支持政策，指導中國誠通、中國國新及具備條件的央企運用股票回購增持貸款，並將穩市工作納入央企負責人考核機制。"
+            ],
+            "paragraphs_zh": [
+              "（中央社台北29日电）中国近日接連釋放穩市訊號。中国国務院国有資产監督管理委員会表示，会指导中央企业展开常態化穩市工作，包括加大股票回購增持力度、支持地方国有企业穩市等。",
+              "新华社今天报导，中国国務院国資委相关負責人就健全中央企业常態化穩定市场机制回答記者提問。国資委指出，目前共有82家央企控股403家上市公司，总市值達人民幣17.47兆元。央企控股上市公司貢獻中国上市公司46%的淨資产、38%的營业收入及51%的利潤总額，市场「基本盤」角色持續突顯。",
+              "該負責人表示，国資委在指导央企展开常態化穩市工作方面將进行5項工作，包括加大股票回購增持力度。国資委將引导中央企业把「股票回購註銷」（買回庫藏股后予以註銷）作为市值管理的重要工具，並納入长期、基礎性的投資人回报机制；在央企控股上市公司股價非理性下跌等情況下，積極增持股票；並指导央企提前規劃回購增持方案，提升穩市的效率与精准度。",
+              "此外，国資委將善用配套支持政策，指导中国誠通、中国国新及具備条件的央企運用股票回購增持貸款，並將穩市工作納入央企負責人考核机制。"
+            ]
+          }
+        ],
+        "asia": [
+          {
+            "id": "np-9141c46a3acc",
+            "section": "asia",
+            "region": "SG",
+            "source": "CNA Asia",
+            "published_label": "11h ago",
+            "lang": "en",
+            "title": "For first time in decades, South Korea’s foreign adoptions are at zero",
+            "title_zh": "韩国的外国收养人数数十年来首次为零",
+            "summary": "The government has approved one cross-border adoption this year, for a child expected to join an aunt in the United States.",
+            "summary_zh": "今年，政府批准了一项跨境收养计划，收养一名预计将与美国阿姨团聚的孩子。",
+            "url": "https://www.channelnewsasia.com/east-asia/south-korea-foreign-adoptions-zero-first-time-decades-6740776",
+            "image_url": "https://dam.mediacorp.sg/image/upload/s--Ayoq1m-0--/fl_relative,g_south_east,l_one-cms:core:watermark:ap_data-1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/29/ap26363180050208.jpg?itok=mrbf-77c",
+            "image_caption_en": "Photo: CNA Asia",
+            "image_caption_zh": "配图：CNA Asia"
+          },
+          {
+            "id": "np-ecd9fddf1211",
+            "section": "asia",
+            "region": "FR",
+            "source": "RFI 中文",
+            "published_label": "1h ago",
+            "lang": "zh",
+            "title": "世界上最后几个共产主义国家",
+            "title_zh": "世界上最后几个共产主义国家",
+            "summary": "法新社12月28日巴黎讯：除古巴外（美国周一对该国发动了袭击），全球尚有四个共产主义国家：中国、老挝、越南和朝鲜。",
+            "summary_zh": "法新社12月28日巴黎讯：除古巴外（美国周一对该国发动了袭击），全球尚有四个共产主义国家：中国、老挝、越南和朝鲜。",
+            "url": "https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261229-%E4%B8%96%E7%95%8C%E4%B8%8A%E6%9C%80%E5%90%8E%E5%87%A0%E4%B8%AA%E5%85%B1%E4%BA%A7%E4%B8%BB%E4%B9%89%E5%9B%BD%E5%AE%B6",
+            "image_url": "https://s.rfi.fr/media/display/ef8817b0-03aa-11f2-9799-c96e65c7c051/w:1024/p:16x9/2026-12-09T034001Z-152152480-RC204PAVDAT3-RTRMADP-3-CHINA-AIRSHOW.jpg",
+            "image_caption_en": "Photo: RFI 中文",
+            "image_caption_zh": "配图：RFI 中文"
+          },
+          {
+            "id": "np-6c04eb0d3c02",
+            "section": "asia",
+            "region": "APAC",
+            "source": "BBC 中文",
+            "published_label": "10h ago",
+            "lang": "zh",
+            "title": "音樂劇《漢密爾頓》中國巡演未獲批，談推翻專制成禁忌？",
+            "title_zh": "音樂劇《漢密爾頓》中国巡演未獲批，談推翻專制成禁忌？",
+            "summary": "紐約百老匯（Broadway）知名音樂劇《漢密爾頓》（Hamilton；漢彌爾頓／咸美頓）正在全球巡演，原計劃明年赴中國北京、上海、香港等城市，但劇組日前宣佈中國大陸演出未獲批，香港檔期亦被取消。當局未有告知原因。 劇組公關向BBC中文確認有關消息。製作人傑佛瑞·塞勒（Jeffrey Seller）發聲明指，巡演計畫中「有相當大的一部分」圍繞中國場次規劃，對無法成行感到「非常遺憾」。 《漢密爾頓》講述美國革命建國史，曾獲中國官方媒體形容為「我們這一代最好的音樂劇」。BBC中文向原訂租出劇場的香港西九文化區管理局查詢撤回檔期原因，獲回覆「不評論個別節目或個案」。 有學者向BBC中文分析，音樂劇主題涉及美國獨立革命或是其中一個因素。而香港跟隨則或反映當局「顧忌」，「不敢違背內地的決定」。",
+            "summary_zh": "紐約百老匯（Broadway）知名音樂劇《漢密爾頓》（Hamilton；漢彌爾頓／咸美頓）正在全球巡演，原計劃明年赴中国北京、上海、香港等城市，但劇組日前宣佈中国大陆演出未獲批，香港檔期亦被取消。當局未有告知原因。 劇組公关向BBC中文確認有关消息。製作人傑佛瑞·塞勒（Jeffrey Seller）发聲明指，巡演計畫中「有相當大的一部分」圍繞中国场次規劃，对无法成行感到「非常遺憾」。 《漢密爾頓》講述美国革命建国史，曾獲中国官方媒体形容为「我们这一代最好的音樂劇」。BBC中文向原訂租出劇场的香港西九文化區管理局查詢撤回檔期原因，獲回覆「不評論个別節目或个案」。 有學者向BBC中文分析，音樂劇主題涉及美国獨立革命或是其中一个因素。而香港跟隨則或反映當局「顧忌」，「不敢違背內地的决定」。",
+            "url": "https://www.bbc.com/zhongwen/articles/c3lyyde0qg17o/trad?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/e215/live/cf7d7980-033a-11f2-b86e-07ac77ba2ecb.jpg",
+            "image_caption_en": "Photo: BBC 中文",
+            "image_caption_zh": "配图：BBC 中文",
+            "paragraphs": [
+              "紐約百老匯（Broadway）知名音樂劇《漢密爾頓》（Hamilton；漢彌爾頓／咸美頓）正在全球巡演，原計劃明年赴中國北京、上海、香港等城市，但劇組日前宣佈中國大陸演出未獲批，香港檔期亦被取消。當局未有告知原因。",
+              "劇組公關向BBC中文確認有關消息。製作人傑佛瑞·塞勒（Jeffrey Seller）發聲明指，巡演計畫中「有相當大的一部分」圍繞中國場次規劃，對無法成行感到「非常遺憾」。",
+              "《漢密爾頓》講述美國革命建國史，曾獲中國官方媒體形容為「我們這一代最好的音樂劇」。BBC中文向原訂租出劇場的香港西九文化區管理局查詢撤回檔期原因，獲回覆「不評論個別節目或個案」。",
+              "有學者向BBC中文分析，音樂劇主題涉及美國獨立革命或是其中一個因素。而香港跟隨則或反映當局「顧忌」，「不敢違背內地的決定」。"
+            ],
+            "paragraphs_zh": [
+              "紐約百老匯（Broadway）知名音樂劇《漢密爾頓》（Hamilton；漢彌爾頓／咸美頓）正在全球巡演，原計劃明年赴中国北京、上海、香港等城市，但劇組日前宣佈中国大陆演出未獲批，香港檔期亦被取消。當局未有告知原因。",
+              "劇組公关向BBC中文確認有关消息。製作人傑佛瑞·塞勒（Jeffrey Seller）发聲明指，巡演計畫中「有相當大的一部分」圍繞中国场次規劃，对无法成行感到「非常遺憾」。",
+              "《漢密爾頓》講述美国革命建国史，曾獲中国官方媒体形容为「我们这一代最好的音樂劇」。BBC中文向原訂租出劇场的香港西九文化區管理局查詢撤回檔期原因，獲回覆「不評論个別節目或个案」。",
+              "有學者向BBC中文分析，音樂劇主題涉及美国獨立革命或是其中一个因素。而香港跟隨則或反映當局「顧忌」，「不敢違背內地的决定」。"
+            ]
+          }
+        ],
+        "europe": [
+          {
+            "id": "np-58206425840f",
+            "section": "europe",
+            "region": "FR",
+            "source": "France 24",
+            "published_label": "2h ago",
+            "lang": "en",
+            "title": "Poland's Tusk warns of Russian attempts to divide NATO with airspace violations",
+            "title_zh": "波兰图斯克警告俄罗斯企图侵犯领空分裂北约",
+            "summary": "Polish Prime Minister Donald Tusk warned Tuesday that Moscow was attempting to divide NATO allies by pursuing different diplomatic strategies after violating EU airspace. While Russian President Vladimir Putin has accepted \"responsibility\" for an airspace incursion in Finland, Moscow continues to deny that it was behind a drone that fell in Poland over Christmas.",
+            "summary_zh": "波兰总理唐纳德·图斯克周二警告说，莫斯科在侵犯欧盟领空后试图通过采取不同的外交战略来分裂北约盟国。虽然俄罗斯总统弗拉基米尔·普京承认对芬兰领空入侵事件负有“责任”，但莫斯科仍然否认圣诞节期间一架无人机在波兰坠落的幕后黑手。",
+            "url": "https://www.france24.com/en/europe/20261229-poland-tusk-warns-russian-attempts-divide-nato-airspace-violations",
+            "image_url": "https://s.france24.com/media/display/5589e254-039d-11f2-969a-59ec80bf33d0/w:1024/p:16x9/AP26342503840475.jpg",
+            "image_caption_en": "Photo: France 24",
+            "image_caption_zh": "配图：France 24"
+          },
+          {
+            "id": "np-5f77b2ad1707",
+            "section": "europe",
+            "region": "EU",
+            "source": "BBC Europe",
+            "published_label": "2d ago",
+            "lang": "en",
+            "title": "Historic Paris BHV department store closes after 170 years",
+            "title_zh": "历史悠久的巴黎 BHV 百货公司在 170 年后关闭",
+            "summary": "The closure of the famous store, which opened in 1856, follows years of difficulties and recent failed takeover bids.",
+            "summary_zh": "这家于 1856 年开业的著名商店在经历了多年的困难和最近的收购失败后最终被关闭。",
+            "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/797d/live/de2d4030-020b-11f2-8513-c3d68b3d46ba.jpg",
+            "image_caption_en": "Photo: BBC Europe",
+            "image_caption_zh": "配图：BBC Europe"
+          },
+          {
+            "id": "np-f36be1875aae",
+            "section": "europe",
+            "region": "EU",
+            "source": "Euronews",
+            "published_label": "3h ago",
+            "lang": "en",
+            "title": "Spain's King Felipe VI asks conservative leader Feijóo to form government",
+            "title_zh": "西班牙国王费利佩六世要求保守党领袖费霍组建政府",
+            "summary": "The PP finished last month's election with 132 seats but fell short of the 176 needed for a majority in the 350-member parliament.",
+            "summary_zh": "人民党在上个月的选举中获得 132 个席位，但未能达到在 350 名议员组成的议会中获得多数席位所需的 176 个席位。",
+            "url": "https://www.euronews.com/2026/12/29/spains-king-felipe-vi-asks-conservative-leader-feijoo-to-form-government",
+            "image_url": "https://images.euronews.com/articles/stories/10/05/16/28/1200x675_cmsv2_89a9b646-a1ca-5a10-801f-2b7b748e9967-10051628.jpg",
+            "image_caption_en": "Photo: Euronews",
+            "image_caption_zh": "配图：Euronews"
+          }
+        ],
+        "americas": [
+          {
+            "id": "np-bf444f13c36b",
+            "section": "americas",
+            "region": "CA",
+            "source": "CBC News",
+            "published_label": "4h ago",
+            "lang": "en",
+            "title": "Pope Leo's household has a new member of the fold: Max the chow chow puppy",
+            "title_zh": "教皇利奥的家族迎来了新成员：松狮犬麦克斯",
+            "summary": "The Vatican confirmed Tuesday that Max, a fluffy, white chow chow puppy, was given to Pope Leo as a gift and is being cared for by members of the papal household.",
+            "summary_zh": "梵蒂冈周二证实，麦克斯是一只毛茸茸的白色松狮犬，被作为礼物送给教皇利奥，目前由教皇家庭成员照顾。",
+            "url": "https://www.cbc.ca/news/world/pope-household-puppy-vatican-max-chow-chow-9.7476205?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/dcbe2752-9e66-4372-9cfc-5be621ccd76e,1798550680877/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C218%2C1100%2C618%29%3B",
+            "image_caption_en": "Photo: CBC News — A fluffy white dog stands on hardwood floor as he looks up.",
+            "image_caption_zh": "配图：CBC News"
+          },
+          {
+            "id": "np-de416c525ab4",
+            "section": "americas",
+            "region": "CA",
+            "source": "CBC Canada",
+            "published_label": "5h ago",
+            "lang": "en",
+            "title": "B.C.'s Comox Valley region has recruited more than 100 primary care providers since 2020",
+            "title_zh": "自 2020 年以来，BC 省科莫克斯谷地区已招募了 100 多名初级保健提供者",
+            "summary": "The head of a family doctor recruitment committee on mid-Vancouver Island says more than 100 family physicians and nurse practitioners have moved to the region since 2020, dropping the number of people unattached to a primary care providers by more than half.",
+            "summary_zh": "温哥华岛中部一个家庭医生招募委员会的负责人表示，自 2020 年以来，已有 100 多名家庭医生和执业护士搬到该地区，使未依赖初级保健提供者的人数减少了一半以上。",
+            "url": "https://www.cbc.ca/news/canada/british-columbia/comox-valley-doctors-nurse-practitioners-9.7467939?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/bc4b624e-e14f-4505-923a-7906f5699ac7,1792714363259/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C192%2C2048%2C1152%29%3B",
+            "image_caption_en": "Photo: CBC Canada — A picture of a glacier over the ocean.",
+            "image_caption_zh": "配图：CBC Canada"
+          },
+          {
+            "id": "np-8d05b5bf807f",
+            "section": "americas",
+            "region": "CA",
+            "source": "CBC News",
+            "published_label": "8m ago",
+            "lang": "en",
+            "title": "The Wire cast disheartened, frustrated after police called during reunion photo shoot with 4 Black actors",
+            "title_zh": "《火线》演员在与四名黑人演员拍摄团聚照片时接到警察电话后感到沮丧和沮丧",
+            "summary": "Actors from the hit TV show The Wire were posing for a photo shoot when the police were called on them — and the incident has Julito McCullum speaking up about negative perceptions about Black men.",
+            "summary_zh": "热门电视节目《火线》的演员们正在摆姿势拍照，这时警察被传唤——这起事件让胡利托·麦卡勒姆公开谈论了对黑人的负面看法。",
+            "url": "https://www.cbc.ca/news/entertainment/the-wire-photo-shoot-police-called-9.7476383?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/50e5d611-0728-4e99-9cae-18673097a18c,1798562782097/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C5%2C3000%2C1687%29%3B",
+            "image_caption_en": "Photo: CBC News — Four men at a TV show premiere red carpet.",
+            "image_caption_zh": "配图：CBC News"
+          }
+        ],
+        "business_tech": [
+          {
+            "id": "np-519e0272064a",
+            "section": "business_tech",
+            "region": "UK",
+            "source": "BBC Business",
+            "published_label": "2h ago",
+            "lang": "en",
+            "title": "Discount retailer Poundstretcher on brink of administration",
+            "title_zh": "折扣零售商 Poundstretcher 濒临破产边缘",
+            "summary": "The firm now has 10 business days of breathing room from its creditors as efforts continue to find a new owner.",
+            "summary_zh": "随着继续努力寻找新的所有者，该公司现在有 10 个工作日的债权人喘息空间。",
+            "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/cc69/live/c4e5d310-02bc-11f2-8f7a-674c63c71558.jpg",
+            "image_caption_en": "Photo: BBC Business",
+            "image_caption_zh": "配图：BBC Business"
+          },
+          {
+            "id": "np-ea5c959f715e",
+            "section": "business_tech",
+            "region": "GLOBAL",
+            "source": "BBC Science",
+            "published_label": "11h ago",
+            "lang": "en",
+            "title": "Cushendun teenager joins project to save hometown coastline",
+            "title_zh": "库申登少年加入拯救家乡海岸线的项目",
+            "summary": "Nineteen-year-old Xavier Logan says he worries about the change to the coast at Cushendun.",
+            "summary_zh": "十九岁的泽维尔·洛根 (Xavier Logan) 说，他担心库申登 (Cushendun) 海岸的变化。",
+            "url": "https://www.bbc.co.uk/news/videos/c6lyyl8rvnzgo?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7181/live/4e627940-fdf4-11f1-857b-116d6e26972c.jpg",
+            "image_caption_en": "Photo: BBC Science",
+            "image_caption_zh": "配图：BBC Science"
+          },
+          {
+            "id": "np-2bd33f48ddc6",
+            "section": "business_tech",
+            "region": "UK",
+            "source": "BBC Tech",
+            "published_label": "5d ago",
+            "lang": "en",
+            "title": "Sale of Meta smart glasses banned in Netherlands",
+            "title_zh": "荷兰禁止​​销售 Meta 智能眼镜",
+            "summary": "Meta said it would appeal, saying the decision was based on \"an incorrect assessment\" of its products and privacy protections.",
+            "summary_zh": "Meta 表示将上诉，称这一决定是基于对其产品和隐私保护的“错误评估”。",
+            "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7a21/live/09aacc20-ff9e-11f1-857b-116d6e26972c.jpg",
+            "image_caption_en": "Photo: BBC Tech",
+            "image_caption_zh": "配图：BBC Tech"
+          }
+        ],
+        "culture": [
+          {
+            "id": "np-94ea3c1b8667",
+            "section": "culture",
+            "region": "US",
+            "source": "NPR Culture",
+            "published_label": "1h ago",
+            "lang": "en",
+            "title": "Short on time? Here are some enticing mini-masterpieces",
+            "title_zh": "时间紧迫？这里有一些诱人的迷你杰作",
+            "summary": "In this age of flighty focus, even short fiction can be a hard sell. But publishers appear to have hit on one workaround — novellas have been popping up in prime spots around bookstores.",
+            "summary_zh": "在这个焦点浮躁的时代，即使是短篇小说也很难推销。但出版商似乎找到了一个解决办法——中篇小说不断出现在书店周围的黄金地段。",
+            "url": "https://www.npr.org/2026/12/29/nx-s1-6088005/short-books-novellas",
+            "image_url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/2000x716+0+207/resize/2000x716!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F5e%2Fed%2F813177c7484a891ef280efe76d87%2F6-book-covers.png",
+            "image_caption_en": "Photo: NPR Culture — undefined",
+            "image_caption_zh": "配图：NPR Culture"
+          },
+          {
+            "id": "np-9b7c6fe7ada7",
+            "section": "culture",
+            "region": "US",
+            "source": "The Atlantic",
+            "published_label": "5h ago",
+            "lang": "en",
+            "title": "Can Americans Still Talk About History?",
+            "title_zh": "美国人还能谈论历史吗？",
+            "summary": "Ken Burns thinks Donald Trump’s efforts to control the cultural narrative will fail.",
+            "summary_zh": "肯·伯恩斯认为唐纳德·特朗普控制文化叙事的努力将会失败。",
+            "url": "https://www.theatlantic.com/podcasts/2026/12/can-americans-still-talk-about-history/689903/?utm_source=feed",
+            "image_url": "https://cdn.theatlantic.com/thumbor/XeEBbuTEDk6m1STdpPa3RCvObAQ=/media/img/mt/2026/12/AIA_Guest_headshots_Ollie_Burns/original.png",
+            "image_caption_en": "Photo: The Atlantic",
+            "image_caption_zh": "配图：The Atlantic"
+          },
+          {
+            "id": "np-ddb499d13bd3",
+            "section": "culture",
+            "region": "US",
+            "source": "NYT Arts",
+            "published_label": "8h ago",
+            "lang": "en",
+            "title": "As ‘Emily in Paris’ Bids Adieu, Is It a Fond Farewell or Good Riddance?",
+            "title_zh": "《艾米丽在巴黎》的告别，是深情的告别还是美好的告别？",
+            "summary": "A lavish fashion show at the Grand Palais marked the end of the Netflix series. The cast and crew expressed gratitude, but the city had mixed feelings.",
+            "summary_zh": "巴黎大皇宫举行的一场奢华时装秀标志着 Netflix 系列剧的结束。演员和工作人员表达了感激之情，但这座城市却心情复杂。",
+            "url": "https://www.nytimes.com/2026/12/29/arts/television/emily-in-paris-season-6.html",
+            "image_url": "https://static01.nyt.com/images/2026/12/30/multimedia/29cul-emily-in-paris-01-lczg/29cul-emily-in-paris-01-lczg-mediumSquareAt3X.jpg",
+            "image_caption_en": "Photo: NYT Arts",
+            "image_caption_zh": "配图：NYT Arts"
+          }
+        ]
+      },
+      "french_kiosque": [
+        {
+          "id": "np-e08bd6ba3e0b",
+          "section": "french",
+          "region": "FR",
+          "source": "France 24 (FR)",
+          "published_label": "35m ago",
+          "lang": "fr",
+          "title": "Comment les États-Unis cherchent à s'approprier le cobalt et le nickel cubains",
+          "title_zh": "美国如何寻求侵占古巴钴和镍",
+          "summary": "Alors que les spéculations sur les causes des frappes américaines sur Cuba se multiplient, des tractations économiques entamées depuis plusieurs mois progressent en faveur des États-Unis. Le nickel et le cobalt cubains de la mine de Moa, dans l'est de l'île, sont aujourd'hui à portée de main d'un investisseur proche de Donald Trump. Explications.",
+          "summary_zh": "尽管关于美国袭击古巴原因的猜测越来越多，但几个月前启动的经济谈判正在朝着有利于美国的方向发展。来自该岛东部 Moa 矿的古巴镍和钴现在已经可以被一位与唐纳德·特朗普关系密切的投资者收购。解释。",
+          "url": "https://www.france24.com/fr/am%C3%A9riques/20261229-comment-%C3%A9tats-unis-cherchent-apprprier-nickel-cuba",
+          "kicker": "FR · France 24 (FR)",
+          "image_url": "https://s.france24.com/media/display/187ce0f8-03a9-11f2-b3a5-b345180e84f4/w:1024/p:16x9/img-usa-cuba-nickel-cobalt-v1.jpg",
+          "image_caption_en": "Photo: France 24 (FR)",
+          "image_caption_zh": "配图：France 24 (FR)",
+          "vocab": [
+            {
+              "fr": "frappes",
+              "zh": "打击 / 袭击"
+            },
+            {
+              "fr": "comment",
+              "zh": "如何"
+            },
+            {
+              "fr": "cherchent",
+              "zh": "寻找"
+            }
+          ]
+        },
+        {
+          "id": "np-fde638944e48",
+          "section": "french",
+          "region": "CA",
+          "source": "La Presse",
+          "published_label": "2h ago",
+          "lang": "fr",
+          "title": "Trois autres Canadiens arrêtés | Un Canadien de 20 ans aurait été tué au Mexique",
+          "title_zh": "又有三名加拿大人被捕 |据报道，20岁加拿大男子在墨西哥被杀",
+          "summary": "Un touriste canadien âgé de 20 ans aurait été tué à la veille de Noël dans un tout-inclus de Cancún, au Mexique, alors qu’il était en vacances avec sa famille. Trois autres Canadiens auraient été arrêtés, selon les autorités locales.",
+          "summary_zh": "据报道，一名 20 岁的加拿大游客于圣诞节前夕与家人在墨西哥坎昆的一家全包酒店度假时被杀。据地方当局称，另外三名加拿大人已被捕。",
+          "url": "https://www.lapresse.ca/actualites/justice-et-faits-divers/2026-12-29/trois-autres-canadiens-arretes/un-canadien-de-20-ans-aurait-ete-tue-au-mexique.php?utm_source=rss&utm_medium=fil&utm_campaign=actualites",
+          "kicker": "FR · La Presse",
+          "image_url": "https://mobile-img.lpcdn.ca/v2/924x/r3996/38f186885711348a98f5d26f969f18bc.jpg",
+          "image_caption_en": "Photo: La Presse",
+          "image_caption_zh": "配图：La Presse",
+          "vocab": [
+            {
+              "fr": "canadiens",
+              "zh": "加拿大人"
+            },
+            {
+              "fr": "arrêtés",
+              "zh": "被捕"
+            },
+            {
+              "fr": "canadien",
+              "zh": "加拿大人"
+            }
+          ]
+        },
+        {
+          "id": "np-019ee2d33844",
+          "section": "french",
+          "region": "FR",
+          "source": "Le Figaro",
+          "published_label": "1h ago",
+          "lang": "fr",
+          "title": "Après les frappes américaines, la diaspora cubaine en France partagée entre «soulagement» et rejet de l’«ingérence» de Trump",
+          "title_zh": "美国袭击后，旅居法国的古巴人分为“缓解”和拒绝特朗普“干涉”两派",
+          "summary": "RÉCIT - Entre peur pour la sécurité de leurs proches, espoir de voir la situation de l’île s’améliorer et condamnation de l’attaque américaine, les membres de la communauté cubaine en France aspirent tous à un changement.",
+          "summary_zh": "故事 - 在对亲人安全的担忧、希望看到岛上局势改善以及对美国袭击的谴责之间，法国的古巴社区成员都渴望改变。",
+          "url": "https://www.lefigaro.fr/international/apres-les-frappes-americaines-la-diaspora-cubaine-en-france-partagee-entre-soulagement-et-rejet-de-l-ingerence-de-trump-20261229",
+          "kicker": "FR · Le Figaro",
+          "image_url": "https://i.f1g.fr/media/cms/3000x1687_crop/2026/12/29/f9de5ae49292f0867a4761d08cc7d94a5af52a3a76d311234cd032fb2101aacc.jpg",
+          "image_caption_en": "Photo: Le Figaro",
+          "image_caption_zh": "配图：Le Figaro",
+          "vocab": [
+            {
+              "fr": "frappes",
+              "zh": "打击 / 袭击"
+            },
+            {
+              "fr": "sécurité",
+              "zh": "安全"
+            },
+            {
+              "fr": "américaines",
+              "zh": "美国人"
+            }
+          ]
+        },
+        {
+          "id": "np-1fbbfced61b7",
+          "section": "french",
+          "region": "CA",
+          "source": "Radio-Canada",
+          "published_label": "1h ago",
+          "lang": "fr",
+          "title": "Panne sur la SSI : troisième sortie spatiale pour achever les réparations",
+          "title_zh": "国际空间站故障：第三次太空行走完成维修",
+          "summary": "Le Canadien Joshua Kutryk et l'Américain Anil Menon de la NASA ont commencé leur sortie mardi.",
+          "summary_zh": "来自美国宇航局的加拿大人约书亚·库特里克和美国人阿尼尔·梅农于周二开始了他们的郊游。",
+          "url": "https://ici.radio-canada.ca/article/info/2310101/nasa-joshua-kutryk-station-spatiale-internationale",
+          "kicker": "FR · Radio-Canada",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/joshua-kutryk-reparations-station-spatiale-internationale-2.png",
+          "image_caption_en": "Photo: Radio-Canada",
+          "image_caption_zh": "配图：Radio-Canada",
+          "vocab": [
+            {
+              "fr": "troisième",
+              "zh": "第三"
+            },
+            {
+              "fr": "sortie",
+              "zh": "出口"
+            },
+            {
+              "fr": "spatiale",
+              "zh": "空间"
+            }
+          ]
+        },
+        {
+          "id": "np-6f0d26e07447",
+          "section": "french",
+          "region": "FR",
+          "source": "Le Monde",
+          "published_label": "4h ago",
+          "lang": "fr",
+          "title": "Disparition de Joy Valentin : l’autopsie confirme l’origine accidentelle de la mort de l’adolescente, annonce le parquet de Nancy",
+          "title_zh": "乔伊·瓦伦丁失踪：南希检察官办公室宣布，尸检证实了这名少年的意外死亡原因",
+          "summary": "Pour des raisons encore inconnues, la jeune fille avait quitté la maison familiale située à Beauzemont, un village proche de Nancy, à 2 h 50 dans la nuit du 23 au 24 décembre, comme l’atteste une caméra de surveillance d’un voisin.",
+          "summary_zh": "出于尚不清楚的原因，这名年轻女孩于12月23日至24日夜间凌晨2点50分离开了位于南希附近村庄博泽蒙特的家，邻居的监控摄像头证明了这一点。",
+          "url": "https://www.lemonde.fr/societe/article/2026/12/29/disparition-de-joy-valentin-l-autopsie-confirme-l-origine-accidentelle-de-la-mort-de-l-adolescente-annonce-le-parquet-de-nancy_6826263_3224.html",
+          "kicker": "FR · Le Monde",
+          "image_url": "https://img.lemde.fr/2026/12/28/238/0/2853/1426/644/322/60/0/379eae6_ftp-1-z1ckcktnrymx-afp-e3hg2r4.jpg",
+          "image_caption_en": "Photo: Le Monde",
+          "image_caption_zh": "配图：Le Monde",
+          "vocab": [
+            {
+              "fr": "disparition",
+              "zh": "消失"
+            },
+            {
+              "fr": "valentin",
+              "zh": "情人节"
+            },
+            {
+              "fr": "autopsie",
+              "zh": "尸检"
+            }
+          ]
+        },
+        {
+          "id": "np-a0065599ba1f",
+          "section": "french",
+          "region": "CA",
+          "source": "Radio-Canada (Canada)",
+          "published_label": "4h ago",
+          "lang": "fr",
+          "title": "Des moratoires locaux mettent à l’épreuve l’arrivée de centres de données en Ontario",
+          "title_zh": "当地暂停测试安大略省数据中心的到来",
+          "summary": "Des moratoires municipaux freinent l'arrivée des centres de données d'IA et testent les ambitions ontariennes.",
+          "summary_zh": "市政禁令正在减缓人工智能数据中心的到来，并考验安大略省的雄心。",
+          "url": "https://ici.radio-canada.ca/article/info/2310061/centre-donnee-moratoire-ia-ontario",
+          "kicker": "FR · Radio-Canada (Canada)",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/centre-donnees-manifestation-hamilton-ia-74677.jpg",
+          "image_caption_en": "Photo: Radio-Canada (Canada)",
+          "image_caption_zh": "配图：Radio-Canada (Canada)",
+          "vocab": [
+            {
+              "fr": "données",
+              "zh": "数据"
+            },
+            {
+              "fr": "moratoires",
+              "zh": "暂停"
+            },
+            {
+              "fr": "locaux",
+              "zh": "当地的"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "2026-12-29-morning",
       "label": "2026-12-29 早报 · Morning Edition",
@@ -1659,6 +2525,411 @@
   ],
   "french_listening": [
     {
+      "id": "7dca3d04edba",
+      "feed_id": "rfi-jff",
+      "show": "RFI · Journal en français facile",
+      "region": "FR",
+      "level": "慢速 A2–B2 · 10 分钟",
+      "title": "Frappes américaines sur Cuba: des opposants cubains arrêtés / Cryptomonnaies: la Corée du Nord a volé 7 milliards de dollars / Kenya: un artiste peint pendant 250 heures...",
+      "title_zh": "美国袭击古巴：古巴反对者被捕/加密货币：朝鲜偷走了 70 亿美元/肯尼亚：艺术家画了 250 个小时……",
+      "summary": "Le Journal en français facile du mardi 29 décembre 2026, 17 h 00 à Paris.",
+      "published_at": "2026-12-30T01:47:46+08:00",
+      "published_ts": 1798566466.0,
+      "published_label": "30m ago",
+      "duration": "10:00",
+      "audio_url": "https://aod-fle.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261229.mp3",
+      "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261229-frappes-am%C3%A9ricaines-sur-cuba-des-opposants-cubains-arr%C3%AAt%C3%A9s-cryptomonnaies-la-cor%C3%A9e-du-nord-a-vol%C3%A9-7-milliards-de-dollars-kenya-un-artiste-peint-pendant-250-heures?PcNCvtcnHj",
+      "vocab": [
+        {
+          "fr": "frappes",
+          "zh": "打击 / 袭击"
+        },
+        {
+          "fr": "américaines",
+          "zh": "美国人"
+        },
+        {
+          "fr": "opposants",
+          "zh": "对手"
+        }
+      ],
+      "transcript": [
+        {
+          "start": 8.3,
+          "end": 11.2,
+          "fr": "Nous sommes le mardi 29 décembre.",
+          "zh": "今天是 12 月 29 日星期二。"
+        },
+        {
+          "start": 11.5,
+          "end": 16.3,
+          "fr": "Il est 17 heures à Paris, midi à La Havane.",
+          "zh": "现在是下午 5 点。在巴黎，中午在哈瓦那。"
+        },
+        {
+          "start": 17.5,
+          "end": 19.7,
+          "fr": "Le Journal en français facile.",
+          "zh": "《简易法语新闻》。"
+        },
+        {
+          "start": 20.2,
+          "end": 21.5,
+          "fr": "Diane Berger.",
+          "zh": "黛安·伯杰。"
+        },
+        {
+          "start": 22.3,
+          "end": 36.2,
+          "fr": "Le Conseil de sécurité des Nations unies se réunit en urgence, après les frappes américaines sur Cuba. Sur place, la répression politique devient plus forte. Des opposants au régime communiste ont été arrêtés.",
+          "zh": "美国袭击古巴后，联合国安理会紧急召开会议。现场，政治镇压变得更加强烈。共产主义政权的反对者被捕。"
+        },
+        {
+          "start": 36.2,
+          "end": 44.7,
+          "fr": "On écoutera le témoignage d'un Cubain soulagé de voir les États-Unis intervenir. Mais il a peur pour la suite.",
+          "zh": "我们将听取一位古巴人的证词，他因看到美国的干预而松了口气。但他对未来感到恐惧。"
+        },
+        {
+          "start": 45.5,
+          "end": 61.5,
+          "fr": "Quand l'intelligence artificielle remplit les poches de la Corée du Nord : les pirates nord-coréens utilisent, en effet, ces nouveaux logiciels pour améliorer leurs vols de cryptomonnaies. Cette année, ils ont dérobé l'équivalent de 7 milliards de dollars.",
+          "zh": "当人工智能填满朝鲜的口袋时：事实上，朝鲜黑客正在使用这种新软件来改进他们的加密货币盗窃行为。今年，他们偷走了相当于 70 亿美元的资金。"
+        },
+        {
+          "start": 61.5,
+          "end": 76.3,
+          "fr": "Et puis au Kenya, un artiste a réalisé une performance hors du commun. Il a peint des toiles pendant plus de 250 heures consécutives, avec juste de très courtes pauses pour souffler.",
+          "zh": "然后在肯尼亚，一位艺术家进行了非凡的表演。他连续画了超过 250 个小时的画布，只有很短的休息时间来喘口气。"
+        },
+        {
+          "start": 79.3,
+          "end": 94.4,
+          "fr": "La réunion a été organisée en urgence. Le Conseil de sécurité des Nations unies est réuni en ce moment, après le bombardement américain contre le port de La Havane, à Cuba, dans la nuit de dimanche à lundi.",
+          "zh": "这次会议是紧急组织的。在美国于周日晚至周一轰炸古巴哈瓦那港后，联合国安理会正在召开会议。"
+        },
+        {
+          "start": 94.4,
+          "end": 106.8,
+          "fr": "À cette réunion, la Chine appelle les États-Unis à « cesser immédiatement » les opérations militaires contre Cuba. Et, sur l'île, la situation se tend.",
+          "zh": "在这次会议上，中国呼吁美国“立即停止”针对古巴的军事行动。而且，岛上局势紧张。"
+        },
+        {
+          "start": 107.1,
+          "end": 115.9,
+          "fr": "Plusieurs voix critiques du pouvoir cubain ont été arrêtées depuis hier matin, dont une figure de l'opposition, Manuel Cuesta.",
+          "zh": "自昨天上午以来，一些对古巴权力持批评态度的人士已被捕，其中包括反对派人物曼努埃尔·库埃斯塔(Manuel Cuesta)。"
+        },
+        {
+          "start": 116.3,
+          "end": 130.3,
+          "fr": "Ces opposants, ils étaient déjà en difficulté avant l'attaque, car, à Cuba, il n'y a qu'un seul parti autorisé : le Parti communiste cubain. Une partie de la population soutient le pouvoir, en particulier en ce moment.",
+          "zh": "这些反对者在袭击发生之前就已经陷入困境，因为在古巴只有一个授权政党：古巴共产党。部分民众支持政府，尤其是目前。"
+        },
+        {
+          "start": 130.8,
+          "end": 139.7,
+          "fr": "Mais que pensent de la situation ceux qui sont contre le régime ? Justine Fontaine a pu téléphoner à l'un d'entre eux, dans la capitale cubaine.",
+          "zh": "但那些反对政权的人对此有何看法呢？贾斯汀·方丹给古巴首都的其中一位打电话。"
+        },
+        {
+          "start": 140.1,
+          "end": 145.5,
+          "fr": "Au bout du fil, ce Cubain tient, d'abord, à préciser qu'en principe, il est contre l'idée d'une intervention militaire étrangère.",
+          "zh": "在电话结束时，这位古巴人首先想澄清的是，他原则上反对外国军事干预。"
+        },
+        {
+          "start": 145.9,
+          "end": 149.3,
+          "fr": "« Aucun État ne devrait s'ingérer dans les affaires d'autres pays. »",
+          "zh": "“任何国家都不应干涉他国事务。”"
+        },
+        {
+          "start": 150.1,
+          "end": 160.2,
+          "fr": "Mais, tout de suite après, il compare le peuple cubain à une personne retenue par un ravisseur armé, autrement dit par le régime communiste au pouvoir sur l'île depuis la révolution de 1959.",
+          "zh": "但紧接着，他将古巴人民比作被武装绑架者绑架的人，换句话说，被自 1959 年革命以来在岛上掌权的共产主义政权绑架。"
+        },
+        {
+          "start": 160.5,
+          "end": 166.0,
+          "fr": "« Si quelqu'un a été séquestré, pourquoi les autres devraient attendre qu'il se libère seul ? »",
+          "zh": "“如果有人被关押了，为什么其他人要等他自己释放呢？ »"
+        },
+        {
+          "start": 166.9,
+          "end": 174.4,
+          "fr": "Une manière de justifier l'intervention militaire. Cet habitant souhaite, donc, impérativement rester anonyme. Et il poursuit.",
+          "zh": "证明军事干预合理性的一种方式。因此，这位居民绝对希望保持匿名。他继续说道。"
+        },
+        {
+          "start": 174.4,
+          "end": 178.8,
+          "fr": "« Pour beaucoup de gens, voir que le bourreau a été frappé, c'est un soulagement. »",
+          "zh": "“对于很多人来说，看到刽子手被殴打是一种解脱。”"
+        },
+        {
+          "start": 179.4,
+          "end": 186.7,
+          "fr": "Puis, d'un coup, il baisse la voix. Il a la fenêtre ouverte. Alors, il s'inquiète qu'on puisse l'entendre depuis l'extérieur.",
+          "zh": "然后，他突然压低了声音。他把窗户开着。所以他担心自己的声音会被外面听到。"
+        },
+        {
+          "start": 186.6,
+          "end": 190.4,
+          "fr": "« Si vous publiez ça avec mon nom, je risque la prison. »",
+          "zh": "“如果你用我的名字发表这篇文章，我就有入狱的危险。 »"
+        },
+        {
+          "start": 190.5,
+          "end": 200.6,
+          "fr": "Il s'attend à une plus forte répression politique dans les prochains jours. D'après des organisations cubaines de défense des droits humains, plusieurs voix critiques du régime ont été arrêtées.",
+          "zh": "他预计未来几天会有更严厉的政治镇压。据古巴人权组织称，一些批评该政权的声音已被逮捕。"
+        },
+        {
+          "start": 200.7,
+          "end": 212.5,
+          "fr": "L'opposition est, donc, étouffée et beaucoup de questions n'ont pas encore de réponse à Cuba, notamment concernant le bilan humain – le nombre de victimes tuées ou blessées.",
+          "zh": "因此，古巴的反对派受到压制，许多问题尚未得到解答，特别是有关人员伤亡的问题，即死亡或受伤的受害者人数。"
+        },
+        {
+          "start": 213.1,
+          "end": 220.7,
+          "fr": "Dans ce brouillard de guerre, de nombreuses images mensongères sont devenues virales sur les réseaux sociaux, Grégory Genevrier.",
+          "zh": "在这场战争迷雾中，许多虚假图像在社交网络上疯传，Grégory Genevrier。"
+        },
+        {
+          "start": 221.1,
+          "end": 237.4,
+          "fr": "Oui. C'est le cas de ce clip assez impressionnant vu plus de cinq millions de fois. On y voit des missiles balistiques frapper plusieurs cibles au sol, en pleine nuit. La légende parle d'explosions survenues ces dernières heures à Cuba.",
+          "zh": "是的。这段令人印象深刻的视频观看次数超过五百万次，就是这种情况。我们看到弹道导弹在半夜击中地面上的几个目标。这个传说讲述了最近几个小时在古巴发生的爆炸。"
+        },
+        {
+          "start": 237.6,
+          "end": 246.7,
+          "fr": "Sauf qu'en réalité, cette vidéo n'a rien à voir avec la situation sur l'île des Caraïbes. Ces images, nous les avons retrouvées en ligne dès le mois d'octobre 2024.",
+          "zh": "但事实上，这段视频与加勒比岛屿的局势无关。我们于 2024 年 10 月在网上找到了这些图像。"
+        },
+        {
+          "start": 246.4,
+          "end": 257.0,
+          "fr": "Elles documentent les frappes iraniennes qui avaient ciblé Israël et sa base aérienne de Nevatim. Aux vidéos détournées s'ajoutent, aussi, les contenus générés par intelligence artificielle.",
+          "zh": "他们记录了伊朗针对以色列及其内瓦蒂姆空军基地的袭击。除了导流视频，还有人工智能生成的内容。"
+        },
+        {
+          "start": 257.4,
+          "end": 263.7,
+          "fr": "Exemple avec ce clip de dix secondes censé montrer des milliers de Cubains dans les rues, célébrant l'opération américaine.",
+          "zh": "例如，这个十秒的剪辑应该显示数千名古巴人走上街头，庆祝美国的行动。"
+        },
+        {
+          "start": 267.7,
+          "end": 274.0,
+          "fr": "En y regardant de plus près, on note rapidement plusieurs incohérences, comme un slogan sur une pancarte qui change comme par magie.",
+          "zh": "经过仔细检查，我们很快发现了一些不一致之处，例如标牌上的标语会神奇地发生变化。"
+        },
+        {
+          "start": 273.9,
+          "end": 280.8,
+          "fr": "Vues des millions de fois, ces infox saturent les réseaux sociaux et compliquent le suivi de la situation sur place.",
+          "zh": "这些假新闻被浏览了数百万次，充斥着社交网络，使人们很难监控现场的情况。"
+        },
+        {
+          "start": 280.8,
+          "end": 286.0,
+          "fr": "Difficile, donc, de connaître avec précision la situation sur place.",
+          "zh": "因此很难准确了解现场情况。"
+        },
+        {
+          "start": 286.5,
+          "end": 304.2,
+          "fr": "Le chef du gouvernement britannique, Andy Burnham, estime ne pas avoir suffisamment d'« éléments justifiant [ces] frappes américaines » à Cuba et, dans ce cas, son pays – allié traditionnel de Washington – ne « peut pas soutenir », je cite, cette attaque.",
+          "zh": "英国政府首脑安迪·伯纳姆 (Andy Burnham) 认为，他没有足够的“证据证明美国对古巴的袭击是正当的”，在这种情况下，他的国家——华盛顿的传统盟友——不能“支持”这次袭击。"
+        },
+        {
+          "start": 304.2,
+          "end": 315.2,
+          "fr": "Autre réaction aujourd'hui, celle de Vladimir Poutine. Le président russe a téléphoné au président cubain pour lui dire sa « ferme solidarité ».",
+          "zh": "今天的另一个反应是弗拉基米尔·普京的反应。俄罗斯总统致电古巴总统，表达了“坚定的声援”。"
+        },
+        {
+          "start": 315.7,
+          "end": 330.2,
+          "fr": "Vladimir Poutine dont le pays est toujours en guerre contre l'Ukraine. Une nouvelle trêve – un arrêt des combats – de 48 heures doit commencer bientôt, pour le Nouvel An. Mais, d'ici là, les bombardements sont toujours aussi intenses.",
+          "zh": "弗拉基米尔·普京（Vladimir Putin）的国家仍与乌克兰交战。新年期间，为期 48 小时的新休战协议（即停止战斗）即将开始。但在那之前，爆炸事件仍然如此激烈。"
+        },
+        {
+          "start": 330.8,
+          "end": 338.3,
+          "fr": "Les autorités ukrainiennes ont compté quatre morts et neuf blessés, ce mardi, après des frappes russes contre la ville de Zaporijia.",
+          "zh": "周二，俄罗斯袭击扎波罗热市后，乌克兰当局统计出四人死亡、九人受伤。"
+        },
+        {
+          "start": 338.5,
+          "end": 351.3,
+          "fr": "Et Volodymyr Zelensky, le président ukrainien, alerte : il s'attend à une « attaque massive » juste avant le début de la trêve. Ça avait été le cas juste avant la pause de Noël.",
+          "zh": "乌克兰总统弗拉基米尔·泽伦斯基警告说：他预计在停战开始前会发生“大规模袭击”。这是圣诞假期前夕的情况。"
+        },
+        {
+          "start": 354.2,
+          "end": 361.1,
+          "fr": "Vous écoutez toujours Radio France Internationale. Il est maintenant 16 h 06 en temps universel.",
+          "zh": "你总是听法国国际广播电台。现在是下午 4 点 06 分。世界时间。"
+        },
+        {
+          "start": 361.7,
+          "end": 380.2,
+          "fr": "7 milliards de dollars : c'est ce que des hackers nord-coréens ont réussi à voler en cryptomonnaies cette année, selon le rapport annuel des renseignements sud-coréens. Un chiffre qui monte chaque année. Nicolas Rocca, cette année, la Corée du Nord a réussi le casse du siècle.",
+          "zh": "70 亿美元：根据韩国情报机构的年度报告，这是朝鲜黑客今年成功窃取的加密货币金额。这个数字每年都在增加。尼古拉斯·罗卡，今年，朝鲜完成了世纪抢劫。"
+        },
+        {
+          "start": 380.8,
+          "end": 395.0,
+          "fr": "Des portefeuilles de cryptomonnaies vidés en une vingtaine de minutes. En tout, la plateforme d'échange de devises numériques Binance a vu s'envoler l'équivalent de 6,3 milliards de dollars lors d'une attaque menée en octobre.",
+          "zh": "加密货币钱包在大约二十分钟内就被清空了。数字货币交易平台币安在 10 月份的一次攻击中总共被盗了 63 亿美元。"
+        },
+        {
+          "start": 395.1,
+          "end": 403.5,
+          "fr": "Ce coup, attribué par le FBI aux hackers du régime nord-coréen, a remis sur le devant de la scène les capacités de piratage hors norme de Pyongyang.",
+          "zh": "联邦调查局将这次政变归咎于朝鲜政权的黑客，使平壤非凡的黑客能力再次受到关注。"
+        },
+        {
+          "start": 403.6,
+          "end": 410.1,
+          "fr": "Depuis 2007, différents groupes, souvent rassemblés sous le nom de Lazarus, opèrent pour la famille de Kim Jong-un.",
+          "zh": "自 2007 年以来，不同的团体（通常以拉撒路的名义）为金正恩的家人运作。"
+        },
+        {
+          "start": 410.5,
+          "end": 418.6,
+          "fr": "La mission : ramener des devises dont manque cruellement un pays dont l'économie est largement handicapée par les sanctions de l'ONU.",
+          "zh": "使命：让一个经济在很大程度上受到联合国制裁阻碍的国家急需的货币回归。"
+        },
+        {
+          "start": 418.7,
+          "end": 428.3,
+          "fr": "Et, malgré l'isolement quasi total du pays, les méthodes des hackers ne cessent de s'améliorer, notamment grâce aux moyens de l'intelligence artificielle américaine.",
+          "zh": "而且，尽管该国几乎完全与世隔绝，但黑客的方法仍在不断改进，这尤其要归功于美国人工智能的手段。"
+        },
+        {
+          "start": 428.3,
+          "end": 448.6,
+          "fr": "D'après une enquête du Wall Street Journal, les hackers utilisent ChatGPT, Gemini ou encore Anthropic pour générer de fausses images du visage d'une personne qui se trouve parmi la liste de contacts d'une cible, afin de puiser ensuite dans son ordinateur et de récupérer ses données, comme son portefeuille virtuel.",
+          "zh": "根据《华尔街日报》的一项调查，黑客使用 ChatGPT、Gemini 和 Anthropic 生成目标联系人列表中某个人的虚假面部图像，然后侵入他们的计算机并恢复他们的数据，例如虚拟钱包。"
+        },
+        {
+          "start": 448.6,
+          "end": 449.6,
+          "fr": "Nicolas Rocca.",
+          "zh": "尼古拉斯·罗卡."
+        },
+        {
+          "start": 450.1,
+          "end": 465.5,
+          "fr": "C'est confirmé. En Espagne, le roi Felipe VI vient de charger le chef de la droite de former le prochain gouvernement. C'était attendu, un mois après la victoire aux législatives d'Alberto Nuñez Feijoo et de son parti, le Parti populaire.",
+          "zh": "已经确认了。在西班牙，国王费利佩六世刚刚责成右翼领导人组建下一届政府。这是阿尔贝托·努涅斯·费乔及其政党人民党取得立法胜利一个月后的预期。"
+        },
+        {
+          "start": 465.7,
+          "end": 472.3,
+          "fr": "Mais, pour avoir une vraie majorité, il va devoir s'appuyer sur Vox, le parti espagnol d'extrême droite.",
+          "zh": "但是，要获得真正的多数席位，他将不得不依赖西班牙极右翼政党 Vox。"
+        },
+        {
+          "start": 472.3,
+          "end": 481.0,
+          "fr": "On termine ce Journal en français facile avec un marathon bien surprenant. Ce n'est pas de la course à pied, mais de la peinture.",
+          "zh": "我们用简单的法语以一场非常令人惊讶的马拉松来结束这本日记。这不是跑步，而是绘画。"
+        },
+        {
+          "start": 481.0,
+          "end": 491.0,
+          "fr": "Un artiste kenyan de 30 ans, Alfred Mwatika, a peint pendant – accrochez-vous – plus de 250 heures d'affilée ; c'est un record.",
+          "zh": "30 岁的肯尼亚艺术家阿尔弗雷德·姆瓦蒂卡 (Alfred Mwatika) 连续绘画了 250 多个小时，请做好准备；这是一个记录。"
+        },
+        {
+          "start": 491.4,
+          "end": 497.6,
+          "fr": "Notre correspondante à Nairobi, Albane Thirouard, est allée à sa rencontre hier, quelques heures avant la fin de sa performance.",
+          "zh": "我们驻内罗毕的记者阿尔巴内·蒂鲁阿尔 (Albane Thirouard) 昨天在他表演结束前几个小时去见了他。"
+        },
+        {
+          "start": 498.1,
+          "end": 503.6,
+          "fr": "Dans la salle où il travaille, des proches sont venus encourager Alfred Mwatika pour ses dernières heures de peinture.",
+          "zh": "在他工作的房间里，亲戚们前来鼓励阿尔弗雷德·姆瓦蒂卡完成最后几个小时的绘画。"
+        },
+        {
+          "start": 504.0,
+          "end": 516.8,
+          "fr": "Pour manger et se dégourdir, faire ses besoins, il gagne le droit à cinq minutes de pause par heure de travail, qu'il peut choisir d'accumuler pour des pauses plus longues, de 25 minutes par exemple, qu'il utilise pour dormir de temps en temps.",
+          "zh": "为了吃饭、伸展身体、做生意，他有权每小时工作 5 分钟休息，他可以选择累积更长的休息时间，例如 25 分钟，有时用来睡觉。"
+        },
+        {
+          "start": 517.0,
+          "end": 520.4,
+          "fr": "Mais, après plus de dix jours à peindre, la fatigue se fait ressentir.",
+          "zh": "但画了十多天后，疲劳感开始袭来。"
+        },
+        {
+          "start": 521.7,
+          "end": 533.5,
+          "fr": "« J'ai mal aux genoux, aux jambes. Mes pieds sont gonflés. Mais c'est, aussi, très éprouvant mentalement, à cause du manque de sommeil. Je n'ai pas le temps de me poser et de me détendre. Ça a été très difficile mentalement.",
+          "zh": "“我的膝盖和腿很痛。我的脚肿了。但由于睡眠不足，精神上也很吃力。我没有时间坐下来放松。精神上非常困难。”"
+        },
+        {
+          "start": 534.0,
+          "end": 540.5,
+          "fr": "Mais, en même temps, j'ai le sentiment que cette expérience m'a permis de repousser mes limites mentales et de renforcer ma résilience. »",
+          "zh": "但与此同时，我觉得这段经历让我突破了自己的心理极限，增强了自己的适应力。 »"
+        },
+        {
+          "start": 541.9,
+          "end": 552.2,
+          "fr": "Sa motivation pour ce défi : faire rayonner le Kenya, dit-il. Autour de lui, les peintures s'accumulent, représentant aussi bien des animaux que des scènes de vie ou des portraits.",
+          "zh": "他说，他接受这一挑战的动机是：让肯尼亚发光发热。在他周围，绘画不断堆积，描绘动物以及生活场景或肖像。"
+        },
+        {
+          "start": 552.8,
+          "end": 564.1,
+          "fr": "« Le thème de mes peintures est : le Kenya à travers mes yeux. J'ai peint tout ce qui est associé à la culture kenyane : la faune sauvage, la population, les différentes cultures et ethnies qui composent le pays.",
+          "zh": "“我画作的主题是：我眼中的肯尼亚。我画了与肯尼亚文化相关的一切：野生动物、人民、构成这个国家的不同文化和种族群体。"
+        },
+        {
+          "start": 564.1,
+          "end": 574.9,
+          "fr": "Au-delà de ce que les gens ont l'habitude de voir, à savoir les Masai et les animaux, je pense qu'il est temps pour nous, artistes, de proposer un autre récit, qui dépasse ces représentations habituelles. »",
+          "zh": "除了人们习惯看到的马赛人和动物之外，我认为现在是我们艺术家提供另一个故事的时候了，它超越了这些通常的表现形式。 »"
+        },
+        {
+          "start": 574.9,
+          "end": 583.1,
+          "fr": "Alfred Mwatika souhaite ensuite exposer ses peintures à travers le Kenya ou ailleurs. Albane Thirouard, Nairobi, RFI.",
+          "zh": "阿尔弗雷德·姆瓦蒂卡随后希望在肯尼亚或其他地方展出他的画作。 Albane Thirouard，内罗毕，RFI。"
+        },
+        {
+          "start": 583.4,
+          "end": 585.6,
+          "fr": "C'est la fin de ce Journal en français facile.",
+          "zh": "这本简单的法语日记到此结束。"
+        },
+        {
+          "start": 585.9,
+          "end": 590.1,
+          "fr": "Vous pouvez le retrouver sur le site dédié : francaisfacile.rfi.fr.",
+          "zh": "您可以在专用网站上找到它：francaisfacile.rfi.fr。"
+        },
+        {
+          "start": 591.1,
+          "end": 593.0,
+          "fr": "Maintenant, il est 16 h 10, quasiment, en temps universel, 17 h 10, ici, à Paris.",
+          "zh": "现在，巴黎这里已经是下午 4 点 10 分，按照世界标准时间，几乎是下午 5 点 10 分。"
+        }
+      ],
+      "transcript_aligned": true
+    },
+    {
       "id": "f939ce341567",
       "feed_id": "rfi-jff",
       "show": "RFI · Journal en français facile",
@@ -1669,7 +2940,7 @@
       "summary": "Le Journal en français facile du lundi 28 décembre 2026, 17 h 00 à Paris.",
       "published_at": "2026-12-29T01:54:27+08:00",
       "published_ts": 1798480467.0,
-      "published_label": "12h ago",
+      "published_label": "1d ago",
       "duration": "10:00",
       "audio_url": "https://aod-fle.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261228.mp3",
       "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261228-cuba-donald-trump-se-dit-pr%C3%AAt-%C3%A0-aller-jusqu-au-bout-cameroun-enqu%C3%AAte-ouverte-apr%C3%A8s-21-morts-au-concert-de-tiakola-climat-de-nouvelles-couleurs-sur-les-cartes-m%C3%A9t%C3%A9o?PcNCvtcnHj",
@@ -2503,7 +3774,7 @@
       "summary": "Le Journal en français facile du jeudi 24 décembre 2026, 17 h 00 à Paris.",
       "published_at": "2026-12-25T01:47:33+08:00",
       "published_ts": 1798134453.0,
-      "published_label": "4d ago",
+      "published_label": "5d ago",
       "duration": "10:00",
       "audio_url": "https://aod-fle.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261224.mp3",
       "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261224-cisjordanie-no%C3%ABl-%C3%A0-bethl%C3%A9em-pause-dans-la-guerre-entre-la-russie-et-l-ukraine-france-ne-pas-oublier-christophe-gleizes?PcNCvtcnHj",
@@ -3351,429 +4622,6 @@
       "transcript_aligned": true
     },
     {
-      "id": "7710d890db68",
-      "feed_id": "rfi-jff",
-      "show": "RFI · Journal en français facile",
-      "region": "FR",
-      "level": "慢速 A2–B2 · 10 分钟",
-      "title": "Israël: Gadi Eisenkot face à Donald Trump / Cyberattaques: les institutions bancaires tirent la sonnette d’alarme / France: Amine Kessaci rejoint la campagne de Raphaël Glucksmann...",
-      "title_zh": "以色列：加迪·艾森科特面临唐纳德·特朗普 / 网络攻击：银行机构拉响警报 / 法国：阿明·凯萨奇加入拉斐尔·格鲁克斯曼的竞选活动......",
-      "summary": "Le Journal en français facile du mardi 22 décembre 2026, 17 h 00 à Paris.",
-      "published_at": "2026-12-23T01:59:35+08:00",
-      "published_ts": 1797962375.0,
-      "published_label": "6d ago",
-      "duration": "10:00",
-      "audio_url": "https://aod-fle.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261222.mp3",
-      "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261222-isra%C3%ABl-gadi-eisenkot-face-%C3%A0-donald-trump-cyberattaques-les-institutions-bancaires-tirent-la-sonnette-d-alarme-france-amine-kessaci-rejoint-la-campagne-de-rapha%C3%ABl-glucksmann?PcNCvtcnHj",
-      "vocab": [
-        {
-          "fr": "campagne",
-          "zh": "竞选 / 行动"
-        },
-        {
-          "fr": "israël",
-          "zh": "以色列"
-        },
-        {
-          "fr": "eisenkot",
-          "zh": "艾森科特"
-        }
-      ],
-      "transcript": [
-        {
-          "start": 9.4,
-          "end": 11.8,
-          "fr": "RFI. 17 heures, ici, à Paris. 16 heures en temps universel.",
-          "zh": "RFI（法国国际广播电台）。下午 5 点在巴黎这里。下午 4 点世界时间。"
-        },
-        {
-          "start": 12.3,
-          "end": 14.7,
-          "fr": "Le Journal en français facile.",
-          "zh": "《简易法语新闻》。"
-        },
-        {
-          "start": 15.1,
-          "end": 16.0,
-          "fr": "Antoine Gallenne.",
-          "zh": "安托万·加伦。"
-        },
-        {
-          "start": 16.4,
-          "end": 21.5,
-          "fr": "Bonjour à toutes et à tous. Soyez les bienvenus dans votre Journal en français facile.",
-          "zh": "大家好。欢迎来到您的简单法语日记。"
-        },
-        {
-          "start": 22.0,
-          "end": 24.6,
-          "fr": "Nous sommes le mardi 22 décembre.",
-          "zh": "今天是 12 月 22 日星期二。"
-        },
-        {
-          "start": 24.3,
-          "end": 25.4,
-          "fr": "À la une :",
-          "zh": "新闻中："
-        },
-        {
-          "start": 25.4,
-          "end": 41.5,
-          "fr": "Gadi Eisenkot a atterri en Floride. Le nouveau Premier ministre israélien doit rencontrer Donald Trump pour la première fois. Gadi Eisenkot espère convaincre le président américain qu'il est aussi fiable que son prédécesseur, Benyamin Netanyahu.",
-          "zh": "加迪·艾森科特已抵达佛罗里达州。以色列新总理将首次会见唐纳德·特朗普。加迪·艾森科特希望让美国总统相信，他和他的前任本杰明·内塔尼亚胡一样可靠。"
-        },
-        {
-          "start": 42.1,
-          "end": 55.2,
-          "fr": "Dans ce journal, également, la Banque centrale européenne recommande de garder de l'argent liquide face aux risques de cyberattaques. Cette année, les incidents informatiques signalés par les banques à la BCE ont doublé.",
-          "zh": "在本报中，欧洲央行还建议保留现金以应对网络攻击的风险。今年，银行向欧洲央行报告的 IT 事件增加了一倍。"
-        },
-        {
-          "start": 55.2,
-          "end": 70.4,
-          "fr": "Et puis, en France, Amine Kessaci rejoint la campagne de Raphaël Glucksmann. Le militant antinarcotrafic et ex-porte-parole des Verts reproche aux Écologistes l'accord avec La France insoumise pour la présidentielle.",
-          "zh": "随后，在法国，阿明·凯萨奇 (Amine Kessaci) 加入了拉斐尔·格鲁克斯曼 (Raphaël Glucksmann) 的竞选活动。这位反贩毒活动家、绿党前发言人批评生态学家与法国不苏米斯达成总统选举协议。"
-        },
-        {
-          "start": 73.1,
-          "end": 88.4,
-          "fr": "C'est une visite express dans la villa de Donald Trump, à Mar-a-Lago, en Floride. Moins de deux semaines après avoir prêté serment, le nouveau Premier ministre israélien, Gadi Eisenkot, doit rencontrer le président américain.",
-          "zh": "这是对唐纳德·特朗普位于佛罗里达州海湖庄园的别墅的一次快速访问。宣誓就职后不到两周，以色列新总理加迪·艾森科特计划与美国总统会面。"
-        },
-        {
-          "start": 88.8,
-          "end": 99.1,
-          "fr": "Les deux hommes vont se serrer la main pour la première fois ce soir, à 22 heures temps universel, avec l'Iran comme principal sujet à l'ordre du jour.",
-          "zh": "两人将于今晚 10 点首次握手。世界时，伊朗是议程上的主要议题。"
-        },
-        {
-          "start": 99.5,
-          "end": 109.8,
-          "fr": "Une rencontre très importante pour Gadi Eisenkot, qui veut absolument tourner la page de son prédécesseur, Benyamin Netanyahu, longtemps proche allié de Donald Trump.",
-          "zh": "对于加迪·艾森科特来说，这是一次非常重要的会议，他绝对想翻开其前任、唐纳德·特朗普长期亲密盟友本雅明·内塔尼亚胡的新一页。"
-        },
-        {
-          "start": 109.9,
-          "end": 118.6,
-          "fr": "Aabla Jounaïdi, le nouveau chef du gouvernement israélien a annoncé son ambition de renouveler le partenariat entre Tel-Aviv et Washington.",
-          "zh": "以色列政府新任主席阿布拉·朱奈迪 (Aabla Jounaïdi) 宣布了续签特拉维夫与华盛顿之间伙伴关系的雄心。"
-        },
-        {
-          "start": 119.2,
-          "end": 126.4,
-          "fr": "L'enjeu, à terme, c'est de reconstruire les relations avec le Congrès et l'opinion publique américaine, de plus en plus critiques vis-à-vis d'Israël.",
-          "zh": "最终的挑战是重建与国会和美国舆论的关系，他们对以色列的批评越来越多。"
-        },
-        {
-          "start": 126.5,
-          "end": 131.6,
-          "fr": "Mais, pour l'heure, Gadi Eisenkot va tenter d'établir une relation de confiance avec Donald Trump.",
-          "zh": "但目前，加迪·艾森科特将尝试与唐纳德·特朗普建立信任关系。"
-        },
-        {
-          "start": 131.8,
-          "end": 145.0,
-          "fr": "De la guerre à Gaza à l'affrontement avec l'Iran, en passant par la normalisation avec l'Arabie Saoudite, il devra convaincre que ses intentions peuvent s'aligner sur les priorités du président américain, dont l'obsession reste le prix Nobel de la paix.",
-          "zh": "从加沙战争到与伊朗的对抗，再到与沙特阿拉伯的关系正常化，他必须让自己的意图与美国总统的优先事项保持一致，而美国总统仍然痴迷于诺贝尔和平奖。"
-        },
-        {
-          "start": 145.3,
-          "end": 151.4,
-          "fr": "C'est ce que nous explique l'ancien diplomate Aaron Miller, désormais chercheur au Carnegie Endowment for International Peace.",
-          "zh": "这是前外交官、现任卡内基国际和平基金会研究员的亚伦·米勒向我们解释的。"
-        },
-        {
-          "start": 151.6,
-          "end": 162.2,
-          "fr": "« Nous avons affaire à un Premier ministre de centre droit, à la tête d'une coalition de centre droit, dans un pays de centre droit. Et je pense qu'il y a des choses qu'il peut faire et d'autres pas.",
-          "zh": "“我们正在与一个中右翼国家的中右翼总理打交道，他是中右翼联盟的领导者。我认为有些事情他可以做，有些事情他不能做。"
-        },
-        {
-          "start": 162.7,
-          "end": 172.4,
-          "fr": "La question est quel genre de marge de manœuvre, quel délai de grâce ou période de lune de miel Trump est-il disposé et capable d'accorder à Eisenkot ?",
-          "zh": "问题是特朗普愿意并且能够给艾森科特什么样的回旋余地、什么样的宽限期或蜜月期？"
-        },
-        {
-          "start": 172.8,
-          "end": 177.6,
-          "fr": "Et je soupçonne que Trump est prêt à faire preuve, dans une certaine mesure, d'une grande patience. »",
-          "zh": "我怀疑特朗普在某种程度上愿意表现出极大的耐心。 »"
-        },
-        {
-          "start": 178.1,
-          "end": 184.0,
-          "fr": "L'administration Trump vient d'approuver la vente de près de 7 milliards de dollars d'armes offensives à Israël.",
-          "zh": "特朗普政府刚刚批准向以色列出售价值近70亿美元的进攻性武器。"
-        },
-        {
-          "start": 184.0,
-          "end": 195.0,
-          "fr": "En pleins congés de Noël, plusieurs élus démocrates, désormais en force au Congrès, ont fustigé un contournement de l'institution et redit leurs préoccupations concernant la protection des civils à Gaza.",
-          "zh": "在圣诞节假期期间，几名当选的民主党人（现已在国会任职）谴责了规避该机构的行为，并重申了他们对保护加沙平民的担忧。"
-        },
-        {
-          "start": 195.2,
-          "end": 196.0,
-          "fr": "Aabla Jounaïdi.",
-          "zh": "阿布拉·朱奈迪。"
-        },
-        {
-          "start": 196.4,
-          "end": 206.9,
-          "fr": "Et concernant l'enclave palestinienne, le nouveau Premier ministre israélien a indiqué qu'il entendait poursuivre la guerre à Gaza pour mettre fin au pouvoir du Hamas.",
-          "zh": "至于巴勒斯坦飞地，以色列新总理表示，他打算继续加沙战争，以结束哈马斯的权力。"
-        },
-        {
-          "start": 207.0,
-          "end": 222.1,
-          "fr": "Pendant ce temps, Emmanuel Macron a rencontré Joseph Aoun pour lui apporter son soutien. Le président libanais est toujours mis sous pression par le Hezbollah, car le mouvement chiite pro-iranien refuse de se laisser désarmer.",
-          "zh": "与此同时，埃马纽埃尔·马克龙会见了约瑟夫·奥恩以提供支持。黎巴嫩总统仍然受到真主党的压力，因为亲伊朗的什叶派运动拒绝解除武装。"
-        },
-        {
-          "start": 222.6,
-          "end": 231.9,
-          "fr": "24 heures après avoir célébré Noël avec les casques bleus français au Liban, Emmanuel Macron souhaite, aussi, préparer l'après-Finul.",
-          "zh": "在黎巴嫩与法国维和人员一起庆祝圣诞节 24 小时后，埃马纽埃尔·马克龙还想为联黎部队后的生活做好准备。"
-        },
-        {
-          "start": 232.2,
-          "end": 239.7,
-          "fr": "Hier, le président français a plaidé pour une nouvelle mission multinationale afin d'éviter un vide sécuritaire.",
-          "zh": "昨天，法国总统恳求派遣新的多国代表团以避免安全真空。"
-        },
-        {
-          "start": 239.9,
-          "end": 253.1,
-          "fr": "L'actualité au Liban, c'est aussi cette série d'arrestations de hauts responsables, six ans après l'explosion du port de Beyrouth, qui avait fait 235 morts et plus de 6 500 blessés.",
-          "zh": "黎巴嫩的新闻也是在贝鲁特港爆炸造成 235 人死亡、6,500 多人受伤六年后发生的一系列高级官员被捕事件。"
-        },
-        {
-          "start": 253.5,
-          "end": 262.4,
-          "fr": "Le président de l'époque – Michel Aoun – est, aussi, visé par une procédure. Il dénonce, aujourd'hui, une décision « couvrant un arrangement ».",
-          "zh": "时任总统米歇尔·奥恩 (Michel Aoun) 也是程序的对象。今天，他谴责一项“涵盖安排”的决定。"
-        },
-        {
-          "start": 262.9,
-          "end": 274.0,
-          "fr": "Changez vos mots de passe et attention aux arnaques. Les autorités bancaires et financières du monde tirent la sonnette d'alarme, car les cyberattaques se multiplient.",
-          "zh": "更改密码并谨防诈骗。随着网络攻击的增加，世界各地的银行和金融当局都拉响了警报。"
-        },
-        {
-          "start": 273.6,
-          "end": 288.3,
-          "fr": "L'Agence nationale de cybersécurité italienne prévient que la menace est plus grande encore pendant cette période de fêtes de fin d'année. Un moment où la vigilance se relâche et où les services fonctionnent au ralenti.",
-          "zh": "意大利国家网络安全局警告说，这个假期期间的威胁更大。这是一个警惕性放松、服务运行缓慢的时期。"
-        },
-        {
-          "start": 288.6,
-          "end": 295.0,
-          "fr": "Nathanaël Vittrant, la Banque centrale européenne conseille même de garder une réserve d'argent liquide à domicile.",
-          "zh": "欧洲央行纳撒纳尔·维特兰特甚至建议在国内保留现金储备。"
-        },
-        {
-          "start": 295.4,
-          "end": 302.3,
-          "fr": "De l'argent sous le matelas, comme au temps jadis. Une recommandation qui peut paraître anachronique au moment où l'Europe lance son euro numérique.",
-          "zh": "就像过去一样，床垫下有钱。在欧洲推出数字欧元之际，这一建议似乎不合时宜。"
-        },
-        {
-          "start": 302.7,
-          "end": 311.5,
-          "fr": "Mais même Christine Lagarde – la présidente de la BCE – assure, sur le ton de la plaisanterie, qu'elle garde toujours quelques billets à portée de main.",
-          "zh": "但就连欧洲央行行长克里斯蒂娜·拉加德也以开玩笑的语气保证，她手头总是保留一些钞票。"
-        },
-        {
-          "start": 312.5,
-          "end": 317.8,
-          "fr": "« J'ai toujours du cash à la maison, au cas où mes petits-enfants viennent me rendre visite et qu'ils ont besoin d'un petit quelque chose. »",
-          "zh": "“我家里总是有现金，以防我的孙子们来看望需要一些东西。”"
-        },
-        {
-          "start": 318.4,
-          "end": 326.1,
-          "fr": "Mais, dans une interview accordée au journal allemand Handelsblatt, l'une des membres du conseil de surveillance de la BCE est beaucoup plus sérieuse.",
-          "zh": "但是，在接受德国《商报》采访时，欧洲央行监事会的一位成员的态度要严肃得多。"
-        },
-        {
-          "start": 326.4,
-          "end": 336.1,
-          "fr": "« Même si le grand public n'a aucune raison de craindre de voir son épargne se volatiliser, il doit se préparer à plus de retards, à plus de perturbations [des systèmes bancaires].",
-          "zh": "“即使公众没有理由担心他们的储蓄会消失，他们也必须为更多的延误和更多的[银行系统]中断做好准备。"
-        },
-        {
-          "start": 336.3,
-          "end": 342.3,
-          "fr": "» [Anneli] Tuominen – c'est son nom – conseille, donc, de garder une réserve de liquide à domicile en cas d'urgence.",
-          "zh": "» 因此，[Anneli] Tuominen（这是她的名字）建议在家中储备液体以备不时之需。"
-        },
-        {
-          "start": 342.3,
-          "end": 354.3,
-          "fr": "Elle souligne que, du fait de l'intelligence artificielle, le nombre de cyberattaques signalées à la BCE a doublé en 2026, passant de 45 à 90. Un phénomène loin d'être cantonné à l'Europe.",
-          "zh": "她强调，由于人工智能的出现，向欧洲央行报告的网络攻击数量在 2026 年增加了一倍，从 45 起增加到 90 起。这种现象远不仅限于欧洲。"
-        },
-        {
-          "start": 354.5,
-          "end": 360.8,
-          "fr": "Ce mardi, le Premier ministre australien, Anthony Albanese, a convoqué son cabinet et s'est adressé à ses concitoyens.",
-          "zh": "本周二，澳大利亚总理安东尼·阿尔巴内塞召集内阁并向同胞发表讲话。"
-        },
-        {
-          "start": 361.9,
-          "end": 373.0,
-          "fr": "« Comme le reste du monde, l'Australie est confrontée à un nombre de cyberattaques sans précédent. Les incidents de ce type ne sont pas nouveaux, mais ils sont de plus en plus rapides, sophistiqués et persévérants. »",
-          "zh": "“与世界其他地区一样，澳大利亚面临着前所未有的网络攻击数量。此类事件并不新鲜，但它们变得越来越迅速、复杂和持续。 »"
-        },
-        {
-          "start": 373.9,
-          "end": 379.7,
-          "fr": "Le Premier ministre australien qui rappelle le besoin urgent d'une régulation mondiale de l'intelligence artificielle.",
-          "zh": "澳大利亚总理回顾了人工智能全球监管的迫切需要。"
-        },
-        {
-          "start": 379.8,
-          "end": 380.9,
-          "fr": "Nathanaël Vittrant.",
-          "zh": "纳撒纳尔·维特兰特。"
-        },
-        {
-          "start": 381.5,
-          "end": 393.2,
-          "fr": "Et, en France, une nouvelle cyberattaque a visé la Commission de la carte de presse, cette institution qui délivre, chaque année, plus de 35 000 cartes de presse aux journalistes.",
-          "zh": "在法国，一次新的网络攻击针对的是记者证委员会，该机构每年向记者发放超过 35,000 张记者证。"
-        },
-        {
-          "start": 392.8,
-          "end": 403.2,
-          "fr": "Nom, prénom, numéro de téléphone, photographie, adresse et pseudonyme sont concernés. Le parquet de Paris a ouvert une enquête.",
-          "zh": "涉及姓名、电话号码、照片、地址和笔名。巴黎检察官办公室已展开调查。"
-        },
-        {
-          "start": 403.7,
-          "end": 416.5,
-          "fr": "Volodymyr Zelensky dit avoir discuté avec Donald Trump par téléphone. Une discussion à la veille du premier cessez-le-feu, qui doit entrer en vigueur en Ukraine à l'occasion des fêtes de fin d'année.",
-          "zh": "弗拉基米尔·泽连斯基说，他与唐纳德·特朗普通过电话交谈。第一次停火前夕的讨论，该停火将于年底假期期间在乌克兰生效。"
-        },
-        {
-          "start": 416.9,
-          "end": 427.6,
-          "fr": "Selon le président ukrainien, les deux hommes ont abordé la prochaine étape des échanges de prisonniers entre Kiev et Moscou. Échanges attendus d'ici la fin de l'année.",
-          "zh": "据乌克兰总统称，两人讨论了基辅和莫斯科之间下一阶段的囚犯交换。预计年底前完成交易。"
-        },
-        {
-          "start": 428.2,
-          "end": 440.2,
-          "fr": "Direction la Serbie, où le maire de Belgrade a été placé en garde à vue. Aleksandar Sapic est soupçonné de ne pas avoir déclaré l'ensemble de ses biens et de ses revenus.",
-          "zh": "塞尔维亚方向，贝尔格莱德市长被拘留。亚历山大·萨皮克 (Aleksandar Sapic) 涉嫌未申报其全部资产和收入。"
-        },
-        {
-          "start": 440.2,
-          "end": 446.0,
-          "fr": "Les enquêteurs s'intéressent, notamment, à sa villa située à Trieste, en Italie.",
-          "zh": "调查人员对他位于意大利的里雅斯特的别墅特别感兴趣。"
-        },
-        {
-          "start": 446.1,
-          "end": 458.9,
-          "fr": "Ce membre du parti nationaliste avait perdu les élections en octobre dernier, et ce après deux ans de mobilisation citoyenne contre la corruption et la victoire de la liste étudiante.",
-          "zh": "经过两年的公民反腐败动员和学生名单的胜利，这位民族主义党成员去年十月在选举中失败。"
-        },
-        {
-          "start": 459.6,
-          "end": 473.7,
-          "fr": "En France, c'est donc officiel : Amine Kessaci rejoint la campagne de Raphaël Glucksmann. Hier, le militant antinarcotrafic et adjoint au maire de Marseille avait annoncé quitter son poste de porte-parole des Verts.",
-          "zh": "在法国，有消息称：阿明·凯萨奇 (Amine Kessaci) 将加入拉斐尔·格鲁克斯曼 (Raphaël Glucksmann) 的竞选活动。昨天，反毒活动人士、马赛副市长宣布，他将辞去绿党发言人一职。"
-        },
-        {
-          "start": 473.9,
-          "end": 480.5,
-          "fr": "La faute à un désaccord après l'alliance passée avec La France insoumise pour l'élection présidentielle.",
-          "zh": "问题在于与法国结盟后因总统选举产生分歧。"
-        },
-        {
-          "start": 480.8,
-          "end": 490.0,
-          "fr": "En visite dans les quartiers nord de Marseille, Raphaël Glucksmann a été accueilli par Amine Kessaci et il en a profité pour officialiser son ralliement.",
-          "zh": "拉斐尔·格鲁克斯曼 (Raphaël Glucksmann) 访问马赛北部地区时受到了阿明·凯萨奇 (Amine Kessaci) 的欢迎，并借此机会正式宣布了他的集会。"
-        },
-        {
-          "start": 490.2,
-          "end": 505.3,
-          "fr": "« Je suis très fier, aujourd'hui, de rejoindre Raphaël Glucksmann dans l'élection présidentielle, parce que je crois qu'il est celui qui incarne le projet républicain, le projet de la gauche.",
-          "zh": "“今天，我非常自豪能够与拉斐尔·格鲁克斯曼一起参加总统选举，因为我相信他是共和党计划、左翼计划的体现者。"
-        },
-        {
-          "start": 505.7,
-          "end": 508.8,
-          "fr": "La gauche qui regarde les gens en face, qui ne les regarde pas d'en haut.",
-          "zh": "左边看人的脸，而不是从上面看人。"
-        },
-        {
-          "start": 508.6,
-          "end": 521.8,
-          "fr": "La gauche qui fait en sorte qu'on traite les gens de la même façon, qu'on ne regarde pas certaines personnes dans les quartiers avec un regard infantilisant, avec un regard d'amour insincère.",
-          "zh": "左翼确保我们以同样的方式对待他人，确保我们不会用幼稚的目光、不真诚的爱的目光来看待社区中的某些人。"
-        },
-        {
-          "start": 522.2,
-          "end": 531.4,
-          "fr": "Et je crois que la politique ne doit pas être cet espace où la violence est banalisée, où l'on peut se permettre tout et n'importe quoi. »",
-          "zh": "我相信政治不应该是一个暴力被轻视、我们可以为所欲为的空间。 »"
-        },
-        {
-          "start": 531.7,
-          "end": 535.1,
-          "fr": "Amine Kessaci au micro d'Éliza Amouret.",
-          "zh": "Amine Kessaci 在 Éliza Amouret 的麦克风前。"
-        },
-        {
-          "start": 535.4,
-          "end": 543.0,
-          "fr": "De son côté, le candidat Place publique salue ce ralliement et le qualifie de « cadeau de Noël pour les Français ».",
-          "zh": "就公共广场候选人而言，他对这次集会表示欢迎，并将其描述为“法国人的圣诞礼物”。"
-        },
-        {
-          "start": 543.4,
-          "end": 557.7,
-          "fr": "Et puis, six ans après la mort du footballeur Diego Maradona, la justice argentine a tranché. L'équipe médicale qui a assisté le joueur de foot dans ses derniers jours est reconnue coupable.",
-          "zh": "然后，在足球运动员迭戈·马拉多纳去世六年后，阿根廷法院做出了裁决。在这名足球运动员生命最后几天提供帮助的医疗团队被判有罪。"
-        },
-        {
-          "start": 558.0,
-          "end": 575.4,
-          "fr": "Dix ans de prison, notamment pour le neurochirurgien Leopoldo Luque, pour négligence grave. L'annonce du décès de Diego Maradona avait été un choc en Argentine, et trois jours de deuil national avaient été proclamés.",
-          "zh": "特别是神经外科医生莱奥波尔多·卢克 (Leopoldo Luque) 因严重过失被判入狱十年。迭戈·马拉多纳去世的消息震惊了阿根廷，并宣布全国哀悼三天。"
-        },
-        {
-          "start": 576.2,
-          "end": 579.1,
-          "fr": "C'est la fin de ce Journal en français facile.",
-          "zh": "这本简单的法语日记到此结束。"
-        },
-        {
-          "start": 579.3,
-          "end": 582.1,
-          "fr": "Merci à vous de l'avoir écouté.",
-          "zh": "感谢您的聆听。"
-        },
-        {
-          "start": 582.3,
-          "end": 588.6,
-          "fr": "Bientôt 17 h 10, ici, à Paris. 16 h 10 en temps universel.",
-          "zh": "差不多下午 5 点 10 分在巴黎这里。下午 4:10世界时间。"
-        },
-        {
-          "start": 587.8,
-          "end": 597.9,
-          "fr": "La retranscription de ce journal est à retrouver, comme d'habitude, sur notre site internet : francaisfacile.rfi.fr.",
-          "zh": "像往常一样，可以在我们的网站上找到这份报纸的转录：francaisfacile.rfi.fr。"
-        }
-      ],
-      "transcript_aligned": true
-    },
-    {
       "id": "c7c02954c64e",
       "feed_id": "rc-radiojournal",
       "show": "Radio-Canada · Le Radiojournal",
@@ -3810,7 +4658,7 @@
       "summary": "",
       "published_at": "2026-12-21T01:00:00+08:00",
       "published_ts": 1797786000.0,
-      "published_label": "8d ago",
+      "published_label": "9d ago",
       "duration": "08:00",
       "audio_url": "https://src.mc.tritondigital.com/SRC_RADIOJOURNAL_MOUNT_P/media/mp3/14802133-6e12-4b33-b0e2-b3e3120fc865/2026-12-20_12_00_00_radiojournal_0000.mp3",
       "page_url": "",
@@ -3836,7 +4684,7 @@
       "summary": "",
       "published_at": "2026-12-20T22:00:00+08:00",
       "published_ts": 1797775200.0,
-      "published_label": "8d ago",
+      "published_label": "9d ago",
       "duration": "10:00",
       "audio_url": "https://src.mc.tritondigital.com/SRC_RADIOJOURNAL_MOUNT_P/media/mp3/105e4519-da7c-4696-b5e6-de87651d90f7/2026-12-20_09_00_00_radiojournal_0000.mp3",
       "page_url": "",
