@@ -269,7 +269,11 @@ export function createRadioModule({ showToast }) {
     if (!drawer) return;
     const willOpen = drawer.classList.contains("hidden");
     drawer.classList.toggle("hidden", !willOpen);
-    if (willOpen) renderDrawer();
+    pill?.classList.toggle("is-open", willOpen);
+    if (willOpen) {
+      renderDrawer();
+      drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   }
 
   function renderDrawer() {
@@ -358,6 +362,7 @@ export function createRadioModule({ showToast }) {
   drawer?.addEventListener("click", (e) => {
     if (e.target.closest("#btn-radio-close")) {
       drawer.classList.add("hidden");
+      pill?.classList.remove("is-open");
       return;
     }
     if (e.target.closest("#btn-radio-toggle")) {

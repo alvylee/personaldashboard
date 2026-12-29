@@ -24,7 +24,7 @@ import { createFreeGamesModule } from "./free_games.js?v=45";
 import { createWorldClockModule } from "./world_clock.js?v=49";
 import { createReadLaterModule } from "./read_later.js?v=49";
 import { createDiaryModule } from "./diary.js?v=53";
-import { createRadioModule } from "./radio.js?v=55";
+import { createRadioModule } from "./radio.js?v=56";
 
 const THEME_STORAGE_KEY = "daily_hub_theme_v1";
 

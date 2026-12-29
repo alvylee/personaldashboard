@@ -6039,3 +6039,29 @@ button,
     flex: 1;
   }
 }
+
+/* ---------- Radio Button in Main Navigation Bar (v56) ---------- */
+.nav-tab-radio {
+  margin-left: auto;
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+
+.nav-tab-radio:hover {
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  color: var(--primary);
+}
+
+#pill-radio.is-open,
+#pill-radio.is-playing {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+@media (max-width: 680px) {
+  .nav-tab-radio {
+    margin-left: 0;
+  }
+}
