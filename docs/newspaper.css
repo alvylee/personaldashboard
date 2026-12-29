@@ -2180,6 +2180,27 @@ a {
   .np-modal-cta {
     justify-content: space-between;
   }
+
+  .np-story-clickable,
+  .np-tab,
+  .np-btn,
+  .np-vocab-pill {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .np-lead-story .np-hl-primary {
+    font-size: 1.48rem;
+    line-height: 1.18;
+  }
+
+  .np-perspectives-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .np-embedded .np-page-wrap {
+    padding: 6px 10px 120px;
+  }
 }
 
 /* Embedded mode inside main dashboard (keeps podcast playing seamlessly) */
