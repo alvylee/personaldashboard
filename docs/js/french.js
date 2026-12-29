@@ -1208,6 +1208,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
           state = {
             notes: remote.notes.filter((n) => n && n.markdown),
             practice: normalizePractice(remote.practice),
+            cefrProgress: normalizeCefrProgress(remote.cefrProgress),
             updatedAt: Number(remote.updatedAt || Date.now())
           };
           saveLocalState();
@@ -1266,31 +1267,87 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       return;
     }
 
-    const nextSkill = agg.nextSkills[0];
-    const masteredCount = agg.cards.filter((c) => state.practice.masteredCards.includes(c.id)).length;
+    const cefr = getEffectiveCefrProgress(agg);
+    const globalPct = computeGlobalB2Percent(cefr);
     els.overviewBody.innerHTML = `
       <div class="fr-ov-top">
         <div>
           <div class="fr-ov-title">${escapeHtml(agg.latest.title)}</div>
           <div class="muted-text" style="font-size:0.78rem;">
-            ${agg.latest.goalBadge ? `${escapeHtml(agg.latest.goalBadge)} · ` : ""}已过 ${agg.passedCount} / ${agg.skills.length} 关 · 翻翻卡掌握 ${masteredCount}/${agg.cards.length}
+            目标 CEFR B2 · 全局进度 ${globalPct}% · 已归档 ${agg.notesNewest.length} 份笔记
           </div>
         </div>
-        <div class="fr-ov-pct">${agg.overallPercent}%</div>
+        <div class="fr-ov-pct">${globalPct}%</div>
       </div>
       <div class="progress-bar-wrap" style="margin:8px 0 10px;">
-        <div class="progress-bar-fill" style="width:${agg.overallPercent}%"></div>
+        <div class="progress-bar-fill" style="width:${globalPct}%"></div>
       </div>
-      <div class="fr-ov-actions">
-        <div class="fr-ov-chips">
-          ${nextSkill ? `<span class="badge badge-warn">下一站：${escapeHtml(nextSkill.name)} (${escapeHtml(nextSkill.rawLevel)})</span>` : `<span class="badge badge-success">当前阶段技能已全通关</span>`}
-        </div>
-        <button id="btn-overview-french-drill" class="btn btn-secondary btn-sm" type="button">✍️ 抽 5 题速练</button>
+      <div class="fr-ov-cefr-pills">
+        ${CEFR_LEVELS.map((lvl) => `<span class="fr-ov-cefr-pill"><strong>${lvl.key}</strong> ${cefr[lvl.key]}%</span>`).join("")}
       </div>
     `;
-    document.getElementById("btn-overview-french-drill")?.addEventListener("click", () => {
-      jumpToFrenchSubtab("practice", { startRandomQuiz: true });
-    });
+  }
+
+  const CEFR_LEVELS = [
+    { key: "A1", label: "入门骨架" },
+    { key: "A2", label: "基础沟通" },
+    { key: "B1", label: "独立运用" },
+    { key: "B2", label: "流畅冲刺" }
+  ];
+  let editingCefr = false;
+  let draftCefr = null;
+
+  function normalizeCefrProgress(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const out = {};
+    let hasAny = false;
+    for (const lvl of CEFR_LEVELS) {
+      const n = Number(raw[lvl.key]);
+      if (Number.isFinite(n)) {
+        out[lvl.key] = Math.max(0, Math.min(100, Math.round(n)));
+        hasAny = true;
+      } else {
+        out[lvl.key] = 0;
+      }
+    }
+    return hasAny ? out : null;
+  }
+
+  function inferCefrFromNotes(agg) {
+    const out = { A1: 0, A2: 0, B1: 0, B2: 0 };
+    let matched = false;
+    for (const note of agg.notesNewest || []) {
+      const md = String(note?.markdown || "");
+      for (const lvl of CEFR_LEVELS) {
+        if (out[lvl.key] > 0) continue;
+        const m = md.match(new RegExp(`\\b${lvl.key}\\b[^\\n]{0,18}?(\\d{1,3})\\s*%`, "i"));
+        if (m) {
+          out[lvl.key] = Math.max(0, Math.min(100, Number(m[1])));
+          matched = true;
+        }
+      }
+    }
+    if (!matched) {
+      out.A1 = Math.max(0, Math.min(100, Math.round(Number(agg.overallPercent || 0))));
+    }
+    return out;
+  }
+
+  function getEffectiveCefrProgress(agg) {
+    return normalizeCefrProgress(state.cefrProgress) || inferCefrFromNotes(agg);
+  }
+
+  function computeGlobalB2Percent(cefr) {
+    const total = CEFR_LEVELS.reduce((sum, l) => sum + Number(cefr[l.key] || 0), 0);
+    return Math.round(total / CEFR_LEVELS.length);
+  }
+
+  function detectCurrentStageLabel(cefr) {
+    if (cefr.B2 >= 100) return "🎉 已达目标 B2";
+    if (cefr.B1 >= 100 || cefr.B2 > 0) return "当前阶段：B2 冲刺";
+    if (cefr.A2 >= 100 || cefr.B1 > 0) return "当前阶段：B1 进阶";
+    if (cefr.A1 >= 100 || cefr.A2 > 0) return "当前阶段：A2 巩固";
+    return "当前阶段：A1 入门";
   }
 
   function renderSummaryCard(agg) {
@@ -1299,8 +1356,8 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       els.summaryCard.innerHTML = `
         <div class="card-header" style="margin-bottom:0;">
           <div>
-            <h2>🇫🇷 法语学习进度与互动复习室</h2>
-            <p class="muted-text">上传你的阶段总结 .md 文件后，将自动生成进度追踪、互动刷题与 3D 翻翻卡。</p>
+            <h2>🇫🇷 法语学习进度 · 目标 B2</h2>
+            <p class="muted-text">上传你的阶段总结 .md 文件后，即可追踪 CEFR A1 → B2 进度并归档笔记。</p>
           </div>
           <button id="btn-empty-import-french" class="btn btn-primary" type="button">+ 上传 / 粘贴 .md 总结</button>
         </div>
@@ -1309,105 +1366,115 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       return;
     }
 
-    const deltaHtml =
-      agg.deltaPercent !== null && agg.deltaPercent !== 0
-        ? `<span class="badge ${agg.deltaPercent > 0 ? "badge-success" : "badge-warn"}">${
-            agg.deltaPercent > 0 ? `+${agg.deltaPercent}%` : `${agg.deltaPercent}%`
-          } 较上份</span>`
+    const cefr = editingCefr && draftCefr ? draftCefr : getEffectiveCefrProgress(agg);
+    const globalPct = computeGlobalB2Percent(cefr);
+    const stageLabel = detectCurrentStageLabel(cefr);
+
+    const levelsHtml = CEFR_LEVELS.map((lvl) => {
+      const pct = cefr[lvl.key];
+      const sliderHtml = editingCefr
+        ? `<input type="range" class="fr-cefr-slider" min="0" max="100" step="1" value="${pct}" data-cefr-slider="${lvl.key}" aria-label="${lvl.key} 进度" />`
         : "";
-
-    const masteredCount = agg.cards.filter((c) => state.practice.masteredCards.includes(c.id)).length;
-
-    const skillsHtml = agg.skills
-      .map((s) => {
-        const badgeCls =
-          s.statusKind === "passed"
-            ? "badge-success"
-            : s.statusKind === "review"
-              ? "badge-warn"
-              : s.statusKind === "next"
-                ? "badge-p2"
-                : "badge-neutral";
-        const barCls =
-          s.statusKind === "passed"
-            ? "is-passed"
-            : s.statusKind === "review"
-              ? "is-review"
-              : s.statusKind === "next"
-                ? "is-next"
-                : "";
-        return `
-          <button class="fr-skill-card is-interactive" type="button" data-fr-jump-skill="${escapeHtml(s.key || "")}" data-fr-skill-name="${escapeHtml(s.name)}" title="点击进入该子技能翻翻卡">
-            <div class="fr-skill-top">
-              <strong class="fr-skill-name">${escapeHtml(s.name)}</strong>
-              <span class="badge ${badgeCls}">${escapeHtml(s.rawLevel)}</span>
+      return `
+        <div class="fr-cefr-card">
+          <div class="fr-cefr-top">
+            <div>
+              <strong class="fr-cefr-key">${lvl.key}</strong>
+              <span class="fr-cefr-label">${lvl.label}</span>
             </div>
-            <div class="fr-skill-track">
-              <div class="fr-skill-fill ${barCls}" style="width:${s.percent}%"></div>
-            </div>
-            <div class="fr-skill-status">${escapeHtml(s.statusText || `${s.percent}%`)}</div>
-          </button>
-        `;
-      })
-      .join("");
+            <strong class="fr-cefr-pct" data-cefr-val="${lvl.key}">${pct}%</strong>
+          </div>
+          <div class="fr-cefr-track">
+            <div class="fr-cefr-fill" data-cefr-bar="${lvl.key}" style="width:${pct}%"></div>
+          </div>
+          ${sliderHtml}
+        </div>
+      `;
+    }).join("");
+
+    const editActionsHtml = editingCefr
+      ? `
+        <div class="fr-cefr-edit-actions">
+          <button id="btn-fr-reset-cefr" class="btn btn-ghost btn-sm" type="button">按笔记自动估算</button>
+          <button id="btn-fr-cancel-cefr" class="btn btn-ghost btn-sm" type="button">取消</button>
+          <button id="btn-fr-save-cefr" class="btn btn-primary btn-sm" type="button">保存进度</button>
+        </div>
+      `
+      : "";
 
     els.summaryCard.innerHTML = `
       <div class="card-header">
         <div>
           <div class="fr-title-row">
-            <h2>${escapeHtml(agg.latest.title)}</h2>
-            ${agg.latest.goalBadge ? `<span class="badge badge-p2">${escapeHtml(agg.latest.goalBadge)}</span>` : ""}
-            ${deltaHtml}
+            <h2>🇫🇷 法语学习进度 · 目标 B2</h2>
+            <span class="badge badge-p2">${escapeHtml(stageLabel)}</span>
           </div>
-          <p class="muted-text">最近整理：${escapeHtml(agg.latest.date)} · 已归档 ${agg.notesNewest.length} 份总结 · 点击下方技能卡直达专项翻翻卡</p>
+          <p class="muted-text">最近整理：${escapeHtml(agg.latest.date)} · 已归档 ${agg.notesNewest.length} 份总结</p>
         </div>
         <div class="toolbar-actions">
-          <button id="btn-fr-header-import" class="btn btn-primary btn-sm" type="button">+ 上传新 .md 总结</button>
+          <button id="btn-fr-edit-cefr" class="btn btn-secondary btn-sm" type="button">${editingCefr ? "收起调整" : "✏️ 调整进度"}</button>
+          <button id="btn-fr-header-import" class="btn btn-primary btn-sm" type="button">+ 上传新 .md</button>
         </div>
       </div>
 
-      <div class="fr-kpi-row">
-        <div class="fr-kpi-box">
-          <span class="fr-kpi-label">当前总进度</span>
-          <strong class="fr-kpi-val">${agg.overallPercent}%</strong>
+      <div class="fr-b2-global">
+        <div class="fr-b2-head">
+          <span class="fr-b2-title">🎯 全局进度（以 CEFR B2 为大目标）</span>
+          <strong class="fr-b2-pct" id="fr-b2-global-pct">${globalPct}%</strong>
         </div>
-        <div class="fr-kpi-box">
-          <span class="fr-kpi-label">已通过子技能</span>
-          <strong class="fr-kpi-val">${agg.passedCount} / ${agg.skills.length}</strong>
+        <div class="fr-b2-track">
+          <div class="fr-b2-fill" id="fr-b2-global-bar" style="width:${globalPct}%"></div>
         </div>
-        <div class="fr-kpi-box">
-          <span class="fr-kpi-label">翻翻卡已掌握</span>
-          <strong class="fr-kpi-val">${masteredCount} / ${agg.cards.length}</strong>
-        </div>
-        <div class="fr-kpi-box">
-          <span class="fr-kpi-label">自检题目</span>
-          <strong class="fr-kpi-val">${agg.quizItems.length} 题</strong>
+        <div class="fr-b2-milestones">
+          <span>A1 (25%)</span>
+          <span>A2 (50%)</span>
+          <span>B1 (75%)</span>
+          <span>B2 (100%)</span>
         </div>
       </div>
 
-      <div class="progress-bar-wrap" style="margin:10px 0 14px;height:12px;">
-        <div class="progress-bar-fill" style="width:${agg.overallPercent}%"></div>
-      </div>
-
-      ${skillsHtml ? `<div class="fr-skills-grid">${skillsHtml}</div>` : ""}
+      <div class="fr-cefr-grid">${levelsHtml}</div>
+      ${editActionsHtml}
     `;
+
     document.getElementById("btn-fr-header-import")?.addEventListener("click", () => openEditor());
-    els.summaryCard.querySelectorAll("[data-fr-jump-skill]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.dataset.frJumpSkill || "";
-        const skillName = btn.dataset.frSkillName || "";
-        const hasMatch = agg.cards.some((c) => c.skillKey === key);
-        if (!hasMatch) {
-          cardSkillFilter = "all";
-          showToast(`「${skillName}」暂未提取到表格卡片，已显示全部卡片`);
-        } else {
-          cardSkillFilter = key;
-        }
-        activeSubView = "cards";
-        cardIndex = 0;
-        isCardFlipped = false;
-        render();
-        els.cardsView?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    document.getElementById("btn-fr-edit-cefr")?.addEventListener("click", () => {
+      editingCefr = !editingCefr;
+      draftCefr = editingCefr ? { ...getEffectiveCefrProgress(agg) } : null;
+      renderSummaryCard(agg);
+    });
+    document.getElementById("btn-fr-cancel-cefr")?.addEventListener("click", () => {
+      editingCefr = false;
+      draftCefr = null;
+      renderSummaryCard(agg);
+    });
+    document.getElementById("btn-fr-reset-cefr")?.addEventListener("click", async () => {
+      state.cefrProgress = null;
+      editingCefr = false;
+      draftCefr = null;
+      await persistFrenchState("已恢复按笔记自动估算 CEFR 进度");
+    });
+    document.getElementById("btn-fr-save-cefr")?.addEventListener("click", async () => {
+      if (draftCefr) state.cefrProgress = { ...draftCefr };
+      editingCefr = false;
+      draftCefr = null;
+      await persistFrenchState("已保存 CEFR 进度并同步 Private Gist");
+    });
+    els.summaryCard.querySelectorAll("[data-cefr-slider]").forEach((slider) => {
+      slider.addEventListener("input", () => {
+        const key = slider.dataset.cefrSlider;
+        const val = Math.max(0, Math.min(100, Number(slider.value) || 0));
+        if (!draftCefr) draftCefr = { ...getEffectiveCefrProgress(agg) };
+        draftCefr[key] = val;
+        const valEl = els.summaryCard.querySelector(`[data-cefr-val="${key}"]`);
+        const barEl = els.summaryCard.querySelector(`[data-cefr-bar="${key}"]`);
+        if (valEl) valEl.textContent = `${val}%`;
+        if (barEl) barEl.style.width = `${val}%`;
+        const gPct = computeGlobalB2Percent(draftCefr);
+        const gPctEl = document.getElementById("fr-b2-global-pct");
+        const gBarEl = document.getElementById("fr-b2-global-bar");
+        if (gPctEl) gPctEl.textContent = `${gPct}%`;
+        if (gBarEl) gBarEl.style.width = `${gPct}%`;
       });
     });
   }
@@ -1741,15 +1808,6 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     if (!connected) return;
 
     renderSummaryCard(agg);
-    els.subtabs?.querySelectorAll("[data-fr-subtab]").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.frSubtab === activeSubView);
-    });
-    els.practiceView?.classList.toggle("hidden", activeSubView !== "practice");
-    els.cardsView?.classList.toggle("hidden", activeSubView !== "cards");
-    els.notesView?.classList.toggle("hidden", activeSubView !== "notes");
-
-    renderPracticeView(agg);
-    renderCardsView(agg);
     renderNotesView(agg);
   }
 
@@ -2616,7 +2674,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     }
     kiosqueVocab = list;
     render();
-    showToast(`⭐ 已加入法语翻翻卡：${cleanFr} — ${cleanZh}`);
+    showToast(`⭐ 已收藏生词：${cleanFr} — ${cleanZh}`);
     return true;
   }
 

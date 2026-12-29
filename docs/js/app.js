@@ -19,7 +19,7 @@ import { createPodcastManagerModule } from "./podcast_manager.js?v=45";
 import { createWeatherModule } from "./weather.js?v=45";
 import { createQuickLinksModule } from "./quick_links.js?v=45";
 import { createScratchpadModule } from "./scratchpad.js?v=45";
-import { createFrenchModule } from "./french.js?v=54";
+import { createFrenchModule } from "./french.js?v=59";
 import { createFreeGamesModule } from "./free_games.js?v=45";
 import { createWorldClockModule } from "./world_clock.js?v=49";
 import { createReadLaterModule } from "./read_later.js?v=49";
@@ -809,12 +809,12 @@ function initApp() {
 
     // Tabs
     const tabItems = [
+      { id: "french", label: "🇫🇷 法语学习", sub: "B2 进度 · 每日慢速听力 · 学习笔记" },
       { id: "overview", label: "🏠 今日概览", sub: "首页" },
       { id: "newspaper", label: "📰 全球日报", sub: "内嵌阅读（播客不断流）" },
       { id: "podcasts", label: "🎙️ 播客", sub: "订阅与播放列表" },
       { id: "feeds", label: "📡 信息流", sub: "RSS 与社区" },
       { id: "todos", label: "✅ 每日待办", sub: "任务清单" },
-      { id: "french", label: "🇫🇷 法语学习", sub: "测验 / 抽认卡 / 报刊生词" },
       { id: "games", label: "🎁 免费游戏", sub: "喜加一监控" },
       { id: "checkins", label: "🔒 打卡与凭据", sub: "自动签到" },
       { id: "guide", label: "📖 部署指南", sub: "帮助文档" }
