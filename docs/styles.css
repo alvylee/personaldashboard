@@ -6368,3 +6368,70 @@ button,
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ---------- Apple.com Official Typography System (v60) ---------- */
+:root {
+  --font-display: "SF Pro Display", "SF Pro SC", "SF Pro Icons", "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "SF Pro Text", "SF Pro SC", "SF Pro Icons", "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-serif: var(--font-display);
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  letter-spacing: -0.011em;
+  line-height: 1.52;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1;
+  font-synthesis: none;
+}
+
+.top-header h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.18;
+}
+
+.card-header h2,
+.modal-card h2,
+.overview-np-headline,
+.fr-listen-title,
+.player-hero-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.26;
+}
+
+.fr-b2-pct,
+.weekly-stat-box strong,
+.clock-city-chip strong,
+.fr-cefr-pct {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-tab,
+.btn,
+.chip {
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+
+.nav-tab.active,
+.btn-primary {
+  font-weight: 600;
+}
+
+code,
+pre,
+.fr-pre code {
+  font-family: var(--font-mono);
+}

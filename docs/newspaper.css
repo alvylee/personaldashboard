@@ -14,9 +14,9 @@
   --fr-navy: #1d3557;
   --fr-red: #9b2226;
   --shadow-sheet: 0 18px 48px rgba(45, 36, 22, 0.14), 0 2px 6px rgba(45, 36, 22, 0.08);
-  --font-display: "Playfair Display", "Iowan Old Style", Georgia, "Songti SC", "STSong", "Noto Serif SC", serif;
-  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, "Songti SC", "STSong", "Noto Serif SC", serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-display: "SF Pro Display", "SF Pro SC", "SF Pro Icons", "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: "SF Pro Text", "SF Pro SC", "SF Pro Icons", "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "SF Pro Text", "SF Pro SC", "SF Pro Icons", "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 [data-theme="dark"] {
@@ -43,6 +43,13 @@
 html,
 body {
   margin: 0;
+  font-family: var(--font-sans);
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1;
+  font-synthesis: none;
   padding: 0;
   overflow-x: hidden;
   background-color: var(--desk-bg);
