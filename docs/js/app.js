@@ -11,7 +11,7 @@ import {
   testConnection
 } from "./github_api.js?v=47";
 import { createFeedsModule } from "./feeds.js?v=45";
-import { createPodcastsModule } from "./podcasts.js?v=45";
+import { createPodcastsModule } from "./podcasts.js?v=58";
 import { createTodosModule } from "./todos.js";
 import { createCheckinsModule } from "./checkins.js?v=45";
 import { createCredentialsModule } from "./credentials.js";
@@ -24,7 +24,7 @@ import { createFreeGamesModule } from "./free_games.js?v=45";
 import { createWorldClockModule } from "./world_clock.js?v=49";
 import { createReadLaterModule } from "./read_later.js?v=49";
 import { createDiaryModule } from "./diary.js?v=53";
-import { createRadioModule } from "./radio.js?v=57";
+import { createRadioModule } from "./radio.js?v=58";
 
 const THEME_STORAGE_KEY = "daily_hub_theme_v1";
 

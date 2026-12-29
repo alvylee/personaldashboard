@@ -585,6 +585,10 @@ export function createPodcastsModule({
     return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${base}${waves}</svg>`;
   }
 
+  function isRadioDock() {
+    return Boolean(els.miniBar?.classList.contains("is-radio-mode"));
+  }
+
   function applyVolumeUI() {
     const vol = clampVolume(state.volume);
     const muted = state.muted === true || vol === 0;
@@ -599,25 +603,27 @@ export function createPodcastsModule({
       els.podVolume.value = String(effectivePct);
       els.podVolume.style.setProperty("--vol-pct", pctCss);
     }
-    if (els.miniVolume) {
-      els.miniVolume.value = String(effectivePct);
-      els.miniVolume.style.setProperty("--vol-pct", pctCss);
-    }
     if (els.podVolumeVal) els.podVolumeVal.textContent = pctText;
-    if (els.miniVolumeVal) els.miniVolumeVal.textContent = pctText;
     if (els.btnPodMute) {
       els.btnPodMute.innerHTML = renderVolumeSvg(effectivePct, 16);
       els.btnPodMute.title = muted ? "取消静音" : "静音";
       els.btnPodMute.setAttribute("aria-label", muted ? "取消静音" : "静音");
     }
-    if (els.btnMiniMute) {
-      els.btnMiniMute.innerHTML = renderVolumeSvg(effectivePct, 16);
-      els.btnMiniMute.title = `音量 ${pctText}（点击调节）`;
-    }
-    if (els.btnMiniMuteToggle) {
-      els.btnMiniMuteToggle.innerHTML = renderVolumeSvg(effectivePct, 14);
-      els.btnMiniMuteToggle.title = muted ? "取消静音" : "静音";
-      els.btnMiniMuteToggle.setAttribute("aria-label", muted ? "取消静音" : "静音");
+    if (!isRadioDock()) {
+      if (els.miniVolume) {
+        els.miniVolume.value = String(effectivePct);
+        els.miniVolume.style.setProperty("--vol-pct", pctCss);
+      }
+      if (els.miniVolumeVal) els.miniVolumeVal.textContent = pctText;
+      if (els.btnMiniMute) {
+        els.btnMiniMute.innerHTML = renderVolumeSvg(effectivePct, 16);
+        els.btnMiniMute.title = `音量 ${pctText}（点击调节）`;
+      }
+      if (els.btnMiniMuteToggle) {
+        els.btnMiniMuteToggle.innerHTML = renderVolumeSvg(effectivePct, 14);
+        els.btnMiniMuteToggle.title = muted ? "取消静音" : "静音";
+        els.btnMiniMuteToggle.setAttribute("aria-label", muted ? "取消静音" : "静音");
+      }
     }
   }
 
@@ -653,22 +659,24 @@ export function createPodcastsModule({
     const playing = Boolean(els.audio && !els.audio.paused && els.audio.src);
     const label = playing ? "⏸ 暂停" : "▶ 播放";
     if (els.btnPlayPause) els.btnPlayPause.textContent = label;
-    if (els.miniPlayPause) {
-      els.miniPlayPause.innerHTML = playing
-        ? `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.4"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4"/></svg>`
-        : `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>`;
-      els.miniPlayPause.title = playing ? "暂停" : "播放";
-      els.miniPlayPause.setAttribute("aria-label", playing ? "暂停" : "播放");
-      els.miniPlayPause.classList.toggle("is-playing", playing);
+    if (!isRadioDock()) {
+      if (els.miniPlayPause) {
+        els.miniPlayPause.innerHTML = playing
+          ? `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.4"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4"/></svg>`
+          : `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>`;
+        els.miniPlayPause.title = playing ? "暂停" : "播放";
+        els.miniPlayPause.setAttribute("aria-label", playing ? "暂停" : "播放");
+        els.miniPlayPause.classList.toggle("is-playing", playing);
+      }
+      if (els.btnPillPlayPause) {
+        els.btnPillPlayPause.innerHTML = playing
+          ? `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.4"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4"/></svg>`
+          : `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>`;
+        els.btnPillPlayPause.title = playing ? "暂停" : "播放";
+        els.btnPillPlayPause.setAttribute("aria-label", playing ? "暂停" : "播放");
+      }
+      els.playerPill?.classList.toggle("is-playing", playing);
     }
-    if (els.btnPillPlayPause) {
-      els.btnPillPlayPause.innerHTML = playing
-        ? `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.4"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4"/></svg>`
-        : `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>`;
-      els.btnPillPlayPause.title = playing ? "暂停" : "播放";
-      els.btnPillPlayPause.setAttribute("aria-label", playing ? "暂停" : "播放");
-    }
-    els.playerPill?.classList.toggle("is-playing", playing);
     updateMiniBarVisibility();
   }
 
@@ -1484,27 +1492,30 @@ export function createPodcastsModule({
     if (els.nowCover) {
       els.nowCover.innerHTML = renderCoverInnerHtml(ep.image_url, ep.source_name, "pod-cover-hero");
     }
-    if (els.miniCover) {
-      els.miniCover.innerHTML = renderCoverInnerHtml(ep.image_url, ep.source_name, "pod-cover-mini");
-    }
     els.nowShow.textContent = ep.source_name || "播客";
     els.nowMeta.textContent = [ep.duration ? `时长 ${ep.duration}` : "", formatTimeShort(ep.published_at)]
       .filter(Boolean)
       .join(" · ");
     els.nowTitle.textContent = ep.title || "未知单集";
     els.nowSummary.textContent = ep.summary || "";
-    if (els.miniShow) els.miniShow.textContent = ep.source_name || "播客";
-    if (els.miniTitle) els.miniTitle.textContent = ep.title || "正在播放";
-    if (els.pillCover) {
-      els.pillCover.innerHTML = renderCoverInnerHtml(ep.image_url, ep.source_name, "pod-cover-pill");
+    if (!isRadioDock()) {
+      if (els.miniCover) {
+        els.miniCover.innerHTML = renderCoverInnerHtml(ep.image_url, ep.source_name, "pod-cover-mini");
+      }
+      if (els.miniShow) els.miniShow.textContent = ep.source_name || "播客";
+      if (els.miniTitle) els.miniTitle.textContent = ep.title || "正在播放";
+      if (els.pillCover) {
+        els.pillCover.innerHTML = renderCoverInnerHtml(ep.image_url, ep.source_name, "pod-cover-pill");
+      }
+      if (els.pillLabel) els.pillLabel.textContent = ep.source_name || "播客";
     }
-    if (els.pillLabel) els.pillLabel.textContent = ep.source_name || "播客";
     renderHeroShownotes();
     transcriptAlignMode = false;
     renderActiveTranscriptViews();
   }
 
   function resetMiniPlayerMeta() {
+    if (isRadioDock()) return;
     if (els.miniCover) {
       els.miniCover.innerHTML = `<div class="pod-cover-fallback pod-cover-mini">🎙️</div>`;
     }
@@ -2372,16 +2383,24 @@ export function createPodcastsModule({
   });
 
   els.btnPlayPause.addEventListener("click", togglePlayPause);
-  els.miniPlayPause?.addEventListener("click", togglePlayPause);
+  els.miniPlayPause?.addEventListener("click", () => {
+    if (!isRadioDock()) togglePlayPause();
+  });
   els.btnBack15.addEventListener("click", () => skipSeconds(-15));
   els.miniBack15?.addEventListener("click", () => skipSeconds(-15));
   els.btnFwd30.addEventListener("click", () => skipSeconds(15));
   els.miniFwd30?.addEventListener("click", () => skipSeconds(15));
   els.btnPrev.addEventListener("click", () => playStep(-1));
-  els.miniPrev?.addEventListener("click", () => playStep(-1));
+  els.miniPrev?.addEventListener("click", () => {
+    if (!isRadioDock()) playStep(-1);
+  });
   els.btnNext.addEventListener("click", () => playStep(1));
-  els.miniNext?.addEventListener("click", () => playStep(1));
-  els.miniTitle?.addEventListener("click", () => onSwitchToPodcasts?.());
+  els.miniNext?.addEventListener("click", () => {
+    if (!isRadioDock()) playStep(1);
+  });
+  els.miniTitle?.addEventListener("click", () => {
+    if (!isRadioDock()) onSwitchToPodcasts?.();
+  });
 
   els.speedGroup.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-speed]");
@@ -2396,6 +2415,7 @@ export function createPodcastsModule({
   });
 
   els.miniClose?.addEventListener("click", () => {
+    if (isRadioDock()) return;
     els.audio?.pause();
     currentEpisode = null;
     state.currentEpisode = null;
@@ -2411,12 +2431,15 @@ export function createPodcastsModule({
   els.btnCollapse?.addEventListener("click", () => setPlayerCollapsed(true));
   els.btnPillExpand?.addEventListener("click", () => setPlayerCollapsed(false));
   els.btnPillPlayPause?.addEventListener("click", (e) => {
+    if (isRadioDock()) return;
     e.stopPropagation();
     togglePlayPause();
   });
 
   els.btnPodMute?.addEventListener("click", toggleMute);
-  els.btnMiniMuteToggle?.addEventListener("click", toggleMute);
+  els.btnMiniMuteToggle?.addEventListener("click", () => {
+    if (!isRadioDock()) toggleMute();
+  });
   els.btnMiniMute?.addEventListener("click", (e) => {
     e.stopPropagation();
     const isOpen = els.miniVolumeWrap?.classList.contains("is-open");
@@ -2435,9 +2458,11 @@ export function createPodcastsModule({
   [els.podVolume, els.miniVolume].forEach((slider) => {
     if (!slider) return;
     slider.addEventListener("input", () => {
+      if (slider === els.miniVolume && isRadioDock()) return;
       setVolumePercent(slider.value, false);
     });
     slider.addEventListener("change", () => {
+      if (slider === els.miniVolume && isRadioDock()) return;
       setVolumePercent(slider.value, true);
     });
   });
@@ -2534,7 +2559,26 @@ export function createPodcastsModule({
     recordCurrentPosition({ notifyGist: true, immediate: false });
   });
 
+  function restorePodcastDock() {
+    els.miniBar?.classList.remove("is-radio-mode");
+    els.playerPill?.classList.remove("is-radio-mode");
+    if (currentEpisode) updateHeroPlayerMeta(currentEpisode);
+    else resetMiniPlayerMeta();
+    applyVolumeUI();
+    syncPlayButtonsUI();
+  }
+
+  window.addEventListener("dock-restore-podcast", restorePodcastDock);
+
   els.audio?.addEventListener("play", () => {
+    if (isRadioDock()) {
+      els.miniBar?.classList.remove("is-radio-mode");
+      els.playerPill?.classList.remove("is-radio-mode");
+      if (currentEpisode) updateHeroPlayerMeta(currentEpisode);
+      else resetMiniPlayerMeta();
+      applyVolumeUI();
+      window.dispatchEvent(new CustomEvent("dock-podcast-activated"));
+    }
     if (els.audio) els.audio.playbackRate = state.speed;
     if (currentEpisode && state.playlist[0]?.id !== currentEpisode.id) {
       pinEpisodeToTop(currentEpisode);

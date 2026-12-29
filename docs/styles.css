@@ -6065,3 +6065,156 @@ button,
     margin-left: 0;
   }
 }
+
+/* ---------- Integrated Radio Mode inside Floating Player Bar (v58) ---------- */
+.glass-radio-btn {
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  white-space: nowrap;
+}
+
+.glass-back-pod-btn {
+  display: none;
+  white-space: nowrap;
+}
+
+.mini-radio-row {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mini-radio-chips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+
+.mini-radio-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.mini-radio-chip {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mini-radio-chip.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.mini-radio-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.mini-radio-more-btn {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.podcast-player-bar.is-radio-mode #btn-mini-back15,
+.podcast-player-bar.is-radio-mode #btn-mini-fwd30,
+.podcast-player-bar.is-radio-mode #btn-mini-notes,
+.podcast-player-bar.is-radio-mode #btn-mini-transcript,
+.podcast-player-bar.is-radio-mode #btn-player-speed,
+.podcast-player-bar.is-radio-mode .mini-seek-row {
+  display: none;
+}
+
+.podcast-player-bar.is-radio-mode .glass-back-pod-btn {
+  display: inline-flex;
+}
+
+.podcast-player-bar.is-radio-mode .mini-radio-row {
+  display: flex;
+}
+
+.radio-dock-cover {
+  font-size: 1.35rem;
+}
+
+/* Floating Station Picker Popover anchored directly above player bar */
+.radio-popover {
+  position: fixed;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  bottom: calc(98px + env(safe-area-inset-bottom, 0px));
+  z-index: 105;
+  width: min(760px, calc(100% - 24px));
+  max-height: min(64dvh, 520px);
+  overflow-y: auto;
+  border-radius: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 12px 36px rgba(28, 25, 21, 0.2);
+}
+
+[data-theme="dark"] .radio-popover {
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 245, 230, 0.06);
+}
+
+.radio-pop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.radio-pop-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 680px) {
+  .podcast-player-bar.is-radio-mode #btn-mini-prev {
+    display: inline-flex;
+  }
+
+  .podcast-player-bar.is-radio-mode .mini-radio-row {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .radio-popover {
+    width: calc(100% - 16px);
+    bottom: calc(146px + env(safe-area-inset-bottom, 0px));
+    padding: 12px;
+    max-height: 62dvh;
+  }
+}

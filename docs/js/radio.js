@@ -128,6 +128,8 @@ export const RADIO_STATIONS = [
   }
 ];
 
+const QUICK_STATION_IDS = ["nts-memory-lane", "nts-poolside", "nts-expansions", "fip-jazz"];
+
 function escapeHtml(str) {
   return String(str || "")
     .replace(/&/g, "&amp;")
@@ -145,8 +147,26 @@ function fmtSleepCountdown(remainingMs) {
 
 export function createRadioModule({ showToast }) {
   const audio = document.getElementById("radio-audio");
-  const pill = document.getElementById("pill-radio");
-  const drawer = document.getElementById("radio-drawer");
+  const miniBar = document.getElementById("podcast-player-bar");
+  const playerPill = document.getElementById("podcast-player-pill");
+  const miniCover = document.getElementById("mini-cover");
+  const miniShow = document.getElementById("player-show");
+  const miniTitle = document.getElementById("player-title");
+  const pillCover = document.getElementById("pill-cover");
+  const pillLabel = document.getElementById("pill-label");
+  const miniPlayPause = document.getElementById("btn-mini-playpause");
+  const miniPrev = document.getElementById("btn-mini-prev");
+  const miniNext = document.getElementById("btn-mini-next");
+  const miniClose = document.getElementById("btn-player-close");
+  const pillPlayPause = document.getElementById("btn-pill-playpause");
+  const btnMiniRadio = document.getElementById("btn-mini-radio");
+  const btnBackPod = document.getElementById("btn-mini-back-pod");
+  const btnPillExpand = document.getElementById("btn-pill-expand");
+  const miniRadioRow = document.getElementById("mini-radio-row");
+  const miniVolume = document.getElementById("mini-volume");
+  const miniVolumeVal = document.getElementById("mini-volume-val");
+  const btnMiniMuteToggle = document.getElementById("btn-mini-mute-toggle");
+  const popover = document.getElementById("radio-popover");
 
   let prefs = loadPrefs();
   let isBuffering = false;
@@ -158,18 +178,18 @@ export function createRadioModule({ showToast }) {
   function loadPrefs() {
     try {
       const raw = localStorage.getItem(RADIO_STORAGE_KEY);
-      if (!raw) return { stationId: "fip-jazz", volume: 0.7 };
+      if (!raw) return { stationId: "nts-memory-lane", volume: 0.7 };
       const parsed = JSON.parse(raw);
       const validId = RADIO_STATIONS.some((s) => s.id === parsed.stationId)
         ? parsed.stationId
-        : "fip-jazz";
+        : "nts-memory-lane";
       const vol = Number(parsed.volume);
       return {
         stationId: validId,
         volume: Number.isFinite(vol) ? Math.max(0, Math.min(1, vol)) : 0.7
       };
     } catch {
-      return { stationId: "fip-jazz", volume: 0.7 };
+      return { stationId: "nts-memory-lane", volume: 0.7 };
     }
   }
 
@@ -179,6 +199,10 @@ export function createRadioModule({ showToast }) {
     } catch {
       // ignore storage errors
     }
+  }
+
+  function isRadioDock() {
+    return Boolean(miniBar?.classList.contains("is-radio-mode"));
   }
 
   function getCurrentStation() {
@@ -210,20 +234,6 @@ export function createRadioModule({ showToast }) {
     if (frAudio && !frAudio.paused) frAudio.pause();
   }
 
-  function updatePill() {
-    if (!pill) return;
-    const st = getCurrentStation();
-    const isPlaying = Boolean(audio && !audio.paused);
-    pill.classList.toggle("is-playing", isPlaying);
-    if (isBuffering) {
-      pill.textContent = `⏳ ${st.shortName} · 连接中`;
-    } else if (isPlaying) {
-      pill.textContent = `🎵 ${st.shortName} · 播放中`;
-    } else {
-      pill.textContent = "📻 音乐电台";
-    }
-  }
-
   function clearSleepTimer() {
     sleepMinutes = 0;
     sleepEndMs = 0;
@@ -237,7 +247,8 @@ export function createRadioModule({ showToast }) {
     clearSleepTimer();
     const mins = Number(minutes) || 0;
     if (mins <= 0) {
-      renderDrawer();
+      syncRadioDockUI();
+      renderPopover();
       return;
     }
     sleepMinutes = mins;
@@ -250,104 +261,90 @@ export function createRadioModule({ showToast }) {
         showToast?.("⏱ 睡眠定时结束，已自动暂停音乐电台");
         return;
       }
+      const txt = `${fmtSleepCountdown(rem)} 后停止`;
       const cdEl = document.getElementById("radio-sleep-countdown");
-      if (cdEl) cdEl.textContent = `${fmtSleepCountdown(rem)} 后停止`;
+      const miniCdEl = document.getElementById("mini-radio-sleep-cd");
+      if (cdEl) cdEl.textContent = txt;
+      if (miniCdEl) miniCdEl.textContent = `⏱ ${fmtSleepCountdown(rem)}`;
     }, 1000);
-    renderDrawer();
+    syncRadioDockUI();
+    renderPopover();
     showToast?.(`⏱ 音乐电台将在 ${mins} 分钟后自动停止`);
   }
 
-  function stopStream() {
-    if (!audio) return;
-    audio.pause();
-    audio.removeAttribute("src");
-    audio.load();
-    isBuffering = false;
-    updatePill();
-    renderDrawer();
+  function syncPlayButtons() {
+    if (!isRadioDock()) return;
+    const playing = Boolean(audio && !audio.paused);
+    if (miniPlayPause) {
+      miniPlayPause.innerHTML = playing
+        ? `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.4"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4"/></svg>`
+        : `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>`;
+      miniPlayPause.title = playing ? "暂停电台" : "播放电台";
+      miniPlayPause.classList.toggle("is-playing", playing);
+    }
+    if (pillPlayPause) {
+      pillPlayPause.innerHTML = playing
+        ? `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.4"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4"/></svg>`
+        : `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>`;
+    }
+    playerPill?.classList.toggle("is-playing", playing);
   }
 
-  function playCurrentStation() {
-    if (!audio) return;
+  function syncRadioDockUI() {
+    if (!isRadioDock()) {
+      if (btnMiniRadio) btnMiniRadio.textContent = "📻 电台";
+      return;
+    }
     const st = getCurrentStation();
-    pauseOtherAudio();
-    isBuffering = true;
-    audio.volume = prefs.volume;
-    audio.src = st.url;
-    audio.load();
-    updatePill();
-    renderDrawer();
-    audio
-      .play()
-      .then(() => {
-        isBuffering = false;
-        updateMediaSession(st);
-        updatePill();
-        renderDrawer();
-      })
-      .catch(() => {
-        isBuffering = false;
-        updatePill();
-        renderDrawer();
-        showToast?.(`电台「${st.shortName}」暂时无法连接，可切换其他频道`, true);
-      });
-  }
+    const playing = Boolean(audio && !audio.paused);
+    if (btnMiniRadio) btnMiniRadio.textContent = "📻 选台";
+    if (miniCover) {
+      miniCover.innerHTML = `<div class="pod-cover-fallback pod-cover-mini radio-dock-cover">${st.emoji}</div>`;
+    }
+    if (miniShow) {
+      miniShow.textContent = isBuffering ? "⏳ 连接中" : playing ? "🔴 LIVE" : "📻 电台";
+    }
+    if (miniTitle) {
+      miniTitle.textContent = st.name;
+    }
+    if (pillCover) {
+      pillCover.innerHTML = `<div class="pod-cover-fallback pod-cover-pill">${st.emoji}</div>`;
+    }
+    if (pillLabel) {
+      pillLabel.textContent = st.shortName;
+    }
+    const volPct = Math.round(prefs.volume * 100);
+    if (miniVolume) {
+      miniVolume.value = String(volPct);
+      miniVolume.style.setProperty("--vol-pct", `${volPct}%`);
+    }
+    if (miniVolumeVal) miniVolumeVal.textContent = `${volPct}%`;
+    syncPlayButtons();
 
-  function playStationById(stationId) {
-    const target = RADIO_STATIONS.find((s) => s.id === stationId);
-    if (!target) return;
-    prefs.stationId = target.id;
-    savePrefs();
-    drawer?.classList.remove("hidden");
-    playCurrentStation();
-  }
-
-  function togglePlay() {
-    if (!audio) return;
-    if (!audio.paused || isBuffering) {
-      stopStream();
-    } else {
-      playCurrentStation();
+    if (miniRadioRow) {
+      const remMs = sleepEndMs > Date.now() ? sleepEndMs - Date.now() : 0;
+      const quickChips = QUICK_STATION_IDS.map((id) => RADIO_STATIONS.find((s) => s.id === id))
+        .filter(Boolean)
+        .map(
+          (s) =>
+            `<button type="button" class="mini-radio-chip ${s.id === st.id ? "active" : ""}" data-radio-station="${escapeHtml(s.id)}">${s.emoji} ${escapeHtml(s.shortName)}</button>`
+        )
+        .join("");
+      miniRadioRow.innerHTML = `
+        <div class="mini-radio-chips">${quickChips}</div>
+        <div class="mini-radio-right">
+          ${remMs > 0 ? `<span id="mini-radio-sleep-cd" class="radio-sleep-cd">⏱ ${fmtSleepCountdown(remMs)}</span>` : ""}
+          <button type="button" class="mini-radio-more-btn" data-radio-open-pop="1">全部 ${RADIO_STATIONS.length} 台 ▴</button>
+        </div>
+      `;
     }
   }
 
-  function stepStation(delta) {
-    const idx = RADIO_STATIONS.findIndex((s) => s.id === prefs.stationId);
-    const nextIdx = (idx + delta + RADIO_STATIONS.length) % RADIO_STATIONS.length;
-    prefs.stationId = RADIO_STATIONS[nextIdx].id;
-    savePrefs();
-    playCurrentStation();
-  }
-
-  function toggleDrawer() {
-    if (!drawer) return;
-    const willOpen = drawer.classList.contains("hidden");
-    drawer.classList.toggle("hidden", !willOpen);
-    pill?.classList.toggle("is-open", willOpen);
-    if (willOpen) {
-      renderDrawer();
-      drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-  }
-
-  function renderDrawer() {
-    if (!drawer || drawer.classList.contains("hidden")) return;
+  function renderPopover() {
+    if (!popover || popover.classList.contains("hidden")) return;
     const st = getCurrentStation();
     const isPlaying = Boolean(audio && !audio.paused);
-    const volPct = Math.round(prefs.volume * 100);
     const remMs = sleepEndMs > Date.now() ? sleepEndMs - Date.now() : 0;
-
-    const sleepBtns = [0, 15, 30, 60]
-      .map(
-        (m) =>
-          `<button type="button" class="chip ${sleepMinutes === m ? "active" : ""}" data-radio-sleep="${m}">${m === 0 ? "不定时" : `${m}m`}</button>`
-      )
-      .join("");
-
-    const filteredStations =
-      groupFilter === "all"
-        ? RADIO_STATIONS
-        : RADIO_STATIONS.filter((s) => s.group === groupFilter);
 
     const groupChipsHtml = [
       { id: "all", label: `全部 (${RADIO_STATIONS.length})` },
@@ -361,98 +358,232 @@ export function createRadioModule({ showToast }) {
       )
       .join("");
 
-    const stationsHtml = filteredStations.map((s) => {
-      const active = s.id === st.id;
-      const eq =
-        active && isPlaying
-          ? `<span class="radio-eq" aria-hidden="true"><i></i><i></i><i></i></span>`
-          : "";
-      return `
-        <button type="button" class="radio-station-btn ${active ? "active" : ""}" data-radio-station="${escapeHtml(s.id)}">
-          <div class="radio-station-top">
-            <span class="radio-station-emoji">${s.emoji}</span>
-            <span class="radio-station-tag">${escapeHtml(s.tag)}</span>
-            ${eq}
-          </div>
-          <strong class="radio-station-name">${escapeHtml(s.name)}</strong>
-          <span class="radio-station-desc">${escapeHtml(s.desc)}</span>
-        </button>
-      `;
-    }).join("");
+    const sleepBtns = [0, 15, 30, 60]
+      .map(
+        (m) =>
+          `<button type="button" class="chip ${sleepMinutes === m ? "active" : ""}" data-radio-sleep="${m}">${m === 0 ? "不定时" : `${m}m`}</button>`
+      )
+      .join("");
 
-    drawer.innerHTML = `
-      <div class="card-header" style="margin-bottom:10px;">
+    const filteredStations =
+      groupFilter === "all"
+        ? RADIO_STATIONS
+        : RADIO_STATIONS.filter((s) => s.group === groupFilter);
+
+    const stationsHtml = filteredStations
+      .map((s) => {
+        const active = s.id === st.id;
+        const eq =
+          active && isPlaying
+            ? `<span class="radio-eq" aria-hidden="true"><i></i><i></i><i></i></span>`
+            : "";
+        return `
+          <button type="button" class="radio-station-btn ${active ? "active" : ""}" data-radio-station="${escapeHtml(s.id)}">
+            <div class="radio-station-top">
+              <span class="radio-station-emoji">${s.emoji}</span>
+              <span class="radio-station-tag">${escapeHtml(s.tag)}</span>
+              ${eq}
+            </div>
+            <strong class="radio-station-name">${escapeHtml(s.name)}</strong>
+            <span class="radio-station-desc">${escapeHtml(s.desc)}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    popover.innerHTML = `
+      <div class="radio-pop-head">
         <div>
-          <h2>📻 精选无广告音乐电台</h2>
-          <p class="muted-text">LIVE · 免费完整播放 · 切页不中断 · 与播客/法语听力自动互斥</p>
+          <strong>📻 精选无广告音乐电台</strong>
+          <span class="muted-text"> · LIVE 免费完整播放 · 与播客/法语听力自动互斥</span>
         </div>
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-radio-close">▴ 收起</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-radio-pop-close">✕</button>
       </div>
-
-      <div class="radio-now-bar">
-        <div class="radio-now-info">
-          <span class="radio-now-emoji">${st.emoji}</span>
-          <div class="radio-now-text">
-            <strong>${escapeHtml(st.name)}</strong>
-            <span class="muted-text">${isBuffering ? "正在连接实时音频流…" : isPlaying ? "正在实时播放 · 零广告" : escapeHtml(st.desc)}</span>
-          </div>
-        </div>
-
-        <div class="radio-controls-row">
-          <div class="radio-transport">
-            <button type="button" class="btn btn-ghost btn-sm" id="btn-radio-prev" title="上一个电台">⏮</button>
-            <button type="button" class="btn btn-primary btn-sm" id="btn-radio-toggle">${isBuffering ? "连接中…" : isPlaying ? "⏸ 暂停" : "▶ 播放"}</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="btn-radio-next" title="下一个电台">⏭</button>
-          </div>
-
-          <div class="radio-vol-wrap" aria-label="电台音量">
-            <span class="muted-text" style="font-size:0.78rem;">🔊</span>
-            <input id="radio-volume" class="volume-slider" type="range" min="0" max="100" value="${volPct}" aria-label="电台音量" />
-            <span id="radio-volume-val" class="volume-val">${volPct}%</span>
-          </div>
-
-          <div class="radio-sleep-group">
-            <span class="muted-text" style="font-size:0.76rem;">定时</span>
-            ${sleepBtns}
-            ${remMs > 0 ? `<span id="radio-sleep-countdown" class="radio-sleep-cd">${fmtSleepCountdown(remMs)} 后停止</span>` : ""}
-          </div>
+      <div class="radio-pop-toolbar">
+        <div class="chip-group">${groupChipsHtml}</div>
+        <div class="radio-sleep-group">
+          <span class="muted-text" style="font-size:0.74rem;">定时</span>
+          ${sleepBtns}
+          ${remMs > 0 ? `<span id="radio-sleep-countdown" class="radio-sleep-cd">${fmtSleepCountdown(remMs)} 后停止</span>` : ""}
         </div>
       </div>
-
-      <div class="chip-group" style="margin-bottom:10px;">${groupChipsHtml}</div>
       <div class="radio-station-grid">${stationsHtml}</div>
     `;
   }
 
-  function render() {
-    updatePill();
-    renderDrawer();
+  function closePopover() {
+    popover?.classList.add("hidden");
   }
 
-  pill?.addEventListener("click", toggleDrawer);
+  function togglePopover() {
+    if (!popover) return;
+    const willOpen = popover.classList.contains("hidden");
+    popover.classList.toggle("hidden", !willOpen);
+    if (willOpen) renderPopover();
+  }
 
-  drawer?.addEventListener("click", (e) => {
-    if (e.target.closest("#btn-radio-close")) {
-      drawer.classList.add("hidden");
-      pill?.classList.remove("is-open");
+  function enterRadioMode({ openPopover = false, uncollapse = false } = {}) {
+    miniBar?.classList.add("is-radio-mode");
+    playerPill?.classList.add("is-radio-mode");
+    if (uncollapse && miniBar?.classList.contains("is-collapsed")) {
+      btnPillExpand?.click();
+    }
+    syncRadioDockUI();
+    if (openPopover) {
+      popover?.classList.remove("hidden");
+      renderPopover();
+    }
+  }
+
+  function exitRadioMode() {
+    closePopover();
+    clearSleepTimer();
+    if (audio && (!audio.paused || isBuffering)) {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+    }
+    isBuffering = false;
+    miniBar?.classList.remove("is-radio-mode");
+    playerPill?.classList.remove("is-radio-mode");
+    if (btnMiniRadio) btnMiniRadio.textContent = "📻 电台";
+    window.dispatchEvent(new CustomEvent("dock-restore-podcast"));
+  }
+
+  function stopStream() {
+    if (!audio) return;
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+    isBuffering = false;
+    syncRadioDockUI();
+    renderPopover();
+  }
+
+  function playCurrentStation() {
+    if (!audio) return;
+    const st = getCurrentStation();
+    pauseOtherAudio();
+    enterRadioMode({ openPopover: false, uncollapse: false });
+    isBuffering = true;
+    audio.volume = prefs.volume;
+    audio.src = st.url;
+    audio.load();
+    syncRadioDockUI();
+    renderPopover();
+    audio
+      .play()
+      .then(() => {
+        isBuffering = false;
+        updateMediaSession(st);
+        syncRadioDockUI();
+        renderPopover();
+      })
+      .catch(() => {
+        isBuffering = false;
+        syncRadioDockUI();
+        renderPopover();
+        showToast?.(`电台「${st.shortName}」暂时无法连接，可切换其他频道`, true);
+      });
+  }
+
+  function playStationById(stationId) {
+    const target = RADIO_STATIONS.find((s) => s.id === stationId);
+    if (!target) return;
+    prefs.stationId = target.id;
+    savePrefs();
+    enterRadioMode({ openPopover: false, uncollapse: true });
+    playCurrentStation();
+  }
+
+  function togglePlay() {
+    if (!audio) return;
+    if (!audio.paused || isBuffering) stopStream();
+    else playCurrentStation();
+  }
+
+  function stepStation(delta) {
+    const idx = RADIO_STATIONS.findIndex((s) => s.id === prefs.stationId);
+    const nextIdx = (idx + delta + RADIO_STATIONS.length) % RADIO_STATIONS.length;
+    prefs.stationId = RADIO_STATIONS[nextIdx].id;
+    savePrefs();
+    playCurrentStation();
+  }
+
+  function render() {
+    syncRadioDockUI();
+  }
+
+  // Dock button bindings
+  btnMiniRadio?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (!isRadioDock()) {
+      enterRadioMode({ openPopover: true, uncollapse: true });
+    } else {
+      togglePopover();
+    }
+  });
+
+  btnBackPod?.addEventListener("click", exitRadioMode);
+
+  miniPlayPause?.addEventListener("click", () => {
+    if (isRadioDock()) togglePlay();
+  });
+  pillPlayPause?.addEventListener("click", (e) => {
+    if (!isRadioDock()) return;
+    e.stopPropagation();
+    togglePlay();
+  });
+  miniPrev?.addEventListener("click", () => {
+    if (isRadioDock()) stepStation(-1);
+  });
+  miniNext?.addEventListener("click", () => {
+    if (isRadioDock()) stepStation(1);
+  });
+  miniClose?.addEventListener("click", () => {
+    if (isRadioDock()) stopStream();
+  });
+  miniTitle?.addEventListener("click", () => {
+    if (isRadioDock()) togglePopover();
+  });
+
+  miniRadioRow?.addEventListener("click", (e) => {
+    if (e.target.closest("[data-radio-open-pop]")) {
+      togglePopover();
       return;
     }
-    if (e.target.closest("#btn-radio-toggle")) {
-      togglePlay();
-      return;
+    const chip = e.target.closest("[data-radio-station]");
+    if (chip) {
+      const id = chip.dataset.radioStation;
+      if (id === prefs.stationId && audio && !audio.paused) stopStream();
+      else playStationById(id);
     }
-    if (e.target.closest("#btn-radio-prev")) {
-      stepStation(-1);
-      return;
-    }
-    if (e.target.closest("#btn-radio-next")) {
-      stepStation(1);
+  });
+
+  miniVolume?.addEventListener("input", () => {
+    if (!isRadioDock()) return;
+    const pct = Number(miniVolume.value);
+    prefs.volume = Math.max(0, Math.min(1, pct / 100));
+    if (audio) audio.volume = prefs.volume;
+    if (miniVolumeVal) miniVolumeVal.textContent = `${pct}%`;
+    miniVolume.style.setProperty("--vol-pct", `${pct}%`);
+    savePrefs();
+  });
+
+  btnMiniMuteToggle?.addEventListener("click", () => {
+    if (!isRadioDock() || !audio) return;
+    audio.muted = !audio.muted;
+  });
+
+  popover?.addEventListener("click", (e) => {
+    if (e.target.closest("#btn-radio-pop-close")) {
+      closePopover();
       return;
     }
     const groupBtn = e.target.closest("[data-radio-group]");
     if (groupBtn) {
       groupFilter = groupBtn.dataset.radioGroup || "all";
-      renderDrawer();
+      renderPopover();
       return;
     }
     const sleepBtn = e.target.closest("[data-radio-sleep]");
@@ -463,51 +594,57 @@ export function createRadioModule({ showToast }) {
     const stBtn = e.target.closest("[data-radio-station]");
     if (stBtn) {
       const id = stBtn.dataset.radioStation;
-      if (id === prefs.stationId && audio && !audio.paused) {
-        stopStream();
-      } else {
-        playStationById(id);
-      }
+      if (id === prefs.stationId && audio && !audio.paused) stopStream();
+      else playStationById(id);
     }
   });
 
-  drawer?.addEventListener("input", (e) => {
-    if (e.target.id === "radio-volume") {
-      const pct = Number(e.target.value);
-      prefs.volume = Math.max(0, Math.min(1, pct / 100));
-      if (audio) audio.volume = prefs.volume;
-      const valEl = document.getElementById("radio-volume-val");
-      if (valEl) valEl.textContent = `${pct}%`;
-      savePrefs();
+  document.addEventListener("click", (e) => {
+    if (
+      popover &&
+      !popover.classList.contains("hidden") &&
+      !popover.contains(e.target) &&
+      !miniBar?.contains(e.target)
+    ) {
+      closePopover();
     }
   });
 
   // 3-way mutual exclusion with Podcast & French Listening
-  document.getElementById("podcast-audio")?.addEventListener("play", () => {
-    if (audio && (!audio.paused || isBuffering)) stopStream();
+  window.addEventListener("dock-podcast-activated", () => {
+    closePopover();
+    clearSleepTimer();
+    if (audio && (!audio.paused || isBuffering)) {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+    }
+    isBuffering = false;
+    if (btnMiniRadio) btnMiniRadio.textContent = "📻 电台";
   });
+
   document.getElementById("fr-listen-audio")?.addEventListener("play", () => {
     if (audio && (!audio.paused || isBuffering)) stopStream();
   });
 
   audio?.addEventListener("playing", () => {
     isBuffering = false;
-    updatePill();
-    renderDrawer();
+    syncRadioDockUI();
+    renderPopover();
   });
   audio?.addEventListener("waiting", () => {
     isBuffering = true;
-    updatePill();
+    syncRadioDockUI();
   });
   audio?.addEventListener("pause", () => {
     isBuffering = false;
-    updatePill();
-    renderDrawer();
+    syncRadioDockUI();
+    renderPopover();
   });
 
   return {
     render,
-    toggleDrawer,
+    toggleDrawer: () => enterRadioMode({ openPopover: true, uncollapse: true }),
     playStationById,
     togglePlay,
     getStations: () => RADIO_STATIONS

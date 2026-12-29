@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png?v=2" />
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2" />
-  <link rel="stylesheet" href="styles.css?v=56" />
+  <link rel="stylesheet" href="styles.css?v=58" />
 </head>
 <body>
   <div class="app-shell">
@@ -56,10 +56,7 @@
       <button class="nav-tab" data-tab="todos" type="button">每日待办</button>
       <button class="nav-tab" data-tab="french" type="button">🇫🇷 法语</button>
       <button class="nav-tab" data-tab="games" type="button">🎁 免费游戏</button>
-      <button id="pill-radio" class="nav-tab nav-tab-radio" type="button" title="展开/收起内置无广告精选音乐电台">📻 音乐电台</button>
     </nav>
-
-    <section id="radio-drawer" class="card radio-drawer hidden" aria-label="精选无广告音乐电台"></section>
 
     <main class="main-content">
       <!-- 今日概览 -->
@@ -1130,6 +1127,9 @@
   <audio id="podcast-audio" preload="metadata"></audio>
   <audio id="radio-audio" preload="none"></audio>
 
+  <!-- 浮于播放栏上方的无广告电台选台弹窗 -->
+  <div id="radio-popover" class="radio-popover hidden" role="dialog" aria-label="精选无广告音乐电台"></div>
+
   <!-- 切页后继续播放的底部迷你播放器（液态玻璃悬浮栏） -->
   <div id="podcast-player-bar" class="podcast-player-bar" aria-label="播客迷你播放器">
     <div class="mini-dock-inner">
@@ -1172,6 +1172,8 @@
             <button id="btn-mini-transcript" class="glass-icon-btn" type="button" title="同步逐字稿" aria-label="同步逐字稿">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h12M4 18h16"/></svg>
             </button>
+            <button id="btn-mini-radio" class="glass-pill-btn glass-radio-btn" type="button" title="切换 / 选择无广告音乐电台">📻 电台</button>
+            <button id="btn-mini-back-pod" class="glass-pill-btn glass-back-pod-btn" type="button" title="切回播客播放器">🎙️ 播客</button>
             <button id="btn-player-speed" class="glass-pill-btn" type="button" title="切换播放倍速">1.0x</button>
             <div id="mini-volume-wrap" class="glass-volume-wrap">
               <button id="btn-mini-mute" class="glass-icon-btn" type="button" title="音量调节" aria-label="音量调节" aria-expanded="false">
@@ -1198,6 +1200,7 @@
           <input id="mini-seek" class="seek-slider" type="range" min="0" max="100" value="0" aria-label="迷你播放器进度" />
           <span id="mini-time-total" class="time-label">00:00</span>
         </div>
+        <div id="mini-radio-row" class="mini-radio-row" aria-label="快捷电台切换"></div>
       </div>
     </div>
   </div>
@@ -1275,6 +1278,6 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=57"></script>
+  <script type="module" src="js/app.js?v=58"></script>
 </body>
 </html>
