@@ -471,6 +471,33 @@ class TestFetchNewspaper(unittest.TestCase):
         self.assertEqual(fallback[0]["zh"], "单句译文")
         self.assertEqual(fallback[1]["zh"], "单句译文")
 
+    def test_extract_rfi_direct_audio_and_alignment_and_polish(self):
+        html = '{"sources":[{"name":"x","url":"https:\\/\\/aod-fle.akamaized.net\\/rfi\\/francais\\/audio\\/jff\\/202612\\/ep.mp3","duration":600.02}]}'
+        url, dur = fn.extract_rfi_direct_audio(html)
+        self.assertEqual(url, "https://aod-fle.akamaized.net/rfi/francais/audio/jff/202612/ep.mp3")
+        self.assertAlmostEqual(dur, 600.02, places=2)
+
+        paras = [
+            "Bonjour à toutes et à tous.",
+            "Le gouvernement annonce un accord historique.",
+        ]
+        # Speech starts at 12.0s after intro jingle
+        whisper_words = [
+            ("Bonjour", 12.0, 12.5), ("à", 12.5, 12.7), ("toutes", 12.7, 13.0),
+            ("et", 13.0, 13.2), ("à", 13.2, 13.3), ("tous", 13.3, 13.8),
+            ("Le", 20.0, 20.2), ("gouvernement", 20.2, 20.9), ("annonce", 20.9, 21.3),
+            ("un", 21.3, 21.5), ("accord", 21.5, 22.0), ("historique", 22.0, 22.8),
+        ]
+        aligned = fn.align_paragraphs_to_word_timestamps(paras, whisper_words, 600.0)
+        self.assertEqual(aligned[0]["start"], 12.0)
+        self.assertEqual(aligned[0]["end"], 13.8)
+        self.assertEqual(aligned[1]["start"], 20.0)
+        self.assertEqual(aligned[1]["end"], 22.8)
+
+        self.assertIn("RFI", fn.polish_fr_transcript_zh("RFI. 17 heures à Paris.", "射频干扰。下午5点在巴黎。"))
+        self.assertIn("《简易法语新闻》", fn.polish_fr_transcript_zh("Le Journal en français facile.", "简单法语的《华尔街日报》。"))
+        self.assertIn("行动", fn.polish_fr_transcript_zh("L'opération militaire à 3 heures.", "手术于3点进行。"))
+
 
 if __name__ == "__main__":
     unittest.main()

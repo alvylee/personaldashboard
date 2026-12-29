@@ -2481,6 +2481,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
   let transcriptOffsetSec = 0;
   let revealedZhIndices = new Set();
   let activeCueIndex = -1;
+  let userScrollPauseUntil = 0;
 
   function fmtAudioTime(sec) {
     const n = Number(sec);
@@ -2495,11 +2496,12 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     return listeningEpisodes.find((x) => x.id === activeListenId) || listeningEpisodes[0];
   }
 
-  function syncActiveTranscriptCue(currentSec) {
+  function syncActiveTranscriptCue(currentSec, { forceScroll = false } = {}) {
     const ep = getActiveListeningEpisode();
     const cues = Array.isArray(ep?.transcript) ? ep.transcript : [];
     const body = document.getElementById("fr-transcript-body");
     if (!cues.length || !body || transcriptMode === "hidden") return;
+    if (!forceScroll && listenAudio && listenAudio.dataset.epId !== ep.id) return;
 
     const adj = Number(currentSec || 0) + transcriptOffsetSec;
     let found = -1;
@@ -2511,15 +2513,19 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       }
       if (adj >= Number(c.start || 0)) found = i;
     }
-    if (found === activeCueIndex) return;
+    if (!forceScroll && found === activeCueIndex) return;
     activeCueIndex = found;
 
     const rows = body.querySelectorAll(".fr-cue");
     rows.forEach((row, idx) => row.classList.toggle("is-active", idx === found));
-    if (autoFollowTranscript && found >= 0 && rows[found]) {
+    const canScroll = autoFollowTranscript && (forceScroll || Date.now() >= userScrollPauseUntil);
+    if (canScroll && found >= 0 && rows[found]) {
       const target = rows[found];
-      const nextTop = Math.max(0, target.offsetTop - body.clientHeight * 0.35);
-      body.scrollTo({ top: nextTop, behavior: "smooth" });
+      const bodyRect = body.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      const relTop = targetRect.top - bodyRect.top + body.scrollTop;
+      const nextTop = Math.max(0, relTop - body.clientHeight * 0.32);
+      body.scrollTo({ top: nextTop, behavior: forceScroll ? "auto" : "smooth" });
     }
   }
 
@@ -2612,7 +2618,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
           <div class="fr-transcript-head">
             <div class="fr-tr-title-group">
               <strong>📜 实时同步文本</strong>
-              <span class="muted-text">共 ${cues.length} 段 · 点击任意句子跳转</span>
+              <span class="muted-text">共 ${cues.length} 段${active.transcript_aligned ? " · 🎯 音频对齐" : ""} · 点击任意句子跳转</span>
             </div>
             <div class="fr-tr-controls">
               <div class="chip-group">
@@ -2732,6 +2738,24 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     });
 
     const host = document.getElementById("french-listening-card");
+    host?.addEventListener(
+      "wheel",
+      (e) => {
+        if (e.target.closest("#fr-transcript-body")) {
+          userScrollPauseUntil = Date.now() + 4500;
+        }
+      },
+      { passive: true }
+    );
+    host?.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.target.closest("#fr-transcript-body")) {
+          userScrollPauseUntil = Date.now() + 4500;
+        }
+      },
+      { passive: true }
+    );
     host?.addEventListener("input", (e) => {
       if (e.target.id === "fr-listen-seek" && listenAudio && Number.isFinite(listenAudio.duration)) {
         listenAudio.currentTime = (Number(e.target.value) / 100) * listenAudio.duration;
@@ -2842,7 +2866,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
 
   function loadListeningEpisodes() {
     bindListeningAudio();
-    fetch(`./data/newspaper.json?t=${Math.floor(Date.now() / 300000)}`)
+    fetch(`./data/newspaper.json?t=${Date.now()}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (Array.isArray(data?.french_listening)) {

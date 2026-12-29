@@ -1820,15 +1820,209 @@ def translate_transcript_cues(
         parts = [p.strip() for p in sep_re.split(translated)] if translated else []
         if len(parts) == len(batch) and all(parts):
             for i, zh in zip(batch, parts):
-                out[i]["zh"] = zh
+                out[i]["zh"] = polish_fr_transcript_zh(out[i]["fr"], zh)
         else:
             for i in batch:
                 try:
                     zh = translate_fn(out[i]["fr"], "fr")
                 except Exception:
                     zh = ""
-                out[i]["zh"] = zh.strip() if zh and zh.strip() != out[i]["fr"] else ""
+                cleaned = zh.strip() if zh and zh.strip() != out[i]["fr"] else ""
+                out[i]["zh"] = polish_fr_transcript_zh(out[i]["fr"], cleaned)
     return out
+
+
+_WHISPER_MODEL: Any = None
+
+
+def polish_fr_transcript_zh(fr: str, zh: str) -> str:
+    """Fix frequent machine-translation mistakes in French news transcripts."""
+    if not zh:
+        return ""
+    fl = (fr or "").lower()
+    out = zh
+    if "rfi" in fl:
+        out = out.replace("射频干扰", "RFI（法国国际广播电台）")
+    if "journal en français facile" in fl:
+        out = re.sub(r"(?:简单法语|简易法语)的?《?华尔街日报》?", "《简易法语新闻》", out)
+    if "opération" in fl and not any(
+        w in fl for w in ("hôpital", "chirurg", "médecin", "patient", "clinique")
+    ):
+        out = out.replace("手术", "行动")
+    return out
+
+
+def extract_rfi_direct_audio(html_text: str) -> tuple[str, float]:
+    """Extract ad-free Akamai MP3 URL and exact duration from RFI's episode page."""
+    if not html_text:
+        return "", 0.0
+    m = re.search(
+        r'"sources"\s*:\s*\[\s*\{[^}]*?"url"\s*:\s*"(https?:\\?/\\?/aod-fle\.akamaized\.net[^"]+\.mp3)"[^}]*?"duration"\s*:\s*([0-9]+(?:\.[0-9]+)?)',
+        html_text,
+        re.IGNORECASE,
+    )
+    if not m:
+        m = re.search(
+            r'(https?:\\?/\\?/aod-fle\.akamaized\.net\\?/rfi\\?/francais\\?/audio\\?/jff\\?/[^"\'\s<>]+\.mp3)',
+            html_text,
+            re.IGNORECASE,
+        )
+        if not m:
+            return "", 0.0
+        return m.group(1).replace(r"\/", "/"), 0.0
+    return m.group(1).replace(r"\/", "/"), float(m.group(2))
+
+
+def _normalize_fr_word(word: str) -> str:
+    w = unicodedata.normalize("NFKD", str(word or "").lower())
+    w = "".join(ch for ch in w if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9]", "", w)
+
+
+def align_paragraphs_to_word_timestamps(
+    paragraphs: list[str],
+    whisper_words: list[tuple[str, float, float]],
+    duration_sec: float = 600.0,
+) -> list[dict[str, Any]]:
+    """Anchor verbatim French paragraphs to real Whisper word timestamps."""
+    import difflib
+
+    clean_paras = [str(p or "").strip() for p in paragraphs if str(p or "").strip()]
+    if not clean_paras:
+        return []
+    if not whisper_words:
+        return build_synced_transcript_cues(clean_paras, duration_sec)
+
+    ref_words: list[str] = []
+    para_spans: list[tuple[int, int]] = []
+    for p in clean_paras:
+        start_idx = len(ref_words)
+        for tok in re.split(r"[\s'’\"«».,!?;:()\-–—]+", p):
+            nw = _normalize_fr_word(tok)
+            if nw:
+                ref_words.append(nw)
+        para_spans.append((start_idx, len(ref_words)))
+
+    hyp_words: list[str] = []
+    hyp_times: list[tuple[float, float]] = []
+    for w, st, en in whisper_words:
+        nw = _normalize_fr_word(w)
+        if nw:
+            hyp_words.append(nw)
+            hyp_times.append((float(st), float(en)))
+
+    if not ref_words or not hyp_words:
+        return build_synced_transcript_cues(clean_paras, duration_sec)
+
+    matcher = difflib.SequenceMatcher(None, ref_words, hyp_words, autojunk=False)
+    anchors: list[tuple[float, float] | None] = [None] * len(ref_words)
+    matched_count = 0
+    for block in matcher.get_matching_blocks():
+        for offset in range(block.size):
+            anchors[block.a + offset] = hyp_times[block.b + offset]
+            matched_count += 1
+
+    if matched_count / max(1, len(ref_words)) < 0.15:
+        return build_synced_transcript_cues(clean_paras, duration_sec)
+
+    # Linearly interpolate unmatched words between nearest matched anchors
+    dur_cap = max(10.0, float(duration_sec))
+    known_indices = [i for i, a in enumerate(anchors) if a is not None]
+    filled: list[tuple[float, float]] = [(0.0, 0.0)] * len(ref_words)
+    for i in range(len(ref_words)):
+        if anchors[i] is not None:
+            filled[i] = anchors[i]  # type: ignore[assignment]
+            continue
+        left = next((k for k in reversed(known_indices) if k < i), None)
+        right = next((k for k in known_indices if k > i), None)
+        if left is not None and right is not None:
+            ratio = (i - left) / float(right - left)
+            ls, le = anchors[left]  # type: ignore[misc]
+            rs, re_ = anchors[right]  # type: ignore[misc]
+            t = ls + ratio * (rs - ls)
+            filled[i] = (t, min(dur_cap, t + 0.25))
+        elif left is not None:
+            _, le = anchors[left]  # type: ignore[misc]
+            filled[i] = (min(dur_cap, le), min(dur_cap, le + 0.25))
+        elif right is not None:
+            rs, _ = anchors[right]  # type: ignore[misc]
+            filled[i] = (max(0.0, rs - 0.25), max(0.0, rs))
+
+    cues: list[dict[str, Any]] = []
+    prev_start = 0.0
+    for p, (si, ei) in zip(clean_paras, para_spans):
+        if ei <= si:
+            st, en = prev_start, min(dur_cap, prev_start + 1.0)
+        else:
+            st = max(0.0, filled[si][0])
+            en = max(st + 0.4, min(dur_cap, filled[ei - 1][1]))
+        if st < prev_start:
+            st = prev_start
+            en = max(st + 0.4, en)
+        prev_start = st
+        cues.append({"start": round(st, 1), "end": round(en, 1), "fr": p})
+    return cues
+
+
+def align_rfi_episode_audio(
+    audio_url: str,
+    paragraphs: list[str],
+    duration_sec: float = 600.0,
+) -> tuple[list[dict[str, Any]], bool]:
+    """Download RFI MP3 and run faster-whisper tiny to align transcript paragraphs."""
+    global _WHISPER_MODEL
+    if not audio_url or not paragraphs:
+        return build_synced_transcript_cues(paragraphs, duration_sec), False
+    import tempfile
+
+    tmp_path = ""
+    try:
+        from faster_whisper import WhisperModel
+
+        if _WHISPER_MODEL is None:
+            _WHISPER_MODEL = WhisperModel("tiny", device="cpu", compute_type="int8")
+
+        with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tf:
+            tmp_path = tf.name
+        if requests is not None:
+            resp = requests.get(
+                audio_url,
+                headers={"User-Agent": DEFAULT_USER_AGENT},
+                timeout=30,
+                stream=True,
+            )
+            resp.raise_for_status()
+            with open(tmp_path, "wb") as out_f:
+                for chunk in resp.iter_content(chunk_size=65536):
+                    if chunk:
+                        out_f.write(chunk)
+        else:
+            req = urllib.request.Request(audio_url, headers={"User-Agent": DEFAULT_USER_AGENT})
+            with urllib.request.urlopen(req, timeout=30) as r, open(tmp_path, "wb") as out_f:
+                out_f.write(r.read())
+
+        segments, _ = _WHISPER_MODEL.transcribe(
+            tmp_path,
+            language="fr",
+            beam_size=1,
+            vad_filter=True,
+            word_timestamps=True,
+        )
+        words: list[tuple[str, float, float]] = []
+        for seg in segments:
+            for w in (seg.words or []):
+                words.append((w.word, float(w.start), float(w.end)))
+        cues = align_paragraphs_to_word_timestamps(paragraphs, words, duration_sec)
+        return cues, len(words) > 20
+    except Exception as exc:
+        print(f"[newspaper] RFI_ALIGN fallback: {exc}")
+        return build_synced_transcript_cues(paragraphs, duration_sec), False
+    finally:
+        if tmp_path and os.path.exists(tmp_path):
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
 
 
 def fetch_french_listening(
@@ -1837,7 +2031,7 @@ def fetch_french_listening(
     translate_fetcher: Callable[[str, str], str] | None = None,
     existing_listening: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Best-effort fetch of daily slow French news audio feeds + RFI transcripts."""
+    """Best-effort fetch of daily slow French news audio feeds + aligned RFI transcripts."""
     cache = translate_cache if translate_cache is not None else {}
     prev_by_id = {
         str(x["id"]): x
@@ -1857,19 +2051,48 @@ def fetch_french_listening(
                 if cfg["id"] == "rfi-jff":
                     for ep in eps:
                         prev_ep = prev_by_id.get(ep["id"])
-                        if prev_ep and isinstance(prev_ep.get("transcript"), list) and prev_ep["transcript"]:
+                        if (
+                            prev_ep
+                            and prev_ep.get("transcript_aligned") is True
+                            and "akamaized.net" in str(prev_ep.get("audio_url") or "")
+                            and isinstance(prev_ep.get("transcript"), list)
+                            and prev_ep["transcript"]
+                        ):
+                            ep["audio_url"] = prev_ep["audio_url"]
+                            ep["duration"] = prev_ep.get("duration") or ep.get("duration")
                             ep["transcript"] = prev_ep["transcript"]
+                            ep["transcript_aligned"] = True
                             continue
                         if not ep.get("page_url"):
                             continue
                         try:
                             page_html = fetch_text(ep["page_url"], timeout=12, max_bytes=524288)
+                            direct_url, direct_dur = extract_rfi_direct_audio(page_html)
+                            dur_sec = _parse_duration_to_seconds(ep.get("duration", ""), 600.0)
+                            if direct_url:
+                                ep["audio_url"] = direct_url
+                            if direct_dur > 10.0:
+                                dur_sec = direct_dur
+                                ep["duration"] = _normalize_duration_label(str(int(round(direct_dur))))
                             paras = extract_rfi_transcript_paragraphs(page_html)
                             if paras:
-                                dur_sec = _parse_duration_to_seconds(ep.get("duration", ""), 600.0)
-                                cues = build_synced_transcript_cues(paras, dur_sec)
-                                ep["transcript"] = translate_transcript_cues(cues, t_fn)
-                                print(f"[newspaper] RFI_TRANSCRIPT OK {ep['id']}: {len(ep['transcript'])} cues")
+                                cues, aligned = align_rfi_episode_audio(ep["audio_url"], paras, dur_sec)
+                                prev_zh_map = {
+                                    str(c.get("fr", "")): str(c.get("zh", ""))
+                                    for c in (prev_ep.get("transcript") or [])
+                                    if isinstance(c, dict) and c.get("fr") and c.get("zh")
+                                } if prev_ep else {}
+                                if prev_zh_map and all(c["fr"] in prev_zh_map for c in cues):
+                                    for c in cues:
+                                        c["zh"] = polish_fr_transcript_zh(c["fr"], prev_zh_map[c["fr"]])
+                                    ep["transcript"] = cues
+                                else:
+                                    ep["transcript"] = translate_transcript_cues(cues, t_fn)
+                                ep["transcript_aligned"] = aligned
+                                print(
+                                    f"[newspaper] RFI_ALIGN {'OK' if aligned else 'FALLBACK'} "
+                                    f"{ep['id']}: {len(ep['transcript'])} cues (direct={'yes' if direct_url else 'no'})"
+                                )
                         except Exception as exc:
                             print(f"[newspaper] RFI_TRANSCRIPT FAIL {ep['id']}: {exc}")
                 collected.extend(eps)
