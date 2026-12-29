@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T20:48:26+08:00",
+  "generated_at": "2026-12-30T06:16:11+08:00",
   "is_seed": false,
   "counts": {
     "active": 38,
@@ -31,20 +31,6 @@
   ],
   "items": [
     {
-      "id": "88f7cfb86f74",
-      "title": "Alien: Isolation",
-      "platform": "epic",
-      "platform_label": "Epic Games",
-      "status": "active",
-      "original_price": "$39.99",
-      "url": "https://store.epicgames.com/zh-CN/p/alien-isolation",
-      "image_url": "https://cdn1.epicgames.com/df37f065c3f14eadbf011177396e2966/offer/EGS_AlienIsolation_CreativeAssembly_S5-1920x1080-1cf3b9a86adcefeebf903451b1b3fb49.jpg",
-      "description": "Epic Games Store is back with another giveaway! Claim Alien: Isolation for free and keep it forever on your Epic Games Store library! Alien: Isolation is a single-player survival horror game developed by Creative Assembl",
-      "start_at": "2026-12-29T00:00:00+08:00",
-      "end_at": "2026-12-30T00:00:00+08:00",
-      "source": "Epic Games 官方"
-    },
-    {
       "id": "99d0f3dd0e4d",
       "title": "The Seven Enchantments",
       "platform": "epic",
@@ -57,6 +43,20 @@
       "start_at": "2026-12-26T01:02:30+08:00",
       "end_at": "2026-12-30T07:59:00+08:00",
       "source": "GamerPower"
+    },
+    {
+      "id": "bca7194164ca",
+      "title": "The Survivalists",
+      "platform": "epic",
+      "platform_label": "Epic Games",
+      "status": "active",
+      "original_price": "$24.99",
+      "url": "https://store.epicgames.com/zh-CN/p/the-survivalists-a43bfc",
+      "image_url": "https://cdn1.epicgames.com/spt-assets/461d258b51204df48ff688cd5a1dcf76/the-survivalists-fldzj.png",
+      "description": "The Survivalists is a co-op survival adventure from the makers of The Escapists, and it's free on the Epic Games Store for 24 hours. Explore a procedurally generated island, build a base, craft tools and train monkeys to",
+      "start_at": "2026-12-30T00:00:00+08:00",
+      "end_at": "2026-12-31T00:00:00+08:00",
+      "source": "Epic Games 官方"
     },
     {
       "id": "764bfa629156",
@@ -563,8 +563,8 @@
       "source": "GamerPower"
     },
     {
-      "id": "6ce62dc37a58",
-      "title": "Mystery Game 14 - Holiday Sale 2026",
+      "id": "5390e320d195",
+      "title": "Mystery Game 15 - Holiday Sale 2026",
       "platform": "epic",
       "platform_label": "Epic Games",
       "status": "upcoming",
@@ -572,8 +572,8 @@
       "url": "https://store.epicgames.com/zh-CN/free-games",
       "image_url": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
       "description": "即将限时免费（敬请期待）",
-      "start_at": "2026-12-30T00:00:00+08:00",
-      "end_at": "2026-12-31T00:00:00+08:00",
+      "start_at": "2026-12-31T00:00:00+08:00",
+      "end_at": "2027-01-01T00:00:00+08:00",
       "source": "Epic Games 官方"
     }
   ]
