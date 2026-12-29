@@ -1,6 +1,6 @@
 {
   "is_sample": false,
-  "generated_at": "2026-12-29T05:10:28+08:00",
+  "generated_at": "2026-12-29T12:25:16+08:00",
   "editions": [
     {
       "id": "2026-12-29-morning",
@@ -8,13 +8,13 @@
       "vol": "VOL. I · NO. 002",
       "date_en": "TUESDAY, DECEMBER 29, 2026",
       "date_zh": "2026年12月29日 星期二 · 早报",
-      "edition_time": "05:10 CST",
+      "edition_time": "12:25 CST",
       "outlet_count": 42,
       "briefing": [
         {
           "tag": "GLOBAL · 国际头条",
-          "en": "Live Updates: Trump Claims U.S. Faced ‘Direct’ Threat While Warning Cuba’s Leaders",
-          "zh": "实时追踪：特朗普声称美国面临“直接”威胁，同时警告古巴领导人"
+          "en": "Live: UN Security Council to hold emergency meeting on US strikes on Cuba",
+          "zh": "直播：联合国安理会将就美国袭击古巴问题召开紧急会议"
         },
         {
           "tag": "CANADA & FR · 加拿大与法语区",
@@ -23,50 +23,50 @@
         },
         {
           "tag": "BUSINESS & TECH · 财经与科技",
-          "en": "'Fireball' meteor shower to end the year and start 2027",
-          "zh": "“火球”流星雨将于今年结束并于 2027 年开始"
+          "en": "VR glasses, new Xbox and 116-inch TVs - five gadgets to look out for in 2027",
+          "zh": "VR 眼镜、新款 Xbox 和 116 英寸电视 - 2027 年值得关注的五款小玩意"
         }
       ],
       "lead": {
-        "id": "np-153a2270f38e",
-        "section": "world",
-        "region": "US",
-        "source": "New York Times",
-        "published_label": "6m ago",
+        "id": "np-ce440968a9a5",
+        "section": "europe",
+        "region": "FR",
+        "source": "France 24",
+        "published_label": "1h ago",
         "lang": "en",
-        "title": "Live Updates: Trump Claims U.S. Faced ‘Direct’ Threat While Warning Cuba’s Leaders",
-        "title_zh": "实时追踪：特朗普声称美国面临“直接”威胁，同时警告古巴领导人",
-        "summary": "The U.S. strikes on a Cuban military installation were a dramatic escalation of President Trump’s campaign to bring down the Communist government. Cuba said it posed no danger and vowed to defend its sovereignty.",
-        "summary_zh": "美国对古巴军事设施的袭击是特朗普总统推翻共产党政府的行动的急剧升级。古巴表示，这不构成危险，并誓言捍卫其主权。",
-        "url": "https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military",
-        "kicker": "WORLD · LEAD DISPATCH",
-        "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/28int-cuba-live-promo330p-fmgt/28int-cuba-live-promo330p-fmgt-mediumSquareAt3X.jpg",
-        "image_caption_en": "Photo: New York Times",
-        "image_caption_zh": "配图：New York Times",
+        "title": "Live: UN Security Council to hold emergency meeting on US strikes on Cuba",
+        "title_zh": "直播：联合国安理会将就美国袭击古巴问题召开紧急会议",
+        "summary": "An emergency UN Security Council meeting over the US strikes on Cuba ordered by President Donald Trump will take place on Tuesday morning, the Russian Mission to the United Nations said. World leaders have urged Trump to avoid future strikes on the island nation, with protests taking place in cities across the globe. Follow our liveblog for the latest updates.",
+        "summary_zh": "俄罗斯驻联合国代表团表示，联合国安理会将于周二上午就唐纳德·特朗普总统下令的美国对古巴的袭击召开紧急会议。世界领导人敦促特朗普避免未来对这个岛国发动袭击，全球各地的城市都在发生抗议活动。关注我们的实时博客以获取最新更新。",
+        "url": "https://www.france24.com/en/americas/20261229-live-un-security-council-to-hold-emergency-meeting-on-us-strikes-on-cuba",
+        "kicker": "EUROPE · DISPATCH",
+        "image_url": "https://s.france24.com/media/display/b5ada4a4-0320-11f2-b178-c96e65c7c051/w:1024/p:16x9/2026-12-28T183150Z-1531298667-RC25HPA6URBJ-RTRMADP-3-CUBA-CRISIS-BRITAIN.jpg",
+        "image_caption_en": "Photo: France 24",
+        "image_caption_zh": "配图：France 24",
         "perspectives": [
           {
-            "source": "France 24",
+            "source": "France 24 (FR)",
             "region": "FR",
-            "angle_zh": "特朗普称古巴拥有“令人难以置信的先进”武器",
-            "url": "https://www.france24.com/en/video/20261228-trump-says-cuba-had-unbelievably-sophisticated-weapons"
-          },
-          {
-            "source": "The Atlantic",
-            "region": "US",
-            "angle_zh": "特朗普为什么现在袭击古巴？",
-            "url": "https://www.theatlantic.com/ideas/2026/12/five-explanations-what-trump-just-did-cuba/689983/?utm_source=feed"
+            "angle_zh": "古巴现场：该岛面临美国新一轮袭击的威胁",
+            "url": "https://www.france24.com/fr/am%C3%A9riques/20261229-cuba-en-direct-sous-la-menace-nouvelles-frappes-americaines-etats-unis-europe-donald-trump-condamnation-onu"
           },
           {
             "source": "CNA",
             "region": "SG",
-            "angle_zh": "特朗普下令连夜袭击哈瓦那后称古巴对美国构成“直接威胁”",
-            "url": "https://www.channelnewsasia.com/world/trump-calls-cuba-direct-threat-us-after-ordering-overnight-attacks-havana-6739996"
+            "angle_zh": "欧洲数千人集会反对美国袭击古巴",
+            "url": "https://www.channelnewsasia.com/world/europe-demonstrators-protest-us-cuba-strikes-6740446"
+          },
+          {
+            "source": "Al Jazeera",
+            "region": "ME",
+            "angle_zh": "亚洲股市攀升，摆脱美国打击古巴的影响",
+            "url": "https://www.aljazeera.com/economy/2026/12/29/asias-stock-markets-climb-shrugging-off-us-strikes-on-cuba?traffic_source=rss"
           },
           {
             "source": "CBC World",
             "region": "CA",
-            "angle_zh": "特朗普称美国对古巴进行了“精确打击”",
-            "url": "https://www.cbc.ca/news/world/trump-us-cuba-9.7475509?cmp=rss"
+            "angle_zh": "美国袭击古巴后，世界各地的抗议者走上街头",
+            "url": "https://www.cbc.ca/player/play/9.7476113?cmp=rss"
           }
         ]
       },
@@ -75,8 +75,8 @@
           "id": "np-d0e912afc75b",
           "section": "americas",
           "region": "CA",
-          "source": "CBC News",
-          "published_label": "1h ago",
+          "source": "CBC World",
+          "published_label": "9h ago",
           "lang": "en",
           "title": "Putin apologizes to Finland president for Russian missile incursion, blames technical fault",
           "title_zh": "普京就俄罗斯导弹入侵向芬兰总统道歉，归咎于技术故障",
@@ -85,32 +85,15 @@
           "url": "https://www.cbc.ca/news/world/russia-putin-russian-cruise-missile-finland-9.7475785?cmp=rss",
           "kicker": "AMERICAS & CANADA · DISPATCH",
           "image_url": "https://i.cbc.ca/ais/d52789cd-c532-4721-bf53-4917176be459,1798482954496/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C519%2C6144%2C3456%29%3B",
-          "image_caption_en": "Photo: CBC News — A man speaks as he stands behind a podium and next to three blue flags.",
-          "image_caption_zh": "配图：CBC News"
-        },
-        {
-          "id": "np-2aeb3cfdf430",
-          "section": "europe",
-          "region": "FR",
-          "source": "France 24",
-          "published_label": "4h ago",
-          "lang": "en",
-          "title": "Russian strikes on Ukraine kill at least 4, cut power in Kyiv ahead of planned holiday ceasefire",
-          "title_zh": "俄罗斯对乌克兰的袭击造成至少4人死亡，并在计划的假期停火之前切断了基辅的电力",
-          "summary": "Russian strikes on Ukraine killed at least four people and caused blackouts in the capital Kyiv, officials said Monday, ahead of the second of three planned holiday truces. Ukrainian President Volodymyr Zelensky warned that intelligence reports showed that Moscow was preparing \"a new massive strike\" later this week.",
-          "summary_zh": "官员们周一表示，在计划中的三个假期休战中的第二个之前，俄罗斯对乌克兰的袭击造成至少四人死亡，并导致首都基辅停电。乌克兰总统泽伦斯基警告说，情报报告显示莫斯科正在准备本周晚些时候“新的大规模袭击”。",
-          "url": "https://www.france24.com/en/europe/20261228-russian-strikes-ukraine-kill-at-least-4-cut-power-kyiv-ahead-planned-holiday-ceasefire",
-          "kicker": "EUROPE · DISPATCH",
-          "image_url": "https://s.france24.com/media/display/e14eaade-02dc-11f2-a311-dda51d11c6f2/w:1024/p:16x9/2026-12-28T090048Z-845741603-RC2VGPABZ0CK-RTRMADP-3-UKRAINE-CRISIS-ATTACK-KYIV.jpg",
-          "image_caption_en": "Photo: France 24",
-          "image_caption_zh": "配图：France 24"
+          "image_caption_en": "Photo: CBC World — A man speaks as he stands behind a podium and next to three blue flags.",
+          "image_caption_zh": "配图：CBC World"
         },
         {
           "id": "np-47b10329d22b",
           "section": "world",
           "region": "US",
           "source": "New York Times",
-          "published_label": "7h ago",
+          "published_label": "15h ago",
           "lang": "en",
           "title": "Bangladesh’s Former Leader Sheikh Hasina Attempts Return From Exile, Her Party Says",
           "title_zh": "孟加拉国前领导人谢赫哈西娜试图从流亡中返回，她的政党称",
@@ -121,47 +104,48 @@
           "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/28int-bangladesh-hasina-clmz/28int-bangladesh-hasina-clmz-mediumSquareAt3X.jpg",
           "image_caption_en": "Photo: New York Times",
           "image_caption_zh": "配图：New York Times"
+        },
+        {
+          "id": "np-2aeb3cfdf430",
+          "section": "europe",
+          "region": "FR",
+          "source": "France 24",
+          "published_label": "11h ago",
+          "lang": "en",
+          "title": "Russian strikes on Ukraine kill at least 4, cut power in Kyiv ahead of planned holiday ceasefire",
+          "title_zh": "俄罗斯对乌克兰的袭击造成至少4人死亡，并在计划的假期停火之前切断了基辅的电力",
+          "summary": "Russian strikes on Ukraine killed at least four people and caused blackouts in the capital Kyiv, officials said Monday, ahead of the second of three planned holiday truces. Ukrainian President Volodymyr Zelensky warned that intelligence reports showed that Moscow was preparing \"a new massive strike\" later this week.",
+          "summary_zh": "官员们周一表示，在计划中的三个假期休战中的第二个之前，俄罗斯对乌克兰的袭击造成至少四人死亡，并导致首都基辅停电。乌克兰总统泽伦斯基警告说，情报报告显示莫斯科正在准备本周晚些时候“新的大规模袭击”。",
+          "url": "https://www.france24.com/en/europe/20261228-russian-strikes-ukraine-kill-at-least-4-cut-power-kyiv-ahead-planned-holiday-ceasefire",
+          "kicker": "EUROPE · DISPATCH",
+          "image_url": "https://s.france24.com/media/display/e14eaade-02dc-11f2-a311-dda51d11c6f2/w:1024/p:16x9/2026-12-28T090048Z-845741603-RC2VGPABZ0CK-RTRMADP-3-UKRAINE-CRISIS-ATTACK-KYIV.jpg",
+          "image_caption_en": "Photo: France 24",
+          "image_caption_zh": "配图：France 24"
         }
       ],
       "world_wire": [
         {
-          "id": "np-96e20c08b630",
-          "section": "world",
-          "region": "UK",
-          "source": "BBC World",
-          "published_label": "12h ago",
-          "lang": "en",
-          "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
-          "title_zh": "特朗普表示他不会签署严格限制人工智能芯片出口的法案",
-          "summary": "Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.",
-          "summary_zh": "唐纳德·特朗普表示，该法案将损害美国与中国的关系，但他仍将允许该法案在没有他签署的情况下继续推进。",
-          "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
-          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/200f/live/e2ddc060-0241-11f2-8b00-e3013bf1b2ff.jpg",
-          "image_caption_en": "Photo: BBC World",
-          "image_caption_zh": "配图：BBC World"
-        },
-        {
-          "id": "np-4eb66b249b55",
-          "section": "world",
-          "region": "US",
-          "source": "NPR World",
-          "published_label": "14h ago",
-          "lang": "en",
-          "title": "Singapore charges Megaspeed over alleged illegal transfers of Nvidia AI chips",
-          "title_zh": "新加坡指控 Megaspeed 涉嫌非法转让 Nvidia 人工智能芯片",
-          "summary": "Megaspeed International, which is at the center of a U.S. investigation involving Nvidia, was charged Monday in Singapore with alleged fraudulent purchases and transfers of servers containing Nvidia chips.",
-          "summary_zh": "Megaspeed International 是美国涉及 Nvidia 调查的中心，周一在新加坡被指控涉嫌欺诈性购买和转让包含 Nvidia 芯片的服务器。",
-          "url": "https://www.npr.org/2026/12/28/nx-s1-6093808/singapore-megaspeed-nvidia-chips",
-          "image_url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/7080x4720+0+0/resize/7080x4720!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F6a%2Fee%2F326c196c4ad1b8f805d3e0e1574d%2Fap26362094993359.jpg",
-          "image_caption_en": "Photo: NPR World — Sreenivasan Narayanan, center, a lawyer representing Megaspeed International, makes his way past members of the media at the State Courts,…",
-          "image_caption_zh": "配图：NPR World"
+          "id": "np-53a360e7a083",
+          "section": "asia",
+          "region": "FR",
+          "source": "RFI 中文",
+          "published_label": "6h ago",
+          "lang": "zh",
+          "title": "美国将中国芯片巨头长鑫存储移出涉军企业名单",
+          "title_zh": "美国将中国芯片巨头长鑫存储移出涉军企业名单",
+          "summary": "美国国防部周一（12月28日）宣布，将中国存储芯片制造商长鑫存储移出涉嫌协助中国军方的企业名单。正值华盛顿寻求进一步收紧对华先进技术限制之际，这一决定对这家中国领先的芯片制造商而言是一个积极的信号。",
+          "summary_zh": "美国国防部周一（12月28日）宣布，将中国存储芯片制造商长鑫存储移出涉嫌协助中国军方的企业名单。正值华盛顿寻求进一步收紧对华先进技术限制之际，这一决定对这家中国领先的芯片制造商而言是一个积极的信号。",
+          "url": "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261228-%E7%BE%8E%E5%9B%BD%E5%B0%86%E4%B8%AD%E5%9B%BD%E8%8A%AF%E7%89%87%E5%B7%A8%E5%A4%B4%E9%95%BF%E9%91%AB%E5%AD%98%E5%82%A8%E7%A7%BB%E5%87%BA%E6%B6%89%E5%86%9B%E4%BC%81%E4%B8%9A%E5%90%8D%E5%8D%95",
+          "image_url": "https://s.rfi.fr/media/display/84d0cfa6-0306-11f2-a5b1-216aed18483f/w:1024/p:16x9/2026-12-16T125005Z-504296395-RC2HNMA8SXFA-RTRMADP-3-SOUTHKOREA-CHINA-ESPIONAGE.jpg",
+          "image_caption_en": "Photo: RFI 中文",
+          "image_caption_zh": "配图：RFI 中文"
         },
         {
           "id": "np-d847c2c510d9",
           "section": "world",
           "region": "US",
           "source": "New York Times",
-          "published_label": "5h ago",
+          "published_label": "6h ago",
           "lang": "en",
           "title": "Attacks on Arab Citizens by Israeli Protesters Create Climate of Fear",
           "title_zh": "以色列抗议者袭击阿拉伯公民造成恐惧气氛",
@@ -173,69 +157,97 @@
           "image_caption_zh": "配图：New York Times"
         },
         {
-          "id": "np-347b7efb064d",
+          "id": "np-a99761e0297b",
+          "section": "asia",
+          "region": "APAC",
+          "source": "BBC 中文",
+          "published_label": "1d ago",
+          "lang": "zh",
+          "title": "特朗普稱不會簽署晶片出口管制法案「免損中美關係」",
+          "title_zh": "特朗普称不会簽署芯片出口管制法案「免損中美关係」",
+          "summary": "美國總統唐納德·特朗普（Donald Trump；川普）表示，他不會簽署一項將進一步收緊人工智能（artificial intelligence, AI；人工智慧）晶片（芯片）出口限制的法案，稱這項法案「沒有必要」，並認為它將對美中關係造成「嚴重損害」。 他補充說，他將允許這項法案在沒有他簽署的情況下繼續推進。 特朗普星期日（12月27日）的聲明推翻了他本星期較早前的立場。當時他表示，將簽署國會在12月通過的這項法案。 《出口管制現代化法案》（Export Controls Modernization Act）獲國會一致通過。國會議員表示，這項法案將有助保障國家安全和美國科技產業。",
+          "summary_zh": "美国总统唐納德·特朗普（Donald Trump；特朗普）表示，他不会簽署一項將进一步收緊人工智能（artificial intelligence, AI；人工智慧）芯片（芯片）出口限制的法案，称这項法案「沒有必要」，並認为它將对美中关係造成「嚴重損害」。 他補充说，他將允許这項法案在沒有他簽署的情況下繼續推进。 特朗普星期日（12月27日）的聲明推翻了他本星期較早前的立场。當时他表示，將簽署国会在12月通過的这項法案。 《出口管制現代化法案》（Export Controls Modernization Act）獲国会一致通過。国会议員表示，这項法案將有助保障国家安全和美国科技产业。",
+          "url": "https://www.bbc.com/zhongwen/articles/cvj665w798g7o/trad?at_medium=RSS&at_campaign=rss",
+          "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/200f/live/e2ddc060-0241-11f2-8b00-e3013bf1b2ff.jpg",
+          "image_caption_en": "Photo: BBC 中文",
+          "image_caption_zh": "配图：BBC 中文",
+          "paragraphs": [
+            "美國總統唐納德·特朗普（Donald Trump；川普）表示，他不會簽署一項將進一步收緊人工智能（artificial intelligence, AI；人工智慧）晶片（芯片）出口限制的法案，稱這項法案「沒有必要」，並認為它將對美中關係造成「嚴重損害」。",
+            "他補充說，他將允許這項法案在沒有他簽署的情況下繼續推進。",
+            "特朗普星期日（12月27日）的聲明推翻了他本星期較早前的立場。當時他表示，將簽署國會在12月通過的這項法案。",
+            "《出口管制現代化法案》（Export Controls Modernization Act）獲國會一致通過。國會議員表示，這項法案將有助保障國家安全和美國科技產業。"
+          ],
+          "paragraphs_zh": [
+            "美国总统唐納德·特朗普（Donald Trump；特朗普）表示，他不会簽署一項將进一步收緊人工智能（artificial intelligence, AI；人工智慧）芯片（芯片）出口限制的法案，称这項法案「沒有必要」，並認为它將对美中关係造成「嚴重損害」。",
+            "他補充说，他將允許这項法案在沒有他簽署的情況下繼續推进。",
+            "特朗普星期日（12月27日）的聲明推翻了他本星期較早前的立场。當时他表示，將簽署国会在12月通過的这項法案。",
+            "《出口管制現代化法案》（Export Controls Modernization Act）獲国会一致通過。国会议員表示，这項法案將有助保障国家安全和美国科技产业。"
+          ]
+        },
+        {
+          "id": "np-8ce9b168c871",
+          "section": "europe",
+          "region": "FR",
+          "source": "France 24",
+          "published_label": "3h ago",
+          "lang": "en",
+          "title": "Death toll in Gaza Strip reaches 75,000, health ministry says",
+          "title_zh": "卫生部称加沙地带死亡人数达75,000人",
+          "summary": "Gaza's health ministry said Monday that the territory's death toll has reached 75,000, more than a year after a US-brokered ceasefire took effect. Thousands more people remain missing beneath the rubble, while continued Israeli strikes have killed at least 1,849 Palestinians since the truce began.",
+          "summary_zh": "加沙卫生部周一表示，在美国斡旋的停火生效一年多后，该地区的死亡人数已达到 75,000 人。仍有数千人在废墟下失踪，而自停战开始以来，以色列持续发动的袭击已造成至少 1,849 名巴勒斯坦人死亡。",
+          "url": "https://www.france24.com/en/middle-east/20261229-death-toll-in-gaza-strip-reaches-75-000-health-ministry-says",
+          "image_url": "https://s.france24.com/media/display/39ac2aee-0300-11f2-94ef-c96e65c7c051/w:1024/p:16x9/1e6ffd39d0a1473af35ae1b1ec7af081fef9b039.jpg",
+          "image_caption_en": "Photo: France 24",
+          "image_caption_zh": "配图：France 24"
+        },
+        {
+          "id": "np-740570f5a85b",
+          "section": "asia",
+          "region": "SG",
+          "source": "CNA Asia",
+          "published_label": "1h ago",
+          "lang": "en",
+          "title": "UMNO president Zahid not returning as DPM, offered role as minister in Prime Minister’s Department: Anwar",
+          "title_zh": "安华：巫统主席阿末扎希不会以副总理身份回归，而是担任首相署部长",
+          "summary": "UMNO president Ahmad Zahid Hamidi will have to take a fresh oath of office if he accepts the offer, as his previous resignation was accepted more than a week ago, says Prime Minister Anwar Ibrahim.",
+          "summary_zh": "总理安瓦尔·易卜拉欣表示，巫统主席艾哈迈德·扎希德·哈米迪如果接受这一提议，就必须重新宣誓就职，因为他的辞呈已在一周多前被接受。",
+          "url": "https://www.channelnewsasia.com/asia/malaysia-anwar-zahid-dpm-umno-6740501",
+          "image_url": "https://dam.mediacorp.sg/image/upload/s--Utd-oFLQ--/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/29/anwar-ibrahim_ipoh_facebook.jpeg?itok=Fld6o-Th",
+          "image_caption_en": "Photo: CNA Asia",
+          "image_caption_zh": "配图：CNA Asia"
+        },
+        {
+          "id": "np-66edbcce4287",
           "section": "americas",
           "region": "CA",
           "source": "CBC News",
-          "published_label": "5h ago",
+          "published_label": "2h ago",
           "lang": "en",
-          "title": "Canadian musician Donnie Walsh, Downchild co-founder who inspired the Blues Brothers, dead at 79",
-          "title_zh": "加拿大音乐家唐尼·沃尔什 (Donnie Walsh) 去世，享年 79 岁，Downchild 联合创始人，布鲁斯兄弟 (Blues Brothers) 的灵感来源",
-          "summary": "Canadian musician Donnie Walsh, the co-founder and longtime leader of the Downchild Blues Band, has died at 79. Walsh, an Order of Canada appointee, won two Juno Awards with Downchild and was instrumental in the creation of the comedy music duo the Blues Brothers.",
-          "summary_zh": "加拿大音乐家唐尼·沃尔什 (Donnie Walsh) 是 Downchild 布鲁斯乐队 (Downchild Blues Band) 的联合创始人和长期领导者，现已去世，享年 79 岁。沃尔什 (Downchild Blues Band) 获加拿大勋章任命，曾凭借 Downchild 乐队荣获两项朱诺奖，并在喜剧音乐二人组 Blues Brothers 的创作中发挥了重要作用。",
-          "url": "https://www.cbc.ca/news/entertainment/donnie-walsh-dies-at-79-9.7475603?cmp=rss",
-          "image_url": "https://i.cbc.ca/ais/4fdaac07-23f1-411a-9a91-c972b29bfdec,1798471394140/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C126%2C2400%2C1350%29%3B",
-          "image_caption_en": "Photo: CBC News — A man playing a guitar.",
+          "title": "Schultz scores hat trick as Canada wins 8-1 over Latvia at world junior hockey championship",
+          "title_zh": "世界青少年曲棍球锦标赛加拿大队8-1战胜拉脱维亚队 舒尔茨上演帽子戏法",
+          "summary": "Maddox Schultz scored three times and added an assist as Canada trounced Latvia 8-1 at the world junior hockey championship Monday.",
+          "summary_zh": "马多克斯·舒尔茨 (Maddox Schultz) 在周一的世界青少年曲棍球锦标赛上打进三球并贡献一次助攻，帮助加拿大以 8-1 击败拉脱维亚。",
+          "url": "https://www.cbc.ca/news/canada/edmonton/canada-latvia-world-junior-hockey-schultz-9.7475887?cmp=rss",
+          "image_url": "https://i.cbc.ca/ais/351381ea-7131-4681-a968-134a12152c15,1798509010071/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C333%2C6500%2C3656%29%3B",
+          "image_caption_en": "Photo: CBC News — Two hockey players in red jerseys celebrate a goal.",
           "image_caption_zh": "配图：CBC News"
-        },
-        {
-          "id": "np-ed0b6903f9f1",
-          "section": "europe",
-          "region": "EU",
-          "source": "Euronews",
-          "published_label": "1h ago",
-          "lang": "en",
-          "title": "Kashmir hit by heaviest snowfall in a decade, disrupting travel",
-          "title_zh": "克什米尔遭遇十年来最严重降雪，交通中断",
-          "summary": "Heavy snowfall in Srinagar, Indian-administered Kashmir, damaged vehicles and a houseboat, disrupted power and left tourists and residents stranded.",
-          "summary_zh": "印控克什米尔斯利那加降大雪，车辆和船屋受损，电力中断，游客和居民陷入困境。",
-          "url": "https://www.euronews.com/video/2026/12/28/kashmir-hit-by-heaviest-snowfall-in-a-decade-disrupting-travel",
-          "image_url": "https://images.euronews.com/articles/stories/10/05/03/76/1200x675_cmsv2_8c58f110-893a-5991-902e-b2ae3a42b8b1-10050376.jpg",
-          "image_caption_en": "Photo: Euronews",
-          "image_caption_zh": "配图：Euronews"
-        },
-        {
-          "id": "np-746fe6d548d7",
-          "section": "asia",
-          "region": "FR",
-          "source": "RFI 中文",
-          "published_label": "21m ago",
-          "lang": "zh",
-          "title": "俄导弹被芬兰击落：普京承认有责，并称是“技术故障”",
-          "title_zh": "俄导弹被芬兰击落：普京承认有责，并称是“技术故障”",
-          "summary": "就12月23日俄罗斯导弹被芬兰击落一事，俄罗斯总统普京周一承认，俄罗斯对此事件负有责任。",
-          "summary_zh": "就12月23日俄罗斯导弹被芬兰击落一事，俄罗斯总统普京周一承认，俄罗斯对此事件负有责任。",
-          "url": "https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261228-%E4%BF%84%E5%AF%BC%E5%BC%B9%E8%A2%AB%E8%8A%AC%E5%85%B0%E5%87%BB%E8%90%BD-%E6%99%AE%E4%BA%AC%E6%89%BF%E8%AE%A4%E6%9C%89%E8%B4%A3%EF%BC%8C%E5%B9%B6%E7%A7%B0%E6%98%AF-%E6%8A%80%E6%9C%AF%E6%95%85%E9%9A%9C",
-          "image_url": "https://s.rfi.fr/media/display/9dc80508-0061-11f2-973d-dda51d11c6f2/w:1024/p:16x9/AFP-20261225-E3E62Y4-v1-HighRes-FinlandRussiaPoliticsDefence.jpg",
-          "image_caption_en": "Photo: RFI 中文",
-          "image_caption_zh": "配图：RFI 中文"
         }
       ],
       "analysis": [
         {
-          "id": "np-e26d11b06bd1",
+          "id": "np-ce1f6d369876",
           "section": "culture",
           "region": "US",
           "source": "The Atlantic",
-          "published_label": "52m ago",
+          "published_label": "5h ago",
           "lang": "en",
-          "title": "Trump’s One Moment of Inadvertent Candor",
-          "title_zh": "特朗普不经意的坦诚时刻",
-          "summary": "In a rambling appearance before the cameras at Mar-a-Lago, the president seemed to share more than he intended.",
-          "summary_zh": "在海湖庄园的镜头前，总统语无伦次，似乎分享的内容超出了他的预期。",
-          "url": "https://www.theatlantic.com/ideas/2026/12/trump-cuba-press-conference/689985/?utm_source=feed",
+          "title": "Remember the Maine",
+          "title_zh": "记住缅因州",
+          "summary": "A previous intervention in Cuba offers the president a cautionary tale.",
+          "summary_zh": "此前对古巴的干预给总统带来了警示。",
+          "url": "https://www.theatlantic.com/ideas/2026/12/cuba-maine/689988/?utm_source=feed",
           "kicker": "ANALYSIS · ESSAY",
-          "image_url": "https://cdn.theatlantic.com/thumbor/z4rTqwf2gAmOV3MnEPx159-T-HU=/media/img/mt/2026/12/2026_12_28_Chait_Cuba/original.jpg",
+          "image_url": "https://cdn.theatlantic.com/thumbor/gYsEHE9BrMBSZoH7Nc279VmamHs=/0x22:2000x1146/media/img/mt/2026/12/USS_Maine/original.png",
           "image_caption_en": "Photo: The Atlantic",
           "image_caption_zh": "配图：The Atlantic"
         },
@@ -244,7 +256,7 @@
           "section": "culture",
           "region": "US",
           "source": "NYT Arts",
-          "published_label": "57m ago",
+          "published_label": "8h ago",
           "lang": "en",
           "title": "And the Winner Is … a Greek Odyssey at the Met Museum",
           "title_zh": "获胜者是......大都会博物馆的希腊奥德赛",
@@ -260,19 +272,79 @@
       "desks": {
         "china": [
           {
-            "id": "np-ccf8a6a46c9b",
+            "id": "np-8eca8b8f95e1",
+            "section": "china",
+            "region": "HK",
+            "source": "SCMP China",
+            "published_label": "1h ago",
+            "lang": "en",
+            "title": "Why China still uses WWII T-34/85 tanks and Cold War J-8 jets in training drills",
+            "title_zh": "为什么中国在训练演习中仍然使用二战T-34/85坦克和冷战J-8喷气机",
+            "summary": "Even as China pushes ahead with a sweeping military modernisation drive, the People’s Liberation Army is continuing to make use of its older equipment, with a World War II-era tank and Cold War fighter jets shown rolling and flying in drills. A Soviet-designed T-34/85 tank and China’s domestically developed second-generation supersonic J-8 interceptors were spotted in action in two separate videos broadcast by Chinese state media last week. However, the footage did not mean the vintage hardware...",
+            "summary_zh": "尽管中国正在全面推进军事现代化建设，但中国人民解放军仍在继续使用其旧装备，演习中展示了二战时期的坦克和冷战战斗机的翻滚和飞行。上周，中国官方媒体播放了两段独立的视频，显示苏联设计的 T-34/85 坦克和中国自主研发的第二代超音速 J-8 拦截机正在行动。然而，这些镜头并不意味着老式硬件......",
+            "url": "https://www.scmp.com/news/china/military/article/3379527/why-china-still-uses-wwii-t-34/85-tanks-and-cold-war-j-8-jets-training-drills",
+            "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/28/fbf61006-38aa-401f-bdf4-6c88a4f7a79d_4fd8d91e.jpg?itok=pWcKYlcc&v=1798441602",
+            "image_caption_en": "Photo: SCMP China",
+            "image_caption_zh": "配图：SCMP China"
+          },
+          {
+            "id": "np-02259f91e1e3",
+            "section": "china",
+            "region": "CN",
+            "source": "Sixth Tone",
+            "published_label": "just now",
+            "lang": "en",
+            "title": "Rush-Job Cars: How China’s EV Race Is Squeezing Safety Testing",
+            "title_zh": "抢工汽车：中国的电动汽车竞赛如何挤压安全测试",
+            "summary": "Test driver Li Yuan was cruising around 60 kilometers an hour in a preproduction electric vehicle when the traffic light ahead turned red. He hit the brakes — nothing happened. In a panic, he yanked the handbrake so hard he thought the cable would snap. The car skidded to a halt, coming to rest at an angle on the roadside. He called his company, and the car was towed back to the factory. No one ever told him why the brakes had failed. Such silence was familiar. Li’s job was to find faults. “We had no idea whether they actually fixed them,” says the 27-year-old, who now works as a car salesman. The industry has a…",
+            "summary_zh": "试驾车员李源驾驶一辆试制电动汽车以每小时 60 公里左右的速度行驶，前方的交通灯变成了红色。他踩了刹车——什么也没发生。惊慌失措中，他用力猛拉手刹，他以为拉索会折断。车子猛地停了下来，倾斜地停在路边。他打电话给他的公司，车被拖回工厂。没有人告诉他刹车失灵的原因。这样的沉默很熟悉。李的工作就是找茬。 “我们不知道他们是否真的修好了，”这位 27 岁的汽车销售员说道。该行业有…",
+            "url": "https://www.sixthtone.com/news/1019445/Rush-Job Cars: How China’s EV Race Is Squeezing Safety Testing",
+            "image_url": "https://cloud.sixthtone.com/image/202612/36bc0b6d227c4e72a216e54f9bb4fe7a.jpg",
+            "image_caption_en": "Photo: Sixth Tone",
+            "image_caption_zh": "配图：Sixth Tone",
+            "paragraphs": [
+              "Test driver Li Yuan was cruising around 60 kilometers an hour in a preproduction electric vehicle when the traffic light ahead turned red. He hit the brakes — nothing happened.",
+              "In a panic, he yanked the handbrake so hard he thought the cable would snap. The car skidded to a halt, coming to rest at an angle on the roadside. He called his company, and the car was towed back to the factory.",
+              "No one ever told him why the brakes had failed. Such silence was familiar. Li’s job was to find faults. “We had no idea whether they actually fixed them,” says the 27-year-old, who now works as a car salesman.",
+              "The industry has a name for the vehicles Li tested: “rush-job cars.” A new model traditionally took at least three years to go from concept to mass production. Yet amid China’s EV boom, the development cycle has been squeezed to as little as 12 months, with testing for environmental adaptability and durability cut back, and software and hardware calibration left incomplete."
+            ],
+            "paragraphs_zh": [
+              "试驾车员李源驾驶一辆试制电动汽车以每小时 60 公里左右的速度行驶，前方的交通灯变成了红色。他踩了刹车——什么也没发生。",
+              "惊慌失措中，他用力猛拉手刹，他以为拉索会折断。车子猛地停了下来，倾斜地停在路边。他打电话给他的公司，车被拖回工厂。",
+              "没有人告诉他刹车失灵的原因。这样的沉默很熟悉。李的工作就是找茬。 “我们不知道他们是否真的修好了，”这位 27 岁的汽车销售员说道。",
+              "业界给李测试的车辆起了一个名字：“抢工车”。传统上，一款新车型从概念到批量生产至少需要三年时间。然而，在中国电动汽车热潮中，开发周期被压缩至短短12个月，环境适应性和耐久性测试减少，软硬件校准不完整。"
+            ]
+          },
+          {
+            "id": "np-dee0381f8e13",
+            "section": "china",
+            "region": "FR",
+            "source": "RFI 中国",
+            "published_label": "1d ago",
+            "lang": "zh",
+            "title": "中国11月工业企业利润同比增长4.9% 增速大幅放缓",
+            "title_zh": "中国11月工业企业利润同比增长4.9% 增速大幅放缓",
+            "summary": "中国国家统计局周日（12月27日）公布的数据显示，11月中国规模以上工业企业利润同比增长4.9%，较10月的20.1%大幅放缓。今年前11个月，汽车制造业利润同比下降28.5%，而计算机、通信和其他电子设备制造业利润同比增长103.1%，显示不同行业的盈利表现明显分化。",
+            "summary_zh": "中国国家统计局周日（12月27日）公布的数据显示，11月中国规模以上工业企业利润同比增长4.9%，较10月的20.1%大幅放缓。今年前11个月，汽车制造业利润同比下降28.5%，而计算机、通信和其他电子设备制造业利润同比增长103.1%，显示不同行业的盈利表现明显分化。",
+            "url": "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261227-%E4%B8%AD%E5%9B%BD11%E6%9C%88%E5%B7%A5%E4%B8%9A%E4%BC%81%E4%B8%9A%E5%88%A9%E6%B6%A6%E5%90%8C%E6%AF%94%E5%A2%9E%E9%95%BF4-9-%E5%A2%9E%E9%80%9F%E5%A4%A7%E5%B9%85%E6%94%BE%E7%BC%93",
+            "image_url": "https://s.rfi.fr/media/display/212f9488-023d-11f2-be68-93f4f5b28d02/w:1024/p:16x9/2026-12-18T160818Z-1008792115-RC2GAPA9EK58-RTRMADP-3-GM-CHINA-SUPPLY-CHAIN.jpg",
+            "image_caption_en": "Photo: RFI 中国",
+            "image_caption_zh": "配图：RFI 中国"
+          },
+          {
+            "id": "np-6299c3bf9b5a",
             "section": "china",
             "region": "US",
             "source": "NYT 中文",
-            "published_label": "5d ago",
+            "published_label": "6d ago",
             "lang": "zh",
-            "title": "美国芯片出口法案可能重塑贸易格局，并招致报复",
-            "title_zh": "美国芯片出口法案可能重塑贸易格局，并招致报复",
-            "summary": "虽然特朗普尚未表明是否会签署收紧芯片出口管制的法案，但这项得到两党广泛支持的法案已引发多国不满，中国威胁采取反制措施。美国芯片股周二大幅下跌。 Manuel Orbegozo for The New York Times 美国国会通过了由五项议案组成的一揽子法案，其中包含一系列限制向中国出口先进人工智能芯片和芯片制造设备的措施。",
-            "summary_zh": "虽然特朗普尚未表明是否会签署收紧芯片出口管制的法案，但这项得到两党广泛支持的法案已引发多国不满，中国威胁采取反制措施。美国芯片股周二大幅下跌。 Manuel Orbegozo for The New York Times 美国国会通过了由五项议案组成的一揽子法案，其中包含一系列限制向中国出口先进人工智能芯片和芯片制造设备的措施。",
-            "url": "https://cn.nytimes.com/business/20261223/chip-export-trade-markets-retaliation/?utm_source=RSS",
-            "image_url": "https://static01.nyt.com/images/2026/12/22/multimedia/22dc-trump-chips-01-plzw/22dc-trump-chips-01-plzw-articleLarge.jpg",
-            "image_caption_en": "Photo: NYT 中文 — 美国国会通过了由五项议案组成的一揽子法案，其中包含一系列限制向中国出口先进人工智能芯片和芯片制造设备的措施。 Manuel Orbegozo for The New York Times",
+            "title": "袭击美军的伊朗无人机中发现英伟达芯片",
+            "title_zh": "袭击美军的伊朗无人机中发现英伟达芯片",
+            "summary": "美国在1995年就禁止向伊朗出售芯片。调查发现这些芯片由中间商通过东南亚和中国的销售网络于今年运往伊朗。这一发现再次凸显了芯片走私猖獗的程度，加剧了担忧。 Nicole Tung for The New York Times 这是一块曾用于乌克兰战场上俄罗斯人工智能无人机的英伟达Jetson Orin模块。尽管美国禁止向伊朗出售芯片，伊朗制造的无人机中还是发现了英伟达芯片。",
+            "summary_zh": "美国在1995年就禁止向伊朗出售芯片。调查发现这些芯片由中间商通过东南亚和中国的销售网络于今年运往伊朗。这一发现再次凸显了芯片走私猖獗的程度，加剧了担忧。 Nicole Tung for The New York Times 这是一块曾用于乌克兰战场上俄罗斯人工智能无人机的英伟达Jetson Orin模块。尽管美国禁止向伊朗出售芯片，伊朗制造的无人机中还是发现了英伟达芯片。",
+            "url": "https://cn.nytimes.com/technology/20261223/us-chips-iranian-drones/?utm_source=RSS",
+            "image_url": "https://static01.nyt.com/images/2026/12/23/multimedia/IRAN-CHIPS-1-ljwq/IRAN-CHIPS-1-ljwq-articleLarge.jpg",
+            "image_caption_en": "Photo: NYT 中文 — 这是一块曾用于乌克兰战场上俄罗斯人工智能无人机的英伟达Jetson Orin模块。尽管美国禁止向伊朗出售芯片，伊朗制造的无人机中还是发现了英伟达芯片。 Nicole Tung for The New York Times",
             "image_caption_zh": "配图：NYT 中文",
             "paragraphs": [
               "免费下载 纽约时报中文网 iOS 和 Android App"
@@ -282,279 +354,235 @@
             ]
           },
           {
-            "id": "np-bba94c30c7b5",
-            "section": "china",
-            "region": "HK",
-            "source": "SCMP China",
-            "published_label": "12h ago",
-            "lang": "en",
-            "title": "SCMP Plus’ year in review 2026: US-China relations",
-            "title_zh": "《南华早报Plus》2026年回顾：美中关系",
-            "summary": "An unprecedented four face-to-face meetings between US President Donald Trump and Chinese President Xi Jinping anchored bilateral relations in 2026. The two leaders preserved a fragile trade truce brokered in Busan, South Korea, in October 2025 but deferred the resolution of disputes on core issues, from tariffs to frontier artificial intelligence (AI) models and energy markets. The impact of the Iran war and curbs on Chinese companies’ use of advanced Nvidia chips tested ties. While a...",
-            "summary_zh": "An unprecedented four face-to-face meetings between US President Donald Trump and Chinese President Xi Jinping anchored bilateral relations in 2026. The two leaders preserved a fragile trade truce brokered in Busan, South Korea, in October 2025 but deferred the resolution of disputes on core issues, from tariffs to frontier artificial intelligence (AI) models and energy markets.伊朗战争的影响以及对中国公司使用先进的英伟达芯片的限制考验了这种关系。虽然一...",
-            "url": "https://www.scmp.com/plus/news/china/diplomacy/article/3379535/scmp-plus-year-review-2026-us-china-relations",
-            "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/28/cc123fcd-81fc-4ca2-bd3f-5b2794b2a790_28d603da.jpg?itok=LTHU5Ftd&v=1798443917",
-            "image_caption_en": "Photo: SCMP China",
-            "image_caption_zh": "配图：SCMP China"
-          },
-          {
-            "id": "np-943f7d0caa9c",
-            "section": "china",
-            "region": "FR",
-            "source": "RFI 中国",
-            "published_label": "7h ago",
-            "lang": "zh",
-            "title": "中国杭州一名男青年驾车冲向人群致多人受伤",
-            "title_zh": "中国杭州一名男青年驾车冲向人群致多人受伤",
-            "summary": "法新社12月28日消息，中国杭州当天发生一起汽车冲撞人群事件，造成多人受伤，其中两人伤势严重。",
-            "summary_zh": "法新社12月28日消息，中国杭州当天发生一起汽车冲撞人群事件，造成多人受伤，其中两人伤势严重。",
-            "url": "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261228-%E4%B8%AD%E5%9B%BD%E6%9D%AD%E5%B7%9E%E4%B8%80%E5%90%8D%E7%94%B7%E9%9D%92%E5%B9%B4%E9%A9%BE%E8%BD%A6%E5%86%B2%E5%90%91%E4%BA%BA%E7%BE%A4%E8%87%B4%E5%A4%9A%E4%BA%BA%E5%8F%97%E4%BC%A4",
-            "image_url": "https://s.rfi.fr/media/display/1b84bc42-02c5-11f2-bcc1-dda51d11c6f2/w:1024/p:16x9/Chine-Hangzhou-la-voiture-b%C3%A9lier-a-fait-des-bless%C3%A9s-2026-12-28-144019.png",
-            "image_caption_en": "Photo: RFI 中国",
-            "image_caption_zh": "配图：RFI 中国"
-          },
-          {
-            "id": "np-ce5fdd67d858",
-            "section": "china",
-            "region": "CN",
-            "source": "Sixth Tone",
-            "published_label": "just now",
-            "lang": "en",
-            "title": "Prince, Spy, Vampire: Inside the Multiverse of China’s Hottest Janitor",
-            "title_zh": "王子、间谍、吸血鬼：走进中国最炙手可热的清洁工的多元宇宙",
-            "summary": "Two months ago, Chen Jingfu was cleaning floors at a shopping mall in northeastern China. Now, the 54-year-old is one of the country’s unlikely heartthrobs, attracting crowds of admirers, rubbing shoulders with local dignitaries, and landing deals with major brands. His rise to fame began in October, when a video of him riding a floor-cleaning machine through an upscale mall in Shenyang, capital of Liaoning province, went viral. Admirers singled out his prominent nose, dark eyes, and defined jawline, comparing him to everyone from movie star Hu Ge, who played Ah Bao in “ Blossoms Shanghai ,” directed by Wong Kar…",
-            "summary_zh": "两个月前，陈景富正在东北一家商场打扫地板。现在，这位 54 岁的年轻人成为了这个国家意想不到的万人迷之一，吸引了大批崇拜者，与当地政要交往，并与各大品牌达成了交易。他的成名始于十月份，当时一段他骑着洗地机穿过辽宁省省会沉阳市一家高档购物中心的视频在网上疯传。崇拜者们特别关注他突出的鼻子、黑眼睛和轮廓分明的下巴轮廓，将他与王家导演的《花开上海》中饰演阿宝的电影明星胡歌的所有人进行比较……",
-            "url": "https://www.sixthtone.com/news/1019440/Prince, Spy, Vampire: Inside the Multiverse of China’s Hottest Janitor",
-            "image_url": "https://cloud.sixthtone.com/image/202612/44f757a141c541cc8f0a2ffd85e68561.jpg",
-            "image_caption_en": "Photo: Sixth Tone",
-            "image_caption_zh": "配图：Sixth Tone",
-            "paragraphs": [
-              "Two months ago, Chen Jingfu was cleaning floors at a shopping mall in northeastern China. Now, the 54-year-old is one of the country’s unlikely heartthrobs, attracting crowds of admirers, rubbing shoulders with local dignitaries, and landing deals with major brands.",
-              "His rise to fame began in October, when a video of him riding a floor-cleaning machine through an upscale mall in Shenyang, capital of Liaoning province, went viral. Admirers singled out his prominent nose, dark eyes, and defined jawline, comparing him to everyone from movie star Hu Ge, who played Ah Bao in “ Blossoms Shanghai ,” directed by Wong Kar-wai, to Theodore “T-Bag” Bagwell, the notorious villain in the American television series “Prison Break.”",
-              "Since then, Chen, dubbed “Shenyang Janitor Uncle” online, has sat alongside Shenyang’s mayor at a local football match and appeared in an anti-scam campaign for local police. This month, he began collaborating with coffee chain Luckin Coffee and skincare brand Dabao.",
-              "As of Monday, hashtags related to Chen have attracted over 35 million views on microblogging platform Weibo, while his photoshoot promoting Luckin Coffee has drawn over 22 million views — comparable to those of high-profile celebrities. Hundreds reportedly visited the mall where he was discovered each day hoping to meet Chen and take photos with him."
-            ],
-            "paragraphs_zh": [
-              "两个月前，陈景富正在东北一家商场打扫地板。现在，这位 54 岁的年轻人成为了这个国家意想不到的万人迷之一，吸引了大批崇拜者，与当地政要交往，并与各大品牌达成了交易。",
-              "他的成名始于十月份，当时一段他骑着洗地机穿过辽宁省省会沉阳市一家高档购物中心的视频在网上疯传。崇拜者们特别关注他突出的鼻子、黑眼睛和轮廓分明的下巴轮廓，将他与王家卫导演的《花海上海》中饰演阿宝的电影明星胡歌，以及美国电视剧《越狱》中臭名昭著的反派西奥多·“T-Bag”·巴格韦尔等人相提并论。",
-              "此后，被网称为“沉阳清洁工大叔”的陈先生与沉阳市长一起观看了当地的一场足球比赛，并出现在当地警方的反诈骗活动中。本月，他开始与咖啡连锁店瑞幸咖啡和护肤品牌大宝合作。",
-              "截至周一，与陈相关的标签在微博平台微博上吸引了超过 3500 万次浏览，而他宣传瑞幸咖啡的照片吸引了超过 2200 万次浏览——与知名名人的浏览量相当。据报道，每天都有数百人参观他被发现的购物中心，希望见到陈并与他合影。"
-            ]
-          },
-          {
-            "id": "np-b499bbc06839",
+            "id": "np-7d44b8e6ab35",
             "section": "china",
             "region": "UK",
             "source": "BBC China",
-            "published_label": "13d ago",
+            "published_label": "3d ago",
             "lang": "en",
-            "title": "Beijing to Balmoral: Is UK entering a new era with China?",
-            "title_zh": "北京到巴尔莫勒尔堡：英国是否与中国一起进入新时代？",
-            "summary": "Burnham's first meeting with Xi seemed to signal that Britain is ready for a more predictable relationship with Beijing, writes the BBC's Laura Bicker.",
-            "summary_zh": "英国广播公司 (BBC) 的劳拉·比克 (Laura Bicker) 写道，伯纳姆与习近平的首次会面似乎表明英国已准备好与北京建立更可预测的关系。",
-            "url": "https://www.bbc.co.uk/news/articles/cje396zeqydeo?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7f76/live/f2aae700-f898-11f1-a11e-7d1d67700488.jpg",
+            "title": "China warns of global economic chaos over US chip law",
+            "title_zh": "中国警告美国芯片法可能导致全球经济混乱",
+            "summary": "Trump has acknowledged that the legislation would \"likely cause a large-scale trade war, and worse\".",
+            "summary_zh": "特朗普承认，该立法“可能会引发大规模贸易战，甚至更糟”。",
+            "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/e9b7/live/60f9b700-006d-11f2-857b-116d6e26972c.jpg",
             "image_caption_en": "Photo: BBC China",
             "image_caption_zh": "配图：BBC China"
           },
           {
-            "id": "np-c1ef5128ab8b",
+            "id": "np-dc1d6009fe5c",
             "section": "china",
             "region": "TW",
             "source": "中央社 · 两岸",
-            "published_label": "6h ago",
+            "published_label": "1h ago",
             "lang": "zh",
-            "title": "中國建商萬科處理境內債 陸媒：二次展期不順利",
-            "title_zh": "中国建商万科處理境內債 陆媒：二次展期不順利",
-            "summary": "（中央社台北28日電）經歷一年多單筆債務展期後，國際信評機構惠譽信評日前將中國大型住宅建商萬科公司長期發行人違約評等調降至RD（限制性違約）。萬科今晚公告表示為妥善處理境內債券，正積極研究解決方案。但陸媒報導，萬科二次展期不順利。 惠譽信評（Fitch Ratings）17日在官網公布，將中國萬科企業股份有限公司的長期外幣及本地貨幣發行人違約評等（IDR）由CC（瀕臨違約）調降至RD，並確認中國萬科全資子公司萬科房地產（香港）有限公司（Vanke HK）的長期IDR評級為CC。 惠譽表示，此次調降是因為中國萬科於2026年12月15日到期的人民幣12億元境內債本金及利息未支付。 陸媒第一財經報導，萬科今晚發布「關於債務融資工具相關事項的提示性公告」，表示為妥善處理境內債券（包括公司債券、中期票據）相關事宜，結合當前經營現狀及存量債券情況，正積極研究境內債券整體解決方案。",
-            "summary_zh": "（中央社台北28日电）经歷一年多單筆債務展期后，国際信評机構惠譽信評日前將中国大型住宅建商万科公司长期发行人違約評等調降至RD（限制性違約）。万科今晚公告表示为妥善處理境內債券，正積極研究解决方案。但陆媒报导，万科二次展期不順利。 惠譽信評（Fitch Ratings）17日在官网公布，將中国万科企业股份有限公司的长期外幣及本地貨幣发行人違約評等（IDR）由CC（瀕臨違約）調降至RD，並確認中国万科全資子公司万科房地产（香港）有限公司（Vanke HK）的长期IDR評級为CC。 惠譽表示，此次調降是因为中国万科於2026年12月15日到期的人民幣12亿元境內債本金及利息未支付。 陆媒第一財经报导，万科今晚发布「关於債務融資工具相关事項的提示性公告」，表示为妥善處理境內債券（包括公司債券、中期票據）相关事宜，結合當前经營現狀及存量債券情況，正積極研究境內債券整体解决方案。",
-            "url": "https://www.cna.com.tw/news/acn/202612280314.aspx",
-            "image_url": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
+            "title": "中國公布關稅調整方案 2027年ECFA繼續實施",
+            "title_zh": "中国公布关税調整方案 2027年ECFA繼續实施",
+            "summary": "（中央社記者 呂佳蓉 台北29日電）中國國務院關稅稅則委員會28日公布「2027年關稅調整方案」，從明年1月1日起，對936項商品實施低於最惠國稅率的進口暫定稅率。海峽兩岸經濟合作架構協議（ECFA）仍列入協定稅率實施範圍，部分早收清單商品明年續享零關稅。 根據中國財政部28日訊息，為持續推進高水準對外開放，根據相關對外承諾，2027年繼續對205項自由貿易協定或優惠貿易安排下，原產於305個國家或地區的部分進口貨物實施協定稅率。查閱方案附件6「自由貿易協定和優惠貿易安排實施稅率表」，其中列有「中國台北」，附註則明列「海峽兩岸相關協議」。 2011年ECFA實施時，中國大陸對台降稅的貨品貿易早收清單共計539項。目前台灣出口至大陸的ECFA貨品貿易早收清單，仍享有零關稅優惠的項目約有393項。 陸委會在今年6月曾表示，根據統計，2025年ECFA早收貨品輸陸出口金額已降至131億美元，占台灣對陸總出口比重由2016年的26.3%降至2025年的13.1%，創ECFA生效後新低。",
+            "summary_zh": "（中央社記者 呂佳蓉 台北29日电）中国国務院关税税則委員会28日公布「2027年关税調整方案」，從明年1月1日起，对936項商品实施低於最惠国税率的进口暫定税率。海峽两岸经济合作架構協议（ECFA）仍列入協定税率实施範圍，部分早收清單商品明年續享零关税。 根據中国財政部28日訊息，为持續推进高水準对外开放，根據相关对外承諾，2027年繼續对205項自由貿易協定或優惠貿易安排下，原产於305个国家或地區的部分进口貨物实施協定税率。查閱方案附件6「自由貿易協定和優惠貿易安排实施税率表」，其中列有「中国台北」，附註則明列「海峽两岸相关協议」。 2011年ECFA实施时，中国大陆对台降税的貨品貿易早收清單共計539項。目前台湾出口至大陆的ECFA貨品貿易早收清單，仍享有零关税優惠的項目約有393項。 陆委会在今年6月曾表示，根據统計，2025年ECFA早收貨品輸陆出口金額已降至131亿美元，占台湾对陆总出口比重由2016年的26.3%降至2025年的13.1%，創ECFA生效后新低。",
+            "url": "https://www.cna.com.tw/news/acn/202612290069.aspx",
+            "image_url": "https://imgcdn.cna.com.tw/www/webphotos/WebCover/800/20261229/1777x1332_037945790623.jpg",
             "image_caption_en": "Photo: 中央社 · 两岸",
             "image_caption_zh": "配图：中央社 · 两岸",
             "paragraphs": [
-              "（中央社台北28日電）經歷一年多單筆債務展期後，國際信評機構惠譽信評日前將中國大型住宅建商萬科公司長期發行人違約評等調降至RD（限制性違約）。萬科今晚公告表示為妥善處理境內債券，正積極研究解決方案。但陸媒報導，萬科二次展期不順利。",
-              "惠譽信評（Fitch Ratings）17日在官網公布，將中國萬科企業股份有限公司的長期外幣及本地貨幣發行人違約評等（IDR）由CC（瀕臨違約）調降至RD，並確認中國萬科全資子公司萬科房地產（香港）有限公司（Vanke HK）的長期IDR評級為CC。",
-              "惠譽表示，此次調降是因為中國萬科於2026年12月15日到期的人民幣12億元境內債本金及利息未支付。",
-              "陸媒第一財經報導，萬科今晚發布「關於債務融資工具相關事項的提示性公告」，表示為妥善處理境內債券（包括公司債券、中期票據）相關事宜，結合當前經營現狀及存量債券情況，正積極研究境內債券整體解決方案。"
+              "（中央社記者 呂佳蓉 台北29日電）中國國務院關稅稅則委員會28日公布「2027年關稅調整方案」，從明年1月1日起，對936項商品實施低於最惠國稅率的進口暫定稅率。海峽兩岸經濟合作架構協議（ECFA）仍列入協定稅率實施範圍，部分早收清單商品明年續享零關稅。",
+              "根據中國財政部28日訊息，為持續推進高水準對外開放，根據相關對外承諾，2027年繼續對205項自由貿易協定或優惠貿易安排下，原產於305個國家或地區的部分進口貨物實施協定稅率。查閱方案附件6「自由貿易協定和優惠貿易安排實施稅率表」，其中列有「中國台北」，附註則明列「海峽兩岸相關協議」。",
+              "2011年ECFA實施時，中國大陸對台降稅的貨品貿易早收清單共計539項。目前台灣出口至大陸的ECFA貨品貿易早收清單，仍享有零關稅優惠的項目約有393項。",
+              "陸委會在今年6月曾表示，根據統計，2025年ECFA早收貨品輸陸出口金額已降至131億美元，占台灣對陸總出口比重由2016年的26.3%降至2025年的13.1%，創ECFA生效後新低。"
             ],
             "paragraphs_zh": [
-              "（中央社台北28日电）经歷一年多單筆債務展期后，国際信評机構惠譽信評日前將中国大型住宅建商万科公司长期发行人違約評等調降至RD（限制性違約）。万科今晚公告表示为妥善處理境內債券，正積極研究解决方案。但陆媒报导，万科二次展期不順利。",
-              "惠譽信評（Fitch Ratings）17日在官网公布，將中国万科企业股份有限公司的长期外幣及本地貨幣发行人違約評等（IDR）由CC（瀕臨違約）調降至RD，並確認中国万科全資子公司万科房地产（香港）有限公司（Vanke HK）的长期IDR評級为CC。",
-              "惠譽表示，此次調降是因为中国万科於2026年12月15日到期的人民幣12亿元境內債本金及利息未支付。",
-              "陆媒第一財经报导，万科今晚发布「关於債務融資工具相关事項的提示性公告」，表示为妥善處理境內債券（包括公司債券、中期票據）相关事宜，結合當前经營現狀及存量債券情況，正積極研究境內債券整体解决方案。"
+              "（中央社記者 呂佳蓉 台北29日电）中国国務院关税税則委員会28日公布「2027年关税調整方案」，從明年1月1日起，对936項商品实施低於最惠国税率的进口暫定税率。海峽两岸经济合作架構協议（ECFA）仍列入協定税率实施範圍，部分早收清單商品明年續享零关税。",
+              "根據中国財政部28日訊息，为持續推进高水準对外开放，根據相关对外承諾，2027年繼續对205項自由貿易協定或優惠貿易安排下，原产於305个国家或地區的部分进口貨物实施協定税率。查閱方案附件6「自由貿易協定和優惠貿易安排实施税率表」，其中列有「中国台北」，附註則明列「海峽两岸相关協议」。",
+              "2011年ECFA实施时，中国大陆对台降税的貨品貿易早收清單共計539項。目前台湾出口至大陆的ECFA貨品貿易早收清單，仍享有零关税優惠的項目約有393項。",
+              "陆委会在今年6月曾表示，根據统計，2025年ECFA早收貨品輸陆出口金額已降至131亿美元，占台湾对陆总出口比重由2016年的26.3%降至2025年的13.1%，創ECFA生效后新低。"
             ]
           }
         ],
         "asia": [
           {
-            "id": "np-7f3a1e6ed490",
-            "section": "asia",
-            "region": "FR",
-            "source": "RFI 中文",
-            "published_label": "35m ago",
-            "lang": "zh",
-            "title": "非洲:法广特派记者赴西撒哈拉",
-            "title_zh": "非洲:法广特派记者赴西撒哈拉",
-            "summary": "在非洲西北部大西洋沿岸地区，始于35年前1991年04月29日安理会第690号决议通过后设立的联合国西撒哈拉全民投票特派团的使命因否决票未能延续。联合国这一维和任务的授权期已于大约两个月前的2026年10月31日午夜届满。简称[西撒特派团]（MINURSO）的联合国维和人员已不再对冲突双方的分界线进行监测，并开始撤离，预计将于2027年01月31日前完成撤出工作。那么，这一变化将会带来怎样的后果？围绕这一话题，本台法广非洲组（RFI Afrique）法语特派记者（Matthias R，Envoyé Spécial）从2026年12月26号上周六开始至12月28号本周一连续三天自摩洛哥实际控制区内第一大城市阿尤恩(Laâyoune)发回的实地采访报道。",
-            "summary_zh": "在非洲西北部大西洋沿岸地区，始于35年前1991年04月29日安理会第690号决议通过后设立的联合国西撒哈拉全民投票特派团的使命因否决票未能延续。联合国这一维和任务的授权期已于大约两个月前的2026年10月31日午夜届满。简称[西撒特派团]（MINURSO）的联合国维和人员已不再对冲突双方的分界线进行监测，并开始撤离，预计将于2027年01月31日前完成撤出工作。那么，这一变化将会带来怎样的后果？围绕这一话题，本台法广非洲组（RFI Afrique）法语特派记者（Matthias R，Envoyé Spécial）从2026年12月26号上周六开始至12月28号本周一连续三天自摩洛哥实际控制区内第一大城市阿尤恩(Laâyoune)发回的实地采访报道。",
-            "url": "https://www.rfi.fr/cn/%E9%9D%9E%E6%B4%B2/20261228-rfi-%E6%B3%95%E5%B9%BF-%E4%B8%AD%E6%96%87-%E5%B0%BC%E5%8F%A4%E6%8B%89-%E9%9D%9E%E6%B4%B2-%E6%B3%95%E5%B9%BF%E7%89%B9%E6%B4%BE%E8%AE%B0%E8%80%85%E8%B5%B4%E8%A5%BF%E6%92%92%E5%93%88%E6%8B%89",
-            "image_url": "https://s.rfi.fr/media/display/72f553be-02f8-11f2-8a97-c96e65c7c051/w:1024/p:16x9/2026-12-28-J-FMM-Image-Afrique-Sahara-occidental-La%C3%A2youne-archive-RFI.jpg",
-            "image_caption_en": "Photo: RFI 中文",
-            "image_caption_zh": "配图：RFI 中文"
-          },
-          {
-            "id": "np-484f0334a551",
+            "id": "np-ea21676a67c6",
             "section": "asia",
             "region": "SG",
             "source": "CNA Asia",
-            "published_label": "7h ago",
+            "published_label": "1h ago",
             "lang": "en",
-            "title": "Multiple people injured after car 'accident' in China's Hangzhou, local police say",
-            "title_zh": "杭州警方称，杭州发生车祸，多人受伤",
-            "summary": "Videos circulating on social media showed a car ploughing through a busy pedestrian crossing in the eastern Chinese city of Hangzhou.",
-            "summary_zh": "社交媒体上流传的视频显示，一辆汽车冲过中国东部城市杭州一个繁忙的人行横道。",
-            "url": "https://www.channelnewsasia.com/east-asia/hangzhou-china-car-accident-pedestrian-crossing-6739776",
-            "image_url": "https://dam.mediacorp.sg/image/upload/s--q-Gh8kBg--/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/28/x-taipingjiezong.mp4_.00_00_02_12.still002.jpg?itok=-WtMuu1U",
+            "title": "Indonesia steps up fight against violent extremism as over 1,500 minors flagged for exposure",
+            "title_zh": "印尼加大打击暴力极端主义力度，逾 1,500 名未成年人被标记为暴露对象",
+            "summary": "Children aged 13 to 17 accounted for the largest share of the 1,524 cases.",
+            "summary_zh": "在1524例病例中，13岁至17岁的儿童所占比例最大。",
+            "url": "https://www.channelnewsasia.com/asia/indonesia-children-online-extremism-exposure-densus-88-6740541",
+            "image_url": "https://dam.mediacorp.sg/image/upload/s--NiDz1erz--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2021-08:cna,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/09/11/indonesia_online_extremism.png?itok=gmtpMd6H",
             "image_caption_en": "Photo: CNA Asia",
             "image_caption_zh": "配图：CNA Asia"
           },
           {
-            "id": "np-bcb3862d3f62",
+            "id": "np-5851c44a0da9",
             "section": "asia",
             "region": "APAC",
             "source": "BBC 中文",
-            "published_label": "12h ago",
+            "published_label": "3h ago",
             "lang": "zh",
-            "title": "香港資料外洩事故激增，AI如何改變網絡攻擊？",
-            "title_zh": "香港資料外洩事故激增，AI如何改變网络攻击？",
-            "summary": "圖像來源， Vernon Yuen/Nexpher Images via Getty Images 自2026年年末，香港多個機構接連出現個人資料外洩事故，涉及數十間公私營機構、數百萬的個人資料遭到外洩。 資料顯示，接獲通報的外洩事故較去年同期增加逾五成，有接近一半涉及黑客入侵。 專家向BBC中文分析，自人工智能代理（AI Agent，又稱AI智能體）於今年開始盛行後，使用者只需要下達簡單指令，便可自動執行網絡攻擊的工作，使成本急劇降低。",
-            "summary_zh": "图像来源， Vernon Yuen/Nexpher Images via Getty Images 自2026年年末，香港多个机構接連出現个人資料外洩事故，涉及數十間公私營机構、數百万的个人資料遭到外洩。 資料顯示，接獲通报的外洩事故較去年同期增加逾五成，有接近一半涉及黑客入侵。 專家向BBC中文分析，自人工智能代理（AI Agent，又称AI智能体）於今年开始盛行后，使用者只需要下達簡單指令，便可自动執行网络攻击的工作，使成本急劇降低。",
-            "url": "https://www.bbc.com/zhongwen/articles/c9zrrlmk304yo/trad?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/39bb/live/94e80810-026a-11f2-a480-7960d0b593a5.jpg",
+            "title": "2026台灣回顧：安全壓力持續、AI帶動經濟、九合一選舉",
+            "title_zh": "2026台湾回顧：安全壓力持續、AI帶动经济、九合一选举",
+            "summary": "2026年元旦，台灣總統賴清德發表新年談話。被問及北京未來一年對台動武的可能性時，他強調台灣「必須做最壞的打算」。 這一年，中國未公布舉行大型圍台軍演，但持續透過灰色地帶行動對台施壓。台灣則持續強化防衛準備，並首次實施行動網路降速演練。 儘管兩岸關係持續面臨安全風險，溝通管道受限，台灣經濟在AI（人工智慧；人工智能）及半導體需求帶動下，迎來近半世紀罕見的高速成長。 此外，今年台灣也舉行四年一度的九合一選舉，選舉結果牽動2028年各政黨總統大選佈局。",
+            "summary_zh": "2026年元旦，台湾总统賴清德发表新年談話。被問及北京未来一年对台动武的可能性时，他強調台湾「必須做最壞的打算」。 这一年，中国未公布举行大型圍台军演，但持續透過灰色地帶行动对台施壓。台湾則持續強化防衛準備，並首次实施行动网路降速演練。 儘管两岸关係持續面臨安全風險，溝通管道受限，台湾经济在AI（人工智慧；人工智能）及半导体需求帶动下，迎来近半世紀罕見的高速成长。 此外，今年台湾也举行四年一度的九合一选举，选举結果牽动2028年各政党总统大选佈局。",
+            "url": "https://www.bbc.com/zhongwen/articles/cr15534dyvejo/trad?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/3f5f/live/1e4b9a50-ff4a-11f1-8040-bf175cbc456c.jpg",
             "image_caption_en": "Photo: BBC 中文",
             "image_caption_zh": "配图：BBC 中文",
             "paragraphs": [
-              "圖像來源， Vernon Yuen/Nexpher Images via Getty Images",
-              "自2026年年末，香港多個機構接連出現個人資料外洩事故，涉及數十間公私營機構、數百萬的個人資料遭到外洩。",
-              "資料顯示，接獲通報的外洩事故較去年同期增加逾五成，有接近一半涉及黑客入侵。",
-              "專家向BBC中文分析，自人工智能代理（AI Agent，又稱AI智能體）於今年開始盛行後，使用者只需要下達簡單指令，便可自動執行網絡攻擊的工作，使成本急劇降低。"
+              "2026年元旦，台灣總統賴清德發表新年談話。被問及北京未來一年對台動武的可能性時，他強調台灣「必須做最壞的打算」。",
+              "這一年，中國未公布舉行大型圍台軍演，但持續透過灰色地帶行動對台施壓。台灣則持續強化防衛準備，並首次實施行動網路降速演練。",
+              "儘管兩岸關係持續面臨安全風險，溝通管道受限，台灣經濟在AI（人工智慧；人工智能）及半導體需求帶動下，迎來近半世紀罕見的高速成長。",
+              "此外，今年台灣也舉行四年一度的九合一選舉，選舉結果牽動2028年各政黨總統大選佈局。"
             ],
             "paragraphs_zh": [
-              "图像来源， Vernon Yuen/Nexpher Images via Getty Images",
-              "自2026年年末，香港多个机構接連出現个人資料外洩事故，涉及數十間公私營机構、數百万的个人資料遭到外洩。",
-              "資料顯示，接獲通报的外洩事故較去年同期增加逾五成，有接近一半涉及黑客入侵。",
-              "專家向BBC中文分析，自人工智能代理（AI Agent，又称AI智能体）於今年开始盛行后，使用者只需要下達簡單指令，便可自动執行网络攻击的工作，使成本急劇降低。"
+              "2026年元旦，台湾总统賴清德发表新年談話。被問及北京未来一年对台动武的可能性时，他強調台湾「必須做最壞的打算」。",
+              "这一年，中国未公布举行大型圍台军演，但持續透過灰色地帶行动对台施壓。台湾則持續強化防衛準備，並首次实施行动网路降速演練。",
+              "儘管两岸关係持續面臨安全風險，溝通管道受限，台湾经济在AI（人工智慧；人工智能）及半导体需求帶动下，迎来近半世紀罕見的高速成长。",
+              "此外，今年台湾也举行四年一度的九合一选举，选举結果牽动2028年各政党总统大选佈局。"
             ]
+          },
+          {
+            "id": "np-139a9174b2e2",
+            "section": "asia",
+            "region": "FR",
+            "source": "RFI 中文",
+            "published_label": "5h ago",
+            "lang": "zh",
+            "title": "习近平变了：越来越不愿容忍不同的声音，也越来越自信",
+            "title_zh": "习近平变了：越来越不愿容忍不同的声音，也越来越自信",
+            "summary": "法国世界报周一刊出的社论，试图解释中国为什么对《沙丘3》和姆巴佩如此敏感？",
+            "summary_zh": "法国世界报周一刊出的社论，试图解释中国为什么对《沙丘3》和姆巴佩如此敏感？",
+            "url": "https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E6%B3%95%E5%9B%BD%E4%B8%96%E7%95%8C%E6%8A%A5/20261228-%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%8F%98%E4%BA%86-%E8%B6%8A%E6%9D%A5%E8%B6%8A%E4%B8%8D%E6%84%BF%E5%AE%B9%E5%BF%8D%E4%B8%8D%E5%90%8C%E7%9A%84%E5%A3%B0%E9%9F%B3%EF%BC%8C%E4%B9%9F%E8%B6%8A%E6%9D%A5%E8%B6%8A%E8%87%AA%E4%BF%A1",
+            "image_url": "https://s.rfi.fr/media/display/b0f09814-0ec6-11ea-bdff-005056a9aa4d/w:1024/p:16x9/fa_guo_shi_jie_bao_wb161923-rfi-cn-20150123_cartouche.jpg",
+            "image_caption_en": "Photo: RFI 中文",
+            "image_caption_zh": "配图：RFI 中文"
           }
         ],
         "europe": [
           {
-            "id": "np-d319eb6293f1",
+            "id": "np-f9b2c01d6a9f",
+            "section": "europe",
+            "region": "FR",
+            "source": "France 24",
+            "published_label": "3h ago",
+            "lang": "en",
+            "title": "Sudan clashes with Ethiopia over RSF cross border attacks",
+            "title_zh": "苏丹与埃塞俄比亚因无国界记者组织跨境袭击发生冲突",
+            "summary": "The UN expresses concern over reports that RSF fighters, who are battling the military in Sudan's war, crossed over from neighboring Ethiopia to launch attacks. Khartoum declares Addis Ababa an aggressor state and recalled its envoy from the country. Then, police in Nigeria issues new rules for anyone planning to hand out free gifts to the public, as concerns grow over the rise in fatal stampedes. And in Kinshasa, breakdancing collectives are working to shed light on a discipline still largely unknown to the general public, hoping to see it develop across the DRC.",
+            "summary_zh": "有报道称，在苏丹战争中与军队作战的无国界医生组织战士从邻国埃塞俄比亚越境发动袭击，联合国对此表示关切。喀土穆宣布亚的斯亚贝巴为侵略国，并召回该国特使。随后，随着人们对致命踩踏事件增多的担忧日益加剧，尼日利亚警方对任何计划向公众免费赠送礼物的人发布了新规定。在金沙萨，霹雳舞团体正在努力阐明这一仍为公众所知的舞蹈项目，希望看到它在刚果民主共和国得到发展。",
+            "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
+            "image_url": "https://s.france24.com/media/display/ffa70548-0305-11f2-8eea-b345180e84f4/w:1024/p:16x9/DN00001707-VOD-00013531.jpg",
+            "image_caption_en": "Photo: France 24",
+            "image_caption_zh": "配图：France 24"
+          },
+          {
+            "id": "np-2bd33f48ddc6",
             "section": "europe",
             "region": "EU",
             "source": "BBC Europe",
             "published_label": "4d ago",
             "lang": "en",
-            "title": "Belgium's king uses Christmas message to call for end to political crisis",
-            "title_zh": "比利时国王利用圣诞致辞呼吁结束政治危机",
-            "summary": "King Philippe accuses \"partisan interests\" of prevailing over \"the common good\" in his speech following the resignation of the prime minister.",
-            "summary_zh": "菲利普国王在首相辞职后的讲话中指责“党派利益”凌驾于“共同利益”之上。",
-            "url": "https://www.bbc.co.uk/news/articles/c65yyrjn18vno?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/1155/live/9e1df120-ffb2-11f1-8339-b1ccc0a8b0b9.jpg",
+            "title": "Sale of Meta smart glasses banned in Netherlands",
+            "title_zh": "荷兰禁止​​销售 Meta 智能眼镜",
+            "summary": "Meta said it would appeal, saying the decision was based on \"an incorrect assessment\" of its products and privacy protections.",
+            "summary_zh": "Meta 表示将上诉，称这一决定是基于对其产品和隐私保护的“错误评估”。",
+            "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7a21/live/09aacc20-ff9e-11f1-857b-116d6e26972c.jpg",
             "image_caption_en": "Photo: BBC Europe",
             "image_caption_zh": "配图：BBC Europe"
           },
           {
-            "id": "np-d2cb343f848f",
+            "id": "np-ed0b6903f9f1",
             "section": "europe",
             "region": "EU",
             "source": "Euronews",
-            "published_label": "2h ago",
+            "published_label": "8h ago",
             "lang": "en",
-            "title": "Leverkusen apartment building collapse leaves at least two dead",
-            "title_zh": "勒沃库森公寓楼倒塌造成至少两人死亡",
-            "summary": "After the collapse of a block of flats in Leverkusen, emergency services are mounting a major operation.",
-            "summary_zh": "勒沃库森一栋公寓倒塌后，紧急服务部门正在开展大规模行动。",
-            "url": "https://www.euronews.com/2026/12/28/leverkusen-apartment-building-collapse-leaves-at-least-two-dead",
-            "image_url": "https://images.euronews.com/articles/stories/10/05/01/07/1200x675_cmsv2_7f751d63-ad24-5bab-a9b1-5cbec6e28d35-10050107.jpg",
+            "title": "Kashmir hit by heaviest snowfall in a decade, disrupting travel",
+            "title_zh": "克什米尔遭遇十年来最严重降雪，交通中断",
+            "summary": "Heavy snowfall in Srinagar, Indian-administered Kashmir, damaged vehicles and a houseboat, disrupted power and left tourists and residents stranded.",
+            "summary_zh": "印控克什米尔斯利那加降大雪，车辆和船屋受损，电力中断，游客和居民陷入困境。",
+            "url": "https://www.euronews.com/video/2026/12/28/kashmir-hit-by-heaviest-snowfall-in-a-decade-disrupting-travel",
+            "image_url": "https://images.euronews.com/articles/stories/10/05/03/76/1200x675_cmsv2_8c58f110-893a-5991-902e-b2ae3a42b8b1-10050376.jpg",
             "image_caption_en": "Photo: Euronews",
             "image_caption_zh": "配图：Euronews"
-          },
-          {
-            "id": "np-f192cd932d47",
-            "section": "europe",
-            "region": "EU",
-            "source": "BBC Europe",
-            "published_label": "5d ago",
-            "lang": "en",
-            "title": "Greek PM's nephew briefly detained over refusal to testify in wiretap scandal",
-            "title_zh": "希腊总理侄子因拒绝在窃听丑闻中作证而被短暂拘留",
-            "summary": "Grigoris Dimitriadis repeatedly refused to testify in a trial involving a scandal surrounding Predator spyware.",
-            "summary_zh": "格里戈里斯·迪米特里亚迪斯 (Grigoris Dimitriadis) 多次拒绝在涉及 Predator 间谍软件丑闻的审判中作证。",
-            "url": "https://www.bbc.co.uk/news/articles/ck622rypgmezo?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/ab03/live/b431aeb0-fefa-11f1-b2da-2b3f653cd9b4.jpg",
-            "image_caption_en": "Photo: BBC Europe",
-            "image_caption_zh": "配图：BBC Europe"
           }
         ],
         "americas": [
           {
-            "id": "np-9fdd3accd274",
+            "id": "np-5f1374f69b31",
             "section": "americas",
             "region": "CA",
             "source": "CBC News",
-            "published_label": "1h ago",
+            "published_label": "3h ago",
             "lang": "en",
-            "title": "1 pedestrian dead, child and driver seriously hurt in Montreal after car veers into park",
-            "title_zh": "蒙特利尔汽车驶入公园导致1名行人死亡，儿童和司机受重伤",
-            "summary": "Montreal police say an 85-year-old driver hit two pedestrians, a 36-year-old man and a four-year-old child, after his vehicle veered into Macdonald Park in the city's Côte-des-Neiges–Notre-Dame-de-Grâce borough. The 36-year-old man was killed at the scene. The child and the 85-year-old driver are in hospital in critical condition.",
-            "summary_zh": "蒙特利尔警方表示，一名 85 岁的司机在驾车驶入该市 Côte-des-Neiges-Notre-Dame-de-Grace 区的 Macdonald 公园后，撞到了两名行人、一名 36 岁男子和一名 4 岁儿童。这名36岁男子当场身亡。这名儿童和85岁的司机目前在医院，情况危急。",
-            "url": "https://www.cbc.ca/news/canada/montreal/collision-pedestrian-cote-des-neiges-9.7475820?cmp=rss",
-            "image_url": "https://i.cbc.ca/ais/6791ee00-00a1-44aa-b3f6-1f27e4688b32,1798487329222/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C1%2C5472%2C3078%29%3B",
-            "image_caption_en": "Photo: CBC News — Car crash in a green space",
+            "title": "Parrot lost on Christmas returned safely by Good Samaritan",
+            "title_zh": "圣诞节迷失的鹦鹉被好心人安全带回",
+            "summary": "A Victoria man who says he lost his parrot on Christmas Day says he's feeling relieved after it was returned by a Good Samaritan.",
+            "summary_zh": "维多利亚州一名男子说，他在圣诞节丢失了一只鹦鹉，他表示，在一位好心的撒玛利亚人将鹦鹉归还后，他感到如释重负。",
+            "url": "https://www.cbc.ca/news/canada/british-columbia/parrot-lost-christmas-victoria-9.7476040?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/4015c724-0922-4e94-8d15-8e0c027bb551,1798502792272/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C418%2C764%2C429%29%3B",
+            "image_caption_en": "Photo: CBC News — a woman with a parrot in her coat",
             "image_caption_zh": "配图：CBC News"
           },
           {
-            "id": "np-65b130e63543",
+            "id": "np-ed6e6766314e",
             "section": "americas",
             "region": "CA",
             "source": "CBC Canada",
-            "published_label": "5h ago",
+            "published_label": "3h ago",
             "lang": "en",
-            "title": "PWHL star Marie-Philip Poulin named The Canadian Press female athlete of the year",
-            "title_zh": "PWHL 明星玛丽-菲利普·普林 (Marie-Philip Poulin) 被加拿大新闻社评为年度最佳女运动员",
-            "summary": "Marie-Philip Poulin, dubbed \"Captain Clutch\" for her performances in championship hockey games, has been named female athlete of the year by The Canadian Press.",
-            "summary_zh": "玛丽·菲利普·波林 (Marie-Philip Poulin) 因在曲棍球锦标赛中的出色表现而被称为“离合器队长”，被加拿大新闻社评为年度最佳女运动员。",
-            "url": "https://www.cbc.ca/sports/hockey/cp-female-athlete-of-year-marie-philip-poulin-9.7475623?cmp=rss",
-            "image_url": "https://i.cbc.ca/ais/7fa970fd-3967-417b-9d6f-ba5697618bca,1798470886711/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C410%2C5557%2C3125%29%3B",
-            "image_caption_en": "Photo: CBC Canada — A hockey player celebrates.",
+            "title": "New Toronto Maple Leafs coach Gerard Gallant eager to get started",
+            "title_zh": "多伦多枫叶队新任教练杰拉德·加兰特渴望上任",
+            "summary": "New Toronto Maple Leafs head coach Gerard Gallant knows his last-place club has its work cut out for it over the second half of the NHL season. He's looking forward to the challenge of trying to turn things around.",
+            "summary_zh": "新多伦多枫叶队主教练杰拉德·加兰特（Gerard Gallant）知道，他的垫底俱乐部在 NHL 赛季后半段的工作任务艰巨。他期待着扭转局面的挑战。",
+            "url": "https://www.cbc.ca/sports/hockey/nhl/toronto-maple-leafs-gerard-gallant-9.7476077?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/2818a424-5429-4167-81ea-1f02d3eee328,1798505277505/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C87%2C3000%2C1687%29%3B",
+            "image_caption_en": "Photo: CBC Canada — Two men speak during a press conference.",
             "image_caption_zh": "配图：CBC Canada"
           },
           {
-            "id": "np-90e9bf61439a",
+            "id": "np-d2e0ecf4a429",
             "section": "americas",
             "region": "CA",
             "source": "CBC News",
-            "published_label": "12h ago",
+            "published_label": "5h ago",
             "lang": "en",
-            "title": "Why Canada was 'that girl' in 2026",
-            "title_zh": "为什么加拿大是 2026 年的“那个女孩”",
-            "summary": "Here's a look at the defining Canadian pop culture moments that had the world talking in 2026.",
-            "summary_zh": "以下是 2026 年引起世界关注的加拿大流行文化的决定性时刻。",
-            "url": "https://www.cbc.ca/news/entertainment/canada-pop-culture-2026-heated-rivalry-nathan-fielder-9.7461250?cmp=rss",
-            "image_url": "https://i.cbc.ca/ais/bb4b401a-3436-4d5b-bf87-4c80bfa1e1e8,1797436243576/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C0%2C1920%2C1080%29%3B",
-            "image_caption_en": "Photo: CBC News — A collage of rounded rectangular images featuring various celebrities and entertainers. Each photo is outlined in white and laid over a nav…",
+            "title": "Christmas storm in N.B. caused heavy grocery-store losses in rural community",
+            "title_zh": "N.B. 的圣诞风暴造成农村社区杂货店严重损失",
+            "summary": "St. George's Independent grocery story lost significant amounts of dairy and frozen food during the power outages caused by a Christmas storm. Now Eastern Charlotte is bacing for another storm starting Monday evening, the mayor says,",
+            "summary_zh": "圣乔治独立杂货店在圣诞节风暴造成的停电期间损失了大量乳制品和冷冻食品。市长说，现在东夏洛特正准备迎接周一晚上开始的另一场风暴，",
+            "url": "https://www.cbc.ca/news/canada/new-brunswick/new-brunswick-christmas-storm-yellow-warning-9.7475904?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/94ae8429-4fa7-4696-b83e-a8adb043ba03,1798492969900/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C0%2C1920%2C1080%29%3B",
+            "image_caption_en": "Photo: CBC News — Dumpster with packaged food items inside.",
             "image_caption_zh": "配图：CBC News"
           }
         ],
         "business_tech": [
           {
+            "id": "np-c67a5a1203aa",
+            "section": "business_tech",
+            "region": "UK",
+            "source": "BBC Tech",
+            "published_label": "2h ago",
+            "lang": "en",
+            "title": "VR glasses, new Xbox and 116-inch TVs - five gadgets to look out for in 2027",
+            "title_zh": "VR 眼镜、新款 Xbox 和 116 英寸电视 - 2027 年值得关注的五款小玩意",
+            "summary": "Your guide to five gadgets set to launch next year, alongside some major expected announcements, and why they might be the next big thing.",
+            "summary_zh": "您将了解将于明年推出的五款小工具，以及一些重大的预期公告，以及为什么它们可能成为下一个大事件。",
+            "url": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/566d/live/72dc7640-fd5e-11f1-bba1-1dc7aaef0ea9.jpg",
+            "image_caption_en": "Photo: BBC Tech",
+            "image_caption_zh": "配图：BBC Tech"
+          },
+          {
             "id": "np-36dc8e045064",
             "section": "business_tech",
             "region": "GLOBAL",
             "source": "BBC Science",
-            "published_label": "6h ago",
+            "published_label": "14h ago",
             "lang": "en",
             "title": "'Fireball' meteor shower to end the year and start 2027",
             "title_zh": "“火球”流星雨将于今年结束并于 2027 年开始",
@@ -578,61 +606,61 @@
             ]
           },
           {
-            "id": "np-4ff1491946ea",
-            "section": "business_tech",
-            "region": "US",
-            "source": "MIT Tech Review",
-            "published_label": "11h ago",
-            "lang": "en",
-            "title": "What’s next in space for 2027",
-            "title_zh": "2027 年太空的下一步是什么",
-            "summary": "In 2027 the world will mark 70 years since the dawn of the space age. It was in October 1957 that the Soviet Union launched Sputnik 1, the first human-made satellite. The USSR had dashed plans for a more sophisticated satellite in lieu of the simple, beachball-size Sputnik, which survived in Earth’s orbit for only…",
-            "summary_zh": "2027 年，世界将迎来太空时代到来 70 周年。 1957年10月，苏联发射了第一颗人造卫星Sputnik 1。苏联已经放弃了用更复杂的卫星来代替简单的、沙滩球大小的人造卫星的计划，后者在地球轨道上只存活了……",
-            "url": "https://www.technologyreview.com/2026/12/28/1154199/whats-next-in-space-for-2027/",
-            "image_url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/NHQ20260830_admin_0002origNGRT-launch.jpg?w=840",
-            "image_caption_en": "Photo: MIT Tech Review — \"\"",
-            "image_caption_zh": "配图：MIT Tech Review"
-          },
-          {
-            "id": "np-a75b5a9a3934",
+            "id": "np-70ce701db3bb",
             "section": "business_tech",
             "region": "UK",
             "source": "BBC Business",
-            "published_label": "11h ago",
+            "published_label": "4d ago",
             "lang": "en",
-            "title": "'I'm not a size 10!' - Your rights to return Christmas presents",
-            "title_zh": "“我不是 10 号！” - 您退回圣诞礼物的权利",
-            "summary": "Consumers have various rights for returns, exchanges or refunds - but shops often go the extra mile at this time of year.",
-            "summary_zh": "消费者拥有各种退货、换货或退款的权利，但商店在每年的这个时候往往会加倍努力。",
-            "url": "https://www.bbc.co.uk/news/articles/cj5y1z6kzzxro?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/3a3c/live/01c56390-f48f-11f1-95e4-7551c3b45a6e.jpg",
+            "title": "Demand for cash jumps in Canada after cyber-attack warning",
+            "title_zh": "网络攻击警告后加拿大现金需求猛增",
+            "summary": "Some Canadians have reported problems withdrawing cash after Ottawa advised residents to keep some on hand in case a cyber-attack or digital outage disrupted online banking.",
+            "summary_zh": "渥太华建议居民随身携带一些现金，以防网络攻击或数字中断扰乱网上银行后，一些加拿大人报告了提取现金的问题。",
+            "url": "https://www.bbc.co.uk/news/articles/cm5yyxqy7nrwo?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/e1b4/live/cbc11d60-ffcf-11f1-8c18-2bb946ba07a4.jpg",
             "image_caption_en": "Photo: BBC Business",
             "image_caption_zh": "配图：BBC Business"
           }
         ],
         "culture": [
           {
-            "id": "np-4e76f59086d2",
+            "id": "np-0d3553f079d9",
             "section": "culture",
             "region": "US",
             "source": "The Atlantic",
-            "published_label": "8h ago",
+            "published_label": "6h ago",
             "lang": "en",
-            "title": "America at a Turning Point",
-            "title_zh": "美国正处于转折点",
-            "summary": "Looking back at the political moments that defined 2026",
-            "summary_zh": "回顾 2026 年的政治时刻",
-            "url": "https://www.theatlantic.com/podcasts/2026/12/america-turning-point-politics-2026/689802/?utm_source=feed",
-            "image_url": "https://cdn.theatlantic.com/thumbor/EjscyjVM7m1vl2_Y1jRyvlgrYec=/media/img/mt/2026/12/Radio_Atlantic_Horizontal_1/original.jpg",
+            "title": "The Hottest Book to Carry Around in 2027",
+            "title_zh": "2027 年最热门的随身携带书籍",
+            "summary": "It’s The Personal Memoirs of Ulysses S. Grant .",
+            "summary_zh": "这是尤利西斯·S·格兰特的个人回忆录。",
+            "url": "https://www.theatlantic.com/newsletters/2026/12/must-read-book-2027-memoirs-ulysses-grant/689957/?utm_source=feed",
+            "image_url": "https://cdn.theatlantic.com/thumbor/PWThz4zGQDHjSQms_a5v5BZXvzE=/media/newsletters/2026/12/2026_12_28_The_Daily_The_Best_Book_to_Read/original.jpg",
             "image_caption_en": "Photo: The Atlantic",
             "image_caption_zh": "配图：The Atlantic"
+          },
+          {
+            "id": "np-9df7d081e48c",
+            "section": "culture",
+            "region": "US",
+            "source": "NYT Arts",
+            "published_label": "2d ago",
+            "lang": "en",
+            "title": "HBO’s ‘Harry Potter’ Series Bets on Millennial Nostalgia. Some Have Franchise Fatigue Instead.",
+            "title_zh": "HBO 的《哈利·波特》系列押注于千禧一代的怀旧情绪。有些人反而对特许经营感到疲劳。",
+            "summary": "HBO is betting big on millennial nostalgia with a new “Harry Potter” series. To some, the prospect of another adaptation of the original books sounds mostly exhausting.",
+            "summary_zh": "HBO 在新的《哈利·波特》系列剧中对千禧一代的怀旧下了很大的赌注。对一些人来说，原著再次改编的前景听起来让人筋疲力尽。",
+            "url": "https://www.nytimes.com/2026/12/23/arts/television/harry-potter-fan-nostalgia-franchise-exhaustion.html",
+            "image_url": "https://static01.nyt.com/images/2026/12/27/arts/27cul-potter-notebook/27cul-potter-notebook-mediumSquareAt3X.jpg",
+            "image_caption_en": "Photo: NYT Arts",
+            "image_caption_zh": "配图：NYT Arts"
           },
           {
             "id": "np-5dd11be86260",
             "section": "culture",
             "region": "US",
             "source": "NPR Culture",
-            "published_label": "9h ago",
+            "published_label": "16h ago",
             "lang": "en",
             "title": "10 mystery, thriller, and horror books from 2026 to keep your heart pounding",
             "title_zh": "2026 年的 10 本悬疑、惊悚和恐怖书籍，让你心跳加速",
@@ -642,209 +670,193 @@
             "image_url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/2000x1125+0+0/resize/2000x1125!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Faa%2Fb5%2Fab88e66947c9a1abc34c8569db42%2Fnpr-books-we-love-2026-mystery-and-thriller.png",
             "image_caption_en": "Photo: NPR Culture — undefined",
             "image_caption_zh": "配图：NPR Culture"
-          },
-          {
-            "id": "np-ab09c8b084f3",
-            "section": "culture",
-            "region": "US",
-            "source": "NYT Arts",
-            "published_label": "19h ago",
-            "lang": "en",
-            "title": "New Basquiat Exhibition in Miami Illuminates Hidden Imagery in His Paintings",
-            "title_zh": "巴斯奎特在迈阿密举办的新展览揭示了他画作中隐藏的意象",
-            "summary": "Special lighting has illuminated figures and phrases within an artwork by Jean-Michel Basquiat. Was it a first draft, or messages he obscured intentionally?",
-            "summary_zh": "特殊的灯光照亮了让·米歇尔·巴斯奎特 (Jean-Michel Basquiat) 艺术作品中的人物和短语。这是初稿，还是他故意掩盖的信息？",
-            "url": "https://www.nytimes.com/2026/12/27/arts/design/basquiat-hidden-imagery-miami.html",
-            "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/27cul-basquiat-hidden-imagery-qkgf/27cul-basquiat-hidden-imagery-qkgf-mediumSquareAt3X.jpg",
-            "image_caption_en": "Photo: NYT Arts",
-            "image_caption_zh": "配图：NYT Arts"
           }
         ]
       },
       "french_kiosque": [
         {
-          "id": "np-313d6057e4db",
-          "section": "french",
-          "region": "FR",
-          "source": "RFI",
-          "published_label": "1h ago",
-          "lang": "fr",
-          "title": "Missile abattu en Finlande: Vladimir Poutine reconnaît la responsabilité de la Russie",
-          "title_zh": "芬兰导弹被击落：弗拉基米尔·普京承认俄罗斯的责任",
-          "summary": "Cinq jours après l'intrusion d'un missile de croisière russe chargé d'explosifs dans le ciel finlandais, le chef du Kremlin a appelé son homologue Alexander Stubb. Il a évoqué un problème technique, tandis qu'Helsinki dit avoir reçu des excuses et prévient que l'incident ne doit pas se répéter.",
-          "summary_zh": "一枚装载炸药的俄罗斯巡航导弹侵入芬兰天空五天后，克里姆林宫领导人致电他的同行亚历山大·斯塔布。他提到了技术问题，而赫尔辛基则表示已收到道歉，并警告该事件不应重演。",
-          "url": "https://www.rfi.fr/fr/europe/20261228-missile-abattu-en-finlande-vladimir-poutine-reconna%C3%AEt-la-responsabilit%C3%A9-de-la-russie",
-          "kicker": "FR · RFI",
-          "image_url": "https://s.rfi.fr/media/display/55317724-02f6-11f2-bf46-b345180e84f4/w:1024/p:16x9/2026-12-28T190226Z-2137738708-RC25HPAVTP5U-RTRMADP-3-UKRAINE-CRISIS-RUSSIA-FINLAND-PUTIN.jpg",
-          "image_caption_en": "Photo: RFI",
-          "image_caption_zh": "配图：RFI",
-          "vocab": [
-            {
-              "fr": "missile",
-              "zh": "导弹"
-            },
-            {
-              "fr": "abattu",
-              "zh": "垂头丧气"
-            },
-            {
-              "fr": "finlande",
-              "zh": "芬兰"
-            }
-          ]
-        },
-        {
-          "id": "np-1ed957c01f5a",
-          "section": "french",
-          "region": "CA",
-          "source": "La Presse",
-          "published_label": "16m ago",
-          "lang": "fr",
-          "title": "Montréal | Une collision fait un mort et deux blessés graves, dont un enfant de 4 ans",
-          "title_zh": "蒙特利尔 |碰撞造成一人死亡、两人重伤，其中包括一名 4 岁儿童",
-          "summary": "Un homme est mort et un enfant se trouve dans un état critique après qu’une voiture a percuté des piétons lundi, à Montréal, dans l’arrondissement de Côte-des-Neiges–Notre-Dame-de-Grâce.",
-          "summary_zh": "周一，蒙特利尔 Côte-des-Neiges-Notre-Dame-de-Grâce 区一辆汽车撞倒行人，造成一名男子死亡，一名儿童情况危急。",
-          "url": "https://www.lapresse.ca/actualites/justice-et-faits-divers/2026-12-28/montreal/une-collision-fait-un-mort-et-deux-blesses-graves-dont-un-enfant-de-4-ans.php?utm_source=rss&utm_medium=fil&utm_campaign=actualites",
-          "kicker": "FR · La Presse",
-          "image_url": "https://mobile-img.lpcdn.ca/v2/924x/r3996/f2c1e04e2a9e35a1899bffef9679b183.jpg",
-          "image_caption_en": "Photo: La Presse",
-          "image_caption_zh": "配图：La Presse",
-          "vocab": [
-            {
-              "fr": "montréal",
-              "zh": "蒙特利尔"
-            },
-            {
-              "fr": "collision",
-              "zh": "碰撞"
-            },
-            {
-              "fr": "blessés",
-              "zh": "受伤的"
-            }
-          ]
-        },
-        {
-          "id": "np-9ddfa7b5b66c",
+          "id": "np-d9aa5fe927aa",
           "section": "french",
           "region": "FR",
           "source": "Franceinfo",
-          "published_label": "3h ago",
+          "published_label": "11h ago",
           "lang": "fr",
-          "title": "A Gaza, 75 000 Palestiniens ont été tués dans les opérations militaires israéliennes depuis octobre 2023, des \"milliers d'autres sont toujours portés disparus\"",
-          "title_zh": "在加沙，自 2023 年 10 月以来，已有 75,000 名巴勒斯坦人在以色列军事行动中丧生，“还有数千人失踪”",
-          "summary": "Les autorités de l'enclave ont fourni un nouveau bilan lundi, lequel inclut uniquement les morts \"liées aux opérations militaires menées par Israël durant la guerre\" et non ceux consécutifs \"au froid, à la malnutrition, aux maladies, aux intempéries ou à l'effondrement de bâtiments\".",
-          "summary_zh": "该飞地当局周一公布了新的死亡人数，其中仅包括“与以色列在战争期间实施的军事行动有关”的死亡人数，而不包括“寒冷、营养不良、疾病、恶劣天气或建筑物倒塌”造成的死亡人数。",
-          "url": "https://www.franceinfo.fr/monde/proche-orient/israel-palestine/des-milliers-de-personnes-toujours-portees-disparues-le-nombre-de-palestiniens-tues-a-gaza-atteint-75-000-selon-le-decompte-du-ministere-de-la-sante-de-l-enclave_8347403.html#xtor=RSS-3-[lestitres]",
+          "title": "Vladimir Poutine reconnaît qu'un missile russe a bien violé l'espace aérien de la Finlande et défend la thèse d'une \"défaillance technique\"",
+          "title_zh": "弗拉基米尔·普京承认俄罗斯导弹侵犯了芬兰领空，并为“技术故障”论辩护",
+          "summary": "L'incident, inédit depuis la Seconde Guerre mondiale, avait été largement condamné par l'Otan et les pays de l'Union européenne. Le président finlandais a de nouveau souligné lundi la \"gravité\" de l'intrusion aérienne et prévenu son homologue russe \"qu'une telle situation ne devait plus jamais se reproduire\".",
+          "summary_zh": "这一事件是二战以来前所未有的，受到北约和欧盟国家的广泛谴责。芬兰总统周一再次强调了空中入侵的“严重性”，并警告俄罗斯总统“这种情况决不能再次发生”。",
+          "url": "https://www.franceinfo.fr/monde/russie/vladimir-poutine-reconnait-qu-un-missile-russe-a-bien-viole-l-espace-aerien-de-la-finlande-avant-d-etre-abattu-et-defend-la-these-d-une-defaillance-technique_8347328.html#xtor=RSS-3-[lestitres]",
           "kicker": "FR · Franceinfo",
-          "image_url": "https://www.franceinfo.fr/pictures/n2gRNa0beunzZmsyQXWRmEUIp_c/0x516:4961x3307/432x243/filters:format(jpg)/2026/12/28/6b3293cec2b3d881949431.jpg",
+          "image_url": "https://www.franceinfo.fr/pictures/PYLPs9MEEwiDFzc07UTKREnOa80/0x0:4888x2749/432x243/filters:format(jpg)/2026/12/28/6b3288f103933068455593.jpg",
           "image_caption_en": "Photo: Franceinfo",
           "image_caption_zh": "配图：Franceinfo",
           "vocab": [
             {
-              "fr": "bilan",
-              "zh": "统计 / 伤亡结果"
+              "fr": "président",
+              "zh": "总统"
             },
             {
-              "fr": "palestiniens",
-              "zh": "巴勒斯坦人"
+              "fr": "vladimir",
+              "zh": "弗拉基米尔"
             },
             {
-              "fr": "opérations",
-              "zh": "运营"
+              "fr": "poutine",
+              "zh": "肉汁奶酪薯条"
             }
           ]
         },
         {
-          "id": "np-dae0719775da",
-          "section": "french",
-          "region": "CA",
-          "source": "Radio-Canada",
-          "published_label": "10h ago",
-          "lang": "fr",
-          "title": "Crise des drogues au Canada : pourquoi une solution unique ne fonctionne pas",
-          "title_zh": "加拿大的毒品危机：为什么一种解决方案不起作用",
-          "summary": "Opioïdes dans l’Ouest et en Ontario, stimulants au Québec : la crise des drogues varie selon la région.",
-          "summary_zh": "西部和安大略省的阿片类药物，魁北克省的兴奋剂：毒品危机因地区而异。",
-          "url": "https://ici.radio-canada.ca/article/info/2309081/crise-drogues-canada-opioides-stimulants-etude-fentanyl-",
-          "kicker": "FR · Radio-Canada",
-          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/surdose-paramedics-vancouver-crise-drogues.jpg",
-          "image_caption_en": "Photo: Radio-Canada",
-          "image_caption_zh": "配图：Radio-Canada",
-          "vocab": [
-            {
-              "fr": "québec",
-              "zh": "魁北克"
-            },
-            {
-              "fr": "crise",
-              "zh": "危机"
-            },
-            {
-              "fr": "drogues",
-              "zh": "药物"
-            }
-          ]
-        },
-        {
-          "id": "np-b7aafa9a1a1a",
-          "section": "french",
-          "region": "FR",
-          "source": "Le Monde",
-          "published_label": "4h ago",
-          "lang": "fr",
-          "title": "L’actualité scientifique 2026 vue par « Le Monde » : retrouvez les 24 faits marquants et cinq personnalités de l’année",
-          "title_zh": "《世界报》看到的 2026 年科学新闻：找出年度 24 个关键事实和 5 个人物",
-          "summary": "L’espoir d’un vaccin contre le cancer, le survol de la Lune par Artemis-2, des fossiles préhumains au Maroc… (Re)découvrez les temps forts de l’actualité scientifique et médicale, ainsi que les personnalités qui ont laissé leur empreinte sur l’année écoulée.",
-          "summary_zh": "抗癌疫苗的希望、阿耳忒弥斯二号飞越月球、摩洛哥的前人类化石……（重新）发现科学和医学新闻的亮点，以及在过去一年中留下印记的人物。",
-          "url": "https://www.lemonde.fr/sciences/article/2026/12/28/l-actualite-scientifique-2026-vue-par-le-monde-retrouvez-les-24-faits-marquants-et-cinq-personnalites-de-l-annee_6826075_1650684.html",
-          "kicker": "FR · Le Monde",
-          "image_url": "https://img.lemde.fr/2026/09/16/594/190/3637/1819/644/322/60/0/7a0cf40_upload-1-3kgnjthew8eg-image-1.png",
-          "image_caption_en": "Photo: Le Monde",
-          "image_caption_zh": "配图：Le Monde",
-          "vocab": [
-            {
-              "fr": "actualité",
-              "zh": "消息"
-            },
-            {
-              "fr": "scientifique",
-              "zh": "科学家"
-            },
-            {
-              "fr": "retrouvez",
-              "zh": "寻找"
-            }
-          ]
-        },
-        {
-          "id": "np-2a45a206a29b",
+          "id": "np-96d5c9fd6615",
           "section": "french",
           "region": "CA",
           "source": "Radio-Canada (Canada)",
           "published_label": "6h ago",
           "lang": "fr",
-          "title": "Paiement électronique et cyberattaque, quels sont les dangers?",
-          "title_zh": "电子支付和网络攻击，有哪些危险？",
-          "summary": "Il y a quelques semaines, le gouvernement fédéral a recommandé aux Canadiens de conserver de l’argent comptant en cas de cyberattaques basées sur l’IA. Mais où en sont les habitudes des consommateurs canadiens en matière de paiement et quels en sont les dangers? Vincent Grégoire, professeur titulaire en finance au HEC Montréal, explore ces questions.",
-          "summary_zh": "几周前，联邦政府建议加拿大人保留现金，以防遭受基于人工智能的网络攻击。但加拿大消费者的支付习惯在哪里，存在哪些危险？蒙特利尔 HEC 商学院金融学教授 Vincent Grégoire 探讨了这些问题。",
-          "url": "https://ici.radio-canada.ca/ohdio/premiere/emissions/phare-ouest/segments/rattrapage/2565292/pourquoi-a-t-on-abandonne-paiements-en-especes-vincent-gregoire",
+          "title": "Le cimetière des technologies disparues en 2026",
+          "title_zh": "技术墓地将于 2026 年消失",
+          "summary": "Alors que l’année 2026 tire à sa fin, plusieurs innovations technologiques disparaissent elles aussi. La journaliste spécialisée en technologie Stéphanie Dupuis fait le point sur ce cimetière numérique et raconte sa fascination pour ces cycles d'innovation effrénés.",
+          "summary_zh": "随着2026年的临近，一些技术创新也正在消失。科技记者 Stéphanie Dupuis 盘点了这座数字墓地，并讲述了她对这些疯狂的创新周期的迷恋。",
+          "url": "https://ici.radio-canada.ca/ohdio/premiere/emissions/votre-retour/segments/rattrapage/2565435/cimetiere-technologies-disparues-en-2026",
           "kicker": "FR · Radio-Canada (Canada)",
-          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/machine-carte-debit-banque-royale.png",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/cybertruck-elon-musk-tesla.jpg",
           "image_caption_en": "Photo: Radio-Canada (Canada)",
           "image_caption_zh": "配图：Radio-Canada (Canada)",
           "vocab": [
             {
-              "fr": "gouvernement",
-              "zh": "政府"
+              "fr": "technologie",
+              "zh": "科技"
             },
             {
-              "fr": "paiement",
-              "zh": "支付"
+              "fr": "numérique",
+              "zh": "数字化的"
             },
             {
-              "fr": "électronique",
-              "zh": "电子的"
+              "fr": "cimetière",
+              "zh": "墓地"
+            }
+          ]
+        },
+        {
+          "id": "np-626f095a2cf0",
+          "section": "french",
+          "region": "FR",
+          "source": "RFI",
+          "published_label": "7h ago",
+          "lang": "fr",
+          "title": "Cameroun: après le drame du concert de Tiakola, la société civile exige une enquête transparente",
+          "title_zh": "喀麦隆：蒂亚科拉音乐会悲剧发生后，民间社会要求进行透明调查",
+          "summary": "Capacité du stade dépassée, sécurité insuffisante, soupçons de corruption : des ONG et des professionnels de la culture dénoncent les failles qui ont, selon eux, conduit à la mort d'au moins 21 personnes à Yaoundé. Ils veulent que toutes les responsabilités soient établies.",
+          "summary_zh": "体育场容量超标、安保不足、腐败嫌疑：非政府组织和文化专业人士谴责这些缺陷，据他们称，这些缺陷导致雅温得至少 21 人死亡。他们希望确定所有责任。",
+          "url": "https://www.rfi.fr/fr/afrique/20261228-cameroun-apr%C3%A8s-le-drame-du-concert-de-tiakola-la-soci%C3%A9t%C3%A9-civile-exige-une-enqu%C3%AAte-transparente",
+          "kicker": "FR · RFI",
+          "image_url": "https://s.rfi.fr/media/display/17b67e2e-0217-11f2-9092-c96e65c7c051/w:1024/p:16x9/2026-12-27T130502Z-1456651548-RC2CGPAFAEJG-RTRMADP-3-CAMEROON-CRUSH.jpg",
+          "image_caption_en": "Photo: RFI",
+          "image_caption_zh": "配图：RFI",
+          "vocab": [
+            {
+              "fr": "enquête",
+              "zh": "调查"
+            },
+            {
+              "fr": "sécurité",
+              "zh": "安全"
+            },
+            {
+              "fr": "culture",
+              "zh": "文化"
+            }
+          ]
+        },
+        {
+          "id": "np-0ad73ba4bf84",
+          "section": "french",
+          "region": "CA",
+          "source": "Radio-Canada",
+          "published_label": "22m ago",
+          "lang": "fr",
+          "title": "Tempête hivernale : plus de 20 000 foyers privés d’électricité à travers le Québec",
+          "title_zh": "冬季风暴：魁北克省20,000多户家庭断电",
+          "summary": "Environnement Canada prévoit de 10 à 15 centimètres de neige pour Montréal.",
+          "summary_zh": "加拿大环境部预计蒙特利尔降雪量为 10 至 15 厘米。",
+          "url": "https://ici.radio-canada.ca/article/info/2310018/tempete-hiver-neige-electrice-panne-courant",
+          "kicker": "FR · Radio-Canada",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-regions/16x9/neige-tempete-ottawa-avis-meteorologique.png",
+          "image_caption_en": "Photo: Radio-Canada",
+          "image_caption_zh": "配图：Radio-Canada",
+          "vocab": [
+            {
+              "fr": "environnement",
+              "zh": "环境"
+            },
+            {
+              "fr": "québec",
+              "zh": "魁北克"
+            },
+            {
+              "fr": "tempête",
+              "zh": "风暴"
+            }
+          ]
+        },
+        {
+          "id": "np-f7ac19eab202",
+          "section": "french",
+          "region": "FR",
+          "source": "France 24 (FR)",
+          "published_label": "16m ago",
+          "lang": "fr",
+          "title": "À Miami, la diaspora cubaine se réjouit",
+          "title_zh": "在迈阿密，古巴侨民欢欣鼓舞",
+          "summary": "Des milliers de Cubains ont célébré les frappes américaines à Miami, lundi, devant le restaurant cubain emblématique de la ville. Tous disent \"l'espoir\", et notamment celui d'une intervention américaine de plus grande envergure, rapporte le correspondant de France 24 aux États-Unis, Pierrick Leurent. Sur les pancartes, ils affichent leur soutien à Donald Trump.",
+          "summary_zh": "周一，数千名古巴人在迈阿密标志性的古巴餐厅前庆祝美国的打击。据《法国24小时》驻美国记者皮耶里克·洛朗报道，每个人都在说“希望”，尤其是希望美国进行更大规模的干预。在标语上，他们表达了对唐纳德·特朗普的支持。",
+          "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-%C3%A0-miami-la-diaspora-cubaine-se-r%C3%A9jouit",
+          "kicker": "FR · France 24 (FR)",
+          "image_url": "https://s.france24.com/media/display/02a7b8a0-0338-11f2-a404-dda51d11c6f2/w:1024/p:16x9/NW330090-O-01-20261229-01.jpg",
+          "image_caption_en": "Photo: France 24 (FR)",
+          "image_caption_zh": "配图：France 24 (FR)",
+          "vocab": [
+            {
+              "fr": "frappes",
+              "zh": "打击 / 袭击"
+            },
+            {
+              "fr": "soutien",
+              "zh": "支持"
+            },
+            {
+              "fr": "diaspora",
+              "zh": "侨民"
+            }
+          ]
+        },
+        {
+          "id": "np-1b3cd47f683f",
+          "section": "french",
+          "region": "CA",
+          "source": "La Presse",
+          "published_label": "7h ago",
+          "lang": "fr",
+          "title": "Bordée attendue | Montréal se prépare à sa première opération de déneigement de l’hiver",
+          "title_zh": "预计全面攻击|蒙特利尔正在为冬季首次除雪行动做准备",
+          "summary": "La Ville de Montréal est « prête » à faire face à la première bordée de neige importante de l’hiver. De 10 à 15 cm de neige sont attendus sur la métropole lundi soir et ce mardi, ce qui pourrait être suffisant pour déclencher la première opération de chargement de l’hiver.",
+          "summary_zh": "蒙特利尔市已“准备好”应对冬季第一场大雪。周一晚上和周二，预计该市将有 10 至 15 厘米的降雪，这可能足以引发冬季的首次装载作业。",
+          "url": "https://www.lapresse.ca/actualites/grand-montreal/2026-12-28/bordee-attendue/montreal-se-prepare-a-sa-premiere-operation-de-deneigement-de-l-hiver.php?utm_source=rss&utm_medium=fil&utm_campaign=actualites",
+          "kicker": "FR · La Presse",
+          "image_url": "https://mobile-img.lpcdn.ca/v2/924x/r3996/deb8004134d13487881517abfb9844f2.jpg",
+          "image_caption_en": "Photo: La Presse",
+          "image_caption_zh": "配图：La Presse",
+          "vocab": [
+            {
+              "fr": "hiver",
+              "zh": "冬季"
+            },
+            {
+              "fr": "bordée",
+              "zh": "衬里"
+            },
+            {
+              "fr": "attendue",
+              "zh": "预期的"
             }
           ]
         }
@@ -1657,7 +1669,7 @@
       "summary": "Le Journal en français facile du lundi 28 décembre 2026, 17 h 00 à Paris.",
       "published_at": "2026-12-29T01:54:27+08:00",
       "published_ts": 1798480467.0,
-      "published_label": "3h ago",
+      "published_label": "10h ago",
       "duration": "10:00",
       "audio_url": "https://audio.audiomeans.fr/pfx/b035a7c4-de15-11ef-9e7b-cfc4fb0c91f4/aod-rfi.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261228.mp3?guid=7f6cbd22-02d9-11f2-99b6-7b1a83a2ad58&source=PcNCvtcnHj",
       "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261228-cuba-donald-trump-se-dit-pr%C3%AAt-%C3%A0-aller-jusqu-au-bout-cameroun-enqu%C3%AAte-ouverte-apr%C3%A8s-21-morts-au-concert-de-tiakola-climat-de-nouvelles-couleurs-sur-les-cartes-m%C3%A9t%C3%A9o?PcNCvtcnHj",
@@ -3767,7 +3779,7 @@
       "summary": "",
       "published_at": "2026-12-21T07:00:00+08:00",
       "published_ts": 1797807600.0,
-      "published_label": "7d ago",
+      "published_label": "8d ago",
       "duration": "10:00",
       "audio_url": "https://src.mc.tritondigital.com/SRC_RADIOJOURNAL_MOUNT_P/media/mp3/9420d5b0-781b-463a-b2f1-ef992bb1785b/2026-12-20_18_00_00_radiojournal_0000.mp3",
       "page_url": "",
