@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png?v=2" />
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2" />
-  <link rel="stylesheet" href="styles.css?v=52" />
+  <link rel="stylesheet" href="styles.css?v=53" />
 </head>
 <body>
   <div class="app-shell">
@@ -170,18 +170,16 @@
 
             <section id="diary-card" class="card diary-card">
               <div class="card-header">
-                <div>
+                <div class="diary-card-title-wrap">
                   <h2>✍️ 随手记录</h2>
-                  <p id="diary-meta" class="muted-text">微日记 · 每周回顾 · 便签 · 仅存 Private Gist</p>
+                  <p id="diary-meta" class="muted-text">微日记 · 周报 · 便签 · 仅存 Private Gist</p>
                 </div>
-                <div class="toolbar-actions">
-                  <div id="diary-subtabs" class="chip-group">
-                    <button class="chip active" data-diary-tab="today" type="button">今日日记</button>
-                    <button class="chip" data-diary-tab="weekly" type="button">📅 周报</button>
-                    <button class="chip" data-diary-tab="scratchpad" type="button">📝 便签</button>
-                  </div>
-                  <button id="btn-diary-history" class="btn btn-ghost btn-sm" type="button">📖 往日</button>
-                </div>
+                <button id="btn-diary-history" class="btn btn-ghost btn-sm" type="button">📖 往日</button>
+              </div>
+              <div id="diary-subtabs" class="diary-segmented" role="tablist" aria-label="随手记录切换">
+                <button class="chip active" data-diary-tab="today" type="button">今日日记</button>
+                <button class="chip" data-diary-tab="weekly" type="button">📅 周报</button>
+                <button class="chip" data-diary-tab="scratchpad" type="button">📝 便签</button>
               </div>
               <div id="diary-locked" class="weather-inline-notice">
                 <span>🔒 连接右上角 GitHub Token 后解锁私人微日记与每周回顾</span>
@@ -1273,6 +1271,6 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=51"></script>
+  <script type="module" src="js/app.js?v=53"></script>
 </body>
 </html>

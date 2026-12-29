@@ -256,7 +256,7 @@ export function createDiaryModule({ showToast, onStateChange, onOpenSettings, ge
         <span id="diary-save-status" class="muted-text">${clock ? `已保存 ${clock}` : "自动私密同步"} · ${entry.text.length} 字</span>
       </div>
       <div class="diary-mood-row">${moodButtons}</div>
-      <textarea id="diary-today-input" class="textarea diary-textarea" rows="3" placeholder="记下今天最值得留住的几句话…（停止输入自动同步至 Private Gist）">${escapeHtml(entry.text)}</textarea>
+      <textarea id="diary-today-input" class="textarea diary-textarea" rows="3" placeholder="记下今天最值得留住的几句话…">${escapeHtml(entry.text)}</textarea>
       ${yesterdayHtml}
     `;
   }

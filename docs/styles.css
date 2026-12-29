@@ -4785,6 +4785,44 @@ body.is-dragging-sort * {
 }
 
 /* ---------- Daily Micro-Diary & Weekly Review ---------- */
+#diary-card .card-header {
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+#btn-diary-history {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.diary-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  margin-bottom: 12px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.diary-segmented .chip {
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  padding: 6px 8px;
+  text-align: center;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+.diary-segmented .chip.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: 0 1px 4px rgba(28, 25, 21, 0.08);
+}
+
 .diary-today-head {
   display: flex;
   justify-content: space-between;
@@ -4796,22 +4834,24 @@ body.is-dragging-sort * {
 }
 
 .diary-mood-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
-  flex-wrap: wrap;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .diary-mood-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
-  padding: 4px 9px;
+  padding: 5px 4px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -5421,37 +5461,7 @@ button,
   }
 
   /* Merged Diary / Weekly / Scratchpad card */
-  #diary-card .card-header .toolbar-actions {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 6px;
-    width: 100%;
-  }
-
-  #diary-subtabs {
-    flex: 1;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 4px;
-  }
-
-  #diary-subtabs .chip {
-    text-align: center;
-    padding: 6px 4px;
-    font-size: 0.76rem;
-    white-space: nowrap;
-  }
-
-  #btn-diary-history {
-    flex: 0 0 auto;
-    white-space: nowrap;
-    padding: 6px 8px;
-  }
-
   .diary-mood-row {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 5px;
   }
 
