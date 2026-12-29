@@ -24,7 +24,7 @@ import { createFreeGamesModule } from "./free_games.js?v=45";
 import { createWorldClockModule } from "./world_clock.js?v=49";
 import { createReadLaterModule } from "./read_later.js?v=49";
 import { createDiaryModule } from "./diary.js?v=53";
-import { createRadioModule } from "./radio.js?v=56";
+import { createRadioModule } from "./radio.js?v=57";
 
 const THEME_STORAGE_KEY = "daily_hub_theme_v1";
 
@@ -826,16 +826,16 @@ function initApp() {
     }
 
     // Ad-free Music Radio stations
-    if (!ql || /电台|音乐|背景|radio|music|jazz|爵士|fip|kexp|lofi/i.test(ql)) {
+    if (!ql || /电台|音乐|背景|radio|music|jazz|爵士|fip|kexp|lofi|mild|mhc|迷幻|nts|dream/i.test(ql)) {
       items.push({
         label: "📻 音乐电台（打开 / 收起无广告背景音乐）",
-        sub: "LIVE · 8 台可选",
+        sub: "LIVE · 12 台可选",
         run: () => radioModule.toggleDrawer()
       });
     }
     if (ql) {
       for (const st of radioModule.getStations()) {
-        if (`${st.name} ${st.shortName} ${st.tag} ${st.desc}`.toLowerCase().includes(ql)) {
+        if (`${st.name} ${st.shortName} ${st.tag} ${st.desc} ${st.keywords || ""}`.toLowerCase().includes(ql)) {
           items.push({
             label: `${st.emoji} 播放电台：${st.name}`,
             sub: st.tag,

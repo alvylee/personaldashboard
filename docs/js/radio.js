@@ -2,7 +2,63 @@ const RADIO_STORAGE_KEY = "daily_hub_radio_v1";
 
 export const RADIO_STATIONS = [
   {
+    id: "nts-memory-lane",
+    group: "mhc",
+    emoji: "🌀",
+    name: "迷幻复古 · NTS Memory Lane",
+    shortName: "NTS 迷幻",
+    desc: "60/70s 迷幻软摇滚、复古流行与迷雾和声，极具 Mild High Club 质感",
+    tag: "MHC 同源 / 迷幻",
+    keywords: "mild high club mhc skiptracing homage psych psychedelic retro",
+    url: "https://stream-mixtape-geo.ntslive.net/mixtape6"
+  },
+  {
+    id: "nts-poolside",
+    group: "mhc",
+    emoji: "🌴",
+    name: "日落泳池 · NTS Poolside",
+    shortName: "Poolside",
+    desc: "微醺 Sophisti-pop、慵懒合成器与加州落日氛围",
+    tag: "慵懒 / 迷幻流行",
+    keywords: "mild high club mhc sunset poolside synth sophisti-pop",
+    url: "https://stream-mixtape-geo.ntslive.net/mixtape4"
+  },
+  {
+    id: "nts-expansions",
+    group: "mhc",
+    emoji: "🪐",
+    name: "迷幻爵士 · NTS Expansions",
+    shortName: "Expansions",
+    desc: "Skiptracing 质感宇宙融合爵士与自由实验律动",
+    tag: "迷幻爵士 / 融合",
+    keywords: "mild high club mhc skiptracing jazz fusion cosmic",
+    url: "https://stream-mixtape-geo.ntslive.net/mixtape3"
+  },
+  {
+    id: "dkfm-dreampop",
+    group: "mhc",
+    emoji: "☁️",
+    name: "卧室迷幻 · DKFM Dream Pop",
+    shortName: "DKFM",
+    desc: "24 小时 Dream Pop、盯鞋（Shoegaze）与卧室独立",
+    tag: "梦幻 / 卧室独立",
+    keywords: "mild high club mhc dream pop shoegaze bedroom indie",
+    url: "https://kathy.torontocast.com:2005/stream"
+  },
+  {
+    id: "nts-lowkey",
+    group: "mhc",
+    emoji: "📼",
+    name: "慵懒低保真 · NTS Low Key",
+    shortName: "Low Key",
+    desc: "松弛 Lo-Fi 节奏与顺滑 R&B，适合放空与写字",
+    tag: "Lo-Fi / 松弛",
+    keywords: "mild high club mhc lofi lo-fi chill rnb",
+    url: "https://stream-mixtape-geo.ntslive.net/mixtape2"
+  },
+  {
     id: "fip-paris",
+    group: "fip",
     emoji: "🇫🇷",
     name: "FIP Paris · 巴黎精选",
     shortName: "FIP Paris",
@@ -12,6 +68,7 @@ export const RADIO_STATIONS = [
   },
   {
     id: "fip-jazz",
+    group: "fip",
     emoji: "🎷",
     name: "FIP Jazz · 午后爵士",
     shortName: "FIP Jazz",
@@ -21,6 +78,7 @@ export const RADIO_STATIONS = [
   },
   {
     id: "fip-groove",
+    group: "fip",
     emoji: "🪩",
     name: "FIP Groove · 律动放克",
     shortName: "FIP Groove",
@@ -30,6 +88,7 @@ export const RADIO_STATIONS = [
   },
   {
     id: "fip-electro",
+    group: "fip",
     emoji: "✨",
     name: "FIP Electro · 电子氛围",
     shortName: "FIP Electro",
@@ -39,6 +98,7 @@ export const RADIO_STATIONS = [
   },
   {
     id: "rp-mellow",
+    group: "focus",
     emoji: "🌿",
     name: "Radio Paradise · 轻柔民谣",
     shortName: "RP Mellow",
@@ -48,6 +108,7 @@ export const RADIO_STATIONS = [
   },
   {
     id: "nightride-chill",
+    group: "focus",
     emoji: "🌙",
     name: "Nightride · 深夜微醺",
     shortName: "Chillsynth",
@@ -56,16 +117,8 @@ export const RADIO_STATIONS = [
     url: "https://stream.nightride.fm/chillsynth.mp3"
   },
   {
-    id: "fip-world",
-    emoji: "🌍",
-    name: "FIP World · 世界音乐",
-    shortName: "FIP World",
-    desc: "拉丁、地中海与非洲异域风情的精选曲库",
-    tag: "世界 / 异域",
-    url: "https://icecast.radiofrance.fr/fipworld-midfi.mp3"
-  },
-  {
     id: "kexp-indie",
+    group: "focus",
     emoji: "🎸",
     name: "KEXP 90.3 · 西雅图独立",
     shortName: "KEXP 90.3",
@@ -97,6 +150,7 @@ export function createRadioModule({ showToast }) {
 
   let prefs = loadPrefs();
   let isBuffering = false;
+  let groupFilter = "all"; // "all" | "mhc" | "fip" | "focus"
   let sleepMinutes = 0;
   let sleepEndMs = 0;
   let sleepTickId = null;
@@ -290,7 +344,24 @@ export function createRadioModule({ showToast }) {
       )
       .join("");
 
-    const stationsHtml = RADIO_STATIONS.map((s) => {
+    const filteredStations =
+      groupFilter === "all"
+        ? RADIO_STATIONS
+        : RADIO_STATIONS.filter((s) => s.group === groupFilter);
+
+    const groupChipsHtml = [
+      { id: "all", label: `全部 (${RADIO_STATIONS.length})` },
+      { id: "mhc", label: `🌀 Mild High Club 同好 (${RADIO_STATIONS.filter((s) => s.group === "mhc").length})` },
+      { id: "fip", label: `🇫🇷 法国 FIP (${RADIO_STATIONS.filter((s) => s.group === "fip").length})` },
+      { id: "focus", label: `✨ 专注 / 独立 (${RADIO_STATIONS.filter((s) => s.group === "focus").length})` }
+    ]
+      .map(
+        (g) =>
+          `<button type="button" class="chip ${groupFilter === g.id ? "active" : ""}" data-radio-group="${g.id}">${g.label}</button>`
+      )
+      .join("");
+
+    const stationsHtml = filteredStations.map((s) => {
       const active = s.id === st.id;
       const eq =
         active && isPlaying
@@ -348,6 +419,7 @@ export function createRadioModule({ showToast }) {
         </div>
       </div>
 
+      <div class="chip-group" style="margin-bottom:10px;">${groupChipsHtml}</div>
       <div class="radio-station-grid">${stationsHtml}</div>
     `;
   }
@@ -375,6 +447,12 @@ export function createRadioModule({ showToast }) {
     }
     if (e.target.closest("#btn-radio-next")) {
       stepStation(1);
+      return;
+    }
+    const groupBtn = e.target.closest("[data-radio-group]");
+    if (groupBtn) {
+      groupFilter = groupBtn.dataset.radioGroup || "all";
+      renderDrawer();
       return;
     }
     const sleepBtn = e.target.closest("[data-radio-sleep]");
