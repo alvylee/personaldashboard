@@ -1296,6 +1296,155 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
   ];
   let editingCefr = false;
   let draftCefr = null;
+  let notesViewMode = "topics"; // "topics" | "pitfalls" | "raw"
+  let selectedTopicCat = "all"; // "all" | "verbs" | "grammar" | "expression" | "other"
+  let selectedCefrFilter = "ALL"; // "ALL" | "A1" | "A2" | "B1" | "B2"
+  const collapsedTopicKeys = new Set();
+
+  const TOPIC_CATEGORIES = {
+    verbs: { key: "verbs", label: "📘 动词与时态" },
+    grammar: { key: "grammar", label: "📐 句法与词性" },
+    expression: { key: "expression", label: "🗣️ 表达与场景" },
+    other: { key: "other", label: "📌 综合要点" }
+  };
+
+  function classifyTopicCategory(title, bodyMd) {
+    const blob = `${title} ${String(bodyMd || "").slice(0, 200)}`.toLowerCase();
+    if (/动词|变位|时态|现在时|过去时|将来时|虚拟式|条件式|命令式|-er|-ir|-re|être|avoir|faire|aller/.test(blob)) {
+      return "verbs";
+    }
+    if (/否定|冠词|缩合|形容词|代词|介词|性数|配合|从句|比较|最高级|语序|句法|疑问/.test(blob)) {
+      return "grammar";
+    }
+    if (/表达|句型|口语|写作|连接词|寒暄|场景|模板|对话|词汇|高频词/.test(blob)) {
+      return "expression";
+    }
+    return "other";
+  }
+
+  function inferSectionCefrLevel(title, bodyMd, noteTitle) {
+    const headBlob = `${title} ${noteTitle || ""}`;
+    if (!/a1\s*[→\-–]\s*b2/i.test(headBlob)) {
+      const explicit = headBlob.match(/(?:\[|\(|（|\b)(A1|A2|B1|B2)(?:\]|\)|）|\b)/i);
+      if (explicit) return explicit[1].toUpperCase();
+    }
+    const blob = `${title} ${String(bodyMd || "").slice(0, 400)}`.toLowerCase();
+    if (/subjonctif|虚拟式|被动语态|条件式过去|愈过去时|\bdont\b|\blequel\b/.test(blob)) {
+      return "B2";
+    }
+    if (/条件式|conditionnel|关系代词|间接引语|现在分词|副动词|连词/.test(blob)) {
+      return "B1";
+    }
+    if (/复合过去时|passé composé|未完成过去时|imparfait|简单将来时|futur simple|宾语代词|\bcod\b|\bcoi\b|比较级|最高级/.test(blob)) {
+      return "A2";
+    }
+    return "A1";
+  }
+
+  function canonicalTopicKey(rawTitle) {
+    const cleaned = stripInlineSyntax(String(rawTitle || ""))
+      .replace(/^\s*(?:\d+[.、)）]|[一二三四五六七八九十]+[、.．])\s*/, "")
+      .replace(/\s*[—–-]\s*(?:已通过|待巩固|待开练|下一站|进行中|待系统训练).*$/, "")
+      .replace(/\s*[（(]\s*(?:已通过|待巩固|A1|A2|B1|B2)[^)）]*[)）]\s*$/i, "")
+      .trim();
+    const low = cleaned.toLowerCase();
+    if (/否定|ne\s*\.{0,3}\s*pas/.test(low)) return "topic_negation";
+    if (/规则.*-re|-re\s*动词/.test(low)) return "topic_verb_re";
+    if (/规则.*-ir|-ir\s*动词/.test(low)) return "topic_verb_ir";
+    if (/规则.*-er|-er\s*动词/.test(low)) return "topic_verb_er";
+    if (/不规则动词|être.*faire|avoir.*être/.test(low)) return "topic_verb_irregular";
+    if (/冠词|le\s*\/\s*du\s*\/\s*de/.test(low)) return "topic_articles";
+    if (/形容词/.test(low)) return "topic_adjectives";
+    if (/复合过去时|passé composé/.test(low)) return "topic_passe_compose";
+    if (/未完成过去时|imparfait/.test(low)) return "topic_imparfait";
+    if (/简单将来时|futur simple/.test(low)) return "topic_futur_simple";
+    if (/虚拟式|subjonctif/.test(low)) return "topic_subjonctif";
+    if (/条件式|conditionnel/.test(low)) return "topic_conditionnel";
+    if (/宾语代词|直接宾语|间接宾语|\bcod\b|\bcoi\b/.test(low)) return "topic_pronouns";
+    return `topic_${hashStableId("t", low.replace(/\s+/g, ""))}`;
+  }
+
+  function cleanSectionTitle(rawTitle) {
+    return stripInlineSyntax(String(rawTitle || ""))
+      .replace(/^\s*(?:\d+[.、)）]|[一二三四五六七八九十]+[、.．])\s*/, "")
+      .replace(/\s*[—–-]\s*(?:已通过|待巩固|待开练|下一站|进行中|待系统训练).*$/, "")
+      .trim();
+  }
+
+  function buildOrganizedTopics(notesNewest) {
+    const groups = new Map();
+    for (const note of notesNewest || []) {
+      const md = String(note?.markdown || "").replace(/\r\n/g, "\n");
+      const lines = md.split("\n");
+      const sections = [];
+      let curTitle = "";
+      let curLines = [];
+
+      for (const line of lines) {
+        const m = line.match(/^##\s+(.+)$/);
+        if (m) {
+          if (curTitle) {
+            sections.push({ rawTitle: curTitle, bodyMd: curLines.join("\n").trim() });
+          }
+          curTitle = m[1].trim();
+          curLines = [];
+        } else if (curTitle) {
+          curLines.push(line);
+        }
+      }
+      if (curTitle) {
+        sections.push({ rawTitle: curTitle, bodyMd: curLines.join("\n").trim() });
+      }
+
+      for (const sec of sections) {
+        const cleanTitle = cleanSectionTitle(sec.rawTitle);
+        if (!cleanTitle || /^(?:进度总览|学习进度|考前自检|自检题|自测题|总览)/.test(cleanTitle)) {
+          continue;
+        }
+        if (!sec.bodyMd) continue;
+        const key = canonicalTopicKey(cleanTitle);
+        const entry = {
+          title: cleanTitle,
+          markdown: sec.bodyMd,
+          date: note.date || "",
+          noteId: note.id,
+          noteTitle: note.title || "",
+          category: classifyTopicCategory(cleanTitle, sec.bodyMd),
+          cefrLevel: inferSectionCefrLevel(cleanTitle, sec.bodyMd, note.title)
+        };
+        if (!groups.has(key)) {
+          groups.set(key, { key, latest: entry, history: [] });
+        } else {
+          groups.get(key).history.push(entry);
+        }
+      }
+    }
+    return Array.from(groups.values());
+  }
+
+  function dedupePitfalls(pitfalls) {
+    const seen = new Set();
+    const out = [];
+    for (const p of pitfalls || []) {
+      const norm = stripInlineSyntax(p?.textMd || "").toLowerCase().replace(/\s+/g, "");
+      if (!norm || seen.has(norm)) continue;
+      seen.add(norm);
+      out.push(p);
+    }
+    return out;
+  }
+
+  function dedupeAnchors(anchors) {
+    const seen = new Set();
+    const out = [];
+    for (const a of anchors || []) {
+      const norm = stripInlineSyntax(a?.headline || "").toLowerCase().replace(/\s+/g, "");
+      if (!norm || seen.has(norm)) continue;
+      seen.add(norm);
+      out.push(a);
+    }
+    return out;
+  }
 
   function normalizeCefrProgress(raw) {
     if (!raw || typeof raw !== "object") return null;
@@ -1372,11 +1521,12 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
 
     const levelsHtml = CEFR_LEVELS.map((lvl) => {
       const pct = cefr[lvl.key];
+      const isFiltered = !editingCefr && selectedCefrFilter === lvl.key;
       const sliderHtml = editingCefr
         ? `<input type="range" class="fr-cefr-slider" min="0" max="100" step="1" value="${pct}" data-cefr-slider="${lvl.key}" aria-label="${lvl.key} 进度" />`
         : "";
       return `
-        <div class="fr-cefr-card">
+        <div class="fr-cefr-card ${editingCefr ? "" : "is-clickable"} ${isFiltered ? "is-filter-active" : ""}" ${editingCefr ? "" : `data-fr-cefr-filter="${lvl.key}" title="点击筛选 ${lvl.key} 相关笔记"`}>
           <div class="fr-cefr-top">
             <div>
               <strong class="fr-cefr-key">${lvl.key}</strong>
@@ -1459,6 +1609,18 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       editingCefr = false;
       draftCefr = null;
       await persistFrenchState("已保存 CEFR 进度并同步 Private Gist");
+    });
+    els.summaryCard.querySelectorAll("[data-fr-cefr-filter]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const key = card.dataset.frCefrFilter;
+        selectedCefrFilter = selectedCefrFilter === key ? "ALL" : key;
+        notesViewMode = "topics";
+        renderSummaryCard(agg);
+        renderNotesView(agg);
+        if (selectedCefrFilter !== "ALL") {
+          els.notesView?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
     });
     els.summaryCard.querySelectorAll("[data-cefr-slider]").forEach((slider) => {
       slider.addEventListener("input", () => {
@@ -1758,42 +1920,177 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     }
 
     const q = searchQuery.trim().toLowerCase();
-    const visibleNotes = q
-      ? agg.notesNewest.filter((n) => `${n.title} ${n.markdown} ${n.date}`.toLowerCase().includes(q))
-      : agg.notesNewest;
+    const allTopics = buildOrganizedTopics(agg.notesNewest);
+    const dedupedPitfalls = dedupePitfalls(agg.pitfalls);
+    const dedupedAnchors = dedupeAnchors(agg.anchors);
 
-    if (!visibleNotes.some((n) => n.id === selectedNoteId)) {
-      selectedNoteId = visibleNotes[0]?.id || "";
-    }
-    const activeNote = visibleNotes.find((n) => n.id === selectedNoteId) || visibleNotes[0];
-
-    const chipsHtml = visibleNotes
-      .map(
-        (n) =>
-          `<button class="chip ${activeNote?.id === n.id ? "active" : ""}" data-fr-select="${escapeHtml(n.id)}" type="button">${escapeHtml(n.date)} · ${escapeHtml(n.title)}</button>`
-      )
-      .join("");
-
-    if (!activeNote) {
-      els.notesView.innerHTML = `<section class="card"><p class="muted-text">没有匹配的学习总结。</p></section>`;
-      return;
-    }
-
-    els.notesView.innerHTML = `
-      <section class="card" style="margin-bottom:0;">
-        <div class="toolbar">
-          <div class="chip-group">${chipsHtml}</div>
-          <div class="toolbar-actions">
-            <button id="btn-fr-cloze-toggle" class="btn ${clozeMode ? "btn-primary" : "btn-secondary"} btn-sm" type="button">${clozeMode ? "👁️ 退出遮挡" : "🙈 遮挡背诵模式"}</button>
-            <button class="btn btn-secondary btn-sm" data-fr-edit="${escapeHtml(activeNote.id)}" type="button">✏️ 编辑</button>
-            <button class="btn btn-ghost btn-sm" data-fr-download="${escapeHtml(activeNote.id)}" type="button">⬇ 导出 .md</button>
-            <button class="btn btn-danger-ghost btn-sm" data-fr-delete="${escapeHtml(activeNote.id)}" type="button">删除</button>
-          </div>
+    const modeBarHtml = `
+      <div class="fr-notes-mode-bar">
+        <div class="fr-notes-segmented" role="tablist" aria-label="笔记整理视图">
+          <button type="button" class="chip ${notesViewMode === "topics" ? "active" : ""}" data-fr-notes-mode="topics">🧭 专题速查 (${allTopics.length})</button>
+          <button type="button" class="chip ${notesViewMode === "pitfalls" ? "active" : ""}" data-fr-notes-mode="pitfalls">⚠️ 避坑总表 (${dedupedPitfalls.length})</button>
+          <button type="button" class="chip ${notesViewMode === "raw" ? "active" : ""}" data-fr-notes-mode="raw">📂 原始文档 (${agg.notesNewest.length})</button>
         </div>
-        ${clozeMode ? `<div class="notice-banner" style="margin-bottom:12px;">🙈 已开启遮挡背诵模式：表格关键格与高频词尾已模糊遮挡，<strong>点击任意模糊色块即可揭晓</strong>。</div>` : ""}
-        <article class="fr-md-content ${clozeMode ? "is-cloze-active" : ""}">${renderMarkdownHtml(activeNote.markdown)}</article>
-      </section>
+        <button id="btn-fr-cloze-toggle" class="btn ${clozeMode ? "btn-primary" : "btn-secondary"} btn-sm" type="button">${clozeMode ? "👁️ 退出遮挡" : "🙈 遮挡背诵"}</button>
+      </div>
+      ${clozeMode ? `<div class="notice-banner" style="margin-bottom:12px;">🙈 已开启遮挡背诵模式：表格关键格与高频词尾已模糊遮挡，<strong>点击任意模糊色块即可揭晓</strong>。</div>` : ""}
     `;
+
+    let bodyHtml = "";
+
+    if (notesViewMode === "topics") {
+      const catCounts = {};
+      for (const t of allTopics) {
+        if (selectedCefrFilter !== "ALL" && t.latest.cefrLevel !== selectedCefrFilter) continue;
+        catCounts[t.latest.category] = (catCounts[t.latest.category] || 0) + 1;
+      }
+      const filteredTopics = allTopics.filter((t) => {
+        if (selectedCefrFilter !== "ALL" && t.latest.cefrLevel !== selectedCefrFilter) return false;
+        if (selectedTopicCat !== "all" && t.latest.category !== selectedTopicCat) return false;
+        if (q) {
+          const hay = `${t.latest.title} ${t.latest.markdown} ${t.latest.cefrLevel} ${t.history.map((h) => h.markdown).join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const catChips = [
+        `<button type="button" class="chip ${selectedTopicCat === "all" ? "active" : ""}" data-fr-topic-cat="all">全部 (${Object.values(catCounts).reduce((a, b) => a + b, 0)})</button>`,
+        ...Object.values(TOPIC_CATEGORIES)
+          .filter((c) => catCounts[c.key] > 0)
+          .map(
+            (c) =>
+              `<button type="button" class="chip ${selectedTopicCat === c.key ? "active" : ""}" data-fr-topic-cat="${c.key}">${c.label} (${catCounts[c.key]})</button>`
+          )
+      ].join("");
+
+      const cefrBadge = selectedCefrFilter !== "ALL"
+        ? `<button type="button" class="chip active" id="btn-fr-clear-cefr-filter">${selectedCefrFilter} 等级 ×</button>`
+        : "";
+
+      const allCollapsed = filteredTopics.length > 0 && filteredTopics.every((t) => collapsedTopicKeys.has(t.key));
+      const topicsListHtml = filteredTopics.length
+        ? filteredTopics.map((t) => {
+            const isCol = collapsedTopicKeys.has(t.key);
+            const catMeta = TOPIC_CATEGORIES[t.latest.category] || TOPIC_CATEGORIES.other;
+            const mergedCount = 1 + t.history.length;
+            const historyHtml = t.history.length
+              ? `
+                <details class="fr-topic-history">
+                  <summary>📜 展开 ${t.history.length} 条历史复习版本</summary>
+                  ${t.history.map((h) => `
+                    <div class="fr-topic-hist-item">
+                      <div class="fr-topic-hist-meta">
+                        <strong>${escapeHtml(h.date)}</strong> · <span>${escapeHtml(h.noteTitle)}</span>
+                      </div>
+                      <article class="fr-md-content ${clozeMode ? "is-cloze-active" : ""}">${renderMarkdownHtml(h.markdown)}</article>
+                    </div>
+                  `).join("")}
+                </details>
+              `
+              : "";
+            return `
+              <div class="fr-topic-card ${isCol ? "is-collapsed" : ""}">
+                <div class="fr-topic-head" data-fr-topic-toggle="${escapeHtml(t.key)}" role="button" tabindex="0">
+                  <div class="fr-topic-title-wrap">
+                    <span class="fr-topic-caret">${isCol ? "▸" : "▾"}</span>
+                    <strong class="fr-topic-title">${escapeHtml(t.latest.title)}</strong>
+                    <div class="fr-topic-badges">
+                      <span class="badge badge-p2">${escapeHtml(t.latest.cefrLevel)}</span>
+                      <span class="badge badge-neutral">${escapeHtml(catMeta.label)}</span>
+                      ${mergedCount > 1 ? `<span class="badge badge-success">合并 ${mergedCount} 次复习</span>` : ""}
+                      <span class="muted-text" style="font-size:0.74rem;">${escapeHtml(t.latest.date)}</span>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" data-fr-edit="${escapeHtml(t.latest.noteId)}" title="编辑原笔记">✏️</button>
+                </div>
+                ${isCol ? "" : `<div class="fr-topic-body"><article class="fr-md-content ${clozeMode ? "is-cloze-active" : ""}">${renderMarkdownHtml(t.latest.markdown)}</article>${historyHtml}</div>`}
+              </div>
+            `;
+          }).join("")
+        : `<p class="muted-text" style="margin:12px 0;">当前筛选条件下暂无专题笔记，可点击上方「全部等级」或切换「📂 原始文档」。</p>`;
+
+      bodyHtml = `
+        <div class="toolbar" style="margin-bottom:10px;">
+          <div class="chip-group">${catChips}${cefrBadge}</div>
+          ${filteredTopics.length ? `<button type="button" class="btn btn-ghost btn-sm" id="btn-fr-toggle-all-topics">${allCollapsed ? "全部展开" : "全部收起"}</button>` : ""}
+        </div>
+        <div class="fr-topic-list">${topicsListHtml}</div>
+      `;
+    } else if (notesViewMode === "pitfalls") {
+      const pfFiltered = q
+        ? dedupedPitfalls.filter((p) => `${p.section} ${p.textMd}`.toLowerCase().includes(q))
+        : dedupedPitfalls;
+      const anFiltered = q
+        ? dedupedAnchors.filter((a) => `${a.section} ${a.headline} ${a.detailMd}`.toLowerCase().includes(q))
+        : dedupedAnchors;
+
+      const pfHtml = pfFiltered.length
+        ? pfFiltered.map((p) => `
+            <div class="fr-pitfall-item">
+              <div class="fr-pitfall-meta">
+                <span class="badge badge-warn">${escapeHtml(cleanSectionTitle(p.section) || "易错点")}</span>
+                <span class="muted-text" style="font-size:0.72rem;">${escapeHtml(p.date || "")}</span>
+              </div>
+              <div class="fr-md-content ${clozeMode ? "is-cloze-active" : ""}">${renderInlineMd(p.textMd)}</div>
+            </div>
+          `).join("")
+        : `<p class="muted-text">暂未从笔记中提取到避坑清单。</p>`;
+
+      const anHtml = anFiltered.length
+        ? `
+          <h3 class="fr-sheet-subtitle">💡 核心记忆锚点速查（${anFiltered.length} 条）</h3>
+          <div class="fr-pitfall-sheet">
+            ${anFiltered.map((a) => `
+              <div class="fr-anchor-item">
+                <div class="fr-pitfall-meta">
+                  <span class="badge badge-p2">${escapeHtml(cleanSectionTitle(a.section) || "记忆锚点")}</span>
+                  <span class="muted-text" style="font-size:0.72rem;">${escapeHtml(a.date || "")}</span>
+                </div>
+                <strong style="display:block;margin-bottom:3px;font-size:0.9rem;">${escapeHtml(a.headline)}</strong>
+                ${a.detailMd && a.detailMd !== a.headline ? `<div class="fr-md-content muted-text ${clozeMode ? "is-cloze-active" : ""}">${renderMarkdownHtml(a.detailMd)}</div>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        `
+        : "";
+
+      bodyHtml = `
+        <h3 class="fr-sheet-subtitle">⚠️ 个人避坑总表（自动去重汇总，考前必看）</h3>
+        <div class="fr-pitfall-sheet">${pfHtml}</div>
+        ${anHtml}
+      `;
+    } else {
+      const visibleNotes = q
+        ? agg.notesNewest.filter((n) => `${n.title} ${n.markdown} ${n.date}`.toLowerCase().includes(q))
+        : agg.notesNewest;
+      if (!visibleNotes.some((n) => n.id === selectedNoteId)) {
+        selectedNoteId = visibleNotes[0]?.id || "";
+      }
+      const activeNote = visibleNotes.find((n) => n.id === selectedNoteId) || visibleNotes[0];
+      const chipsHtml = visibleNotes
+        .map(
+          (n) =>
+            `<button class="chip ${activeNote?.id === n.id ? "active" : ""}" data-fr-select="${escapeHtml(n.id)}" type="button">${escapeHtml(n.date)} · ${escapeHtml(n.title)}</button>`
+        )
+        .join("");
+
+      bodyHtml = activeNote
+        ? `
+          <div class="toolbar">
+            <div class="chip-group">${chipsHtml}</div>
+            <div class="toolbar-actions">
+              <button class="btn btn-secondary btn-sm" data-fr-edit="${escapeHtml(activeNote.id)}" type="button">✏️ 编辑</button>
+              <button class="btn btn-ghost btn-sm" data-fr-download="${escapeHtml(activeNote.id)}" type="button">⬇ 导出 .md</button>
+              <button class="btn btn-danger-ghost btn-sm" data-fr-delete="${escapeHtml(activeNote.id)}" type="button">删除</button>
+            </div>
+          </div>
+          <article class="fr-md-content ${clozeMode ? "is-cloze-active" : ""}">${renderMarkdownHtml(activeNote.markdown)}</article>
+        `
+        : `<p class="muted-text">没有匹配的学习总结。</p>`;
+    }
+
+    els.notesView.innerHTML = `<section class="card" style="margin-bottom:0;">${modeBarHtml}${bodyHtml}</section>`;
   }
 
   function render() {
@@ -2476,6 +2773,40 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
   });
 
   els.notesView?.addEventListener("click", async (e) => {
+    const modeBtn = e.target.closest("[data-fr-notes-mode]");
+    if (modeBtn) {
+      notesViewMode = modeBtn.dataset.frNotesMode || "topics";
+      renderNotesView(aggregateFrenchNotes(state.notes, kiosqueVocab));
+      return;
+    }
+    const catBtn = e.target.closest("[data-fr-topic-cat]");
+    if (catBtn) {
+      selectedTopicCat = catBtn.dataset.frTopicCat || "all";
+      renderNotesView(aggregateFrenchNotes(state.notes, kiosqueVocab));
+      return;
+    }
+    if (e.target.closest("#btn-fr-clear-cefr-filter")) {
+      selectedCefrFilter = "ALL";
+      const agg = aggregateFrenchNotes(state.notes, kiosqueVocab);
+      renderSummaryCard(agg);
+      renderNotesView(agg);
+      return;
+    }
+    if (e.target.closest("#btn-fr-toggle-all-topics")) {
+      const agg = aggregateFrenchNotes(state.notes, kiosqueVocab);
+      const topics = buildOrganizedTopics(agg.notesNewest).filter((t) => {
+        if (selectedCefrFilter !== "ALL" && t.latest.cefrLevel !== selectedCefrFilter) return false;
+        if (selectedTopicCat !== "all" && t.latest.category !== selectedTopicCat) return false;
+        return true;
+      });
+      const allCol = topics.length > 0 && topics.every((t) => collapsedTopicKeys.has(t.key));
+      for (const t of topics) {
+        if (allCol) collapsedTopicKeys.delete(t.key);
+        else collapsedTopicKeys.add(t.key);
+      }
+      renderNotesView(agg);
+      return;
+    }
     if (e.target.closest("#btn-fr-cloze-toggle")) {
       clozeMode = !clozeMode;
       renderNotesView(aggregateFrenchNotes(state.notes, kiosqueVocab));
@@ -2491,15 +2822,26 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       }
     }
 
+    const editBtn = e.target.closest("[data-fr-edit]");
+    if (editBtn) {
+      e.stopPropagation();
+      openEditor(editBtn.dataset.frEdit);
+      return;
+    }
+
+    const toggleTopic = e.target.closest("[data-fr-topic-toggle]");
+    if (toggleTopic) {
+      const key = toggleTopic.dataset.frTopicToggle;
+      if (collapsedTopicKeys.has(key)) collapsedTopicKeys.delete(key);
+      else collapsedTopicKeys.add(key);
+      renderNotesView(aggregateFrenchNotes(state.notes, kiosqueVocab));
+      return;
+    }
+
     const sel = e.target.closest("[data-fr-select]");
     if (sel) {
       selectedNoteId = sel.dataset.frSelect;
       render();
-      return;
-    }
-    const editBtn = e.target.closest("[data-fr-edit]");
-    if (editBtn) {
-      openEditor(editBtn.dataset.frEdit);
       return;
     }
     const dlBtn = e.target.closest("[data-fr-download]");
