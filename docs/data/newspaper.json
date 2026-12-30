@@ -1,7 +1,840 @@
 {
   "is_sample": false,
-  "generated_at": "2026-12-30T15:19:37+08:00",
+  "generated_at": "2026-12-31T02:03:41+08:00",
   "editions": [
+    {
+      "id": "2026-12-31-morning",
+      "label": "2026-12-31 早报 · Morning Edition",
+      "vol": "VOL. I · NO. 005",
+      "date_en": "THURSDAY, DECEMBER 31, 2026",
+      "date_zh": "2026年12月31日 星期四 · 早报",
+      "edition_time": "02:03 CST",
+      "outlet_count": 42,
+      "briefing": [
+        {
+          "tag": "GLOBAL · 国际头条",
+          "en": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
+          "zh": "俄罗斯和乌克兰在新年停火前发动致命袭击"
+        },
+        {
+          "tag": "CANADA & FR · 加拿大与法语区",
+          "en": "Kering CEO apologizes for saying Gucci's biggest spenders were milked 'like cows'",
+          "zh": "开云集团首席执行官为称 Gucci 最大的消费者“像奶牛一样”被挤奶而道歉"
+        },
+        {
+          "tag": "BUSINESS & TECH · 财经与科技",
+          "en": "Roundtables: Unveiling the 10 Breakthrough Technologies of 2027",
+          "zh": "圆桌会议：揭晓2027年10项突破性技术"
+        }
+      ],
+      "lead": {
+        "id": "np-f5ec43826f87",
+        "section": "world",
+        "region": "UK",
+        "source": "BBC World",
+        "published_label": "17m ago",
+        "lang": "en",
+        "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
+        "title_zh": "俄罗斯和乌克兰在新年停火前发动致命袭击",
+        "summary": "The attacks took place as a large prisoner exchange between Moscow and Kyiv was due to be carried out.",
+        "summary_zh": "袭击发生之际，莫斯科和基辅之间即将进行大规模囚犯交换。",
+        "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
+        "kicker": "WORLD · LEAD DISPATCH",
+        "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/6a5e/live/7e0d7a90-043f-11f2-867a-3f6d23f2a099.jpg",
+        "image_caption_en": "Photo: BBC World",
+        "image_caption_zh": "配图：BBC World",
+        "perspectives": [
+          {
+            "source": "Al Jazeera",
+            "region": "ME",
+            "angle_zh": "俄罗斯在新年停火前袭击基辅，破坏幼儿园",
+            "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-russia-strikes-kyiv-kindergarten-ceasefire?traffic_source=rss"
+          },
+          {
+            "source": "CBC News",
+            "region": "CA",
+            "angle_zh": "俄罗斯和乌克兰在48小时休战前互相致命袭击后开始交换囚犯",
+            "url": "https://www.cbc.ca/news/world/russia-ukraine-attacks-truce-prisoner-exchange-9.7476964?cmp=rss"
+          },
+          {
+            "source": "CNA",
+            "region": "SG",
+            "angle_zh": "俄罗斯和乌克兰在新年休战前几小时交锋",
+            "url": "https://www.channelnewsasia.com/world/ukraine-russia-war-exchange-strikes-new-year-truce-6742761"
+          },
+          {
+            "source": "NPR World",
+            "region": "US",
+            "angle_zh": "联合国谴责美国空袭，迈阿密欢呼",
+            "url": "https://www.npr.org/2026/12/29/nx-s1-6094504/un-condemns-u-s-strikes-while-miami-cheers"
+          }
+        ]
+      },
+      "sub_leads": [
+        {
+          "id": "np-7a483decb018",
+          "section": "americas",
+          "region": "CA",
+          "source": "CBC News",
+          "published_label": "3h ago",
+          "lang": "en",
+          "title": "Kering CEO apologizes for saying Gucci's biggest spenders were milked 'like cows'",
+          "title_zh": "开云集团首席执行官为称 Gucci 最大的消费者“像奶牛一样”被挤奶而道歉",
+          "summary": "Kering CEO Luca de Meo apologized Wednesday for comments made about its luxury-goods clients during a town hall with Gucci employees, acknowledging that the company had taken its most loyal customers for granted.",
+          "summary_zh": "开云集团首席执行官卢卡·德·梅奥 (Luca de Meo) 周三就在与 Gucci 员工举行的市政厅会议上发表的有关奢侈品客户的言论道歉，并承认该公司将最忠实的客户视为理所当然。",
+          "url": "https://www.cbc.ca/news/business/gucci-executive-comment-9.7477022?cmp=rss",
+          "kicker": "AMERICAS & CANADA · DISPATCH",
+          "image_url": "https://i.cbc.ca/ais/846ec7d3-090e-402d-978d-afc2a59e8b8a,1798641185434/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C259%2C4977%2C2799%29%3B",
+          "image_caption_en": "Photo: CBC News — The Gucci logo is seen on a building in Berlin.",
+          "image_caption_zh": "配图：CBC News"
+        },
+        {
+          "id": "np-2c047db13cbd",
+          "section": "world",
+          "region": "UK",
+          "source": "BBC World",
+          "published_label": "1h ago",
+          "lang": "en",
+          "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+          "title_zh": "古巴总统迪亚斯-卡内尔表示，古巴“不会在帝国面前下跪”",
+          "summary": "The Cuban president strikes a defiant note two days after the US military launched an attack against a shipyard in Havana.",
+          "summary_zh": "美军对哈瓦那一家造船厂发动袭击两天后，古巴总统发表了挑衅言论。",
+          "url": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss",
+          "kicker": "WORLD · LEAD DISPATCH",
+          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/3f90/live/0e086dd0-0468-11f2-bf77-69cfcc2b6d8b.jpg",
+          "image_caption_en": "Photo: BBC World",
+          "image_caption_zh": "配图：BBC World"
+        },
+        {
+          "id": "np-804871709371",
+          "section": "europe",
+          "region": "FR",
+          "source": "France 24",
+          "published_label": "2h ago",
+          "lang": "en",
+          "title": "Massive El Niño-fuelled storm hits California, floods San Francisco airport tarmac",
+          "title_zh": "厄尔尼诺现象引发的大规模风暴袭击加州，淹没旧金山机场停机坪",
+          "summary": "A massive winter storm that began moving through California late Tuesday threatens to disrupt New Year's plans with several days of soaking rains, powerful winds and high surf along the coast.",
+          "summary_zh": "周二晚间，一场大规模的冬季风暴开始席卷加州，可能会破坏新年计划，因为沿海地区将出现连续几天的大雨、强风和巨浪。",
+          "url": "https://www.france24.com/en/video/20261230-massive-el-ni%C3%B1o-fuelled-storm-hits-california-floods-san-francisco-airport-tarmac",
+          "kicker": "EUROPE · DISPATCH",
+          "image_url": "https://s.france24.com/media/display/c9b2752e-0465-11f2-a172-b345180e84f4/w:1024/p:16x9/mini2-9.jpg",
+          "image_caption_en": "Photo: France 24",
+          "image_caption_zh": "配图：France 24"
+        }
+      ],
+      "world_wire": [
+        {
+          "id": "np-30ea7c4ca992",
+          "section": "asia",
+          "region": "FR",
+          "source": "RFI 中文",
+          "published_label": "1h ago",
+          "lang": "zh",
+          "title": "从门罗到唐罗主义：特朗普如何复兴美国的古老教条",
+          "title_zh": "从门罗到唐罗主义：特朗普如何复兴美国的古老教条",
+          "summary": "12月28号，美国总统特朗普援引强化版西半球主导政策“唐罗主义”（Donroe Doctrine），下令美军对古巴哈瓦那港军事设施与海军造船厂发动空袭，随后美方称国务卿鲁比奥正与古巴代表谈判。在全球一篇谴责声中，联合国安理会周二就此召开紧急会议时，北约盟国英国和法国罕见地与美国决裂，在会议上拒绝支持此次军事行动。",
+          "summary_zh": "12月28号，美国总统特朗普援引强化版西半球主导政策“唐罗主义”（Donroe Doctrine），下令美军对古巴哈瓦那港军事设施与海军造船厂发动空袭，随后美方称国务卿鲁比奥正与古巴代表谈判。在全球一篇谴责声中，联合国安理会周二就此召开紧急会议时，北约盟国英国和法国罕见地与美国决裂，在会议上拒绝支持此次军事行动。",
+          "url": "https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E8%A6%81%E9%97%BB%E8%A7%A3%E8%AF%B4/20261230-%E4%BB%8E%E9%97%A8%E7%BD%97%E5%88%B0%E5%94%90%E7%BD%97%E4%B8%BB%E4%B9%89-%E7%89%B9%E6%9C%97%E6%99%AE%E5%A6%82%E4%BD%95%E5%A4%8D%E5%85%B4%E7%BE%8E%E5%9B%BD%E7%9A%84%E5%8F%A4%E8%80%81%E6%95%99%E6%9D%A1",
+          "image_url": "https://s.rfi.fr/media/display/21c5f10e-0458-11f2-a76c-dda51d11c6f2/w:1024/p:16x9/AP26364062565780.jpg",
+          "image_caption_en": "Photo: RFI 中文",
+          "image_caption_zh": "配图：RFI 中文"
+        },
+        {
+          "id": "np-b35d2cf1fccd",
+          "section": "world",
+          "region": "UK",
+          "source": "BBC World",
+          "published_label": "just now",
+          "lang": "en",
+          "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+          "title_zh": "Snapchat 所有者同意支付高达 5 亿美元的美国儿童安全和解金",
+          "summary": "The firm said it would introduce features such as daily screen-time limits to teens in some US states.",
+          "summary_zh": "该公司表示，将在美国一些州向青少年推出每日屏幕时间限制等功能。",
+          "url": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss",
+          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/45e9/live/1750e620-0471-11f2-922a-7dfd0ce134df.jpg",
+          "image_caption_en": "Photo: BBC World",
+          "image_caption_zh": "配图：BBC World"
+        },
+        {
+          "id": "np-4b7a9c4869f5",
+          "section": "americas",
+          "region": "CA",
+          "source": "CBC News",
+          "published_label": "18m ago",
+          "lang": "en",
+          "title": "'Violence is not part of the job': Officials call for better safety steps after Ottawa nurse dies following stabbing",
+          "title_zh": "“暴力不是工作的一部分”：渥太华护士被刺伤身亡后，官员呼吁采取更好的安全措施",
+          "summary": "Nurses and officials are expressing their condolences and calling for increased safety measures for nurses following the death of a nurse at the Royal Ottawa Mental Health Centre.",
+          "summary_zh": "皇家渥太华心理健康中心一名护士去世后，护士和官员们表示哀悼，并呼吁加强护士的安全措施。",
+          "url": "https://www.cbc.ca/news/canada/ottawa/royal-ottawa-medical-health-centre-deaths-nurses-9.7477259?cmp=rss",
+          "image_url": "https://i.cbc.ca/ais/4a560cdf-bad1-42bf-b0e9-c34ecb866468,1798653269816/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C0%2C4119%2C2316%29%3B",
+          "image_caption_en": "Photo: CBC News — Flags outside hospital flying",
+          "image_caption_zh": "配图：CBC News"
+        },
+        {
+          "id": "np-abea74708211",
+          "section": "world",
+          "region": "US",
+          "source": "New York Times",
+          "published_label": "4h ago",
+          "lang": "en",
+          "title": "Award-Winning Australian Writer Denies Using A.I.",
+          "title_zh": "屡获殊荣的澳大利亚作家否认使用人工智能",
+          "summary": "Kailum Graves, who has won several literary awards this year, is under scrutiny for possible A.I. use in his writing. “I wrote my stories myself,” he said.",
+          "summary_zh": "今年荣获多项文学奖项的凯勒姆·格雷夫斯 (Kailum Graves) 正因可能的人工智能而受到密切关注。在他的写作中使用。 “我自己写了我的故事，”他说。",
+          "url": "https://www.nytimes.com/2026/12/30/world/australia/kailum-graves-writer-ai.html",
+          "image_url": "https://static01.nyt.com/images/2026/12/30/world/30int-oz-writer-ai/30int-oz-writer-ai-mediumSquareAt3X.jpg",
+          "image_caption_en": "Photo: New York Times",
+          "image_caption_zh": "配图：New York Times"
+        },
+        {
+          "id": "np-1b66df40c6aa",
+          "section": "world",
+          "region": "SG",
+          "source": "CNA",
+          "published_label": "10h ago",
+          "lang": "en",
+          "title": "Meta AI chief apologises for using dehumanising slur in ‘humans are so stupid’ rant",
+          "title_zh": "Meta AI 负责人为在“人类是如此愚蠢”的咆哮中使用非人性诽谤而道歉",
+          "summary": "\"Humans are so stupid. AI is definitely going to be better at building businesses than humans,\" Meta's AI chief Alexandr Wang said during a private meeting with several startup founders.",
+          "summary_zh": "Meta 的人工智能主管 Alexandr Wang 在与几位初创公司创始人的私人会议上表示：“人类太愚蠢了。人工智能肯定会比人类更擅长创建业务。”",
+          "url": "https://www.channelnewsasia.com/business/meta-ai-chief-apologises-using-dehumanising-slur-humans-stupid-6742726",
+          "image_url": "https://dam.mediacorp.sg/image/upload/s--G6Ph3Jpj--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2025-06-13t145131z_3_lynxmpel5c07k_rtroptp_3_meta-platforms-investment-scale-ai.jpg?itok=CWd5noa5",
+          "image_caption_en": "Photo: CNA",
+          "image_caption_zh": "配图：CNA"
+        },
+        {
+          "id": "np-0b2fa011fb66",
+          "section": "europe",
+          "region": "FR",
+          "source": "France 24",
+          "published_label": "7m ago",
+          "lang": "en",
+          "title": "German police charge man with murder after fire triggers apartment collapse",
+          "title_zh": "德国警方在火灾引发公寓倒塌后指控男子谋杀",
+          "summary": "German authorities are investigating a 56-year-old resident on suspicion of deliberately causing an explosion that flattened a four-storey apartment building in the western city of Leverkusen, killing eight people. Police said the suspect was found injured near the site of the blast and is not fit for questioning.",
+          "summary_zh": "德国当局正在调查一名 56 岁的居民，他涉嫌故意制造爆炸，将西部城市勒沃库森的一栋四层公寓楼夷为平地，造成 8 人死亡。警方表示，嫌疑人在爆炸现场附近被发现受伤，不适合接受讯问。",
+          "url": "https://www.france24.com/en/europe/20261230-german-police-charge-man-murder-fire-triggers-apartment-collapse",
+          "image_url": "https://s.france24.com/media/display/d850465a-0475-11f2-ad25-595a5dbdf734/w:1024/p:16x9/AFP-20261228-E3HP498-v1-HighRes-GermanyAccidentBuilding.jpg",
+          "image_caption_en": "Photo: France 24",
+          "image_caption_zh": "配图：France 24"
+        }
+      ],
+      "analysis": [
+        {
+          "id": "np-175518bb06c5",
+          "section": "culture",
+          "region": "US",
+          "source": "The Atlantic",
+          "published_label": "5h ago",
+          "lang": "en",
+          "title": "I Don’t Know How to Use My New Car",
+          "title_zh": "我不知道如何使用我的新车",
+          "summary": "Over time, change you did not choose makes your life unfamiliar. You still need to live it.",
+          "summary_zh": "随着时间的推移，你没有选择的改变会让你的生活变得陌生。你仍然需要活下去。",
+          "url": "https://www.theatlantic.com/newsletters/2026/12/technology-changes-machinery-aging/689977/?utm_source=feed",
+          "kicker": "ANALYSIS · ESSAY",
+          "image_url": "https://cdn.theatlantic.com/thumbor/YpYWVZaEcrvqxVBe22J8TlAReqw=/media/newsletters/2026/12/2026_12_23_Ordinary_Extraordinary_/original.jpg",
+          "image_caption_en": "Photo: The Atlantic",
+          "image_caption_zh": "配图：The Atlantic"
+        },
+        {
+          "id": "np-46edb669f34b",
+          "section": "business_tech",
+          "region": "GLOBAL",
+          "source": "BBC Science",
+          "published_label": "6h ago",
+          "lang": "en",
+          "title": "Six dead during US East Coast storm as West Coast braces for own disruption",
+          "title_zh": "美国东海岸风暴造成六人死亡，西海岸准备迎接自身的破坏",
+          "summary": "Parts of the eastern US have experienced power cuts, falling trees and road issues after a fresh round of severe weather.",
+          "summary_zh": "新一轮恶劣天气过后，美国东部部分地区出现停电、树木倒塌和道路问题。",
+          "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+          "kicker": "ANALYSIS · ESSAY",
+          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/a057/live/1c059e30-03b9-11f2-b462-6bbda1ac84cb.jpg",
+          "image_caption_en": "Photo: BBC Science",
+          "image_caption_zh": "配图：BBC Science"
+        }
+      ],
+      "desks": {
+        "china": [
+          {
+            "id": "np-ed7cc3a06136",
+            "section": "china",
+            "region": "HK",
+            "source": "SCMP China",
+            "published_label": "5h ago",
+            "lang": "en",
+            "title": "From tourism to ‘Chinamaxxing’, is this a very Chinese time for soft power?",
+            "title_zh": "从旅游业到“中国最大行”，这是一个非常中国的软实力时代吗？",
+            "summary": "From tourism and shopping to the “Chinamaxxing” trend, a shift in how the world sees, experiences and even imitates life in China has been charted on social media in 2026. It started with a wave of non-Asian social media users filming themselves brewing digestion-aiding apple tea, slipping into house slippers and practising traditional longevity exercises. Many used the hashtag “#becomingchinese” or the caption “you met me at a very Chinese time of my life” – a playful nod to a line from the...",
+            "summary_zh": "从旅游和购物到“中国最大行”趋势，2026年，社交媒体上描绘了世界如何看待、体验甚至模仿中国生活的转变。这一转变始于一波非亚裔社交媒体用户拍摄自己冲泡助消化苹果茶、穿上家居拖鞋并练习传统长寿运动的热潮。许多人使用标签“#becomingchinese”或标题“你在我生命中一个非常中国化的时期遇见了我”——这是对...",
+            "url": "https://www.scmp.com/news/china/politics/article/3379789/tourism-chinamaxxing-very-chinese-time-soft-power",
+            "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/30/98402ff6-f014-4c7b-8093-c2d5a22688a9_7320755e.jpg?itok=d-_uZb3N&v=1798614229",
+            "image_caption_en": "Photo: SCMP China",
+            "image_caption_zh": "配图：SCMP China"
+          },
+          {
+            "id": "np-baa2a6f59124",
+            "section": "china",
+            "region": "CN",
+            "source": "Sixth Tone",
+            "published_label": "just now",
+            "lang": "en",
+            "title": "Looted in 1942, China’s Oldest Silk Manuscripts Are Finally Home",
+            "title_zh": "1942年被盗的中国最古老的丝绸手稿终于回归",
+            "summary": "More than 80 years after they were unearthed by grave robbers, all three volumes of China’s oldest surviving silk manuscripts have been reunited in the country following the return of the final volume from the U.S. The return of the first and best-preserved volume of the 2,300-year-old Chu Silk Manuscripts was announced Saturday by the National Cultural Heritage Administration (NCHA). The piece arrived in China in November and is now at the Hunan Museum in Changsha, capital of central China’s Hunan province, which also holds the other two volumes returned in May 2025. Discovered in an ancient tomb near Changsha…",
+            "summary_zh": "在被盗墓者出土 80 多年后，随着最后一卷从美国归还，中国现存最古老的三卷楚帛手稿全部在中国重新归还。国家文物局 (NCHA) 周六宣布，第一卷、保存最完好的楚帛手稿归还。该作品于 11 月抵达中国，现藏于中国中部湖南省省会长沙的湖南博物馆，该博物馆还藏有 2025 年 5 月归还的另外两卷作品。在长沙附近的一座古墓中发现……",
+            "url": "https://www.sixthtone.com/news/1019448/Looted in 1942, China’s Oldest Silk Manuscripts Are Finally Home",
+            "image_url": "https://cloud.sixthtone.com/image/202612/f1b33530458f4389ad452b90ce9718ca.jpg",
+            "image_caption_en": "Photo: Sixth Tone",
+            "image_caption_zh": "配图：Sixth Tone",
+            "paragraphs": [
+              "More than 80 years after they were unearthed by grave robbers, all three volumes of China’s oldest surviving silk manuscripts have been reunited in the country following the return of the final volume from the U.S.",
+              "The return of the first and best-preserved volume of the 2,300-year-old Chu Silk Manuscripts was announced Saturday by the National Cultural Heritage Administration (NCHA). The piece arrived in China in November and is now at the Hunan Museum in Changsha, capital of central China’s Hunan province, which also holds the other two volumes returned in May 2025.",
+              "Discovered in an ancient tomb near Changsha in 1942, the manuscripts were written in the ancient kingdom of Chu during China’s Warring States period (475–221 B.C.). They are the only known surviving silk manuscripts from that period.",
+              "The first volume, titled “Seasons,” is a 47-by-38.7-centimeter sheet containing more than 900 characters recounting ancient creation myths, including stories of Fuxi and Nüwa, the ancestors of humankind in Chinese folklore. Twelve deities, one for each month, are depicted around the edges with notes on which actions to pursue or avoid each month, from warfare to marriage. In the four corners, trees hold up the sky."
+            ],
+            "paragraphs_zh": [
+              "中国现存最古老的帛书三卷被盗墓者出土80多年后，最后一卷从美国归还，现已在中国重新统一。",
+              "周六，国家文物局宣布归还第一卷、保存最完好的、有 2300 年历史的楚帛手稿。该作品于 11 月抵达中国，现藏于中国中部湖南省省会长沙的湖南博物馆，该博物馆还藏有 2025 年 5 月归还的另外两卷作品。",
+              "这些手稿于 1942 年在长沙附近的一座古墓中发现，写于中国战国时期（公元前 475-221 年）的古代楚国。它们是那个时期唯一已知的现存丝绸手稿。",
+              "第一卷名为《季节》，是一张 47 x 38.7 厘米的纸，包含 900 多个字符，讲述了古代创世神话，包括中国民间传说中人类祖先伏羲和女娲的故事。边缘描绘了十二位神，每个月一位，并附有注释，说明每个月要采取或避免的行为，从战争到婚姻。四个角落，树木撑起天空。"
+            ]
+          },
+          {
+            "id": "np-9ca600303a57",
+            "section": "china",
+            "region": "FR",
+            "source": "RFI 中国",
+            "published_label": "9h ago",
+            "lang": "zh",
+            "title": "美国防部发布「2026中国军力报告」北京持续增强军武且未改变对台动武方针",
+            "title_zh": "美国防部发布「2026中国军力报告」北京持续增强军武且未改变对台动武方针",
+            "summary": "美国国防部发布2026年「中国军力报告」，报告虽未提及中国是否具备于2027年入侵并占领台湾的军事能力，但指出北京正寻求依其偏好时程推进统一，包括在必要时「动用武力」的选项。",
+            "summary_zh": "美国国防部发布2026年「中国军力报告」，报告虽未提及中国是否具备于2027年入侵并占领台湾的军事能力，但指出北京正寻求依其偏好时程推进统一，包括在必要时「动用武力」的选项。",
+            "url": "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261230-%E7%BE%8E%E5%9B%BD%E9%98%B2%E9%83%A8%E5%8F%91%E5%B8%83-2026%E4%B8%AD%E5%9B%BD%E5%86%9B%E5%8A%9B%E6%8A%A5%E5%91%8A-%E5%8C%97%E4%BA%AC%E6%8C%81%E7%BB%AD%E5%A2%9E%E5%BC%BA%E5%86%9B%E6%AD%A6%E4%B8%94%E6%9C%AA%E6%94%B9%E5%8F%98%E5%AF%B9%E5%8F%B0%E5%8A%A8%E6%AD%A6%E6%96%B9%E9%92%88",
+            "image_url": "https://s.rfi.fr/media/display/3dd364b2-042b-11f2-a11b-595a5dbdf734/w:1024/p:16x9/2026-4.jpg",
+            "image_caption_en": "Photo: RFI 中国",
+            "image_caption_zh": "配图：RFI 中国"
+          },
+          {
+            "id": "np-96e20c08b630",
+            "section": "china",
+            "region": "UK",
+            "source": "BBC China",
+            "published_label": "2d ago",
+            "lang": "en",
+            "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+            "title_zh": "特朗普表示他不会签署严格限制人工智能芯片出口的法案",
+            "summary": "Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.",
+            "summary_zh": "唐纳德·特朗普表示，该法案将损害美国与中国的关系，但他仍将允许该法案在没有他签署的情况下继续推进。",
+            "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/200f/live/e2ddc060-0241-11f2-8b00-e3013bf1b2ff.jpg",
+            "image_caption_en": "Photo: BBC China",
+            "image_caption_zh": "配图：BBC China"
+          },
+          {
+            "id": "np-9fa473cded72",
+            "section": "china",
+            "region": "US",
+            "source": "NYT 中文",
+            "published_label": "3d ago",
+            "lang": "zh",
+            "title": "间谍、幌子公司和走私：中国如何窃取台湾芯片技术",
+            "title_zh": "间谍、幌子公司和走私：中国如何窃取台湾芯片技术",
+            "summary": "台湾半导体产业成为北京机密行动的主要目标，情报机构和科技企业多管齐下：派遣间谍招募台湾芯片工程师、设立隐匿中资所有权的企业、通过转运或盗窃走私芯片和服务器。 Lam Yik Fei for The New York Times 台积电位于台湾西北部新竹的办公楼。这家全球芯片巨头制造由英伟达和其他科技公司设计的先进半导体。",
+            "summary_zh": "台湾半导体产业成为北京机密行动的主要目标，情报机构和科技企业多管齐下：派遣间谍招募台湾芯片工程师、设立隐匿中资所有权的企业、通过转运或盗窃走私芯片和服务器。 Lam Yik Fei for The New York Times 台积电位于台湾西北部新竹的办公楼。这家全球芯片巨头制造由英伟达和其他科技公司设计的先进半导体。",
+            "url": "https://cn.nytimes.com/china/20261228/taiwan-chips-spies-smuggling-china-nvidia/?utm_source=RSS",
+            "image_url": "https://static01.nyt.com/images/2026/12/25/multimedia/25int-china-taiwan-chips-01-kczm/25int-china-taiwan-chips-01-kczm-articleLarge.jpg",
+            "image_caption_en": "Photo: NYT 中文 — 台积电位于台湾西北部新竹的办公楼。这家全球芯片巨头制造由英伟达和其他科技公司设计的先进半导体。 Lam Yik Fei for The New York Times",
+            "image_caption_zh": "配图：NYT 中文",
+            "paragraphs": [
+              "免费下载 纽约时报中文网 iOS 和 Android App"
+            ],
+            "paragraphs_zh": [
+              "免费下载 纽约时报中文网 iOS 和 Android App"
+            ]
+          },
+          {
+            "id": "np-0071a041728e",
+            "section": "china",
+            "region": "TW",
+            "source": "中央社 · 两岸",
+            "published_label": "3h ago",
+            "lang": "zh",
+            "title": "中國將推行反間諜實施條例 納入利用AI無人機危害國安行為",
+            "title_zh": "中国將推行反間諜实施条例 納入利用AI无人机危害国安行为",
+            "summary": "（中央社台北30日電）中國公布將於2027年2月1日起實施「反間諜法實施條例」，細化涉及間諜行為及間諜行為以外的危害國家安全行為，當中包括利用網路、數據、人工智慧（AI）或無人駕駛航空器（無人機）等危害國家安全；以及對海外中國機構、組織、公民的安全和正當權益實施侵害的行為。 新華社30日報導，中國國務院總理李強日前簽署國務院令，公布「反間諜法實施條例」，自2027年2月1日起施行，共有6章46條。 中國司法部、國家安全部負責人解釋該法例的背景時表示，中國反間諜法實施細則於2017年制定，是中國反間諜法的配套行政法規，之後又於2023年修訂反間諜法。因應當前各類間諜情報活動更加複雜、手法更加隱蔽，為細化新修訂的反間諜法，司法部、國家安全部修訂了2017年的實施細則，起草了「反間諜法實施條例」。 據澎湃新聞報導，根據實施條例，反間諜法所指的敵對組織，是「敵視中華人民共和國人民民主專政的政權和社會主義制度，危害國家安全的組織」。敵對組織及其成員由國務院國家安全主管部門或者國務院公安部門確認。",
+            "summary_zh": "（中央社台北30日电）中国公布將於2027年2月1日起实施「反間諜法实施条例」，細化涉及間諜行为及間諜行为以外的危害国家安全行为，當中包括利用网路、數據、人工智慧（AI）或无人駕駛航空器（无人机）等危害国家安全；以及对海外中国机構、組織、公民的安全和正當權益实施侵害的行为。 新华社30日报导，中国国務院总理李強日前簽署国務院令，公布「反間諜法实施条例」，自2027年2月1日起施行，共有6章46条。 中国司法部、国家安全部負責人解釋該法例的背景时表示，中国反間諜法实施細則於2017年制定，是中国反間諜法的配套行政法規，之后又於2023年修訂反間諜法。因应當前各類間諜情报活动更加複雜、手法更加隱蔽，为細化新修訂的反間諜法，司法部、国家安全部修訂了2017年的实施細則，起草了「反間諜法实施条例」。 據澎湃新闻报导，根據实施条例，反間諜法所指的敵对組織，是「敵視中华人民共和国人民民主專政的政權和社会主義制度，危害国家安全的組織」。敵对組織及其成員由国務院国家安全主管部門或者国務院公安部門確認。",
+            "url": "https://www.cna.com.tw/news/acn/202612300317.aspx",
+            "image_url": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
+            "image_caption_en": "Photo: 中央社 · 两岸",
+            "image_caption_zh": "配图：中央社 · 两岸",
+            "paragraphs": [
+              "（中央社台北30日電）中國公布將於2027年2月1日起實施「反間諜法實施條例」，細化涉及間諜行為及間諜行為以外的危害國家安全行為，當中包括利用網路、數據、人工智慧（AI）或無人駕駛航空器（無人機）等危害國家安全；以及對海外中國機構、組織、公民的安全和正當權益實施侵害的行為。",
+              "新華社30日報導，中國國務院總理李強日前簽署國務院令，公布「反間諜法實施條例」，自2027年2月1日起施行，共有6章46條。",
+              "中國司法部、國家安全部負責人解釋該法例的背景時表示，中國反間諜法實施細則於2017年制定，是中國反間諜法的配套行政法規，之後又於2023年修訂反間諜法。因應當前各類間諜情報活動更加複雜、手法更加隱蔽，為細化新修訂的反間諜法，司法部、國家安全部修訂了2017年的實施細則，起草了「反間諜法實施條例」。",
+              "據澎湃新聞報導，根據實施條例，反間諜法所指的敵對組織，是「敵視中華人民共和國人民民主專政的政權和社會主義制度，危害國家安全的組織」。敵對組織及其成員由國務院國家安全主管部門或者國務院公安部門確認。"
+            ],
+            "paragraphs_zh": [
+              "（中央社台北30日电）中国公布將於2027年2月1日起实施「反間諜法实施条例」，細化涉及間諜行为及間諜行为以外的危害国家安全行为，當中包括利用网路、數據、人工智慧（AI）或无人駕駛航空器（无人机）等危害国家安全；以及对海外中国机構、組織、公民的安全和正當權益实施侵害的行为。",
+              "新华社30日报导，中国国務院总理李強日前簽署国務院令，公布「反間諜法实施条例」，自2027年2月1日起施行，共有6章46条。",
+              "中国司法部、国家安全部負責人解釋該法例的背景时表示，中国反間諜法实施細則於2017年制定，是中国反間諜法的配套行政法規，之后又於2023年修訂反間諜法。因应當前各類間諜情报活动更加複雜、手法更加隱蔽，为細化新修訂的反間諜法，司法部、国家安全部修訂了2017年的实施細則，起草了「反間諜法实施条例」。",
+              "據澎湃新闻报导，根據实施条例，反間諜法所指的敵对組織，是「敵視中华人民共和国人民民主專政的政權和社会主義制度，危害国家安全的組織」。敵对組織及其成員由国務院国家安全主管部門或者国務院公安部門確認。"
+            ]
+          }
+        ],
+        "asia": [
+          {
+            "id": "np-d2a8f2aae60a",
+            "section": "asia",
+            "region": "SG",
+            "source": "CNA Asia",
+            "published_label": "8h ago",
+            "lang": "en",
+            "title": "Pakistan central bank says financial firms may suspend online services due to cyber risks",
+            "title_zh": "巴基斯坦央行表示，由于网络风险，金融公司可能暂停在线服务",
+            "summary": "Pakistan's central bank said customers' funds and deposits remain safe as financial institutions upgrade their security systems amid rising cyber threats.",
+            "summary_zh": "巴基斯坦央行表示，随着金融机构在网络威胁日益加剧的情况下升级安全系统，客户的资金和存款仍然安全。",
+            "url": "https://www.channelnewsasia.com/asia/pakistan-central-bank-financial-firms-may-suspend-online-services-cyber-risks-6742941",
+            "image_url": "https://dam.mediacorp.sg/image/upload/s--FJAVV_bi--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-30T152736Z_2_LYNXMPEMBT0H8_RTROPTP_3_PAKISTAN-CENBANK.JPG?itok=usnGoOCG",
+            "image_caption_en": "Photo: CNA Asia",
+            "image_caption_zh": "配图：CNA Asia"
+          },
+          {
+            "id": "np-ff5812f797ee",
+            "section": "asia",
+            "region": "FR",
+            "source": "RFI 中文",
+            "published_label": "2h ago",
+            "lang": "zh",
+            "title": "吉尔吉斯国会通过禁止外国人代孕 调查揭多名婴儿涉中国家庭",
+            "title_zh": "吉尔吉斯国会通过禁止外国人代孕 调查揭多名婴儿涉中国家庭",
+            "summary": "路透社报道，吉尔吉斯国会周三通过法案，禁止外国人在当地使用代孕服务。事件发生前，当局接连在首都比什凯克查获多名由代理孕母所生的婴儿，并展开刑事调查。",
+            "summary_zh": "路透社报道，吉尔吉斯国会周三通过法案，禁止外国人在当地使用代孕服务。事件发生前，当局接连在首都比什凯克查获多名由代理孕母所生的婴儿，并展开刑事调查。",
+            "url": "https://www.rfi.fr/cn/%E4%BA%9A%E6%B4%B2/20261230-%E5%90%89%E5%B0%94%E5%90%89%E6%96%AF%E5%9B%BD%E4%BC%9A%E9%80%9A%E8%BF%87%E7%A6%81%E6%AD%A2%E5%A4%96%E5%9B%BD%E4%BA%BA%E4%BB%A3%E5%AD%95-%E8%B0%83%E6%9F%A5%E6%8F%AD%E5%A4%9A%E5%90%8D%E5%A9%B4%E5%84%BF%E6%B6%89%E4%B8%AD%E5%9B%BD%E5%AE%B6%E5%BA%AD",
+            "image_url": "https://s.rfi.fr/media/display/3e035690-0462-11f2-8114-c96e65c7c051/w:1024/p:16x9/AP21352371054218.jpg",
+            "image_caption_en": "Photo: RFI 中文",
+            "image_caption_zh": "配图：RFI 中文"
+          },
+          {
+            "id": "np-c0363ce557d0",
+            "section": "asia",
+            "region": "APAC",
+            "source": "BBC Asia",
+            "published_label": "15h ago",
+            "lang": "en",
+            "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
+            "title_zh": "十一岁成为蒙古最高佛教领袖",
+            "summary": "The Dalai Lama publicly recognised the child as the latest in the Bogd lineage in 2023.",
+            "summary_zh": "2023年，达赖喇嘛公开承认这个孩子是博格达世系的最新成员。",
+            "url": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/5c3c/live/861cc6f0-0395-11f2-961e-b970dd85c568.jpg",
+            "image_caption_en": "Photo: BBC Asia",
+            "image_caption_zh": "配图：BBC Asia"
+          }
+        ],
+        "europe": [
+          {
+            "id": "np-b8d190b66f4c",
+            "section": "europe",
+            "region": "FR",
+            "source": "France 24",
+            "published_label": "43m ago",
+            "lang": "en",
+            "title": "Malagasy police combat seasonal crime wave",
+            "title_zh": "马达加斯加警方打击季节性犯罪浪潮",
+            "summary": "In Madagascar, police have stepped up security in the capital, Antananarivo, ahead of the end-of-year holidays, when urban crime traditionally rises as people seek quick cash to finance the festivities. A major operation launched two months ago has deployed 60 armed officers from the Mahomby task force to patrol the streets, tackle robberies and armed attacks, and help residents enjoy a safer festive season. Gaëlle Borgia reports.",
+            "summary_zh": "在马达加斯加，警方在年终假期前加强了首都塔那那利佛的安全防范，传统上，由于人们寻求快速现金来资助庆祝活动，城市犯罪率会上升。两个月前发起的一项重大行动部署了 Mahomby 特遣部队的 60 名武装警察在街道上巡逻，打击抢劫和武装袭击，并帮助居民享受更安全的节日。盖尔·博吉亚报道。",
+            "url": "https://www.france24.com/en/malagasy-police-combat-seasonal-crime-wave",
+            "image_url": "https://s.france24.com/media/display/bbe5a23a-0461-11f2-a2b4-b345180e84f4/w:1024/p:16x9/EN-20261229-215223-215439-CS.jpg",
+            "image_caption_en": "Photo: France 24",
+            "image_caption_zh": "配图：France 24"
+          },
+          {
+            "id": "np-c3d93fd19068",
+            "section": "europe",
+            "region": "EU",
+            "source": "BBC Europe",
+            "published_label": "9h ago",
+            "lang": "en",
+            "title": "New UK-funded French task force to target small boat crossings from remote spots",
+            "title_zh": "英国资助的新法国特遣部队将瞄准偏远地区的小船过境",
+            "summary": "The unit has been created to stop boats in remote areas amid fears that gangs will move operations.",
+            "summary_zh": "该部门的成立是为了在偏远地区拦截船只，因为担心犯罪团伙会转移行动。",
+            "url": "https://www.bbc.co.uk/news/articles/cky887z36686o?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7c4b/live/d0079ef0-0428-11f2-9be4-255d8ae9759a.jpg",
+            "image_caption_en": "Photo: BBC Europe",
+            "image_caption_zh": "配图：BBC Europe"
+          },
+          {
+            "id": "np-e60922958a72",
+            "section": "europe",
+            "region": "EU",
+            "source": "Euronews",
+            "published_label": "1h ago",
+            "lang": "en",
+            "title": "China wants every robot to have its own digital ID as automation accelerates",
+            "title_zh": "随着自动化加速，中国希望每个机器人都拥有自己的数字ID",
+            "summary": "A new national standard will assign robots unique identification codes, allowing authorities and manufacturers to trace individual machines and monitor safety issues.",
+            "summary_zh": "新的国家标准将为机器人分配唯一的识别码，使当局和制造商能够追踪单个机器并监控安全问题。",
+            "url": "https://www.euronews.com/2026/12/30/china-wants-every-robot-to-have-its-own-digital-id-as-automation-accelerates"
+          }
+        ],
+        "americas": [
+          {
+            "id": "np-cfde30b8121a",
+            "section": "americas",
+            "region": "CA",
+            "source": "CBC News",
+            "published_label": "2h ago",
+            "lang": "en",
+            "title": "Google says hacker stole code of 2 Gemini AI models in data breach",
+            "title_zh": "谷歌称黑客在数据泄露中窃取了 2 个 Gemini AI 模型的代码",
+            "summary": "A hacker stole software code from two of Google's recently released AI models, Gemini 4 Hydrogen and Gemini 4 Carbon, the Alphabet-owned company said on Tuesday, in what experts said was the first disclosed theft of AI technology from a major Silicon Valley firm. In a blog post , Google said the rogue actor exploited a vulnerability \"involving an employee credential\" to break into a cloud testing environment hosting its Gemini models and obtain the code on Thursday and Friday. The company did not detail the scope of the theft, and it did not respond to requests for comment about the breach. 1985 was dubbed the Y…",
+            "summary_zh": "Alphabet 旗下公司周二表示，一名黑客窃取了谷歌最近发布的两款人工智能模型 Gemini 4 Hydrogen 和 Gemini 4 Carbon 的软件代码，专家称这是首次披露的硅谷大型公司人工智能技术盗窃事件。谷歌在一篇博客文章中表示，流氓行为者利用“涉及员工凭证”的漏洞闯入托管其 Gemini 模型的云测试环境，并在周四和周五获取了代码。该公司没有详细说明盗窃的范围，也没有回应有关违规行为的置评请求。 1985年被称为Y…",
+            "url": "https://www.cbc.ca/news/business/google-gemini-hack-9.7477071?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/1.3274767,1796240199758/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C114%2C3000%2C1687%29%3B",
+            "image_caption_en": "Photo: CBC News — Google logo on a building.",
+            "image_caption_zh": "配图：CBC News",
+            "paragraphs": [
+              "A hacker stole software code from two of Google's recently released AI models, Gemini 4 Hydrogen and Gemini 4 Carbon, the Alphabet-owned company said on Tuesday, in what experts said was the first disclosed theft of AI technology from a major Silicon Valley firm.",
+              "In a blog post , Google said the rogue actor exploited a vulnerability \"involving an employee credential\" to break into a cloud testing environment hosting its Gemini models and obtain the code on Thursday and Friday.",
+              "The company did not detail the scope of the theft, and it did not respond to requests for comment about the breach.",
+              "1985 was dubbed the Year of the Spy in the U.S. Has it just lived through another in 2026?"
+            ],
+            "paragraphs_zh": [
+              "Alphabet 旗下公司周二表示，一名黑客窃取了谷歌最近发布的两款人工智能模型 Gemini 4 Hydrogen 和 Gemini 4 Carbon 的软件代码，专家称这是首次披露的硅谷大型公司人工智能技术盗窃事件。",
+              "谷歌在一篇博客文章中表示，流氓行为者利用“涉及员工凭证”的漏洞闯入托管其 Gemini 模型的云测试环境，并在周四和周五获取了代码。",
+              "该公司没有详细说明盗窃的范围，也没有回应有关违规行为的置评请求。",
+              "1985 年被称为美国的间谍年。2026 年是不是又经历了另一个间谍年？"
+            ]
+          },
+          {
+            "id": "np-1c47787b64ae",
+            "section": "americas",
+            "region": "CA",
+            "source": "CBC Canada",
+            "published_label": "6h ago",
+            "lang": "en",
+            "title": "Vancouver Island's Telegraph Cove on the road to recovery 2 years after devastating fire",
+            "title_zh": "温哥华岛的电报湾在毁灭性火灾两年后正在恢复中",
+            "summary": "Telegraph Cove, a quaint seaside community on north Vancouver Island, is still rebuilding two years after a fire burned through some of its businesses, boardwalk and the local Whale Interpretive Centre.",
+            "summary_zh": "电报湾 (Telegraph Cove) 是温哥华岛北部一个古色古香的海滨社区，两年前一场大火烧毁了该社区的一些商铺、木板路和当地的鲸鱼解说中心，目前该社区仍在重建中。",
+            "url": "https://www.cbc.ca/news/canada/british-columbia/telegraph-cove-recovery-2-year-anniversary-9.7446934?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/1.7421021,1796414141132/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C537%2C1153%2C648%29%3B",
+            "image_caption_en": "Photo: CBC Canada — A wooden restaurant on the shoreline is engulfed in flames.",
+            "image_caption_zh": "配图：CBC Canada"
+          },
+          {
+            "id": "np-217c0edcadc3",
+            "section": "americas",
+            "region": "CA",
+            "source": "CBC World",
+            "published_label": "4h ago",
+            "lang": "en",
+            "title": "Heads of AI companies to face U.S. Congress in February as Democrats seek regulation",
+            "title_zh": "民主党寻求监管，人工智能公司负责人将于二月面对美国国会",
+            "summary": "Elon Musk, Sam Altman and Dario Amodei are among the CEOs of leading U.S. AI companies who will testify before Congress on Feb. 9, in an early test of how aggressively the incoming Democratic majority intends to regulate the industry.",
+            "summary_zh": "埃隆·马斯克 (Elon Musk)、山姆·奥尔特曼 (Sam Altman) 和达里奥·阿莫迪 (Dario Amodei) 等美国领先人工智能公司的首席执行官将于 2 月 9 日在国会作证，初步测试即将上任的民主党多数派打算如何积极地监管该行业。",
+            "url": "https://www.cbc.ca/news/world/artificial-intelligence-congress-company-leaders-9.7477021?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/897e63b7-a217-4946-899f-8924fa89abb5,1798634897317/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C0%2C1887%2C1061%29%3B",
+            "image_caption_en": "Photo: CBC World — A man holds a piece of paper in front of him as he speaks into a microphone at a podium.",
+            "image_caption_zh": "配图：CBC World"
+          }
+        ],
+        "business_tech": [
+          {
+            "id": "np-f47b0efcb256",
+            "section": "business_tech",
+            "region": "US",
+            "source": "MIT Tech Review",
+            "published_label": "8h ago",
+            "lang": "en",
+            "title": "Roundtables: Unveiling the 10 Breakthrough Technologies of 2027",
+            "title_zh": "圆桌会议：揭晓2027年10项突破性技术",
+            "summary": "Tuesday, January 12, 2027 Each year, MIT Technology Review publishes an annual list of the top ten breakthrough technologies that will have the greatest impact on how we live and work in the future. Join editor in chief Mat Honan, executive editor Amy Nordrum, and senior editorial director Corinne Iozzio for a first look at…",
+            "summary_zh": "2027 年 1 月 12 日，星期二 每年，《麻省理工学院技术评论》都会发布一份年度清单，列出将对我们未来的生活和工作方式产生最大影响的十大突破性技术。与主编 Mat Honan、执行编辑 Amy Nordrum 和高级编辑总监 Corinne Iozzio 一起抢先了解……",
+            "url": "https://www.technologyreview.com/2026/12/30/1154540/roundtables-unveiling-the-10-breakthrough-technologies-of-2027/",
+            "image_url": "https://wp.technologyreview.com/wp-content/uploads/2024/01/Mat-Honan-1.png",
+            "image_caption_en": "Photo: MIT Tech Review",
+            "image_caption_zh": "配图：MIT Tech Review"
+          },
+          {
+            "id": "np-4c98a0a003b8",
+            "section": "business_tech",
+            "region": "UK",
+            "source": "BBC Tech",
+            "published_label": "7h ago",
+            "lang": "en",
+            "title": "Google says cutting-edge AI code stolen in Christmas hack",
+            "title_zh": "谷歌称尖端人工智能代码在圣诞节黑客攻击中被盗",
+            "summary": "The breach adds to a wave of cyber-attacks that have been linked to the rise of advanced new AI systems.",
+            "summary_zh": "这次泄露加剧了与先进的新人工智能系统的兴起有关的网络攻击浪潮。",
+            "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/4778/live/9740ef40-03f6-11f2-b436-6f12950215c0.jpg",
+            "image_caption_en": "Photo: BBC Tech",
+            "image_caption_zh": "配图：BBC Tech"
+          },
+          {
+            "id": "np-d8c79f7b63fc",
+            "section": "business_tech",
+            "region": "GLOBAL",
+            "source": "BBC Science",
+            "published_label": "10h ago",
+            "lang": "en",
+            "title": "How raising cows taught city school kids about their food",
+            "title_zh": "饲养奶牛如何教会城市学校的孩子们关于食物的知识",
+            "summary": "How four city school teenagers raised calves and took them to the abattoir",
+            "summary_zh": "四名城市学校青少年如何饲养小牛并将它们带到屠宰场",
+            "url": "https://www.bbc.co.uk/news/videos/cm0ee191835lo?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/4ef5/live/7f45c970-fe1e-11f1-8a12-ff4890b186c7.png",
+            "image_caption_en": "Photo: BBC Science",
+            "image_caption_zh": "配图：BBC Science"
+          }
+        ],
+        "culture": [
+          {
+            "id": "np-7d229d14529f",
+            "section": "culture",
+            "region": "US",
+            "source": "NPR Culture",
+            "published_label": "53m ago",
+            "lang": "en",
+            "title": "In the battle for top library checkouts, it's 'The Correspondent' vs. everyone else",
+            "title_zh": "在顶级图书馆借阅量之争中，“通讯员”与其他所有人展开竞争",
+            "summary": "NPR asked a handful of the largest library systems across the country to share their most checked-out books. While last year's word-of-mouth hit, The Correspondent , took the top spot in many library systems, Heated Rivalry and Yesteryear also had strong showings.",
+            "summary_zh": "NPR 要求全国几家最大的图书馆系统分享他们借出最多的书籍。去年的口碑热播《通讯员》在许多图书馆系统中都位居榜首，而《激烈的竞争》和《昨天》也表现强劲。",
+            "url": "https://www.npr.org/2026/12/30/nx-s1-6073206/in-the-battle-for-top-library-checkouts-its-the-correspondent-vs-everyone-else",
+            "image_url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/5620x3747+0+0/resize/5620x3747!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fd6%2Fad%2F23c673cb46bebe270cd952a040f9%2Fgettyimages-612889822.jpg",
+            "image_caption_en": "Photo: NPR Culture — <em>The Correspondent</em> by debut novelist Virginia Evans was the top checked out book at the New York Public Library in 2026.",
+            "image_caption_zh": "配图：NPR Culture"
+          },
+          {
+            "id": "np-b8dee4319e7d",
+            "section": "culture",
+            "region": "US",
+            "source": "The Atlantic",
+            "published_label": "5h ago",
+            "lang": "en",
+            "title": "Van Eyck’s Democracy of Detail",
+            "title_zh": "凡·艾克的细节民主",
+            "summary": "The verisimilitude of his portraiture helped change the understanding of what painting can do.",
+            "summary_zh": "他肖像画的逼真有助于改变人们对绘画的理解。",
+            "url": "https://www.theatlantic.com/magazine/2027/02/van-eyck-portraits-national-gallery-london/689828/?utm_source=feed",
+            "image_url": "https://cdn.theatlantic.com/thumbor/aIHK73DgTGJUcUm77Ll8FRwPyNQ=/0x0:1997x1123/media/img/2026/12/VanEYK/original.png",
+            "image_caption_en": "Photo: The Atlantic",
+            "image_caption_zh": "配图：The Atlantic"
+          },
+          {
+            "id": "np-63ec1c213e94",
+            "section": "culture",
+            "region": "US",
+            "source": "NYT Arts",
+            "published_label": "13h ago",
+            "lang": "en",
+            "title": "Jean Rondeau Is Mapping His Own Path on the Harpsichord",
+            "title_zh": "让·朗多 (Jean Rondeau) 正在探索自己的羽管键琴之路",
+            "summary": "Instead of recording an album of works by Louis Couperin, Rondeau assembled an immense 10-disc collection of music by and related to the composer.",
+            "summary_zh": "Rondeau 没有录制 Louis Couperin 的作品专辑，而是收集了由作曲家创作并与作曲家相关的 10 张巨碟音乐集。",
+            "url": "https://www.nytimes.com/2026/12/29/arts/music/jean-rondeau-harpsichord-couperin.html",
+            "image_url": "https://static01.nyt.com/images/2026/01/03/multimedia/03cul-jean-rondeau-zbjg/03cul-jean-rondeau-zbjg-mediumSquareAt3X.jpg",
+            "image_caption_en": "Photo: NYT Arts",
+            "image_caption_zh": "配图：NYT Arts"
+          }
+        ]
+      },
+      "french_kiosque": [
+        {
+          "id": "np-2f2ad139a3e6",
+          "section": "french",
+          "region": "FR",
+          "source": "Le Monde",
+          "published_label": "1h ago",
+          "lang": "fr",
+          "title": "La tempête Eric, avec des vents de 110 km/h, va perturber la fin de l’année 2026 dans une grande partie de la France",
+          "title_zh": "风速达 110 公里/小时的风暴埃里克将在 2026 年底影响法国大部分地区",
+          "summary": "Le vent pourrait atteindre 130 km/h localement entre la Bretagne et le Cotentin. De fortes précipitations sont également attendues, notamment en Nouvelle-Aquitaine, et des chutes de neige pourraient se produire à basse altitude dans le Nord et le Nord-Est.",
+          "summary_zh": "布列塔尼和科唐坦之间的当地风速可达 130 公里/小时。预计还会有强降雨，特别是在新阿基坦大区，北部和东北部的低海拔地区可能会出现降雪。",
+          "url": "https://www.lemonde.fr/planete/article/2026/12/30/tempete-eric-une-fin-d-annee-et-un-nouvel-an-perturbes-en-france-des-trains-risquent-d-etre-supprimes-dans-plusieurs-regions_6826617_3244.html",
+          "kicker": "FR · Le Monde",
+          "image_url": "https://img.lemde.fr/2026/12/20/786/0/5264/2632/644/322/60/0/b2ef664_ftp-1-snbfmbov2ssv-2026-12-20t140645z-800051295-rc2obpa12px7-rtrmadp-3-europe-weather-france.JPG",
+          "image_caption_en": "Photo: Le Monde",
+          "image_caption_zh": "配图：Le Monde",
+          "vocab": [
+            {
+              "fr": "tempête",
+              "zh": "风暴"
+            },
+            {
+              "fr": "perturber",
+              "zh": "打扰"
+            },
+            {
+              "fr": "grande",
+              "zh": "大的"
+            }
+          ]
+        },
+        {
+          "id": "np-9508ef1efa3f",
+          "section": "french",
+          "region": "CA",
+          "source": "Radio-Canada",
+          "published_label": "1h ago",
+          "lang": "fr",
+          "title": "Pannes : Hydro espère rétablir le service dans la majorité des secteurs d’ici 17 h",
+          "title_zh": "停电：Hydro 希望在下午 5 点之前恢复大部分地区的服务。",
+          "summary": "Environ 80 % des adresses touchées par les pannes survenues lors de la tempête de mardi ont été rebranchées.",
+          "summary_zh": "周二风暴期间受断电影响的地址中约有 80% 已重新连接。",
+          "url": "https://ici.radio-canada.ca/article/info/2310451/pannes-hydro-retablissement-courant-tempete",
+          "kicker": "FR · Radio-Canada",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/tempete-neige-quebec-29-decembre-20939.jpg",
+          "image_caption_en": "Photo: Radio-Canada",
+          "image_caption_zh": "配图：Radio-Canada",
+          "vocab": [
+            {
+              "fr": "pannes",
+              "zh": "故障"
+            },
+            {
+              "fr": "espère",
+              "zh": "希望"
+            },
+            {
+              "fr": "rétablir",
+              "zh": "恢复"
+            }
+          ]
+        },
+        {
+          "id": "np-e619edfdd1fc",
+          "section": "french",
+          "region": "FR",
+          "source": "Franceinfo",
+          "published_label": "1h ago",
+          "lang": "fr",
+          "title": "Les réseaux de salles de sport KeepCool et Neoness visés par une cyberattaque, des coordonnées bancaires dérobées",
+          "title_zh": "KeepCool 和 Neoness 健身房网络遭受网络攻击，银行详细信息被盗",
+          "summary": "Le groupe précise mercredi que parmi les données volées figurent les noms, prénoms, mails et notamment les adresses des clients. Le nombre de personnes touchées n'a pas été communiqué.",
+          "summary_zh": "该组织周三指出，被盗数据包括姓名、电子邮件，尤其是客户的地址。受影响的人数尚未公布。",
+          "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/les-reseaux-de-salles-de-sport-keepcool-et-neoness-vises-par-une-cyberattaque-des-coordonnees-bancaires-derobees_8350256.html#xtor=RSS-3-[lestitres]",
+          "kicker": "FR · Franceinfo",
+          "image_url": "https://www.franceinfo.fr/pictures/eGCgE4mnjaJCNLFiFlyXWD0qG0Y/0x28:6995x3962/432x243/filters:format(jpg)/2026/12/30/6b352dd63b3b7858775841.jpg",
+          "image_caption_en": "Photo: Franceinfo",
+          "image_caption_zh": "配图：Franceinfo",
+          "vocab": [
+            {
+              "fr": "données",
+              "zh": "数据"
+            },
+            {
+              "fr": "réseaux",
+              "zh": "网络"
+            },
+            {
+              "fr": "salles",
+              "zh": "房间"
+            }
+          ]
+        },
+        {
+          "id": "np-e0ffbc75c716",
+          "section": "french",
+          "region": "CA",
+          "source": "La Presse",
+          "published_label": "55m ago",
+          "lang": "fr",
+          "title": "Pont Gordie-Howe | L’Agence des services frontaliers du Canada saisit 82 kilogrammes de cocaïne",
+          "title_zh": "戈迪·豪大桥 |加拿大边境服务局查获82公斤可卡因",
+          "summary": "L’Agence des services frontaliers du Canada (ASFC) a saisi 82 kilogrammes de cocaïne auprès d’un voyageur en provenance des États-Unis au point d’entrée du pont international Gordie-Howe, le 13 décembre dernier. Un homme de 49 ans de la Californie a été arrêté en lien avec cette saisie.",
+          "summary_zh": "12 月 13 日，加拿大边境服务局 (CBSA) 在戈迪豪国际大桥入境口岸从一名来自美国的旅客身上查获了 82 公斤可卡因。一名 49 岁的加州男子因与此次查获有关而被捕。",
+          "url": "https://www.lapresse.ca/actualites/justice-et-faits-divers/2026-12-30/pont-gordie-howe/l-agence-des-services-frontaliers-du-canada-saisit-82-kilogrammes-de-cocaine.php?utm_source=rss&utm_medium=fil&utm_campaign=actualites",
+          "kicker": "FR · La Presse",
+          "image_url": "https://mobile-img.lpcdn.ca/v2/924x/r3996/5f179236d60e3cb282a5682452ccc3fa.jpg",
+          "image_caption_en": "Photo: La Presse",
+          "image_caption_zh": "配图：La Presse",
+          "vocab": [
+            {
+              "fr": "gordie",
+              "zh": "戈迪"
+            },
+            {
+              "fr": "agence",
+              "zh": "机构"
+            },
+            {
+              "fr": "services",
+              "zh": "服务"
+            }
+          ]
+        },
+        {
+          "id": "np-27e081f6f39f",
+          "section": "french",
+          "region": "FR",
+          "source": "Le Figaro",
+          "published_label": "57m ago",
+          "lang": "fr",
+          "title": "Narcotrafiquant libéré par erreur : le ministère de la Justice juge les faits «incompréhensibles»",
+          "title_zh": "毒贩被误释放：司法部认为事实“难以理解”",
+          "summary": "Mouez Kattoursi, l’un des plus gros narcotrafiquants français, avait été remis en liberté mi-décembre à la suite d’une erreur de la justice. Il est introuvable depuis le 25 décembre.",
+          "summary_zh": "Mouez Kattoursi 是法国最大的毒贩之一，因司法失误于 12 月中旬被释放。自12月25日以来，他一直下落不明。",
+          "url": "https://www.lefigaro.fr/faits-divers/narcotrafiquant-libere-par-erreur-le-ministere-de-la-justice-juge-les-faits-incomprehensibles-20261230",
+          "kicker": "FR · Le Figaro",
+          "image_url": "https://i.f1g.fr/media/cms/3000x2000_crop/2026/12/30/c0778e81bb3325432d5ab7dfb2088ce18b46ae86c514d4d3da9ea4bf66404150.JPG",
+          "image_caption_en": "Photo: Le Figaro",
+          "image_caption_zh": "配图：Le Figaro",
+          "vocab": [
+            {
+              "fr": "justice",
+              "zh": "司法"
+            },
+            {
+              "fr": "narcotrafiquant",
+              "zh": "毒贩"
+            },
+            {
+              "fr": "libéré",
+              "zh": "释放"
+            }
+          ]
+        },
+        {
+          "id": "np-77e6f50b739a",
+          "section": "french",
+          "region": "CA",
+          "source": "Radio-Canada (Canada)",
+          "published_label": "21h ago",
+          "lang": "fr",
+          "title": "Société canadienne du sang : « appel urgent » aux dons après une faille de cybersécurité",
+          "title_zh": "加拿大血液服务中心：网络安全漏洞后“紧急呼吁”捐款",
+          "summary": "La faille survenue la semaine dernière rend impossible la prise de rendez-vous en ligne.",
+          "summary_zh": "上周发生的缺陷导致无法在线预约。",
+          "url": "https://ici.radio-canada.ca/article/info/2310249/don-sang-cybersecurite-societe-canadienne",
+          "kicker": "FR · Radio-Canada (Canada)",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/nick-cotton.jpeg",
+          "image_caption_en": "Photo: Radio-Canada (Canada)",
+          "image_caption_zh": "配图：Radio-Canada (Canada)",
+          "vocab": [
+            {
+              "fr": "cybersécurité",
+              "zh": "网络安全"
+            },
+            {
+              "fr": "société",
+              "zh": "公司"
+            },
+            {
+              "fr": "canadienne",
+              "zh": "加拿大人"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "2026-12-30-evening",
       "label": "2026-12-30 晚报 · Evening Edition",
@@ -3366,11 +4199,11 @@
       "region": "FR",
       "level": "慢速 A2–B2 · 10 分钟",
       "title": "Frappes américaines sur Cuba: des opposants cubains arrêtés / Cryptomonnaies: la Corée du Nord a volé 7 milliards de dollars / Kenya: un artiste peint pendant 250 heures...",
-      "title_zh": "美国袭击古巴：古巴反对者被捕/加密货币：朝鲜偷走了 70 亿美元/肯尼亚：艺术家画了 250 个小时……",
+      "title_zh": "Frappes américaines sur Cuba: des opposants cubains arrêtés / Cryptomonnaies: la Corée du Nord a volé 7 milliards de dollars / Kenya: un artiste peint pendant 250 heures...",
       "summary": "Le Journal en français facile du mardi 29 décembre 2026, 17 h 00 à Paris.",
       "published_at": "2026-12-30T01:47:46+08:00",
       "published_ts": 1798566466.0,
-      "published_label": "13h ago",
+      "published_label": "1d ago",
       "duration": "10:00",
       "audio_url": "https://aod-fle.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261229.mp3",
       "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261229-frappes-am%C3%A9ricaines-sur-cuba-des-opposants-cubains-arr%C3%AAt%C3%A9s-cryptomonnaies-la-cor%C3%A9e-du-nord-a-vol%C3%A9-7-milliards-de-dollars-kenya-un-artiste-peint-pendant-250-heures?PcNCvtcnHj",
@@ -6082,7 +6915,7 @@
       "summary": "Le Journal en français facile du lundi 28 décembre 2026, 17 h 00 à Paris.",
       "published_at": "2026-12-29T01:54:27+08:00",
       "published_ts": 1798480467.0,
-      "published_label": "1d ago",
+      "published_label": "2d ago",
       "duration": "10:00",
       "audio_url": "https://aod-fle.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261228.mp3",
       "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261228-cuba-donald-trump-se-dit-pr%C3%AAt-%C3%A0-aller-jusqu-au-bout-cameroun-enqu%C3%AAte-ouverte-apr%C3%A8s-21-morts-au-concert-de-tiakola-climat-de-nouvelles-couleurs-sur-les-cartes-m%C3%A9t%C3%A9o?PcNCvtcnHj",
@@ -11682,7 +12515,7 @@
       "summary": "Le Journal en français facile du jeudi 24 décembre 2026, 17 h 00 à Paris.",
       "published_at": "2026-12-25T01:47:33+08:00",
       "published_ts": 1798134453.0,
-      "published_label": "5d ago",
+      "published_label": "6d ago",
       "duration": "10:00",
       "audio_url": "https://aod-fle.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261224.mp3",
       "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261224-cisjordanie-no%C3%ABl-%C3%A0-bethl%C3%A9em-pause-dans-la-guerre-entre-la-russie-et-l-ukraine-france-ne-pas-oublier-christophe-gleizes?PcNCvtcnHj",
@@ -17470,7 +18303,7 @@
       "summary": "",
       "published_at": "2026-12-21T01:00:00+08:00",
       "published_ts": 1797786000.0,
-      "published_label": "9d ago",
+      "published_label": "10d ago",
       "duration": "08:00",
       "audio_url": "https://src.mc.tritondigital.com/SRC_RADIOJOURNAL_MOUNT_P/media/mp3/14802133-6e12-4b33-b0e2-b3e3120fc865/2026-12-20_12_00_00_radiojournal_0000.mp3",
       "page_url": "",
@@ -17492,7 +18325,7 @@
       "summary": "",
       "published_at": "2026-12-20T22:00:00+08:00",
       "published_ts": 1797775200.0,
-      "published_label": "9d ago",
+      "published_label": "10d ago",
       "duration": "10:00",
       "audio_url": "https://src.mc.tritondigital.com/SRC_RADIOJOURNAL_MOUNT_P/media/mp3/105e4519-da7c-4696-b5e6-de87651d90f7/2026-12-20_09_00_00_radiojournal_0000.mp3",
       "page_url": "",
