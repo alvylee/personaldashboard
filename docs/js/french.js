@@ -2920,6 +2920,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
   let isShadowPausing = false;
   let lastShadowPausedCueIdx = -1;
   let transcriptMode = "bilingual"; // "bilingual" | "fr" | "hidden"
+  let lastTextMode = "bilingual";
   let autoFollowTranscript = true;
   let transcriptOffsetSec = 0;
   let revealedZhIndices = new Set();
@@ -3185,7 +3186,6 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     const cues = Array.isArray(active.transcript) ? active.transcript : [];
     let transcriptHtml = "";
     if (cues.length > 0) {
-      const offsetLabel = transcriptOffsetSec === 0 ? "" : `<span class="fr-tr-offset-badge">${transcriptOffsetSec > 0 ? `+${transcriptOffsetSec}s` : `${transcriptOffsetSec}s`}</span>`;
       const cuesListHtml = transcriptMode === "hidden"
         ? `<div class="muted-text fr-tr-hidden-note">已开启盲听模式，点击上方「仅法语」或「双语」展开实时文本。</div>`
         : `<div id="fr-transcript-body" class="fr-transcript-body ${beginnerMode ? "is-beginner" : ""}">${cues.map((c, idx) => {
@@ -3217,16 +3217,12 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
             </div>
             <div class="fr-tr-controls">
               <div class="chip-group">
-                <button type="button" class="chip ${transcriptMode === "bilingual" ? "active" : ""}" data-fr-tr-mode="bilingual">双语</button>
-                <button type="button" class="chip ${transcriptMode === "fr" ? "active" : ""}" data-fr-tr-mode="fr">仅法语</button>
-                <button type="button" class="chip ${transcriptMode === "hidden" ? "active" : ""}" data-fr-tr-mode="hidden">盲听</button>
+                <button type="button" class="chip ${transcriptMode !== "hidden" ? "active" : ""}" id="btn-fr-tr-lang" title="点击在双语 / 仅法语之间切换">${(transcriptMode === "hidden" ? lastTextMode : transcriptMode) === "bilingual" ? "双语" : "仅法语"}</button>
+                <button type="button" class="chip ${transcriptMode === "hidden" ? "active" : ""}" id="btn-fr-tr-blind" title="开启 / 关闭盲听模式">盲听</button>
               </div>
               <div class="fr-tr-util-btns">
-                <button type="button" class="btn btn-ghost btn-sm ${beginnerMode ? "is-on" : ""}" id="btn-fr-tr-beginner" title="初学者模式：更宽松的短句换行与大号字距，便于跟读定位">🐣 初学者</button>
+                <button type="button" class="btn btn-ghost btn-sm ${beginnerMode ? "is-on" : ""}" id="btn-fr-tr-beginner" title="初学者模式：更宽松的短句换行、0.85x 慢速与句末停顿 1s 跟读">🐣 初学者</button>
                 <button type="button" class="btn btn-ghost btn-sm ${loopActiveCue ? "is-on" : ""}" id="btn-fr-tr-loop" title="单句循环复读当前短句">🔁 复读</button>
-                <button type="button" class="btn btn-ghost btn-sm" data-fr-tr-offset="-3" title="字幕提前 3 秒">-3s</button>
-                ${offsetLabel}
-                <button type="button" class="btn btn-ghost btn-sm" data-fr-tr-offset="3" title="字幕延后 3 秒">+3s</button>
                 <button type="button" class="btn btn-ghost btn-sm ${autoFollowTranscript ? "is-on" : ""}" id="btn-fr-tr-follow" title="播放时自动滚动跟随">${autoFollowTranscript ? "🎯 跟随中" : "🎯 跟随关"}</button>
               </div>
             </div>
@@ -3441,6 +3437,26 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
         renderListeningCard();
         return;
       }
+      if (e.target.closest("#btn-fr-tr-lang")) {
+        if (transcriptMode === "hidden") {
+          transcriptMode = lastTextMode;
+        } else {
+          transcriptMode = transcriptMode === "bilingual" ? "fr" : "bilingual";
+          lastTextMode = transcriptMode;
+        }
+        renderListeningCard();
+        return;
+      }
+      if (e.target.closest("#btn-fr-tr-blind")) {
+        if (transcriptMode === "hidden") {
+          transcriptMode = lastTextMode;
+        } else {
+          lastTextMode = transcriptMode;
+          transcriptMode = "hidden";
+        }
+        renderListeningCard();
+        return;
+      }
       const modeBtn = e.target.closest("[data-fr-tr-mode]");
       if (modeBtn) {
         transcriptMode = modeBtn.dataset.frTrMode || "bilingual";
@@ -3560,13 +3576,37 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     });
   }
 
+  function sanitizeTranscriptCues(rawCues) {
+    const out = [];
+    for (const c of Array.isArray(rawCues) ? rawCues : []) {
+      const fr = String(c?.fr || "").trim();
+      if (!fr) continue;
+      if (!/[A-Za-zÀ-ÖØ-öø-ÿ0-9]/.test(fr)) {
+        if (out.length) {
+          out[out.length - 1].fr = `${out[out.length - 1].fr} ${fr}`;
+          if (Number(c.end) > Number(out[out.length - 1].end)) {
+            out[out.length - 1].end = c.end;
+          }
+        }
+        continue;
+      }
+      out.push({ ...c });
+    }
+    return out;
+  }
+
   function loadListeningEpisodes() {
     bindListeningAudio();
     fetch(`./data/newspaper.json?t=${Date.now()}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (Array.isArray(data?.french_listening)) {
-          listeningEpisodes = data.french_listening.filter((x) => x && x.audio_url);
+          listeningEpisodes = data.french_listening
+            .filter((x) => x && x.audio_url)
+            .map((x) => ({
+              ...x,
+              transcript: Array.isArray(x.transcript) ? sanitizeTranscriptCues(x.transcript) : []
+            }));
         }
         renderListeningCard();
       })

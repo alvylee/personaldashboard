@@ -1900,7 +1900,18 @@ def split_french_beginner_clauses(
     raw = _WS_RE.sub(" ", str(text or "")).strip()
     if not raw:
         return []
-    sents = [s.strip() for s in re.split(r"(?<=[.!?…])\s+", raw) if s.strip()]
+    raw_sents = [s.strip() for s in re.split(r"(?<=[.!?…])\s+", raw) if s.strip()]
+    sents: list[str] = []
+    for s in raw_sents:
+        if not re.search(r"[A-Za-zÀ-ÖØ-öø-ÿ0-9]", s):
+            if sents:
+                sents[-1] = f"{sents[-1]} {s}"
+            continue
+        m_lead_q = re.match(r"^([»”\"\)]+)\s+(.+)$", s)
+        if m_lead_q and sents:
+            sents[-1] = f"{sents[-1]} {m_lead_q.group(1)}"
+            s = m_lead_q.group(2).strip()
+        sents.append(s)
     out: list[str] = []
 
     def split_long_unpunctuated(clause: str) -> list[str]:

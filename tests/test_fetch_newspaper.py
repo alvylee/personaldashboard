@@ -513,6 +513,11 @@ class TestFetchNewspaper(unittest.TestCase):
         # Re-joined text matches original words
         self.assertEqual(" ".join(chunks), long_sent)
 
+        quoted = "« Pour beaucoup de gens, c'est un soulagement. » Une manière de justifier."
+        q_chunks = fn.split_french_beginner_clauses(quoted)
+        self.assertFalse(any(c.strip() in {"»", "«", "."} for c in q_chunks))
+        self.assertTrue(any("soulagement. »" in c for c in q_chunks))
+
     def test_enrich_transcript_cues_with_vocab_filters_noise_and_attaches_per_cue(self):
         cues = [
             {"start": 3.0, "end": 8.0, "fr": "Les frappes américaines selon Donald lundi."},
