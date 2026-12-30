@@ -1,6 +1,6 @@
 {
   "is_sample": false,
-  "generated_at": "2026-12-30T02:18:40+08:00",
+  "generated_at": "2026-12-30T11:00:33+08:00",
   "editions": [
     {
       "id": "2026-12-30-morning",
@@ -8,112 +8,100 @@
       "vol": "VOL. I · NO. 003",
       "date_en": "WEDNESDAY, DECEMBER 30, 2026",
       "date_zh": "2026年12月30日 星期三 · 早报",
-      "edition_time": "02:18 CST",
+      "edition_time": "11:00 CST",
       "outlet_count": 42,
       "briefing": [
         {
           "tag": "GLOBAL · 国际头条",
-          "en": "US strikes on Havana: What prompted the attack and why now?",
-          "zh": "美国对哈瓦那的袭击：是什么引发了这次袭击？为什么现在呢？"
+          "en": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
+          "zh": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting"
         },
         {
           "tag": "CANADA & FR · 加拿大与法语区",
-          "en": "Quebec's 1st big snow storm of the season causes power outages, traffic disruptions",
-          "zh": "魁北克本季第一场大暴风雪导致停电、交通中断"
+          "en": "3rd spacewalk's the charm: Astronauts complete cooling pump repairs on ISS, but face tricky re-entry",
+          "zh": "3rd spacewalk's the charm: Astronauts complete cooling pump repairs on ISS, but face tricky re-entry"
         },
         {
           "tag": "BUSINESS & TECH · 财经与科技",
-          "en": "Discount retailer Poundstretcher on brink of administration",
-          "zh": "折扣零售商 Poundstretcher 濒临破产边缘"
+          "en": "India's biggest corporate feuds that went public in 2026",
+          "zh": "India's biggest corporate feuds that went public in 2026"
         }
       ],
       "lead": {
-        "id": "np-1759ea681745",
-        "section": "europe",
-        "region": "FR",
-        "source": "France 24",
+        "id": "np-dc74fc6e9f70",
+        "section": "world",
+        "region": "UK",
+        "source": "BBC World",
         "published_label": "1h ago",
         "lang": "en",
-        "title": "US strikes on Havana: What prompted the attack and why now?",
-        "title_zh": "美国对哈瓦那的袭击：是什么引发了这次袭击？为什么现在呢？",
-        "summary": "Hours ⁠after striking military facilities ​in Cuba on Monday, US President Donald Trump alleged the island's leaders had been developing sophisticated weapons and the country had been a base for espionage activities ​by US adversaries. The White House faced new pressure on Tuesday to provide evidence that Cuba ​posed a threat serious enough, as Democrats challenged President Donald Trump's rationale and American allies called for restraint. For more, FRANCE 24's Sharon Gaffney is joined by Daniel Lansberg-Rodriguez, Founding partner of Aurora Macro Strategies.",
-        "summary_zh": "周一袭击古巴军事设施数小时后，美国总统唐纳德·特朗普声称该岛领导人一直在开发尖端武器，而该国一直是美国对手间谍活动的基地。周二，白宫面临新的压力，要求提供证据证明古巴构成了足够严重的威胁，民主党人质疑唐纳德·特朗普总统的理由，美国盟友呼吁克制。如需了解更多信息，请访问 FRANCE 24 的 Sharon Gaffney 和 Aurora Macro Strategies 的创始合伙人 Daniel Lansberg-Rodriguez。",
-        "url": "https://www.france24.com/en/video/20261229-us-strikes-on-havana-what-prompted-the-attack-and-why-now",
-        "kicker": "EUROPE · DISPATCH",
-        "image_url": "https://s.france24.com/media/display/f60f9fd2-03a9-11f2-9890-c96e65c7c051/w:1024/p:16x9/EN-20261228-230456-231519-CS.jpg",
-        "image_caption_en": "Photo: France 24",
-        "image_caption_zh": "配图：France 24",
+        "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
+        "title_zh": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
+        "summary": "UN Secretary General António Guterres accused the US of breaching international law with the strike.",
+        "summary_zh": "UN Secretary General António Guterres accused the US of breaching international law with the strike.",
+        "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+        "kicker": "WORLD · LEAD DISPATCH",
+        "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/1e62/live/4c3a4000-03b0-11f2-83aa-1be806eb3ef7.jpg",
+        "image_caption_en": "Photo: BBC World",
+        "image_caption_zh": "配图：BBC World",
         "perspectives": [
-          {
-            "source": "Al Jazeera",
-            "region": "ME",
-            "angle_zh": "巴西、加拿大和墨西哥联合谴责美国袭击古巴",
-            "url": "https://www.aljazeera.com/news/2026/12/29/brazil-canada-and-mexico-issue-joint-condemnation-of-us-attack-on-cuba?traffic_source=rss"
-          },
-          {
-            "source": "Euronews",
-            "region": "EU",
-            "angle_zh": "美国袭击哈瓦那后普京表示“坚定声援”古巴",
-            "url": "https://www.euronews.com/2026/12/29/putin-expresses-firm-solidarity-with-cuba-after-us-strikes-on-havana"
-          },
           {
             "source": "New York Times",
             "region": "US",
-            "angle_zh": "美国对古巴的袭击是在经历了一年的经济危机和停电之后",
-            "url": "https://www.nytimes.com/2026/12/29/world/americas/cuba-strikes-blackouts-food-economy.html"
+            "angle_zh": "Live Updates: U.S. and Cuba Spar at U.N. Meeting",
+            "url": "https://www.nytimes.com/live/2026/12/29/world/cuba-us-strikes-trump"
           },
           {
-            "source": "The Atlantic",
-            "region": "US",
-            "angle_zh": "古巴袭击的部分令人信服的理由",
-            "url": "https://www.theatlantic.com/ideas/2026/12/partly-convincing-rationale-cuba-attack/689990/?utm_source=feed"
+            "source": "CBC World",
+            "region": "CA",
+            "angle_zh": "Trump meets Shield of the Americas leaders day after Cuba strikes | Hanomansing Live",
+            "url": "https://www.cbc.ca/player/play/9.7476902?cmp=rss"
+          },
+          {
+            "source": "SCMP China",
+            "region": "HK",
+            "angle_zh": "Cuba, Iran and Venezuela: 3 US attacks and what it means for China",
+            "url": "https://www.scmp.com/news/china/diplomacy/article/3379699/cuba-iran-and-venezuela-3-us-attacks-and-what-it-means-china"
+          },
+          {
+            "source": "France 24",
+            "region": "FR",
+            "angle_zh": "Russian missile attack hits Kyiv hours before New Year ceasefire",
+            "url": "https://www.france24.com/en/europe/20261230-russian-missile-attack-hits-kyiv-hours-before-new-year-ceasefire"
           }
         ]
       },
       "sub_leads": [
         {
-          "id": "np-3879d33dbad4",
+          "id": "np-e2a3ecc29b15",
           "section": "americas",
           "region": "CA",
-          "source": "CBC Canada",
-          "published_label": "5h ago",
+          "source": "CBC News",
+          "published_label": "4h ago",
           "lang": "en",
-          "title": "Quebec's 1st big snow storm of the season causes power outages, traffic disruptions",
-          "title_zh": "魁北克本季第一场大暴风雪导致停电、交通中断",
-          "summary": "The first major winter storm of the season has finally arrived in Quebec, and it's packing a punch. At 7:15 a.m., there were more than 445 power outages affecting more than 110,000 homes across the province, according to Hydro-Québec . The majority of those affected are in the Mauricie and Montérégie regions. In Montreal, REM service was disrupted due to the weather conditions. As of 7:46 a.m., there was a service interruption between Bois-Franc and Canora in all directions. Earlier Tuesday morning, the light rail system was completely down. Environment and Climate Change Canada has issued yellow-level winter st…",
-          "summary_zh": "本季节的第一场大型冬季风暴终于抵达魁北克，而且威力巨大。据魁北克水电公司称，截至上午 7 点 15 分，全省发生超过 445 起停电事件，影响超过 11 万户家庭。大多数受影响者位于莫里西和蒙特雷吉地区。在蒙特利尔，REM 服务因天气状况而中断。截至上午 7 点 46 分，Bois-Franc 和 Canora 之间的各个方向的服务均中断。周二早上早些时候，轻轨系统完全瘫痪。加拿大环境与气候变化已发布黄色级别冬季...",
-          "url": "https://www.cbc.ca/news/canada/montreal/quebec-snow-storm-power-outage-traffic-9.7476169?cmp=rss",
+          "title": "3rd spacewalk's the charm: Astronauts complete cooling pump repairs on ISS, but face tricky re-entry",
+          "title_zh": "3rd spacewalk's the charm: Astronauts complete cooling pump repairs on ISS, but face tricky re-entry",
+          "summary": "Canadian astronaut Joshua Kutryk and NASA astronaut Anil Menon have finished the last of three trips into space needed to replace a key cooling pump on the International Space Station (ISS), in an eventful final spacewalk on Tuesday that ended with Menon briefly struggling to close the airlock hatch behind him.",
+          "summary_zh": "Canadian astronaut Joshua Kutryk and NASA astronaut Anil Menon have finished the last of three trips into space needed to replace a key cooling pump on the International Space Station (ISS), in an eventful final spacewalk on Tuesday that ended with Menon briefly struggling to close the airlock hatch behind him.",
+          "url": "https://www.cbc.ca/news/science/spacewalk-cooling-pump-replacement-airlock-9.7475754?cmp=rss",
           "kicker": "AMERICAS & CANADA · DISPATCH",
-          "image_url": "https://i.cbc.ca/ais/37af850a-48df-4ecc-90c5-31f591acc039,1798552286197/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C281%2C5394%2C3034%29%3B",
-          "image_caption_en": "Photo: CBC Canada — Snow ploughs on Montreal streets",
-          "image_caption_zh": "配图：CBC Canada",
-          "paragraphs": [
-            "The first major winter storm of the season has finally arrived in Quebec, and it's packing a punch.",
-            "At 7:15 a.m., there were more than 445 power outages affecting more than 110,000 homes across the province, according to Hydro-Québec . The majority of those affected are in the Mauricie and Montérégie regions.",
-            "In Montreal, REM service was disrupted due to the weather conditions. As of 7:46 a.m., there was a service interruption between Bois-Franc and Canora in all directions. Earlier Tuesday morning, the light rail system was completely down.",
-            "Environment and Climate Change Canada has issued yellow-level winter storm warnings of heavy snow and high winds for several regions of the province, including Quebec City . Wind gusts in that area, along the St. Lawrence River, could reach between 90 and 100 kilometres per hour."
-          ],
-          "paragraphs_zh": [
-            "本季节的第一场大型冬季风暴终于抵达魁北克，而且威力巨大。",
-            "据魁北克水电公司称，截至上午 7 点 15 分，全省发生超过 445 起停电事件，影响超过 11 万户家庭。大多数受影响者位于莫里西和蒙特雷吉地区。",
-            "在蒙特利尔，REM 服务因天气状况而中断。截至上午 7 点 46 分，Bois-Franc 和 Canora 之间的各个方向的服务均中断。周二早上早些时候，轻轨系统完全瘫痪。",
-            "加拿大环境与气候变化部已对该省多个地区（包括魁北克市）发布大雪和大风黄色冬季风暴警报。该地区圣劳伦斯河沿岸的阵风可能达到每小时 90 至 100 公里。"
-          ]
+          "image_url": "https://i.cbc.ca/ais/64908715-9d09-411b-9c56-af793274cfe3,1798574567047/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C0%2C1905%2C1071%29%3B",
+          "image_caption_en": "Photo: CBC News — A person in a space suit drifts on the outside of a space station, next to a large, cylindrical metal section, with the blue curve of the E…",
+          "image_caption_zh": "配图：CBC News"
         },
         {
-          "id": "np-c0363ce557d0",
+          "id": "np-2a946555e8a7",
           "section": "world",
           "region": "UK",
           "source": "BBC World",
-          "published_label": "24m ago",
+          "published_label": "5h ago",
           "lang": "en",
-          "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
-          "title_zh": "十一岁成为蒙古最高佛教领袖",
-          "summary": "The Dalai Lama publicly recognised the child as the latest in the Bogd lineage in 2023.",
-          "summary_zh": "2023年，达赖喇嘛公开承认这个孩子是博格达世系的最新成员。",
-          "url": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss",
+          "title": "Cubans tell of anxiety and fears over what could follow US strikes",
+          "title_zh": "Cubans tell of anxiety and fears over what could follow US strikes",
+          "summary": "The US strike on a Havana shipyard has left Cubans feeling uncertain about what will happen next.",
+          "summary_zh": "The US strike on a Havana shipyard has left Cubans feeling uncertain about what will happen next.",
+          "url": "https://www.bbc.co.uk/news/articles/crx22gw8891wo?at_medium=RSS&at_campaign=rss",
           "kicker": "WORLD · LEAD DISPATCH",
-          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/5c3c/live/861cc6f0-0395-11f2-961e-b970dd85c568.jpg",
+          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/47a5/live/194ac520-03d3-11f2-9789-d34d7df2383c.jpg",
           "image_caption_en": "Photo: BBC World",
           "image_caption_zh": "配图：BBC World"
         },
@@ -122,7 +110,7 @@
           "section": "world",
           "region": "US",
           "source": "New York Times",
-          "published_label": "8h ago",
+          "published_label": "16h ago",
           "lang": "en",
           "title": "‘Make It Impossible’: How Ukraine’s Strikes Isolated Russian-Held Crimea",
           "title_zh": "“让它变得不可能”：乌克兰的袭击如何孤立俄罗斯控制的克里米亚",
@@ -137,67 +125,43 @@
       ],
       "world_wire": [
         {
-          "id": "np-de3ab43cad52",
+          "id": "np-9311f1a8e784",
           "section": "asia",
-          "region": "APAC",
-          "source": "BBC 中文",
-          "published_label": "12h ago",
+          "region": "FR",
+          "source": "RFI 中文",
+          "published_label": "3h ago",
           "lang": "zh",
-          "title": "特朗普拒簽晶片管制法案：對北京示好，還是把台灣當籌碼？",
-          "title_zh": "特朗普拒簽芯片管制法案：对北京示好，還是把台湾當籌碼？",
-          "summary": "美國總統特朗普（Donald Trump；川普）27日在Truth Social發文，拒絕簽署國會幾乎全票通過的《2026年出口管制現代化法案》，卻又不願動用否決權，意圖讓法案自動成為法律。 這種「不簽也不否決」的態度在全球金融科技圈及美國政壇引發爭議。 特朗普批評這項兩黨罕見高度共識的立法「沒有必要」、「充滿敵意與侮辱性」，會嚴重損害美中關係，並讓美國農民付出「巨大代價」。而就在幾天前，特朗普還曾表示會簽署這項法案。 此外，根據美媒《華爾街日報》，白宮還在耶誕假期期間私下向部分共和黨議員示警，稱這項法案可能讓中國攻打台灣變成「無可避免」，甚至引發第三次世界大戰；特朗普本人也再次把台灣晶片說成「中國（台灣！）製造」。",
-          "summary_zh": "美国总统特朗普（Donald Trump；特朗普）27日在Truth Social发文，拒絕簽署国会幾乎全票通過的《2026年出口管制現代化法案》，卻又不願动用否决權，意图讓法案自动成为法律。 这種「不簽也不否决」的態度在全球金融科技圈及美国政壇引发爭议。 特朗普批評这項两党罕見高度共識的立法「沒有必要」、「充滿敵意与侮辱性」，会嚴重損害美中关係，並讓美国農民付出「巨大代價」。而就在幾天前，特朗普還曾表示会簽署这項法案。 此外，根據美媒《华爾街日报》，白宮還在耶誕假期期間私下向部分共和党议員示警，称这項法案可能讓中国攻打台湾變成「无可避免」，甚至引发第三次世界大戰；特朗普本人也再次把台湾芯片说成「中国（台湾！）製造」。",
-          "url": "https://www.bbc.com/zhongwen/articles/cwm22y797r2lo/trad?at_medium=RSS&at_campaign=rss",
-          "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/d9c8/live/5b5268f0-feb1-11f1-9254-ef00a0bb8b1e.jpg",
-          "image_caption_en": "Photo: BBC 中文",
-          "image_caption_zh": "配图：BBC 中文",
-          "paragraphs": [
-            "美國總統特朗普（Donald Trump；川普）27日在Truth Social發文，拒絕簽署國會幾乎全票通過的《2026年出口管制現代化法案》，卻又不願動用否決權，意圖讓法案自動成為法律。",
-            "這種「不簽也不否決」的態度在全球金融科技圈及美國政壇引發爭議。",
-            "特朗普批評這項兩黨罕見高度共識的立法「沒有必要」、「充滿敵意與侮辱性」，會嚴重損害美中關係，並讓美國農民付出「巨大代價」。而就在幾天前，特朗普還曾表示會簽署這項法案。",
-            "此外，根據美媒《華爾街日報》，白宮還在耶誕假期期間私下向部分共和黨議員示警，稱這項法案可能讓中國攻打台灣變成「無可避免」，甚至引發第三次世界大戰；特朗普本人也再次把台灣晶片說成「中國（台灣！）製造」。"
-          ],
-          "paragraphs_zh": [
-            "美国总统特朗普（Donald Trump；特朗普）27日在Truth Social发文，拒絕簽署国会幾乎全票通過的《2026年出口管制現代化法案》，卻又不願动用否决權，意图讓法案自动成为法律。",
-            "这種「不簽也不否决」的態度在全球金融科技圈及美国政壇引发爭议。",
-            "特朗普批評这項两党罕見高度共識的立法「沒有必要」、「充滿敵意与侮辱性」，会嚴重損害美中关係，並讓美国農民付出「巨大代價」。而就在幾天前，特朗普還曾表示会簽署这項法案。",
-            "此外，根據美媒《华爾街日报》，白宮還在耶誕假期期間私下向部分共和党议員示警，称这項法案可能讓中国攻打台湾變成「无可避免」，甚至引发第三次世界大戰；特朗普本人也再次把台湾芯片说成「中国（台湾！）製造」。"
-          ]
+          "title": "台湾问题：“特朗普不断向中国让步，习近平取得重要外交胜利”",
+          "title_zh": "台湾问题：“特朗普不断向中国让步，习近平取得重要外交胜利”",
+          "summary": "法国世界报网站周二刊出的文章表示，美国总统特朗普在台湾地位问题上不断向中国让步，习近平取得重要外交胜利。 该报表示，2026年，随着中国国家主席习近平与美国总统特朗普多次会晤，在台湾地位问题上，特朗普在公开讲话中越来越接近中国的立场，特朗普甚至多次表示台湾属于中国。这与美国长期以来维持台海现状、避免明确支持中国大陆控制台湾的政策存在明显的差异。对北京来说，这意味着一项重要的外交成果，也显示出习近平在影响特朗普对台湾问题的认知方面取得了进展。",
+          "summary_zh": "法国世界报网站周二刊出的文章表示，美国总统特朗普在台湾地位问题上不断向中国让步，习近平取得重要外交胜利。 该报表示，2026年，随着中国国家主席习近平与美国总统特朗普多次会晤，在台湾地位问题上，特朗普在公开讲话中越来越接近中国的立场，特朗普甚至多次表示台湾属于中国。这与美国长期以来维持台海现状、避免明确支持中国大陆控制台湾的政策存在明显的差异。对北京来说，这意味着一项重要的外交成果，也显示出习近平在影响特朗普对台湾问题的认知方面取得了进展。",
+          "url": "https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E6%B3%95%E5%9B%BD%E4%B8%96%E7%95%8C%E6%8A%A5/20261229-%E5%8F%B0%E6%B9%BE%E9%97%AE%E9%A2%98-%E7%89%B9%E6%9C%97%E6%99%AE%E4%B8%8D%E6%96%AD%E5%90%91%E4%B8%AD%E5%9B%BD%E8%AE%A9%E6%AD%A5%EF%BC%8C%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%8F%96%E5%BE%97%E9%87%8D%E8%A6%81%E5%A4%96%E4%BA%A4%E8%83%9C%E5%88%A9",
+          "image_url": "https://s.rfi.fr/media/display/b0f09814-0ec6-11ea-bdff-005056a9aa4d/w:1024/p:16x9/fa_guo_shi_jie_bao_wb161923-rfi-cn-20150123_cartouche.jpg",
+          "image_caption_en": "Photo: RFI 中文",
+          "image_caption_zh": "配图：RFI 中文"
         },
         {
-          "id": "np-6f594bd7f034",
+          "id": "np-c0363ce557d0",
           "section": "world",
-          "region": "DE",
-          "source": "Deutsche Welle",
-          "published_label": "2h ago",
+          "region": "UK",
+          "source": "BBC World",
+          "published_label": "53m ago",
           "lang": "en",
-          "title": "What did Hasina achieve by trying to enter Bangladesh?",
-          "title_zh": "哈西娜试图进入孟加拉国取得了什么成果？",
-          "summary": "Bangladesh 's ousted Prime Minister Sheikh Hasina reached the Indian side of the Benapole-Petrapole border on Monday before being prevented from crossing into her homeland . After a student-led mass uprising ousted her from power in August 2024, Hasina fled to India . She has repeatedly denied ordering a deadly crackdown during the uprising, which a UN report estimates may have killed up to 1,400 people. She was subsequently sentenced to death in absentia in Bangladesh. \"This is my country. My father liberated the country. Now, the authority, the illegal authority actually, they didn't allow me to go,\" she told…",
-          "summary_zh": "孟加拉国被罢黜的总理谢赫·哈西娜周一抵达贝纳波勒-佩特拉波勒边境的印度一侧，但随后被阻止进入她的祖国。 2024 年 8 月，学生领导的大规模起义将她赶下台后，哈西娜逃往印度。她一再否认在起义期间下令进行致命镇压，联合国报告估计这场起义可能导致多达 1,400 人死亡。她随后在孟加拉国被缺席判处死刑。 “这是我的国家。我的父亲解放了这个国家。现在，当局，实际上是非法当局，他们不允许我去，”她告诉......",
-          "url": "https://www.dw.com/en/what-did-hasina-achieve-by-trying-to-enter-bangladesh/a-80315739?maca=en-rss-en-top-1022-rdf",
-          "image_url": "https://static.dw.com/image/80303176_6.jpg",
-          "image_caption_en": "Photo: Deutsche Welle",
-          "image_caption_zh": "配图：Deutsche Welle",
-          "paragraphs": [
-            "Bangladesh 's ousted Prime Minister Sheikh Hasina reached the Indian side of the Benapole-Petrapole border on Monday before being prevented from crossing into her homeland .",
-            "After a student-led mass uprising ousted her from power in August 2024, Hasina fled to India .",
-            "She has repeatedly denied ordering a deadly crackdown during the uprising, which a UN report estimates may have killed up to 1,400 people. She was subsequently sentenced to death in absentia in Bangladesh.",
-            "\"This is my country. My father liberated the country. Now, the authority, the illegal authority actually, they didn't allow me to go,\" she told reporters on Monday after her failed attempt."
-          ],
-          "paragraphs_zh": [
-            "孟加拉国被罢黜的总理谢赫·哈西娜周一抵达贝纳波勒-佩特拉波勒边境的印度一侧，但随后被阻止进入她的祖国。",
-            "2024 年 8 月，学生领导的大规模起义将她赶下台后，哈西娜逃往印度。",
-            "她一再否认在起义期间下令进行致命镇压，联合国报告估计这场起义可能导致多达 1,400 人死亡。她随后在孟加拉国被缺席判处死刑。",
-            "“这是我的国家。我的父亲解放了这个国家。现在，当局，实际上是非法当局，他们不允许我去，”她周一在尝试失败后告诉记者。"
-          ]
+          "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
+          "title_zh": "十一岁成为蒙古最高佛教领袖",
+          "summary": "The Dalai Lama publicly recognised the child as the latest in the Bogd lineage in 2023.",
+          "summary_zh": "2023年，达赖喇嘛公开承认这个孩子是博格达世系的最新成员。",
+          "url": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss",
+          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/5c3c/live/861cc6f0-0395-11f2-961e-b970dd85c568.jpg",
+          "image_caption_en": "Photo: BBC World",
+          "image_caption_zh": "配图：BBC World"
         },
         {
           "id": "np-a28b93da2a6e",
           "section": "world",
           "region": "US",
           "source": "New York Times",
-          "published_label": "1h ago",
+          "published_label": "10h ago",
           "lang": "en",
           "title": "Dozens Killed in Saudi Strikes on Red Sea Port City in Yemen, Houthis Say",
           "title_zh": "胡塞武装称沙特袭击也门红海港口城市造成数十人死亡",
@@ -209,181 +173,187 @@
           "image_caption_zh": "配图：New York Times"
         },
         {
-          "id": "np-a29eaebcb8a5",
-          "section": "world",
-          "region": "US",
-          "source": "NPR World",
-          "published_label": "11h ago",
+          "id": "np-0f90b9adab3f",
+          "section": "asia",
+          "region": "SG",
+          "source": "CNA Asia",
+          "published_label": "3h ago",
           "lang": "en",
-          "title": "Putin admits Russian missile crossed into Finland in an 'unintentional' incident",
-          "title_zh": "普京承认俄罗斯导弹在“无意”事件中进入芬兰",
-          "summary": "Russia's President Vladimir Putin said the missile crossed into Finland last week due to a \"technical malfunction\" in a rare admission for the usually defiant Russian leader.",
-          "summary_zh": "俄罗斯总统弗拉基米尔·普京表示，这枚导弹上周进入芬兰是由于“技术故障”，这位一向目中无人的俄罗斯领导人罕见地承认了这一点。",
-          "url": "https://www.npr.org/2026/12/29/g-s1-161471/russia-finland-missile",
-          "image_url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/5177x3683+0+0/resize/5177x3683!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fdd%2F31%2F6996cf3a484893545bcf3f294d30%2Fap26362657595062.jpg",
-          "image_caption_en": "Photo: NPR World — Russian President Vladimir Putin speaks to journalists at the Kremlin in Moscow, Monday, Dec. 28, 2026.",
-          "image_caption_zh": "配图：NPR World"
+          "title": "South Korean parliament approves expanded naval mission near Hormuz, draws Iranian ire",
+          "title_zh": "South Korean parliament approves expanded naval mission near Hormuz, draws Iranian ire",
+          "summary": "",
+          "summary_zh": "",
+          "url": "https://www.channelnewsasia.com/east-asia/south-korea-approve-expanded-naval-mission-hormuz-6742151",
+          "image_url": "https://dam.mediacorp.sg/image/upload/s--gnSYm3Ko--/c_crop,h_450,w_800,x_0,y_27/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-29T014404Z_1_LYNXMPEMBS02W_RTROPTP_3_IRAN-CRISIS-OMAN-HORMUZ.JPG?itok=pqbFGLVN",
+          "image_caption_en": "Photo: CNA Asia",
+          "image_caption_zh": "配图：CNA Asia"
         },
         {
-          "id": "np-e67ed8ccb993",
-          "section": "europe",
-          "region": "EU",
-          "source": "Euronews",
-          "published_label": "2h ago",
+          "id": "np-c85e93643bbb",
+          "section": "world",
+          "region": "SG",
+          "source": "CNA",
+          "published_label": "27m ago",
           "lang": "en",
-          "title": "Russia planning massive attack before New Year truce, Zelenskyy warns",
-          "title_zh": "泽伦斯基警告称，俄罗斯计划在新年休战前发动大规模袭击",
-          "summary": "The US brokered three festive 48-hour ceasefires between Russia and Ukraine covering Christmas, New Year and Orthodox Christmas in early January.",
-          "summary_zh": "1月初，美国在圣诞节、新年和东正教圣诞节期间促成了俄罗斯和乌克兰之间的三项节日48小时停火。",
-          "url": "https://www.euronews.com/2026/12/29/russia-planning-massive-attack-before-new-year-truce-zelenskyy-warns",
-          "image_url": "https://images.euronews.com/articles/stories/10/05/19/28/1200x675_cmsv2_f77c0d6d-3def-5927-9684-03ca87ceeb87-10051928.jpg",
-          "image_caption_en": "Photo: Euronews",
-          "image_caption_zh": "配图：Euronews"
+          "title": "Two Arizona Air National Guard fighter jets collide on Tucson tarmac",
+          "title_zh": "Two Arizona Air National Guard fighter jets collide on Tucson tarmac",
+          "summary": "",
+          "summary_zh": "",
+          "url": "https://www.channelnewsasia.com/world/two-arizona-air-national-guard-fighter-jets-collide-tucson-tarmac-6742146",
+          "image_url": "https://dam.mediacorp.sg/image/upload/s--wNba1dtA--/c_crop,h_843,w_1500,x_0,y_1/fl_relative,g_south_east,l_one-cms:core:watermark:ap_data-1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/30/ap26363839890224.jpg?itok=1-o-9o99",
+          "image_caption_en": "Photo: CNA",
+          "image_caption_zh": "配图：CNA"
         },
         {
-          "id": "np-44e1f00d196d",
-          "section": "world",
-          "region": "UK",
-          "source": "BBC World",
-          "published_label": "1h ago",
+          "id": "np-24139dbe0cd6",
+          "section": "americas",
+          "region": "CA",
+          "source": "CBC News",
+          "published_label": "7h ago",
           "lang": "en",
-          "title": "Three dead after storms in US northeast as West Coast braces for more severe weather",
-          "title_zh": "美国东北部暴风雨造成三人死亡，西海岸准备迎接更恶劣的天气",
-          "summary": "After already being hit by severe storms last week, parts of the eastern US are struggling with power outages and flooded roads with the latest bad weather.",
-          "summary_zh": "继上周遭受严重风暴袭击后，美国东部部分地区因最近的恶劣天气而面临停电和道路被淹的困境。",
-          "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
-          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/b2e2/live/d4828c10-03a1-11f2-9391-51c9875fea60.jpg",
-          "image_caption_en": "Photo: BBC World",
-          "image_caption_zh": "配图：BBC World"
+          "title": "Nurse dies following stabbing at Ottawa mental health centre, police say",
+          "title_zh": "Nurse dies following stabbing at Ottawa mental health centre, police say",
+          "summary": "Nurse dies following stabbing at Royal Ottawa, police say A woman has died following a stabbing at the Royal Ottawa Mental Health Centre on Tuesday afternoon, according to Ottawa Police. Officers say they were called to the facility around 12:45 p.m. on Tuesday, following reports of a stabbing. Upon arrival, police discovered a woman suffering from a wound caused by an edged weapon.",
+          "summary_zh": "Nurse dies following stabbing at Royal Ottawa, police say A woman has died following a stabbing at the Royal Ottawa Mental Health Centre on Tuesday afternoon, according to Ottawa Police. Officers say they were called to the facility around 12:45 p.m. on Tuesday, following reports of a stabbing. Upon arrival, police discovered a woman suffering from a wound caused by an edged weapon.",
+          "url": "https://www.cbc.ca/news/canada/ottawa/nurse-hospital-police-9.7476586?cmp=rss",
+          "image_url": "https://i.cbc.ca/ais/95abf78d-3445-4c16-b629-8fa308069c43,1798582449433/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C756%2C4032%2C2268%29%3B",
+          "image_caption_en": "Photo: CBC News — Police cars and police tape at the Royal Ottawa Hospital in Ottawa.",
+          "image_caption_zh": "配图：CBC News",
+          "paragraphs": [
+            "Nurse dies following stabbing at Royal Ottawa, police say",
+            "A woman has died following a stabbing at the Royal Ottawa Mental Health Centre on Tuesday afternoon, according to Ottawa Police.",
+            "Officers say they were called to the facility around 12:45 p.m. on Tuesday, following reports of a stabbing.",
+            "Upon arrival, police discovered a woman suffering from a wound caused by an edged weapon."
+          ],
+          "paragraphs_zh": [
+            "Nurse dies following stabbing at Royal Ottawa, police say",
+            "A woman has died following a stabbing at the Royal Ottawa Mental Health Centre on Tuesday afternoon, according to Ottawa Police.",
+            "Officers say they were called to the facility around 12:45 p.m. on Tuesday, following reports of a stabbing.",
+            "Upon arrival, police discovered a woman suffering from a wound caused by an edged weapon."
+          ]
         }
       ],
       "analysis": [
         {
-          "id": "np-9121d8be28fe",
+          "id": "np-63ec1c213e94",
+          "section": "culture",
+          "region": "US",
+          "source": "NYT Arts",
+          "published_label": "1h ago",
+          "lang": "en",
+          "title": "Jean Rondeau Is Mapping His Own Path on the Harpsichord",
+          "title_zh": "Jean Rondeau Is Mapping His Own Path on the Harpsichord",
+          "summary": "Instead of recording an album of works by Louis Couperin, Rondeau assembled an immense 10-disc collection of music by and related to the composer.",
+          "summary_zh": "Instead of recording an album of works by Louis Couperin, Rondeau assembled an immense 10-disc collection of music by and related to the composer.",
+          "url": "https://www.nytimes.com/2026/12/29/arts/music/jean-rondeau-harpsichord-couperin.html",
+          "kicker": "ANALYSIS · ESSAY",
+          "image_url": "https://static01.nyt.com/images/2026/01/03/multimedia/03cul-jean-rondeau-zbjg/03cul-jean-rondeau-zbjg-mediumSquareAt3X.jpg",
+          "image_caption_en": "Photo: NYT Arts",
+          "image_caption_zh": "配图：NYT Arts"
+        },
+        {
+          "id": "np-5628d2d33d6c",
           "section": "culture",
           "region": "US",
           "source": "The Atlantic",
-          "published_label": "4h ago",
+          "published_label": "5h ago",
           "lang": "en",
-          "title": "The Pro-Netanyahu Mobs Are Sending a Message to Trump",
-          "title_zh": "支持内塔尼亚胡的暴民正在向特朗普发出信息",
-          "summary": "The protesters, and the politicians encouraging them, have a warning for the U.S. president.",
-          "summary_zh": "抗议者以及鼓励他们的政客向美国总统发出警告。",
-          "url": "https://www.theatlantic.com/international/2026/12/israel-netanyahu-trump/689989/?utm_source=feed",
+          "title": "15 Atlantic Stories You Might Have Missed",
+          "title_zh": "15 Atlantic Stories You Might Have Missed",
+          "summary": "Read about the parents who never stop tracking their kids; the 10,000 year flood; and more.",
+          "summary_zh": "Read about the parents who never stop tracking their kids; the 10,000 year flood; and more.",
+          "url": "https://www.theatlantic.com/newsletters/2026/12/15-atlantic-stories-you-might-have-missed/689951/?utm_source=feed",
           "kicker": "ANALYSIS · ESSAY",
-          "image_url": "https://cdn.theatlantic.com/thumbor/ZO_q1I6OTEU19t3c1bCVO5uSlD0=/media/img/mt/2026/12/2026_12_29_The_Pro_Netanyahu_Mobs_Are_Sending_a_Message_to_Trump/original.jpg",
+          "image_url": "https://cdn.theatlantic.com/thumbor/mLejfaw4Cjjt6i1xZPJoGcblXOA=/media/img/mt/2026/12/2026_12_19_Missed_Stories/original.png",
           "image_caption_en": "Photo: The Atlantic",
           "image_caption_zh": "配图：The Atlantic"
-        },
-        {
-          "id": "np-ed2177c6930b",
-          "section": "business_tech",
-          "region": "US",
-          "source": "MIT Tech Review",
-          "published_label": "8h ago",
-          "lang": "en",
-          "title": "How will we know when we’ve found life beyond Earth?",
-          "title_zh": "我们如何知道何时发现了地球以外的生命？",
-          "summary": "MIT Technology Review Explains: Let our writers untangle the complex, messy world of science and technology to help you understand what’s coming next. You can read more from the series here. Fifty years ago, an ungainly robot stood alone on the cold dry plains of Mars’s Chryse Planitia, extended its sampler arm, and scooped up a…",
-          "summary_zh": "麻省理工科技评论解释：让我们的作者解开复杂、混乱的科学技术世界，帮助您了解接下来会发生什么。您可以在此处阅读该系列的更多内容。五十年前，一个笨拙的机器人独自站在火星 Chryse Planitia 寒冷干燥的平原上，伸出采样器手臂，舀起一个……",
-          "url": "https://www.technologyreview.com/2026/12/29/1152476/biosignatures-how-will-we-know-life-beyond-earth/",
-          "kicker": "ANALYSIS · ESSAY",
-          "image_url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/1-PIA26368-Perseverance_Finds_a_Rock_with_Leopard_Spots.jpg?w=840",
-          "image_caption_en": "Photo: MIT Tech Review — \"\"",
-          "image_caption_zh": "配图：MIT Tech Review"
         }
       ],
       "desks": {
         "china": [
           {
-            "id": "np-9d353402c21d",
+            "id": "np-1544b95eb143",
+            "section": "china",
+            "region": "HK",
+            "source": "SCMP China",
+            "published_label": "3h ago",
+            "lang": "en",
+            "title": "Young Chinese officials warned to put party and country ahead of career ambitions",
+            "title_zh": "Young Chinese officials warned to put party and country ahead of career ambitions",
+            "summary": "Young Chinese officials have been told not to put their own careers ahead of public service, with the Communist Party’s mouthpiece warning that thwarted ambition can lead to corruption. In a commentary published on Tuesday, People’s Daily warned officials against drawing up “road maps” or “timetables” for promotion, a practice the party describes as “self-design”. Some cadres worked out how many years it should take to move up a rank or land a particular job, then devoted all their energy to...",
+            "summary_zh": "Young Chinese officials have been told not to put their own careers ahead of public service, with the Communist Party’s mouthpiece warning that thwarted ambition can lead to corruption. In a commentary published on Tuesday, People’s Daily warned officials against drawing up “road maps” or “timetables” for promotion, a practice the party describes as “self-design”. Some cadres worked out how many years it should take to move up a rank or land a particular job, then devoted all their energy to...",
+            "url": "https://www.scmp.com/news/china/politics/article/3379667/young-chinese-officials-warned-put-party-and-country-ahead-career-ambitions",
+            "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/29/0a16f6f4-4632-4ad6-84ec-27c5d0858bf1_25db2db5.jpg?itok=Y290r_V6&v=1798533837",
+            "image_caption_en": "Photo: SCMP China",
+            "image_caption_zh": "配图：SCMP China"
+          },
+          {
+            "id": "np-18eb4eab459b",
+            "section": "china",
+            "region": "FR",
+            "source": "RFI 中国",
+            "published_label": "5h ago",
+            "lang": "zh",
+            "title": "中国一夜买入逾70万吨美国大豆 距2500万吨采购承诺目标更进一步",
+            "title_zh": "中国一夜买入逾70万吨美国大豆 距2500万吨采购承诺目标更进一步",
+            "summary": "中国买家一夜之间向美国采购逾70万公吨黄豆，这是美国总统特朗普（Donald Trump）与中国国家主席习近平本月稍早会面后，中国首次大规模采购美国黄豆，也使北京进一步接近履行2500万公吨的年度采购承诺。",
+            "summary_zh": "中国买家一夜之间向美国采购逾70万公吨黄豆，这是美国总统特朗普（Donald Trump）与中国国家主席习近平本月稍早会面后，中国首次大规模采购美国黄豆，也使北京进一步接近履行2500万公吨的年度采购承诺。",
+            "url": "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261229-%E4%B8%AD%E5%9B%BD%E4%B8%80%E5%A4%9C%E4%B9%B0%E5%85%A5%E9%80%BE70%E4%B8%87%E5%90%A8%E7%BE%8E%E5%9B%BD%E5%A4%A7%E8%B1%86-%E8%B7%9D2500%E4%B8%87%E5%90%A8%E9%87%87%E8%B4%AD%E6%89%BF%E8%AF%BA%E7%9B%AE%E6%A0%87%E6%9B%B4%E8%BF%9B%E4%B8%80%E6%AD%A5",
+            "image_url": "https://s.rfi.fr/media/display/b7ac7d0e-1271-11ea-aeea-005056a99247/w:1024/p:16x9/960x614_no-caption.jpg",
+            "image_caption_en": "Photo: RFI 中国",
+            "image_caption_zh": "配图：RFI 中国"
+          },
+          {
+            "id": "np-a463ebdbe602",
+            "section": "china",
+            "region": "US",
+            "source": "NYT 中文",
+            "published_label": "2d ago",
+            "lang": "zh",
+            "title": "美国加强芯片管制预计将扩大对华AI领先优势",
+            "title_zh": "美国加强芯片管制预计将扩大对华AI领先优势",
+            "summary": "西方评估显示美国公司最先进的模型领先中国约六个月。据前官员、外部专家以及《纽约时报》的一项分析，强化出口管制预计将使这一优势至少再扩大两个月。 Go Nakamura/Reuters 7月，在上海举行的世界人工智能大会上，人们参观中国人工智能领军企业之一阿里巴巴的展台。",
+            "summary_zh": "西方评估显示美国公司最先进的模型领先中国约六个月。据前官员、外部专家以及《纽约时报》的一项分析，强化出口管制预计将使这一优势至少再扩大两个月。 Go Nakamura/Reuters 7月，在上海举行的世界人工智能大会上，人们参观中国人工智能领军企业之一阿里巴巴的展台。",
+            "url": "https://cn.nytimes.com/usa/20261228/chip-crackdown-congress-china/?utm_source=RSS",
+            "image_url": "https://static01.nyt.com/images/2026/12/25/multimedia/25dc-chips-cfzp/25dc-chips-cfzp-articleLarge.jpg",
+            "image_caption_en": "Photo: NYT 中文 — 7月，在上海举行的世界人工智能大会上，人们参观中国人工智能领军企业之一阿里巴巴的展台。 Go Nakamura/Reuters",
+            "image_caption_zh": "配图：NYT 中文",
+            "paragraphs": [
+              "免费下载 纽约时报中文网 iOS 和 Android App"
+            ],
+            "paragraphs_zh": [
+              "免费下载 纽约时报中文网 iOS 和 Android App"
+            ]
+          },
+          {
+            "id": "np-064c84f8c60e",
             "section": "china",
             "region": "CN",
             "source": "Sixth Tone",
             "published_label": "just now",
             "lang": "en",
-            "title": "A 450-Kilo Coffin, a Mountain Burial in China, and Four Drone Pallbearers",
-            "title_zh": "一口重达 450 公斤的棺材、中国山葬和四架无人机抬棺人",
-            "summary": "A funeral in northwestern China has captured national attention after four cargo drones took the place of traditional pallbearers, carrying a 450-kilogram coffin to a mountaintop cemetery. A video of the aerial procession, filmed Dec. 19, in Zhenba County in Shaanxi province, went viral last week, with a related hashtag drawing 12 million views on microblogging platform Weibo as of Tuesday. In many of China’s rural communities, coffins are traditionally carried up mountains by hand. But drones have emerged as an alternative, bypassing difficult terrain and snow and reducing a journey that once took several hours…",
-            "summary_zh": "中国西北部的一场葬礼引起了全国关注，四架货运无人机取代了传统的抬棺人，将一具重 450 公斤的棺材运送到山顶墓地。一段12月19日在陕西省镇巴县拍摄的空中游行视频上周在网上疯传，截至周二，相关标签在微博平台上的浏览量已达1200万次。在中国的许多农村社区，棺材传统上是用手抬上山的。但无人机已经成为一种替代方案，可以绕过困难的地形和雪地，缩短曾经需要几个小时的旅程……",
-            "url": "https://www.sixthtone.com/news/1019446/A 450-Kilo Coffin, a Mountain Burial in China, and Four Drone Pallbearers",
-            "image_url": "https://cloud.sixthtone.com/image/202612/b2657bc0dc7c4e82b96bb1d22c42e01a.jpg",
+            "title": "Five Games That Reveal the Changing Face of China’s Gaming Industry",
+            "title_zh": "Five Games That Reveal the Changing Face of China’s Gaming Industry",
+            "summary": "From big-budget martial arts adventures to low-cost viral hits, China’s video games in 2026 reveal an industry growing more diverse, confident, and experimental.",
+            "summary_zh": "From big-budget martial arts adventures to low-cost viral hits, China’s video games in 2026 reveal an industry growing more diverse, confident, and experimental.",
+            "url": "https://www.sixthtone.com/news/1019447/Five Games That Reveal the Changing Face of China’s Gaming Industry",
+            "image_url": "https://cloud.sixthtone.com/image/202612/e3c8ea0de93041eeacac423a641450ed.jpg",
             "image_caption_en": "Photo: Sixth Tone",
-            "image_caption_zh": "配图：Sixth Tone",
-            "paragraphs": [
-              "A funeral in northwestern China has captured national attention after four cargo drones took the place of traditional pallbearers, carrying a 450-kilogram coffin to a mountaintop cemetery.",
-              "A video of the aerial procession, filmed Dec. 19, in Zhenba County in Shaanxi province, went viral last week, with a related hashtag drawing 12 million views on microblogging platform Weibo as of Tuesday.",
-              "In many of China’s rural communities, coffins are traditionally carried up mountains by hand. But drones have emerged as an alternative, bypassing difficult terrain and snow and reducing a journey that once took several hours to just minutes. Locals say the technology is also proving useful as fewer young people are available to carry coffins.",
-              "A drone operator, surnamed Li, involved in the December operation told domestic media that the drones carried the roughly 450-kilogram coffin over 400 to 500 meters, flying below 120 meters. Li added that the operation had been cleared by authorities in advance."
-            ],
-            "paragraphs_zh": [
-              "中国西北部的一场葬礼引起了全国关注，四架货运无人机取代了传统的抬棺人，将一具重 450 公斤的棺材运送到山顶墓地。",
-              "一段12月19日在陕西省镇巴县拍摄的空中游行视频上周在网上疯传，截至周二，相关标签在微博平台上的浏览量已达1200万次。",
-              "在中国的许多农村社区，棺材传统上是用手抬上山的。但无人机已经成为一种替代方案，可以绕过困难的地形和雪地，将曾经需要几个小时的旅程缩短为几分钟。当地人表示，由于能够搬运棺材的年轻人越来越少，这项技术也被证明很有用。",
-              "参与12月行动的一名李姓无人机操作员告诉国内媒体，无人机将这具重约450公斤的棺材运载了400至500米，飞行高度低于120米。李补充说，该行动已事先得到当局许可。"
-            ]
+            "image_caption_zh": "配图：Sixth Tone"
           },
           {
-            "id": "np-a47884d7da3a",
-            "section": "china",
-            "region": "HK",
-            "source": "SCMP China",
-            "published_label": "5h ago",
-            "lang": "en",
-            "title": "‘More powerful than rare earths’: China has plenty of ways to hit back at the US",
-            "title_zh": "“比稀土更强大”：中国有很多方式反击美国",
-            "summary": "China has plenty of cards up its sleeve beyond rare earths in its rivalry with the US, including drug ingredients and power transformers, according to an academic who has worked as an adviser to Beijing. The expert on bilateral relations – who requested anonymity because of the sensitivity of the matter – made the remarks just days before US President Donald Trump suggested that Beijing’s retaliation against the Export Controls Modernisation Act could hit the American pharmaceutical industry. In...",
-            "summary_zh": "一位曾担任北京顾问的学者表示，在与美国的竞争中，除了稀土之外，中国还有很多牌，包括药品成分和电力变压器。这位双边关系专家——由于此事的敏感性而要求匿名——是在美国总统唐纳德·特朗普表示北京对《出口管制现代化法案》的报复可能会打击美国制药业的几天前发表上述言论的。在...",
-            "url": "https://www.scmp.com/news/china/diplomacy/article/3379655/more-powerful-rare-earths-china-has-plenty-ways-hit-back-us",
-            "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/29/b7670465-bb22-4cf3-a728-5d5228eaa0e6_3bdb3e85.jpg?itok=5a0xG-Gi&v=1798529289",
-            "image_caption_en": "Photo: SCMP China",
-            "image_caption_zh": "配图：SCMP China"
-          },
-          {
-            "id": "np-4fa1e200ac3b",
-            "section": "china",
-            "region": "FR",
-            "source": "RFI 中国",
-            "published_label": "3h ago",
-            "lang": "zh",
-            "title": "中国外交部部长助理洪磊据传升任副外长",
-            "title_zh": "中国外交部部长助理洪磊据传升任副外长",
-            "summary": "中央社29日香港消息，中国外交部部长助理、礼宾司司长洪磊传升任外交部副部长，正式晋升为副部级官员。",
-            "summary_zh": "中央社29日香港消息，中国外交部部长助理、礼宾司司长洪磊传升任外交部副部长，正式晋升为副部级官员。",
-            "url": "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261229-%E4%B8%AD%E5%9B%BD%E5%A4%96%E4%BA%A4%E9%83%A8%E9%83%A8%E9%95%BF%E5%8A%A9%E7%90%86%E6%B4%AA%E7%A3%8A%E6%8D%AE%E4%BC%A0%E5%8D%87%E4%BB%BB%E5%89%AF%E5%A4%96%E9%95%BF",
-            "image_url": "https://s.rfi.fr/media/display/f33581bc-14d9-11ea-80b2-005056a99247/w:1024/p:16x9/901c4ac198d228fe0bb7007fcd8c7ab7d3204589_0.jpg",
-            "image_caption_en": "Photo: RFI 中国",
-            "image_caption_zh": "配图：RFI 中国"
-          },
-          {
-            "id": "np-2bfed7195b7b",
-            "section": "china",
-            "region": "US",
-            "source": "NYT 中文",
-            "published_label": "1d ago",
-            "lang": "zh",
-            "title": "英伟达最古老的盟友如何成为中国芯片走私的后门",
-            "title_zh": "英伟达最古老的盟友如何成为中国芯片走私的后门",
-            "summary": "美国和台湾当局指控超微电脑员工利用接触英伟达技术的便利向中国提供芯片，新加坡另一起相关案件也围绕超微电脑的服务器展开。英伟达与超微的关系面临更多审视和质疑。 Photo Illustration by Mark Harris; Source images via Chalinee Thirasupa/Reuters; Mike Segar/Reuters; Ann Wang/Reuters; Getty; Reuters",
-            "summary_zh": "美国和台湾当局指控超微电脑员工利用接触英伟达技术的便利向中国提供芯片，新加坡另一起相关案件也围绕超微电脑的服务器展开。英伟达与超微的关系面临更多审视和质疑。 Photo Illustration by Mark Harris; Source images via Chalinee Thirasupa/Reuters; Mike Segar/Reuters; Ann Wang/Reuters; Getty; Reuters",
-            "url": "https://cn.nytimes.com/technology/20261228/nvidia-supermicro-chip-smuggling/?utm_source=RSS",
-            "image_url": "https://static01.nyt.com/images/2026/12/23/business/00biz-supermicro-SUB/00biz-supermicro-SUB-videoLarge.jpg",
-            "image_caption_en": "Photo: NYT 中文 — Photo Illustration by Mark Harris; Source images via Chalinee Thirasupa/Reuters; Mike Segar/Reuters; Ann Wang/Reuters; Getty; Reuters",
-            "image_caption_zh": "配图：NYT 中文"
-          },
-          {
-            "id": "np-a850fa773ff4",
+            "id": "np-96e20c08b630",
             "section": "china",
             "region": "UK",
             "source": "BBC China",
-            "published_label": "11h ago",
+            "published_label": "1d ago",
             "lang": "en",
-            "title": "Chinese trail runner stripped of 100km title over missing cable",
-            "title_zh": "中国越野跑运动员因电缆丢失被剥夺100公里冠军",
-            "summary": "Chen Lin is disputing the disqualification, arguing that she had passed all mid-race gear checks.",
-            "summary_zh": "陈琳对取消资格提出异议，辩称她已经通过了所有赛中装备检查。",
-            "url": "https://www.bbc.co.uk/news/articles/ckvgg58j8rxqo?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/a3b7/live/1f153980-0348-11f2-88f8-159a9d36a6f5.png",
+            "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+            "title_zh": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+            "summary": "Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.",
+            "summary_zh": "Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.",
+            "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/200f/live/e2ddc060-0241-11f2-8b00-e3013bf1b2ff.jpg",
             "image_caption_en": "Photo: BBC China",
             "image_caption_zh": "配图：BBC China"
           },
@@ -392,7 +362,7 @@
             "section": "china",
             "region": "TW",
             "source": "中央社 · 两岸",
-            "published_label": "3h ago",
+            "published_label": "12h ago",
             "lang": "zh",
             "title": "中國穩股市 國資委將指導央企加大股票回購增持力度",
             "title_zh": "中国穩股市 国資委將指导央企加大股票回購增持力度",
@@ -418,223 +388,239 @@
         ],
         "asia": [
           {
-            "id": "np-9141c46a3acc",
+            "id": "np-5544db3aa1fd",
             "section": "asia",
             "region": "SG",
             "source": "CNA Asia",
-            "published_label": "11h ago",
+            "published_label": "5h ago",
             "lang": "en",
-            "title": "For first time in decades, South Korea’s foreign adoptions are at zero",
-            "title_zh": "韩国的外国收养人数数十年来首次为零",
-            "summary": "The government has approved one cross-border adoption this year, for a child expected to join an aunt in the United States.",
-            "summary_zh": "今年，政府批准了一项跨境收养计划，收养一名预计将与美国阿姨团聚的孩子。",
-            "url": "https://www.channelnewsasia.com/east-asia/south-korea-foreign-adoptions-zero-first-time-decades-6740776",
-            "image_url": "https://dam.mediacorp.sg/image/upload/s--Ayoq1m-0--/fl_relative,g_south_east,l_one-cms:core:watermark:ap_data-1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/29/ap26363180050208.jpg?itok=mrbf-77c",
+            "title": "Commentary: Ousted Bangladesh PM Hasina’s insistence on returning home could backfire spectacularly",
+            "title_zh": "Commentary: Ousted Bangladesh PM Hasina’s insistence on returning home could backfire spectacularly",
+            "summary": "Remaining politically relevant and making a comeback are not the same thing, says Derek Grossman of the University of Southern California.",
+            "summary_zh": "Remaining politically relevant and making a comeback are not the same thing, says Derek Grossman of the University of Southern California.",
+            "url": "https://www.channelnewsasia.com/commentary/bangladesh-sheikh-hasina-return-india-gamble-6741091",
+            "image_url": "https://dam.mediacorp.sg/image/upload/s--Ju8S77ge--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-29T074225Z_2_LYNXMPEMBS0DC_RTROPTP_3_BANGLADESH-POLITICS-HASINA.JPG?itok=_7vrPiJ1",
             "image_caption_en": "Photo: CNA Asia",
             "image_caption_zh": "配图：CNA Asia"
           },
           {
-            "id": "np-ecd9fddf1211",
+            "id": "np-d0621dcd05ea",
             "section": "asia",
             "region": "FR",
             "source": "RFI 中文",
-            "published_label": "1h ago",
+            "published_label": "5h ago",
             "lang": "zh",
-            "title": "世界上最后几个共产主义国家",
-            "title_zh": "世界上最后几个共产主义国家",
-            "summary": "法新社12月28日巴黎讯：除古巴外（美国周一对该国发动了袭击），全球尚有四个共产主义国家：中国、老挝、越南和朝鲜。",
-            "summary_zh": "法新社12月28日巴黎讯：除古巴外（美国周一对该国发动了袭击），全球尚有四个共产主义国家：中国、老挝、越南和朝鲜。",
-            "url": "https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261229-%E4%B8%96%E7%95%8C%E4%B8%8A%E6%9C%80%E5%90%8E%E5%87%A0%E4%B8%AA%E5%85%B1%E4%BA%A7%E4%B8%BB%E4%B9%89%E5%9B%BD%E5%AE%B6",
-            "image_url": "https://s.rfi.fr/media/display/ef8817b0-03aa-11f2-9799-c96e65c7c051/w:1024/p:16x9/2026-12-09T034001Z-152152480-RC204PAVDAT3-RTRMADP-3-CHINA-AIRSHOW.jpg",
+            "title": "泽连斯基再次警告俄罗斯或在新年停火前发动大规模空袭",
+            "title_zh": "泽连斯基再次警告俄罗斯或在新年停火前发动大规模空袭",
+            "summary": "乌克兰总统泽连斯基周二（12月29日）再次发出警告，称俄罗斯正准备在为期48小时的新年停火协议生效前发动新一轮“大规模袭击”，并已准备了“约70枚导弹”。",
+            "summary_zh": "乌克兰总统泽连斯基周二（12月29日）再次发出警告，称俄罗斯正准备在为期48小时的新年停火协议生效前发动新一轮“大规模袭击”，并已准备了“约70枚导弹”。",
+            "url": "https://www.rfi.fr/cn/%E6%AC%A7%E6%B4%B2/20261229-%E6%B3%BD%E8%BF%9E%E6%96%AF%E5%9F%BA%E5%86%8D%E6%AC%A1%E8%AD%A6%E5%91%8A%E4%BF%84%E7%BD%97%E6%96%AF%E6%88%96%E5%9C%A8%E6%96%B0%E5%B9%B4%E5%81%9C%E7%81%AB%E5%89%8D%E5%8F%91%E5%8A%A8%E5%A4%A7%E8%A7%84%E6%A8%A1%E7%A9%BA%E8%A2%AD",
+            "image_url": "https://s.rfi.fr/media/display/b9f508a0-03ce-11f2-a16b-59ec80bf33d0/w:1024/p:16x9/2026-12-22T133202Z-208548005-RC2G8PAZ2R65-RTRMADP-3-UKRAINE-CRISIS-ZELENSKIY-AMBASSADORS.jpg",
             "image_caption_en": "Photo: RFI 中文",
             "image_caption_zh": "配图：RFI 中文"
           },
           {
-            "id": "np-6c04eb0d3c02",
+            "id": "np-733fc70a8640",
             "section": "asia",
             "region": "APAC",
             "source": "BBC 中文",
-            "published_label": "10h ago",
+            "published_label": "2h ago",
             "lang": "zh",
-            "title": "音樂劇《漢密爾頓》中國巡演未獲批，談推翻專制成禁忌？",
-            "title_zh": "音樂劇《漢密爾頓》中国巡演未獲批，談推翻專制成禁忌？",
-            "summary": "紐約百老匯（Broadway）知名音樂劇《漢密爾頓》（Hamilton；漢彌爾頓／咸美頓）正在全球巡演，原計劃明年赴中國北京、上海、香港等城市，但劇組日前宣佈中國大陸演出未獲批，香港檔期亦被取消。當局未有告知原因。 劇組公關向BBC中文確認有關消息。製作人傑佛瑞·塞勒（Jeffrey Seller）發聲明指，巡演計畫中「有相當大的一部分」圍繞中國場次規劃，對無法成行感到「非常遺憾」。 《漢密爾頓》講述美國革命建國史，曾獲中國官方媒體形容為「我們這一代最好的音樂劇」。BBC中文向原訂租出劇場的香港西九文化區管理局查詢撤回檔期原因，獲回覆「不評論個別節目或個案」。 有學者向BBC中文分析，音樂劇主題涉及美國獨立革命或是其中一個因素。而香港跟隨則或反映當局「顧忌」，「不敢違背內地的決定」。",
-            "summary_zh": "紐約百老匯（Broadway）知名音樂劇《漢密爾頓》（Hamilton；漢彌爾頓／咸美頓）正在全球巡演，原計劃明年赴中国北京、上海、香港等城市，但劇組日前宣佈中国大陆演出未獲批，香港檔期亦被取消。當局未有告知原因。 劇組公关向BBC中文確認有关消息。製作人傑佛瑞·塞勒（Jeffrey Seller）发聲明指，巡演計畫中「有相當大的一部分」圍繞中国场次規劃，对无法成行感到「非常遺憾」。 《漢密爾頓》講述美国革命建国史，曾獲中国官方媒体形容为「我们这一代最好的音樂劇」。BBC中文向原訂租出劇场的香港西九文化區管理局查詢撤回檔期原因，獲回覆「不評論个別節目或个案」。 有學者向BBC中文分析，音樂劇主題涉及美国獨立革命或是其中一个因素。而香港跟隨則或反映當局「顧忌」，「不敢違背內地的决定」。",
-            "url": "https://www.bbc.com/zhongwen/articles/c3lyyde0qg17o/trad?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/e215/live/cf7d7980-033a-11f2-b86e-07ac77ba2ecb.jpg",
+            "title": "你沒有想太多：與「有毒」家人相處真的會令人老得更快",
+            "title_zh": "你沒有想太多：与「有毒」家人相處真的会令人老得更快",
+            "summary": "想想自己的社交圈子，你可能很快便會把身邊的人分成三大類。 第一類是能夠帶來純粹快樂的人——每次見面，他們總能讓你的心情變好；第二類完全相反，是會為你帶來負面影響的人，他們令人難以忍受，只要有可能，你都會主動避免與他們相處。 然而兩者之間還有一類關係，稱為「矛盾關係」（ambivalent ties）：這些人帶給你的幫助和傷害不相上下。他們可能是你的父母、兄弟姊妹、同事、朋友，甚至是伴侶。 與真正的敵人不同，你對他們有一定程度的喜愛甚至愛意，因此會尊重他們的意見，也關心他們的福祉；但與此同時他們又不斷令你失望、沮喪和受傷。",
+            "summary_zh": "想想自己的社交圈子，你可能很快便会把身邊的人分成三大類。 第一類是能夠帶来純粹快樂的人——每次見面，他们总能讓你的心情變好；第二類完全相反，是会为你帶来負面影響的人，他们令人難以忍受，只要有可能，你都会主动避免与他们相處。 然而两者之間還有一類关係，称为「矛盾关係」（ambivalent ties）：这些人帶給你的幫助和傷害不相上下。他们可能是你的父母、兄弟姊妹、同事、朋友，甚至是伴侶。 与真正的敵人不同，你对他们有一定程度的喜愛甚至愛意，因此会尊重他们的意見，也关心他们的福祉；但与此同时他们又不斷令你失望、沮喪和受傷。",
+            "url": "https://www.bbc.com/zhongwen/articles/cq999npg0558o/trad?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/36b9/live/57f95f40-0359-11f2-b101-2b2b0c7800fe.png",
             "image_caption_en": "Photo: BBC 中文",
             "image_caption_zh": "配图：BBC 中文",
             "paragraphs": [
-              "紐約百老匯（Broadway）知名音樂劇《漢密爾頓》（Hamilton；漢彌爾頓／咸美頓）正在全球巡演，原計劃明年赴中國北京、上海、香港等城市，但劇組日前宣佈中國大陸演出未獲批，香港檔期亦被取消。當局未有告知原因。",
-              "劇組公關向BBC中文確認有關消息。製作人傑佛瑞·塞勒（Jeffrey Seller）發聲明指，巡演計畫中「有相當大的一部分」圍繞中國場次規劃，對無法成行感到「非常遺憾」。",
-              "《漢密爾頓》講述美國革命建國史，曾獲中國官方媒體形容為「我們這一代最好的音樂劇」。BBC中文向原訂租出劇場的香港西九文化區管理局查詢撤回檔期原因，獲回覆「不評論個別節目或個案」。",
-              "有學者向BBC中文分析，音樂劇主題涉及美國獨立革命或是其中一個因素。而香港跟隨則或反映當局「顧忌」，「不敢違背內地的決定」。"
+              "想想自己的社交圈子，你可能很快便會把身邊的人分成三大類。",
+              "第一類是能夠帶來純粹快樂的人——每次見面，他們總能讓你的心情變好；第二類完全相反，是會為你帶來負面影響的人，他們令人難以忍受，只要有可能，你都會主動避免與他們相處。",
+              "然而兩者之間還有一類關係，稱為「矛盾關係」（ambivalent ties）：這些人帶給你的幫助和傷害不相上下。他們可能是你的父母、兄弟姊妹、同事、朋友，甚至是伴侶。",
+              "與真正的敵人不同，你對他們有一定程度的喜愛甚至愛意，因此會尊重他們的意見，也關心他們的福祉；但與此同時他們又不斷令你失望、沮喪和受傷。"
             ],
             "paragraphs_zh": [
-              "紐約百老匯（Broadway）知名音樂劇《漢密爾頓》（Hamilton；漢彌爾頓／咸美頓）正在全球巡演，原計劃明年赴中国北京、上海、香港等城市，但劇組日前宣佈中国大陆演出未獲批，香港檔期亦被取消。當局未有告知原因。",
-              "劇組公关向BBC中文確認有关消息。製作人傑佛瑞·塞勒（Jeffrey Seller）发聲明指，巡演計畫中「有相當大的一部分」圍繞中国场次規劃，对无法成行感到「非常遺憾」。",
-              "《漢密爾頓》講述美国革命建国史，曾獲中国官方媒体形容为「我们这一代最好的音樂劇」。BBC中文向原訂租出劇场的香港西九文化區管理局查詢撤回檔期原因，獲回覆「不評論个別節目或个案」。",
-              "有學者向BBC中文分析，音樂劇主題涉及美国獨立革命或是其中一个因素。而香港跟隨則或反映當局「顧忌」，「不敢違背內地的决定」。"
+              "想想自己的社交圈子，你可能很快便会把身邊的人分成三大類。",
+              "第一類是能夠帶来純粹快樂的人——每次見面，他们总能讓你的心情變好；第二類完全相反，是会为你帶来負面影響的人，他们令人難以忍受，只要有可能，你都会主动避免与他们相處。",
+              "然而两者之間還有一類关係，称为「矛盾关係」（ambivalent ties）：这些人帶給你的幫助和傷害不相上下。他们可能是你的父母、兄弟姊妹、同事、朋友，甚至是伴侶。",
+              "与真正的敵人不同，你对他们有一定程度的喜愛甚至愛意，因此会尊重他们的意見，也关心他们的福祉；但与此同时他们又不斷令你失望、沮喪和受傷。"
             ]
           }
         ],
         "europe": [
           {
-            "id": "np-58206425840f",
+            "id": "np-750b65a3f1f5",
             "section": "europe",
             "region": "FR",
             "source": "France 24",
-            "published_label": "2h ago",
+            "published_label": "48m ago",
             "lang": "en",
-            "title": "Poland's Tusk warns of Russian attempts to divide NATO with airspace violations",
-            "title_zh": "波兰图斯克警告俄罗斯企图侵犯领空分裂北约",
-            "summary": "Polish Prime Minister Donald Tusk warned Tuesday that Moscow was attempting to divide NATO allies by pursuing different diplomatic strategies after violating EU airspace. While Russian President Vladimir Putin has accepted \"responsibility\" for an airspace incursion in Finland, Moscow continues to deny that it was behind a drone that fell in Poland over Christmas.",
-            "summary_zh": "波兰总理唐纳德·图斯克周二警告说，莫斯科在侵犯欧盟领空后试图通过采取不同的外交战略来分裂北约盟国。虽然俄罗斯总统弗拉基米尔·普京承认对芬兰领空入侵事件负有“责任”，但莫斯科仍然否认圣诞节期间一架无人机在波兰坠落的幕后黑手。",
-            "url": "https://www.france24.com/en/europe/20261229-poland-tusk-warns-russian-attempts-divide-nato-airspace-violations",
-            "image_url": "https://s.france24.com/media/display/5589e254-039d-11f2-969a-59ec80bf33d0/w:1024/p:16x9/AP26342503840475.jpg",
+            "title": "Opponents of Congo President released from 20 year prison sentence",
+            "title_zh": "Opponents of Congo President released from 20 year prison sentence",
+            "summary": "Two leading opponents of Republic of Congo President Denis Sassou Nguesso were released from prison on Tuesday after serving years behind bars, their lawyer said. Former general Jean-Marie Michel Mokoko and opposition figure André Okombi Salissa were each sentenced to 20 years in prison.",
+            "summary_zh": "Two leading opponents of Republic of Congo President Denis Sassou Nguesso were released from prison on Tuesday after serving years behind bars, their lawyer said. Former general Jean-Marie Michel Mokoko and opposition figure André Okombi Salissa were each sentenced to 20 years in prison.",
+            "url": "https://www.france24.com/en/africa/20261230-opponents-of-congo-president-released-from-20-year-prison-sentence",
+            "image_url": "https://s.france24.com/media/display/9607fae2-88eb-11eb-b057-005056bf87d6/w:1024/p:16x9/000_96D4CC.jpg",
             "image_caption_en": "Photo: France 24",
             "image_caption_zh": "配图：France 24"
           },
           {
-            "id": "np-5f77b2ad1707",
+            "id": "np-037c310d8984",
             "section": "europe",
             "region": "EU",
             "source": "BBC Europe",
-            "published_label": "2d ago",
+            "published_label": "1d ago",
             "lang": "en",
-            "title": "Historic Paris BHV department store closes after 170 years",
-            "title_zh": "历史悠久的巴黎 BHV 百货公司在 170 年后关闭",
-            "summary": "The closure of the famous store, which opened in 1856, follows years of difficulties and recent failed takeover bids.",
-            "summary_zh": "这家于 1856 年开业的著名商店在经历了多年的困难和最近的收购失败后最终被关闭。",
-            "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/797d/live/de2d4030-020b-11f2-8513-c3d68b3d46ba.jpg",
+            "title": "Putin admits Russian cruise missile entered Finnish airspace",
+            "title_zh": "Putin admits Russian cruise missile entered Finnish airspace",
+            "summary": "The Russian president claimed a technical error was responsible for the incursion after a phone call with Finnish President Alexander Stubb.",
+            "summary_zh": "The Russian president claimed a technical error was responsible for the incursion after a phone call with Finnish President Alexander Stubb.",
+            "url": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/2999/live/2ef568d0-02e8-11f2-b462-6bbda1ac84cb.jpg",
             "image_caption_en": "Photo: BBC Europe",
             "image_caption_zh": "配图：BBC Europe"
           },
           {
-            "id": "np-f36be1875aae",
+            "id": "np-abe9ba08d55a",
             "section": "europe",
             "region": "EU",
             "source": "Euronews",
-            "published_label": "3h ago",
+            "published_label": "5h ago",
             "lang": "en",
-            "title": "Spain's King Felipe VI asks conservative leader Feijóo to form government",
-            "title_zh": "西班牙国王费利佩六世要求保守党领袖费霍组建政府",
-            "summary": "The PP finished last month's election with 132 seats but fell short of the 176 needed for a majority in the 350-member parliament.",
-            "summary_zh": "人民党在上个月的选举中获得 132 个席位，但未能达到在 350 名议员组成的议会中获得多数席位所需的 176 个席位。",
-            "url": "https://www.euronews.com/2026/12/29/spains-king-felipe-vi-asks-conservative-leader-feijoo-to-form-government",
-            "image_url": "https://images.euronews.com/articles/stories/10/05/16/28/1200x675_cmsv2_89a9b646-a1ca-5a10-801f-2b7b748e9967-10051628.jpg",
+            "title": "Spanish Tax Agency suffers new data breach, exposing taxpayer data",
+            "title_zh": "Spanish Tax Agency suffers new data breach, exposing taxpayer data",
+            "summary": "It comes amid a wave of cyber incidents affecting companies and public institutions around the world in recent months.",
+            "summary_zh": "It comes amid a wave of cyber incidents affecting companies and public institutions around the world in recent months.",
+            "url": "https://www.euronews.com/2026/12/29/spanish-tax-agency-suffers-new-data-breach-exposing-taxpayer-data",
+            "image_url": "https://images.euronews.com/articles/stories/10/05/20/94/1200x675_cmsv2_27507eb6-276c-55cd-ab9c-0eb858de3668-10052094.jpg",
             "image_caption_en": "Photo: Euronews",
             "image_caption_zh": "配图：Euronews"
           }
         ],
         "americas": [
           {
-            "id": "np-bf444f13c36b",
+            "id": "np-144e2aef41b9",
             "section": "americas",
             "region": "CA",
             "source": "CBC News",
-            "published_label": "4h ago",
+            "published_label": "1h ago",
             "lang": "en",
-            "title": "Pope Leo's household has a new member of the fold: Max the chow chow puppy",
-            "title_zh": "教皇利奥的家族迎来了新成员：松狮犬麦克斯",
-            "summary": "The Vatican confirmed Tuesday that Max, a fluffy, white chow chow puppy, was given to Pope Leo as a gift and is being cared for by members of the papal household.",
-            "summary_zh": "梵蒂冈周二证实，麦克斯是一只毛茸茸的白色松狮犬，被作为礼物送给教皇利奥，目前由教皇家庭成员照顾。",
-            "url": "https://www.cbc.ca/news/world/pope-household-puppy-vatican-max-chow-chow-9.7476205?cmp=rss",
-            "image_url": "https://i.cbc.ca/ais/dcbe2752-9e66-4372-9cfc-5be621ccd76e,1798550680877/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C218%2C1100%2C618%29%3B",
-            "image_caption_en": "Photo: CBC News — A fluffy white dog stands on hardwood floor as he looks up.",
+            "title": "Reschny racks up 4 points as Canada wins 7-1 over Norway at world juniors",
+            "title_zh": "Reschny racks up 4 points as Canada wins 7-1 over Norway at world juniors",
+            "summary": "Cole Reschny had a goal and three assists as Canada topped Norway 7-1 at the world junior hockey championship Tuesday.",
+            "summary_zh": "Cole Reschny had a goal and three assists as Canada topped Norway 7-1 at the world junior hockey championship Tuesday.",
+            "url": "https://www.cbc.ca/news/canada/edmonton/world-junior-hockey-canada-win-norway-9.7476623?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/402d5cfb-bce4-4461-a665-88f8e0827ac9,1798594599382/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C408%2C6500%2C3656%29%3B",
+            "image_caption_en": "Photo: CBC News — Canada's Cole Reschny (17), Dima Zhilkin (21) and Braeden Cootes (8) celebrate Reschny's goal during the second period of a preliminary rou…",
             "image_caption_zh": "配图：CBC News"
           },
           {
-            "id": "np-de416c525ab4",
+            "id": "np-6f1bd9cea7d6",
             "section": "americas",
             "region": "CA",
             "source": "CBC Canada",
-            "published_label": "5h ago",
+            "published_label": "3h ago",
             "lang": "en",
-            "title": "B.C.'s Comox Valley region has recruited more than 100 primary care providers since 2020",
-            "title_zh": "自 2020 年以来，BC 省科莫克斯谷地区已招募了 100 多名初级保健提供者",
-            "summary": "The head of a family doctor recruitment committee on mid-Vancouver Island says more than 100 family physicians and nurse practitioners have moved to the region since 2020, dropping the number of people unattached to a primary care providers by more than half.",
-            "summary_zh": "温哥华岛中部一个家庭医生招募委员会的负责人表示，自 2020 年以来，已有 100 多名家庭医生和执业护士搬到该地区，使未依赖初级保健提供者的人数减少了一半以上。",
-            "url": "https://www.cbc.ca/news/canada/british-columbia/comox-valley-doctors-nurse-practitioners-9.7467939?cmp=rss",
-            "image_url": "https://i.cbc.ca/ais/bc4b624e-e14f-4505-923a-7906f5699ac7,1792714363259/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C192%2C2048%2C1152%29%3B",
-            "image_caption_en": "Photo: CBC Canada — A picture of a glacier over the ocean.",
+            "title": "Police presence increases in northern Alberta as RCMP continue search for shooting suspect",
+            "title_zh": "Police presence increases in northern Alberta as RCMP continue search for shooting suspect",
+            "summary": "More police resources have been deployed to High Prairie, Alta., and the surrounding region as a manhunt continues to try to find a 21-year-old man suspected in two separate shootings in the area within the last seven days.",
+            "summary_zh": "More police resources have been deployed to High Prairie, Alta., and the surrounding region as a manhunt continues to try to find a 21-year-old man suspected in two separate shootings in the area within the last seven days.",
+            "url": "https://www.cbc.ca/news/canada/edmonton/high-prairie-alberta-shootings-manhunt-suspect-9.7476773?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/cfa8da70-640e-4060-9592-7dad8adbe015,1798588174324/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C132%2C384%2C216%29%3B",
+            "image_caption_en": "Photo: CBC Canada — A mugshot of a man. He has dark hair and facial hair and is wearing a white T-shirt.",
             "image_caption_zh": "配图：CBC Canada"
           },
           {
-            "id": "np-8d05b5bf807f",
+            "id": "np-4ffc96e95556",
             "section": "americas",
             "region": "CA",
-            "source": "CBC News",
-            "published_label": "8m ago",
+            "source": "CBC World",
+            "published_label": "10h ago",
             "lang": "en",
-            "title": "The Wire cast disheartened, frustrated after police called during reunion photo shoot with 4 Black actors",
-            "title_zh": "《火线》演员在与四名黑人演员拍摄团聚照片时接到警察电话后感到沮丧和沮丧",
-            "summary": "Actors from the hit TV show The Wire were posing for a photo shoot when the police were called on them — and the incident has Julito McCullum speaking up about negative perceptions about Black men.",
-            "summary_zh": "热门电视节目《火线》的演员们正在摆姿势拍照，这时警察被传唤——这起事件让胡利托·麦卡勒姆公开谈论了对黑人的负面看法。",
-            "url": "https://www.cbc.ca/news/entertainment/the-wire-photo-shoot-police-called-9.7476383?cmp=rss",
-            "image_url": "https://i.cbc.ca/ais/50e5d611-0728-4e99-9cae-18673097a18c,1798562782097/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C5%2C3000%2C1687%29%3B",
-            "image_caption_en": "Photo: CBC News — Four men at a TV show premiere red carpet.",
-            "image_caption_zh": "配图：CBC News"
+            "title": "South Korea set to end year without any foreign adoptions for 1st time in decades",
+            "title_zh": "South Korea set to end year without any foreign adoptions for 1st time in decades",
+            "summary": "South Korea is set to end 2026 without sending a single child abroad for adoption, a first in seven decades, government officials said Tuesday, as it moves to shut down a foreign adoption program tarnished by widespread fraud and wrongful family separations.",
+            "summary_zh": "South Korea is set to end 2026 without sending a single child abroad for adoption, a first in seven decades, government officials said Tuesday, as it moves to shut down a foreign adoption program tarnished by widespread fraud and wrongful family separations.",
+            "url": "https://www.cbc.ca/news/world/south-korea-foreign-adoptions-drop-9.7476363?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/c31e3823-a054-4a8c-8563-6c3c3a3776dd,1798557730177/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C450%2C8640%2C4860%29%3B",
+            "image_caption_en": "Photo: CBC World — Two hands are seen placing a nametag on a wall of other names.",
+            "image_caption_zh": "配图：CBC World"
           }
         ],
         "business_tech": [
           {
-            "id": "np-519e0272064a",
+            "id": "np-164c70c7a79f",
             "section": "business_tech",
             "region": "UK",
             "source": "BBC Business",
-            "published_label": "2h ago",
+            "published_label": "1h ago",
             "lang": "en",
-            "title": "Discount retailer Poundstretcher on brink of administration",
-            "title_zh": "折扣零售商 Poundstretcher 濒临破产边缘",
-            "summary": "The firm now has 10 business days of breathing room from its creditors as efforts continue to find a new owner.",
-            "summary_zh": "随着继续努力寻找新的所有者，该公司现在有 10 个工作日的债权人喘息空间。",
-            "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/cc69/live/c4e5d310-02bc-11f2-8f7a-674c63c71558.jpg",
+            "title": "India's biggest corporate feuds that went public in 2026",
+            "title_zh": "India's biggest corporate feuds that went public in 2026",
+            "summary": "Two of India's most respected conglomerates, the Tata and TVS groups, are navigating well-publicised boardroom disputes.",
+            "summary_zh": "Two of India's most respected conglomerates, the Tata and TVS groups, are navigating well-publicised boardroom disputes.",
+            "url": "https://www.bbc.co.uk/news/articles/cqdr11k4ge82o?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/a5f8/live/7291bb40-03f9-11f2-ab2d-b3a3434c66a4.jpg",
             "image_caption_en": "Photo: BBC Business",
             "image_caption_zh": "配图：BBC Business"
           },
           {
-            "id": "np-ea5c959f715e",
+            "id": "np-06d9dd6f7ffd",
             "section": "business_tech",
             "region": "GLOBAL",
             "source": "BBC Science",
-            "published_label": "11h ago",
+            "published_label": "8h ago",
             "lang": "en",
-            "title": "Cushendun teenager joins project to save hometown coastline",
-            "title_zh": "库申登少年加入拯救家乡海岸线的项目",
-            "summary": "Nineteen-year-old Xavier Logan says he worries about the change to the coast at Cushendun.",
-            "summary_zh": "十九岁的泽维尔·洛根 (Xavier Logan) 说，他担心库申登 (Cushendun) 海岸的变化。",
-            "url": "https://www.bbc.co.uk/news/videos/c6lyyl8rvnzgo?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7181/live/4e627940-fdf4-11f1-857b-116d6e26972c.jpg",
+            "title": "Flooding and power outages as storms hit US coasts",
+            "title_zh": "Flooding and power outages as storms hit US coasts",
+            "summary": "Powerful storms pelt the US coasts, toppling trees and power lines, bringing torrential rain and disrupting travel.",
+            "summary_zh": "Powerful storms pelt the US coasts, toppling trees and power lines, bringing torrential rain and disrupting travel.",
+            "url": "https://www.bbc.co.uk/news/videos/c3kgg1ygyq09o?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/a5a8/live/428d2ac0-03ad-11f2-83aa-1be806eb3ef7.jpg",
             "image_caption_en": "Photo: BBC Science",
             "image_caption_zh": "配图：BBC Science"
           },
           {
-            "id": "np-2bd33f48ddc6",
+            "id": "np-ed2177c6930b",
             "section": "business_tech",
-            "region": "UK",
-            "source": "BBC Tech",
-            "published_label": "5d ago",
+            "region": "US",
+            "source": "MIT Tech Review",
+            "published_label": "17h ago",
             "lang": "en",
-            "title": "Sale of Meta smart glasses banned in Netherlands",
-            "title_zh": "荷兰禁止​​销售 Meta 智能眼镜",
-            "summary": "Meta said it would appeal, saying the decision was based on \"an incorrect assessment\" of its products and privacy protections.",
-            "summary_zh": "Meta 表示将上诉，称这一决定是基于对其产品和隐私保护的“错误评估”。",
-            "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7a21/live/09aacc20-ff9e-11f1-857b-116d6e26972c.jpg",
-            "image_caption_en": "Photo: BBC Tech",
-            "image_caption_zh": "配图：BBC Tech"
+            "title": "How will we know when we’ve found life beyond Earth?",
+            "title_zh": "我们如何知道何时发现了地球以外的生命？",
+            "summary": "MIT Technology Review Explains: Let our writers untangle the complex, messy world of science and technology to help you understand what’s coming next. You can read more from the series here. Fifty years ago, an ungainly robot stood alone on the cold dry plains of Mars’s Chryse Planitia, extended its sampler arm, and scooped up a…",
+            "summary_zh": "麻省理工科技评论解释：让我们的作者解开复杂、混乱的科学技术世界，帮助您了解接下来会发生什么。您可以在此处阅读该系列的更多内容。五十年前，一个笨拙的机器人独自站在火星 Chryse Planitia 寒冷干燥的平原上，伸出采样器手臂，舀起一个……",
+            "url": "https://www.technologyreview.com/2026/12/29/1152476/biosignatures-how-will-we-know-life-beyond-earth/",
+            "image_url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/1-PIA26368-Perseverance_Finds_a_Rock_with_Leopard_Spots.jpg?w=840",
+            "image_caption_en": "Photo: MIT Tech Review — \"\"",
+            "image_caption_zh": "配图：MIT Tech Review"
           }
         ],
         "culture": [
+          {
+            "id": "np-1f585af59308",
+            "section": "culture",
+            "region": "US",
+            "source": "The Atlantic",
+            "published_label": "7h ago",
+            "lang": "en",
+            "title": "Trump Promises Regime Change Without the Hard Parts",
+            "title_zh": "Trump Promises Regime Change Without the Hard Parts",
+            "summary": "The incongruity in the president’s plan for Cuba",
+            "summary_zh": "The incongruity in the president’s plan for Cuba",
+            "url": "https://www.theatlantic.com/ideas/2026/12/the-contradiction-in-trumps-plans-for-cuba/689986/?utm_source=feed",
+            "image_url": "https://cdn.theatlantic.com/thumbor/65d24DEB7J8PXvmkGRyt5MrO3Us=/media/img/mt/2026/12/2026_12_28_Freeman_Cuba/original.jpg",
+            "image_caption_en": "Photo: The Atlantic",
+            "image_caption_zh": "配图：The Atlantic"
+          },
           {
             "id": "np-94ea3c1b8667",
             "section": "culture",
             "region": "US",
             "source": "NPR Culture",
-            "published_label": "1h ago",
+            "published_label": "10h ago",
             "lang": "en",
             "title": "Short on time? Here are some enticing mini-masterpieces",
             "title_zh": "时间紧迫？这里有一些诱人的迷你杰作",
@@ -646,34 +632,18 @@
             "image_caption_zh": "配图：NPR Culture"
           },
           {
-            "id": "np-9b7c6fe7ada7",
-            "section": "culture",
-            "region": "US",
-            "source": "The Atlantic",
-            "published_label": "5h ago",
-            "lang": "en",
-            "title": "Can Americans Still Talk About History?",
-            "title_zh": "美国人还能谈论历史吗？",
-            "summary": "Ken Burns thinks Donald Trump’s efforts to control the cultural narrative will fail.",
-            "summary_zh": "肯·伯恩斯认为唐纳德·特朗普控制文化叙事的努力将会失败。",
-            "url": "https://www.theatlantic.com/podcasts/2026/12/can-americans-still-talk-about-history/689903/?utm_source=feed",
-            "image_url": "https://cdn.theatlantic.com/thumbor/XeEBbuTEDk6m1STdpPa3RCvObAQ=/media/img/mt/2026/12/AIA_Guest_headshots_Ollie_Burns/original.png",
-            "image_caption_en": "Photo: The Atlantic",
-            "image_caption_zh": "配图：The Atlantic"
-          },
-          {
-            "id": "np-ddb499d13bd3",
+            "id": "np-85456deaa2ed",
             "section": "culture",
             "region": "US",
             "source": "NYT Arts",
-            "published_label": "8h ago",
+            "published_label": "10h ago",
             "lang": "en",
-            "title": "As ‘Emily in Paris’ Bids Adieu, Is It a Fond Farewell or Good Riddance?",
-            "title_zh": "《艾米丽在巴黎》的告别，是深情的告别还是美好的告别？",
-            "summary": "A lavish fashion show at the Grand Palais marked the end of the Netflix series. The cast and crew expressed gratitude, but the city had mixed feelings.",
-            "summary_zh": "巴黎大皇宫举行的一场奢华时装秀标志着 Netflix 系列剧的结束。演员和工作人员表达了感激之情，但这座城市却心情复杂。",
-            "url": "https://www.nytimes.com/2026/12/29/arts/television/emily-in-paris-season-6.html",
-            "image_url": "https://static01.nyt.com/images/2026/12/30/multimedia/29cul-emily-in-paris-01-lczg/29cul-emily-in-paris-01-lczg-mediumSquareAt3X.jpg",
+            "title": "Photography: An Obituary",
+            "title_zh": "Photography: An Obituary",
+            "summary": "Pictures produced by artificial intelligence may be stupid, trite, dubious. Do not treat them lightly, says Jason Farago: They are fueling the greatest rupture of our visual culture in 200 years.",
+            "summary_zh": "Pictures produced by artificial intelligence may be stupid, trite, dubious. Do not treat them lightly, says Jason Farago: They are fueling the greatest rupture of our visual culture in 200 years.",
+            "url": "https://www.nytimes.com/2026/12/28/arts/design/death-of-photograph-ai-images.html",
+            "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/28cul-photography-obituary-blzq/28cul-photography-obituary-blzq-mediumSquareAt3X.jpg",
             "image_caption_en": "Photo: NYT Arts",
             "image_caption_zh": "配图：NYT Arts"
           }
@@ -681,73 +651,11 @@
       },
       "french_kiosque": [
         {
-          "id": "np-e08bd6ba3e0b",
-          "section": "french",
-          "region": "FR",
-          "source": "France 24 (FR)",
-          "published_label": "35m ago",
-          "lang": "fr",
-          "title": "Comment les États-Unis cherchent à s'approprier le cobalt et le nickel cubains",
-          "title_zh": "美国如何寻求侵占古巴钴和镍",
-          "summary": "Alors que les spéculations sur les causes des frappes américaines sur Cuba se multiplient, des tractations économiques entamées depuis plusieurs mois progressent en faveur des États-Unis. Le nickel et le cobalt cubains de la mine de Moa, dans l'est de l'île, sont aujourd'hui à portée de main d'un investisseur proche de Donald Trump. Explications.",
-          "summary_zh": "尽管关于美国袭击古巴原因的猜测越来越多，但几个月前启动的经济谈判正在朝着有利于美国的方向发展。来自该岛东部 Moa 矿的古巴镍和钴现在已经可以被一位与唐纳德·特朗普关系密切的投资者收购。解释。",
-          "url": "https://www.france24.com/fr/am%C3%A9riques/20261229-comment-%C3%A9tats-unis-cherchent-apprprier-nickel-cuba",
-          "kicker": "FR · France 24 (FR)",
-          "image_url": "https://s.france24.com/media/display/187ce0f8-03a9-11f2-b3a5-b345180e84f4/w:1024/p:16x9/img-usa-cuba-nickel-cobalt-v1.jpg",
-          "image_caption_en": "Photo: France 24 (FR)",
-          "image_caption_zh": "配图：France 24 (FR)",
-          "vocab": [
-            {
-              "fr": "frappes",
-              "zh": "打击 / 袭击"
-            },
-            {
-              "fr": "comment",
-              "zh": "如何"
-            },
-            {
-              "fr": "cherchent",
-              "zh": "寻找"
-            }
-          ]
-        },
-        {
-          "id": "np-fde638944e48",
-          "section": "french",
-          "region": "CA",
-          "source": "La Presse",
-          "published_label": "2h ago",
-          "lang": "fr",
-          "title": "Trois autres Canadiens arrêtés | Un Canadien de 20 ans aurait été tué au Mexique",
-          "title_zh": "又有三名加拿大人被捕 |据报道，20岁加拿大男子在墨西哥被杀",
-          "summary": "Un touriste canadien âgé de 20 ans aurait été tué à la veille de Noël dans un tout-inclus de Cancún, au Mexique, alors qu’il était en vacances avec sa famille. Trois autres Canadiens auraient été arrêtés, selon les autorités locales.",
-          "summary_zh": "据报道，一名 20 岁的加拿大游客于圣诞节前夕与家人在墨西哥坎昆的一家全包酒店度假时被杀。据地方当局称，另外三名加拿大人已被捕。",
-          "url": "https://www.lapresse.ca/actualites/justice-et-faits-divers/2026-12-29/trois-autres-canadiens-arretes/un-canadien-de-20-ans-aurait-ete-tue-au-mexique.php?utm_source=rss&utm_medium=fil&utm_campaign=actualites",
-          "kicker": "FR · La Presse",
-          "image_url": "https://mobile-img.lpcdn.ca/v2/924x/r3996/38f186885711348a98f5d26f969f18bc.jpg",
-          "image_caption_en": "Photo: La Presse",
-          "image_caption_zh": "配图：La Presse",
-          "vocab": [
-            {
-              "fr": "canadiens",
-              "zh": "加拿大人"
-            },
-            {
-              "fr": "arrêtés",
-              "zh": "被捕"
-            },
-            {
-              "fr": "canadien",
-              "zh": "加拿大人"
-            }
-          ]
-        },
-        {
           "id": "np-019ee2d33844",
           "section": "french",
           "region": "FR",
           "source": "Le Figaro",
-          "published_label": "1h ago",
+          "published_label": "10h ago",
           "lang": "fr",
           "title": "Après les frappes américaines, la diaspora cubaine en France partagée entre «soulagement» et rejet de l’«ingérence» de Trump",
           "title_zh": "美国袭击后，旅居法国的古巴人分为“缓解”和拒绝特朗普“干涉”两派",
@@ -766,81 +674,109 @@
             {
               "fr": "sécurité",
               "zh": "安全"
-            },
-            {
-              "fr": "américaines",
-              "zh": "美国人"
             }
           ]
         },
         {
-          "id": "np-1fbbfced61b7",
+          "id": "np-aa580ac1bfc3",
           "section": "french",
           "region": "CA",
           "source": "Radio-Canada",
-          "published_label": "1h ago",
+          "published_label": "4h ago",
           "lang": "fr",
-          "title": "Panne sur la SSI : troisième sortie spatiale pour achever les réparations",
-          "title_zh": "国际空间站故障：第三次太空行走完成维修",
-          "summary": "Le Canadien Joshua Kutryk et l'Américain Anil Menon de la NASA ont commencé leur sortie mardi.",
-          "summary_zh": "来自美国宇航局的加拿大人约书亚·库特里克和美国人阿尼尔·梅农于周二开始了他们的郊游。",
-          "url": "https://ici.radio-canada.ca/article/info/2310101/nasa-joshua-kutryk-station-spatiale-internationale",
+          "title": "Une tempête balaie le Québec et cause de nombreuses pannes de courant",
+          "title_zh": "Une tempête balaie le Québec et cause de nombreuses pannes de courant",
+          "summary": "Le ministère des Transports du Québec a conseillé aux automobilistes de faire preuve de prudence.",
+          "summary_zh": "Le ministère des Transports du Québec a conseillé aux automobilistes de faire preuve de prudence.",
+          "url": "https://ici.radio-canada.ca/article/info/2310031/tempete-neige-hivernale-pannes-courant-electricite",
           "kicker": "FR · Radio-Canada",
-          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/joshua-kutryk-reparations-station-spatiale-internationale-2.png",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/tempete-neige-quebec-29-decembre.jpg",
           "image_caption_en": "Photo: Radio-Canada",
           "image_caption_zh": "配图：Radio-Canada",
           "vocab": [
             {
-              "fr": "troisième",
-              "zh": "第三"
+              "fr": "québec",
+              "zh": "魁北克"
             },
             {
-              "fr": "sortie",
-              "zh": "出口"
-            },
-            {
-              "fr": "spatiale",
-              "zh": "空间"
+              "fr": "transports",
+              "zh": "交通运输"
             }
           ]
         },
         {
-          "id": "np-6f0d26e07447",
+          "id": "np-2c2fc6fbe995",
+          "section": "french",
+          "region": "FR",
+          "source": "France 24 (FR)",
+          "published_label": "6h ago",
+          "lang": "fr",
+          "title": "Menace réelle ou coup de bluff ? Ce que montrent les images de drones cubains partagées par Trump",
+          "title_zh": "Menace réelle ou coup de bluff ? Ce que montrent les images de drones cubains partagées par Trump",
+          "summary": "Pour justifier les frappes du 28 décembre sur Cuba, Donald Trump a partagé des images décontextualisées de drones cubains. Selon le secrétaire d'État américain Marco Rubio, le programme de drones du régime \"représentait une menace pour la sécurité nationale\". L'analyse de ces images ne permet d'identifier que des drones de fabrication sommaire.",
+          "summary_zh": "Pour justifier les frappes du 28 décembre sur Cuba, Donald Trump a partagé des images décontextualisées de drones cubains. Selon le secrétaire d'État américain Marco Rubio, le programme de drones du régime \"représentait une menace pour la sécurité nationale\". L'analyse de ces images ne permet d'identifier que des drones de fabrication sommaire.",
+          "url": "https://www.france24.com/fr/am%C3%A9riques/20261229-menace-r%C3%A9elle-coup-bluff-montrent-images-drones-cubains-partag%C3%A9es-trump",
+          "kicker": "FR · France 24 (FR)",
+          "image_url": "https://s.france24.com/media/display/17a714ba-03b2-11f2-9edb-59ec80bf33d0/w:1024/p:16x9/couv-3.png",
+          "image_caption_en": "Photo: France 24 (FR)",
+          "image_caption_zh": "配图：France 24 (FR)",
+          "vocab": [
+            {
+              "fr": "frappes",
+              "zh": "打击 / 袭击"
+            },
+            {
+              "fr": "menace",
+              "zh": "威胁"
+            },
+            {
+              "fr": "sécurité",
+              "zh": "安全"
+            }
+          ]
+        },
+        {
+          "id": "np-bec0c95428bd",
+          "section": "french",
+          "region": "CA",
+          "source": "La Presse",
+          "published_label": "1h ago",
+          "lang": "fr",
+          "title": "Les provinces maritimes frappées par des vents violents, provoquant de nombreuses pannes",
+          "title_zh": "Les provinces maritimes frappées par des vents violents, provoquant de nombreuses pannes",
+          "summary": "Les équipes de réparation des services publics du Nouveau-Brunswick et de la Nouvelle-Écosse s’efforçaient mardi de rétablir le courant pour des milliers de clients après que le Canada atlantique ait été balayé par des vents violents et de fortes pluies.",
+          "summary_zh": "Les équipes de réparation des services publics du Nouveau-Brunswick et de la Nouvelle-Écosse s’efforçaient mardi de rétablir le courant pour des milliers de clients après que le Canada atlantique ait été balayé par des vents violents et de fortes pluies.",
+          "url": "https://www.lapresse.ca/actualites/national/2026-12-29/les-provinces-maritimes-frappees-par-des-vents-violents-provoquant-de-nombreuses-pannes.php?utm_source=rss&utm_medium=fil&utm_campaign=actualites",
+          "kicker": "FR · La Presse",
+          "image_url": "https://mobile-img.lpcdn.ca/v2/924x/r3996/3a2ccf61/ff4740b78b9e377c9b6d8bcfc8f244ca.jpg",
+          "image_caption_en": "Photo: La Presse",
+          "image_caption_zh": "配图：La Presse",
+          "vocab": []
+        },
+        {
+          "id": "np-ba912106cd9f",
           "section": "french",
           "region": "FR",
           "source": "Le Monde",
           "published_label": "4h ago",
           "lang": "fr",
-          "title": "Disparition de Joy Valentin : l’autopsie confirme l’origine accidentelle de la mort de l’adolescente, annonce le parquet de Nancy",
-          "title_zh": "乔伊·瓦伦丁失踪：南希检察官办公室宣布，尸检证实了这名少年的意外死亡原因",
-          "summary": "Pour des raisons encore inconnues, la jeune fille avait quitté la maison familiale située à Beauzemont, un village proche de Nancy, à 2 h 50 dans la nuit du 23 au 24 décembre, comme l’atteste une caméra de surveillance d’un voisin.",
-          "summary_zh": "出于尚不清楚的原因，这名年轻女孩于12月23日至24日夜间凌晨2点50分离开了位于南希附近村庄博泽蒙特的家，邻居的监控摄像头证明了这一点。",
-          "url": "https://www.lemonde.fr/societe/article/2026/12/29/disparition-de-joy-valentin-l-autopsie-confirme-l-origine-accidentelle-de-la-mort-de-l-adolescente-annonce-le-parquet-de-nancy_6826263_3224.html",
+          "title": "Google victime d’un vol de secrets de fabrication de ses modèles d’IA Gemini 4",
+          "title_zh": "Google victime d’un vol de secrets de fabrication de ses modèles d’IA Gemini 4",
+          "summary": "Le groupe travaille avec le FBI pour identifier l’auteur du vol, qui a exploité « une vulnérabilité impliquant un identifiant d’employé » pour s’introduire dans un espace en ligne isolé, réservé aux tests.",
+          "summary_zh": "Le groupe travaille avec le FBI pour identifier l’auteur du vol, qui a exploité « une vulnérabilité impliquant un identifiant d’employé » pour s’introduire dans un espace en ligne isolé, réservé aux tests.",
+          "url": "https://www.lemonde.fr/pixels/article/2026/12/29/google-victime-d-un-vol-de-secrets-de-fabrication-de-ses-modeles-d-ia-gemini-4_6826351_4408996.html",
           "kicker": "FR · Le Monde",
-          "image_url": "https://img.lemde.fr/2026/12/28/238/0/2853/1426/644/322/60/0/379eae6_ftp-1-z1ckcktnrymx-afp-e3hg2r4.jpg",
+          "image_url": "https://img.lemde.fr/2026/10/13/305/0/5000/2500/644/322/60/0/140454f_ftp-1-ptvclipshr9i-2026-10-13t160324z-1336090057-rc29yjada4c6-rtrmadp-3-google-ai.JPG",
           "image_caption_en": "Photo: Le Monde",
           "image_caption_zh": "配图：Le Monde",
-          "vocab": [
-            {
-              "fr": "disparition",
-              "zh": "消失"
-            },
-            {
-              "fr": "valentin",
-              "zh": "情人节"
-            },
-            {
-              "fr": "autopsie",
-              "zh": "尸检"
-            }
-          ]
+          "vocab": []
         },
         {
           "id": "np-a0065599ba1f",
           "section": "french",
           "region": "CA",
           "source": "Radio-Canada (Canada)",
-          "published_label": "4h ago",
+          "published_label": "13h ago",
           "lang": "fr",
           "title": "Des moratoires locaux mettent à l’épreuve l’arrivée de centres de données en Ontario",
           "title_zh": "当地暂停测试安大略省数据中心的到来",
@@ -855,14 +791,6 @@
             {
               "fr": "données",
               "zh": "数据"
-            },
-            {
-              "fr": "moratoires",
-              "zh": "暂停"
-            },
-            {
-              "fr": "locaux",
-              "zh": "当地的"
             }
           ]
         }
@@ -2531,11 +2459,11 @@
       "region": "FR",
       "level": "慢速 A2–B2 · 10 分钟",
       "title": "Frappes américaines sur Cuba: des opposants cubains arrêtés / Cryptomonnaies: la Corée du Nord a volé 7 milliards de dollars / Kenya: un artiste peint pendant 250 heures...",
-      "title_zh": "美国袭击古巴：古巴反对者被捕/加密货币：朝鲜偷走了 70 亿美元/肯尼亚：艺术家画了 250 个小时……",
+      "title_zh": "Frappes américaines sur Cuba: des opposants cubains arrêtés / Cryptomonnaies: la Corée du Nord a volé 7 milliards de dollars / Kenya: un artiste peint pendant 250 heures...",
       "summary": "Le Journal en français facile du mardi 29 décembre 2026, 17 h 00 à Paris.",
       "published_at": "2026-12-30T01:47:46+08:00",
       "published_ts": 1798566466.0,
-      "published_label": "30m ago",
+      "published_label": "9h ago",
       "duration": "10:00",
       "audio_url": "https://aod-fle.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261229.mp3",
       "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261229-frappes-am%C3%A9ricaines-sur-cuba-des-opposants-cubains-arr%C3%AAt%C3%A9s-cryptomonnaies-la-cor%C3%A9e-du-nord-a-vol%C3%A9-7-milliards-de-dollars-kenya-un-artiste-peint-pendant-250-heures?PcNCvtcnHj",
@@ -2543,14 +2471,6 @@
         {
           "fr": "frappes",
           "zh": "打击 / 袭击"
-        },
-        {
-          "fr": "américaines",
-          "zh": "美国人"
-        },
-        {
-          "fr": "opposants",
-          "zh": "对手"
         }
       ],
       "transcript": [
@@ -2936,7 +2856,7 @@
       "region": "FR",
       "level": "慢速 A2–B2 · 10 分钟",
       "title": "Cuba: Donald Trump se dit prêt à aller «jusqu'au bout» / Cameroun: enquête ouverte après 21 morts au concert de Tiakola / Climat: de nouvelles couleurs sur les cartes météo...",
-      "title_zh": "古巴：唐纳德·特朗普表示他已准备好“走到最后”/喀麦隆：在蒂科拉音乐会上 21 人死亡后展开调查/气候：天气地图上的新颜色......",
+      "title_zh": "Cuba: Donald Trump se dit prêt à aller «jusqu'au bout» / Cameroun: enquête ouverte après 21 morts au concert de Tiakola / Climat: de nouvelles couleurs sur les cartes météo...",
       "summary": "Le Journal en français facile du lundi 28 décembre 2026, 17 h 00 à Paris.",
       "published_at": "2026-12-29T01:54:27+08:00",
       "published_ts": 1798480467.0,
@@ -2952,10 +2872,6 @@
         {
           "fr": "climat",
           "zh": "气候"
-        },
-        {
-          "fr": "donald",
-          "zh": "唐纳德"
         }
       ],
       "transcript": [
@@ -3341,11 +3257,11 @@
       "region": "FR",
       "level": "慢速 A2–B2 · 10 分钟",
       "title": "RDC: inondations meurtrières à Kinshasa / Russie-Ukraine: la trêve peut-elle durer? / France: les candidats souhaitent Noël...",
-      "title_zh": "刚果民主共和国：金沙萨致命洪水/俄罗斯-乌克兰：休战能否持续？ /法国：候选人祝愿圣诞节...",
+      "title_zh": "RDC: inondations meurtrières à Kinshasa / Russie-Ukraine: la trêve peut-elle durer? / France: les candidats souhaitent Noël...",
       "summary": "Le Journal en français facile du vendredi 25 décembre 2026, 17 h 00 à Paris.",
       "published_at": "2026-12-26T02:19:02+08:00",
       "published_ts": 1798222742.0,
-      "published_label": "3d ago",
+      "published_label": "4d ago",
       "duration": "10:00",
       "audio_url": "https://aod-fle.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261225.mp3",
       "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261225-rdc-inondations-meurtri%C3%A8res-%C3%A0-kinshasa-russie-ukraine-la-tr%C3%AAve-peut-elle-durer-france-les-candidats-souhaitent-no%C3%ABl?PcNCvtcnHj",
@@ -3353,14 +3269,6 @@
         {
           "fr": "inondations",
           "zh": "洪水"
-        },
-        {
-          "fr": "meurtrières",
-          "zh": "杀人犯"
-        },
-        {
-          "fr": "kinshasa",
-          "zh": "金沙萨"
         }
       ],
       "transcript": [
@@ -3770,7 +3678,7 @@
       "region": "FR",
       "level": "慢速 A2–B2 · 10 分钟",
       "title": "Cisjordanie: Noël à Bethléem / Pause dans la guerre entre la Russie et l'Ukraine / France: ne pas oublier Christophe Gleizes...",
-      "title_zh": "约旦河西岸：伯利恒的圣诞节/俄罗斯和乌克兰之间的战争爆发/法国：不要忘记克里斯托夫·格莱兹……",
+      "title_zh": "Cisjordanie: Noël à Bethléem / Pause dans la guerre entre la Russie et l'Ukraine / France: ne pas oublier Christophe Gleizes...",
       "summary": "Le Journal en français facile du jeudi 24 décembre 2026, 17 h 00 à Paris.",
       "published_at": "2026-12-25T01:47:33+08:00",
       "published_ts": 1798134453.0,
@@ -3778,20 +3686,7 @@
       "duration": "10:00",
       "audio_url": "https://aod-fle.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261224.mp3",
       "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261224-cisjordanie-no%C3%ABl-%C3%A0-bethl%C3%A9em-pause-dans-la-guerre-entre-la-russie-et-l-ukraine-france-ne-pas-oublier-christophe-gleizes?PcNCvtcnHj",
-      "vocab": [
-        {
-          "fr": "cisjordanie",
-          "zh": "约旦河西岸"
-        },
-        {
-          "fr": "bethléem",
-          "zh": "伯利恒"
-        },
-        {
-          "fr": "guerre",
-          "zh": "战争"
-        }
-      ],
+      "vocab": [],
       "transcript": [
         {
           "start": 8.8,
@@ -4199,11 +4094,11 @@
       "region": "FR",
       "level": "慢速 A2–B2 · 10 分钟",
       "title": "France: l'élection présidentielle avancée d'une semaine / Clint Eastwood: mort à 96 ans d’un monument du cinéma / Cuba sous la menace d'une attaque américaine / Chasse aux trésors en Chine...",
-      "title_zh": "法国：总统选举提前一周/克林特·伊斯特伍德：96岁死于电影纪念碑/古巴受到美国袭击的威胁/在中国寻宝......",
+      "title_zh": "France: l'élection présidentielle avancée d'une semaine / Clint Eastwood: mort à 96 ans d’un monument du cinéma / Cuba sous la menace d'une attaque américaine / Chasse aux trésors en Chine...",
       "summary": "Le Journal en français facile du mercredi 23 décembre 2026, 17 h 00 à Paris.",
       "published_at": "2026-12-24T02:20:50+08:00",
       "published_ts": 1798050050.0,
-      "published_label": "5d ago",
+      "published_label": "6d ago",
       "duration": "10:00",
       "audio_url": "https://aod-fle.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261223.mp3",
       "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261223-france-l-%C3%A9lection-pr%C3%A9sidentielle-avanc%C3%A9e-d-une-semaine-clint-eastwood-mort-%C3%A0-96-ans-d-un-monument-du-cin%C3%A9ma-cuba-sous-la-menace-d-une-attaque-am%C3%A9ricaine-chasse-aux-tr%C3%A9sors-en-chine?PcNCvtcnHj",
@@ -4215,10 +4110,6 @@
         {
           "fr": "menace",
           "zh": "威胁"
-        },
-        {
-          "fr": "présidentielle",
-          "zh": "总统"
         }
       ],
       "transcript": [
@@ -4628,24 +4519,15 @@
       "region": "CA",
       "level": "魁北克原声 · 8–10 分钟",
       "title": "Radiojournal du 20 décembre - 18 h 00",
-      "title_zh": "广播杂志 12 月 20 日 - 下午 6:00",
+      "title_zh": "Radiojournal du 20 décembre - 18 h 00",
       "summary": "",
       "published_at": "2026-12-21T07:00:00+08:00",
       "published_ts": 1797807600.0,
-      "published_label": "8d ago",
+      "published_label": "9d ago",
       "duration": "10:00",
       "audio_url": "https://src.mc.tritondigital.com/SRC_RADIOJOURNAL_MOUNT_P/media/mp3/9420d5b0-781b-463a-b2f1-ef992bb1785b/2026-12-20_18_00_00_radiojournal_0000.mp3",
       "page_url": "",
-      "vocab": [
-        {
-          "fr": "radiojournal",
-          "zh": "广播杂志"
-        },
-        {
-          "fr": "décembre",
-          "zh": "十二月"
-        }
-      ]
+      "vocab": []
     },
     {
       "id": "fa8f1b24d0a7",
@@ -4654,7 +4536,7 @@
       "region": "CA",
       "level": "魁北克原声 · 8–10 分钟",
       "title": "Radiojournal du 20 décembre - 12 h 00",
-      "title_zh": "广播杂志 12 月 20 日 - 中午 12:00",
+      "title_zh": "Radiojournal du 20 décembre - 12 h 00",
       "summary": "",
       "published_at": "2026-12-21T01:00:00+08:00",
       "published_ts": 1797786000.0,
@@ -4662,16 +4544,7 @@
       "duration": "08:00",
       "audio_url": "https://src.mc.tritondigital.com/SRC_RADIOJOURNAL_MOUNT_P/media/mp3/14802133-6e12-4b33-b0e2-b3e3120fc865/2026-12-20_12_00_00_radiojournal_0000.mp3",
       "page_url": "",
-      "vocab": [
-        {
-          "fr": "radiojournal",
-          "zh": "广播杂志"
-        },
-        {
-          "fr": "décembre",
-          "zh": "十二月"
-        }
-      ]
+      "vocab": []
     },
     {
       "id": "5c8a28549703",
@@ -4680,7 +4553,7 @@
       "region": "CA",
       "level": "魁北克原声 · 8–10 分钟",
       "title": "Radiojournal du 20 décembre - 9 h 00",
-      "title_zh": "广播杂志 12 月 20 日 - 上午 9:00",
+      "title_zh": "Radiojournal du 20 décembre - 9 h 00",
       "summary": "",
       "published_at": "2026-12-20T22:00:00+08:00",
       "published_ts": 1797775200.0,
@@ -4688,16 +4561,7 @@
       "duration": "10:00",
       "audio_url": "https://src.mc.tritondigital.com/SRC_RADIOJOURNAL_MOUNT_P/media/mp3/105e4519-da7c-4696-b5e6-de87651d90f7/2026-12-20_09_00_00_radiojournal_0000.mp3",
       "page_url": "",
-      "vocab": [
-        {
-          "fr": "radiojournal",
-          "zh": "广播杂志"
-        },
-        {
-          "fr": "décembre",
-          "zh": "十二月"
-        }
-      ]
+      "vocab": []
     }
   ]
 }
