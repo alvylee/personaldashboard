@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-31T00:18:04+08:00",
+  "generated_at": "2026-12-31T06:14:18+08:00",
   "is_seed": false,
   "counts": {
-    "active": 39,
+    "active": 38,
     "upcoming": 1,
-    "total": 40
+    "total": 39
   },
   "sources": [
     {
@@ -31,29 +31,15 @@
   ],
   "items": [
     {
-      "id": "bca7194164ca",
-      "title": "The Survivalists",
-      "platform": "epic",
-      "platform_label": "Epic Games",
-      "status": "active",
-      "original_price": "$24.99",
-      "url": "https://www.gamerpower.com/open/the-survivalists-epic-games-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/6b33da71e62f7.jpg",
-      "description": "The Survivalists is a co-op survival adventure from the makers of The Escapists, and it's free on the Epic Games Store for 24 hours. Explore a procedurally generated island, build a base, craft tools and train monkeys to",
-      "start_at": "2026-12-29T19:06:57+08:00",
-      "end_at": "2026-12-31T07:59:00+08:00",
-      "source": "GamerPower"
-    },
-    {
       "id": "8056342128f6",
       "title": "Another Crab's Treasure",
       "platform": "epic",
       "platform_label": "Epic Games",
       "status": "active",
-      "original_price": "",
+      "original_price": "$29.99",
       "url": "https://store.epicgames.com/zh-CN/p/another-crabs-treasure-643c46",
       "image_url": "https://cdn1.epicgames.com/spt-assets/5511fb078e7a4e948cb979268b3628e3/another-crabs-treasure-18jae.jpg",
-      "description": "Epic Games 限时免费领取",
+      "description": "Another Crab's Treasure turns a hermit crab's money trouble into a colourful soulslike adventure under the sea. It's free on the Epic Games Store for 24 hours, so grab it before December 31! As Kril, you'll dodge, parry ",
       "start_at": "2026-12-31T00:00:00+08:00",
       "end_at": "2027-01-01T00:00:00+08:00",
       "source": "Epic Games 官方"
