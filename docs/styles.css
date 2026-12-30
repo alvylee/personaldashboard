@@ -6659,3 +6659,49 @@ pre,
   font-size: 0.84rem;
   line-height: 1.5;
 }
+
+/* ---------- Beginner Shadowing Pause & Live Vocab Row (v63) ---------- */
+.fr-vocab-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 2px;
+  align-self: center;
+  white-space: nowrap;
+}
+
+.fr-cue.is-shadow-pausing {
+  background: var(--amber-soft) !important;
+  border-left-color: var(--amber) !important;
+}
+
+.fr-saved-vocab-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fr-saved-vocab-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.82rem;
+}
+
+.fr-vocab-del-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+}
+
+.fr-vocab-del-btn:hover {
+  color: var(--danger);
+}

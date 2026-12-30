@@ -158,6 +158,56 @@ FRENCH_NEWS_GLOSSARY: list[tuple[str, str]] = [
     ("université", "大学"),
     ("recherche", "研究"),
     ("technologie", "科技"),
+    ("dérobé", "偷走 / 窃取"),
+    ("pirate", "黑客 / 窃取者"),
+    ("pirates", "黑客 / 窃取者"),
+    ("logiciel", "软件"),
+    ("logiciels", "软件"),
+    ("opposant", "反对派人士"),
+    ("opposants", "反对派人士"),
+    ("arrestation", "逮捕"),
+    ("interpellé", "被拘留 / 盘查"),
+    ("bombardement", "轰炸"),
+    ("hors du commun", "非凡的 / 不同寻常"),
+    ("réalisé", "完成 / 实现"),
+    ("performance", "表现 / 壮举"),
+    ("menaçant", "有威胁的"),
+    ("prétexte", "借口"),
+    ("régime", "政权 / 制度"),
+    ("chantier", "工地 / 船厂"),
+    ("installation", "设施 / 安装"),
+    ("installations", "设施"),
+    ("conférence", "会议 / 发布会"),
+    ("résidence", "住所 / 官邸"),
+    ("trêve", "休战 / 停火"),
+    ("inondation", "洪水"),
+    ("inondations", "洪水"),
+    ("réchauffement", "变暖"),
+    ("conséquence", "后果"),
+    ("conséquences", "后果"),
+    ("témoigner", "作证 / 见证"),
+    ("scientifique", "科学家 / 科学的"),
+    ("scientifiques", "科学家们"),
+    ("victime", "受害者"),
+    ("victimes", "受害者们"),
+    ("témoin", "目击者"),
+    ("autorités", "当局"),
+    ("sécurité", "安全"),
+    ("entreprise", "企业"),
+    ("entreprises", "企业"),
+    ("travail", "工作 / 劳动"),
+    ("numérique", "数字的"),
+    ("données", "数据"),
+    ("ciblé", "瞄准 / 针对"),
+    ("déployer", "部署"),
+    ("améliorer", "改善 / 提升"),
+    ("expliquer", "解释"),
+    ("annoncer", "宣布"),
+    ("confirmer", "证实"),
+    ("dénoncer", "谴责 / 揭露"),
+    ("proposer", "提议"),
+    ("refuser", "拒绝"),
+    ("accepter", "接受"),
     ("numérique", "数字化的"),
     ("données", "数据"),
     ("cybersécurité", "网络安全"),
@@ -955,6 +1005,28 @@ def seed_translation_cache(existing_data: dict[str, Any] | None) -> dict[tuple[s
     return cache
 
 
+_FR_VOCAB_SKIP = {
+    "americain", "americaine", "americains", "americaines",
+    "francais", "francaise", "francaises",
+    "chinois", "chinoise", "chinoises",
+    "cubain", "cubaine", "cubains", "cubaines",
+    "coreen", "coreenne", "coreens", "coreennes",
+    "europeen", "europeenne", "europeens", "europeennes",
+    "donald", "trump", "macron", "biden", "poutine",
+    "france", "paris", "chine", "russie", "ukraine", "cuba", "kenya", "havane",
+    "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche",
+    "janvier", "fevrier", "mars", "avril", "juin", "juillet", "aout",
+    "septembre", "octobre", "novembre", "decembre",
+    "heures", "bonjour", "journal", "facile", "toutes", "millions", "milliards",
+    "dollars", "euros", "annees", "aujourd", "demain", "beaucoup", "quelques",
+    "plusieurs", "pendant", "ensuite", "maintenant", "toujours", "encore",
+    "vraiment", "seulement", "comment", "pourquoi", "notamment", "egalement",
+    "environ", "quasiment", "apres", "avant", "depuis", "contre", "entre",
+    "effet", "selon", "donc", "ainsi", "alors", "parce", "quand", "comme",
+    "elles", "notre", "votre", "leurs", "cette", "autres", "avoir", "etait",
+}
+
+
 def extract_french_vocab(
     title: str,
     summary: str,
@@ -978,7 +1050,8 @@ def extract_french_vocab(
         for word in candidates:
             if len(picked) >= max_items:
                 break
-            if word in seen_fr or word in _FR_STOP or _strip_accents(word) in _FR_STOP:
+            norm = _strip_accents(word)
+            if word in seen_fr or word in _FR_STOP or norm in _FR_STOP or norm in _FR_VOCAB_SKIP:
                 continue
             zh = translate_fn(word, "fr").strip()
             if zh and zh.lower() != word:
@@ -986,6 +1059,110 @@ def extract_french_vocab(
                 seen_fr.add(word)
 
     return picked
+
+
+def enrich_transcript_cues_with_vocab(
+    cues: list[dict[str, Any]],
+    translate_fn: Callable[[str, str], str],
+    max_per_cue: int = 4,
+    max_episode: int = 10,
+) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
+    """Attach filtered per-cue French vocab and build a richer episode summary list."""
+    out_cues = [dict(c) for c in cues]
+    cue_terms: list[list[tuple[str, str | None]]] = []
+    unknown_words: list[str] = []
+    unknown_seen: set[str] = set()
+
+    for cue in out_cues:
+        fr_text = str(cue.get("fr") or "")
+        low = fr_text.lower()
+        picked: list[tuple[str, str | None]] = []
+        seen_local: set[str] = set()
+
+        for term, zh in FRENCH_NEWS_GLOSSARY:
+            if len(picked) >= max_per_cue:
+                break
+            pattern = rf"(?<![a-zàâçéèêëîïôûùüÿñæœ]){re.escape(term)}(?![a-zàâçéèêëîïôûùüÿñæœ])"
+            if re.search(pattern, low):
+                picked.append((term, zh))
+                seen_local.add(_strip_accents(term))
+
+        if len(picked) < max_per_cue:
+            for m in re.finditer(r"\b([A-Za-zÀ-ÖØ-öø-ÿŒœ]{6,})\b", fr_text):
+                if len(picked) >= max_per_cue:
+                    break
+                raw_w = m.group(1)
+                # Skip mid-sentence capitalized proper nouns
+                if m.start() > 0 and raw_w[0].isupper():
+                    continue
+                word = raw_w.lower()
+                norm = _strip_accents(word)
+                if norm in seen_local or word in _FR_STOP or norm in _FR_STOP or norm in _FR_VOCAB_SKIP:
+                    continue
+                picked.append((word, None))
+                seen_local.add(norm)
+                if word not in unknown_seen:
+                    unknown_seen.add(word)
+                    unknown_words.append(word)
+        cue_terms.append(picked)
+
+    # Batch translate unknown words
+    tx_map: dict[str, str] = {}
+    sep = "\n§§§\n"
+    sep_re = re.compile(r"\s*§§§\s*")
+    for i in range(0, len(unknown_words), 25):
+        batch = unknown_words[i : i + 25]
+        try:
+            res = translate_fn(sep.join(batch), "fr")
+        except Exception:
+            res = ""
+        parts = [p.strip() for p in sep_re.split(res)] if res else []
+        if len(parts) == len(batch):
+            for w, zh in zip(batch, parts):
+                if zh and zh.lower() != w:
+                    tx_map[w] = zh
+        else:
+            for w in batch:
+                try:
+                    zh = translate_fn(w, "fr").strip()
+                except Exception:
+                    zh = ""
+                if zh and zh.lower() != w:
+                    tx_map[w] = zh
+
+    ep_vocab: list[dict[str, str]] = []
+    ep_seen: set[str] = set()
+    glossary_set = {t for t, _ in FRENCH_NEWS_GLOSSARY}
+
+    for cue, terms in zip(out_cues, cue_terms):
+        vlist: list[dict[str, str]] = []
+        for term, known_zh in terms:
+            zh = known_zh if known_zh else tx_map.get(term, "")
+            if not zh:
+                continue
+            vlist.append({"fr": term, "zh": zh})
+        if vlist:
+            cue["vocab"] = vlist
+            for item in vlist:
+                norm = _strip_accents(item["fr"].lower())
+                if norm in ep_seen:
+                    continue
+                if len(ep_vocab) < max_episode and item["fr"] in glossary_set:
+                    ep_seen.add(norm)
+                    ep_vocab.append(item)
+
+    # Fill episode highlights up to max_episode with non-glossary terms
+    if len(ep_vocab) < max_episode:
+        for cue in out_cues:
+            for item in cue.get("vocab") or []:
+                if len(ep_vocab) >= max_episode:
+                    break
+                norm = _strip_accents(item["fr"].lower())
+                if norm not in ep_seen:
+                    ep_seen.add(norm)
+                    ep_vocab.append(item)
+
+    return out_cues, ep_vocab
 
 
 def _story_score(story: dict[str, Any], now: datetime, cluster_size: int = 0) -> float:
@@ -1711,7 +1888,7 @@ def _parse_duration_to_seconds(raw_dur: str, default: float = 600.0) -> float:
     return default
 
 
-TRANSCRIPT_CHUNK_VERSION = 2
+TRANSCRIPT_CHUNK_VERSION = 3
 
 
 def split_french_beginner_clauses(
@@ -2150,9 +2327,13 @@ def fetch_french_listening(
                                 if prev_zh_map and all(c["fr"] in prev_zh_map for c in cues):
                                     for c in cues:
                                         c["zh"] = polish_fr_transcript_zh(c["fr"], prev_zh_map[c["fr"]])
-                                    ep["transcript"] = cues
+                                    translated_cues = cues
                                 else:
-                                    ep["transcript"] = translate_transcript_cues(cues, t_fn)
+                                    translated_cues = translate_transcript_cues(cues, t_fn)
+                                enriched_cues, ep_vocab = enrich_transcript_cues_with_vocab(translated_cues, t_fn)
+                                ep["transcript"] = enriched_cues
+                                if ep_vocab:
+                                    ep["vocab"] = ep_vocab
                                 ep["transcript_aligned"] = aligned
                                 ep["transcript_chunk_v"] = TRANSCRIPT_CHUNK_VERSION
                                 print(

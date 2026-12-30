@@ -2055,10 +2055,26 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
         `
         : "";
 
+      const savedVocabHtml = kiosqueVocab.length
+        ? `
+          <h3 class="fr-sheet-subtitle">⭐ 收藏的听力 / 报刊生词（${kiosqueVocab.length}）</h3>
+          <div class="fr-saved-vocab-grid">
+            ${kiosqueVocab.map((v) => `
+              <span class="fr-saved-vocab-chip">
+                <strong>${escapeHtml(v.fr)}</strong>
+                <span class="muted-text">${escapeHtml(v.zh)}</span>
+                <button type="button" class="fr-vocab-del-btn" data-fr-remove-vocab="${escapeHtml(v.fr)}" title="移除">×</button>
+              </span>
+            `).join("")}
+          </div>
+        `
+        : "";
+
       bodyHtml = `
         <h3 class="fr-sheet-subtitle">⚠️ 个人避坑总表（自动去重汇总，考前必看）</h3>
         <div class="fr-pitfall-sheet">${pfHtml}</div>
         ${anHtml}
+        ${savedVocabHtml}
       `;
     } else {
       const visibleNotes = q
@@ -2773,6 +2789,21 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
   });
 
   els.notesView?.addEventListener("click", async (e) => {
+    const rmVocab = e.target.closest("[data-fr-remove-vocab]");
+    if (rmVocab) {
+      const targetFr = String(rmVocab.dataset.frRemoveVocab || "").toLowerCase();
+      kiosqueVocab = kiosqueVocab.filter((v) => String(v.fr || "").toLowerCase() !== targetFr);
+      try {
+        localStorage.setItem(KIOSQUE_VOCAB_KEY, JSON.stringify(kiosqueVocab));
+      } catch {
+        // ignore
+      }
+      renderNotesView(aggregateFrenchNotes(state.notes, kiosqueVocab));
+      const ep = getActiveListeningEpisode();
+      if (ep) updateListeningVocabRow(ep, activeCueIndex);
+      return;
+    }
+
     const modeBtn = e.target.closest("[data-fr-notes-mode]");
     if (modeBtn) {
       notesViewMode = modeBtn.dataset.frNotesMode || "topics";
@@ -2875,13 +2906,6 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
   let listeningFilter = "all"; // "all" | "FR" | "CA"
   let activeListenId = "";
   let listenAudio = null;
-  let listenSpeed = 1.0;
-  let transcriptMode = "bilingual"; // "bilingual" | "fr" | "hidden"
-  let autoFollowTranscript = true;
-  let transcriptOffsetSec = 0;
-  let revealedZhIndices = new Set();
-  let activeCueIndex = -1;
-  let userScrollPauseUntil = 0;
   const LISTEN_COLLAPSED_KEY = "daily_hub_fr_listen_collapsed_v1";
   const BEGINNER_MODE_KEY = "daily_hub_fr_beginner_v1";
   let beginnerMode = (() => {
@@ -2891,7 +2915,71 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       return true;
     }
   })();
+  let listenSpeed = beginnerMode ? 0.85 : 1.0;
+  let shadowPauseTimer = null;
+  let isShadowPausing = false;
+  let lastShadowPausedCueIdx = -1;
+  let transcriptMode = "bilingual"; // "bilingual" | "fr" | "hidden"
+  let autoFollowTranscript = true;
+  let transcriptOffsetSec = 0;
+  let revealedZhIndices = new Set();
+  let activeCueIndex = -1;
+  let userScrollPauseUntil = 0;
   let loopActiveCue = false;
+
+  function clearShadowPause() {
+    if (shadowPauseTimer) {
+      clearTimeout(shadowPauseTimer);
+      shadowPauseTimer = null;
+    }
+    isShadowPausing = false;
+    document.querySelectorAll(".fr-cue.is-shadow-pausing").forEach((el) => el.classList.remove("is-shadow-pausing"));
+  }
+
+  function buildVocabRowHtml(ep, cueIdx) {
+    const cues = Array.isArray(ep?.transcript) ? ep.transcript : [];
+    const hasPerCue = cues.some((c) => Array.isArray(c?.vocab) && c.vocab.length > 0);
+    let label = "📖 本期核心词";
+    let items = [];
+    const seen = new Set();
+
+    const addUnique = (arr, limit) => {
+      for (const v of arr || []) {
+        if (items.length >= limit) break;
+        const k = String(v?.fr || "").toLowerCase();
+        if (!k || seen.has(k) || !v?.zh) continue;
+        seen.add(k);
+        items.push(v);
+      }
+    };
+
+    if (hasPerCue && cueIdx >= 0) {
+      label = "✨ 本句生词";
+      addUnique(cues[cueIdx]?.vocab, 6);
+      if (items.length < 4) addUnique(cues[cueIdx + 1]?.vocab, 6);
+      if (items.length < 4) addUnique(cues[cueIdx - 1]?.vocab, 6);
+    }
+    if (!items.length) {
+      label = "📖 本期核心词";
+      addUnique(ep?.vocab, 10);
+    }
+    if (!items.length) return "";
+
+    const vocabSet = new Set(kiosqueVocab.map((v) => String(v.fr || "").toLowerCase()));
+    const pills = items
+      .map((v) => {
+        const saved = vocabSet.has(String(v.fr || "").toLowerCase());
+        return `<button type="button" class="fr-listen-vocab-pill ${saved ? "saved" : ""}" data-fr-listen-vocab-fr="${escapeHtml(v.fr)}" data-fr-listen-vocab-zh="${escapeHtml(v.zh)}" title="点击收藏生词">${saved ? "✓ " : "+ "}<strong>${escapeHtml(v.fr)}</strong> <span>${escapeHtml(v.zh)}</span></button>`;
+      })
+      .join("");
+    return `<span class="fr-vocab-label">${label}</span>${pills}`;
+  }
+
+  function updateListeningVocabRow(ep, cueIdx) {
+    const row = document.getElementById("fr-listen-vocab-row");
+    if (!row || !ep) return;
+    row.innerHTML = buildVocabRowHtml(ep, cueIdx);
+  }
   let listenCollapsed = (() => {
     try {
       return localStorage.getItem(LISTEN_COLLAPSED_KEY) === "1";
@@ -3005,6 +3093,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     if (tickerText) {
       updateCollapsedTicker(cues[Math.max(0, found)], Boolean(listenAudio && !listenAudio.paused));
     }
+    updateListeningVocabRow(ep, found);
   }
 
   function saveKiosqueVocabItem(fr, zh) {
@@ -3091,13 +3180,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       return;
     }
 
-    const vocabSet = new Set(kiosqueVocab.map((v) => String(v.fr || "").toLowerCase()));
-    const vocabHtml = (active.vocab || [])
-      .map((v) => {
-        const saved = vocabSet.has(String(v.fr || "").toLowerCase());
-        return `<button type="button" class="fr-listen-vocab-pill ${saved ? "saved" : ""}" data-fr-listen-vocab-fr="${escapeHtml(v.fr)}" data-fr-listen-vocab-zh="${escapeHtml(v.zh)}" title="点击加入法语翻翻卡">${saved ? "✓ " : "+ "}<strong>${escapeHtml(v.fr)}</strong> <span>${escapeHtml(v.zh)}</span></button>`;
-      })
-      .join("");
+    const vocabRowInner = buildVocabRowHtml(active, activeCueIndex);
 
     const cues = Array.isArray(active.transcript) ? active.transcript : [];
     let transcriptHtml = "";
@@ -3214,7 +3297,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
           </div>
           <div class="speed-group">${speedBtns}</div>
         </div>
-        ${vocabHtml ? `<div class="fr-listen-vocab-row">${vocabHtml}</div>` : ""}
+        <div id="fr-listen-vocab-row" class="fr-listen-vocab-row">${vocabRowInner}</div>
         ${transcriptHtml}
       </div>
 
@@ -3240,9 +3323,17 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     });
     listenAudio.addEventListener("pause", () => {
       const btn = document.getElementById("btn-fr-listen-toggle");
+      if (isShadowPausing) {
+        if (btn) btn.textContent = listenCollapsed ? "🗣" : "🗣 停顿跟读…";
+        return;
+      }
       if (btn) btn.textContent = listenCollapsed ? "▶" : "▶ 播放听力";
       document.querySelector(".fr-listen-ticker")?.classList.remove("is-playing");
       document.getElementById("fr-listen-ticker-text")?.classList.add("is-paused");
+    });
+    listenAudio.addEventListener("ended", () => {
+      clearShadowPause();
+      lastShadowPausedCueIdx = -1;
     });
     listenAudio.addEventListener("timeupdate", () => {
       const curEl = document.getElementById("fr-listen-time-cur");
@@ -3261,6 +3352,29 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
           const cueEnd = Number(cue.end || 0) - transcriptOffsetSec;
           if (cueEnd > cueStart + 0.4 && listenAudio.currentTime >= cueEnd - 0.15) {
             listenAudio.currentTime = cueStart;
+            return;
+          }
+        }
+      }
+      if (beginnerMode && !loopActiveCue && !listenAudio.paused && !isShadowPausing && activeCueIndex >= 0) {
+        const ep = getActiveListeningEpisode();
+        const cues = Array.isArray(ep?.transcript) ? ep.transcript : [];
+        const cue = cues[activeCueIndex];
+        if (cue && activeCueIndex < cues.length - 1 && lastShadowPausedCueIdx !== activeCueIndex) {
+          const cueEnd = Number(cue.end || 0) - transcriptOffsetSec;
+          if (cueEnd > 0.5 && listenAudio.currentTime >= cueEnd - 0.08) {
+            lastShadowPausedCueIdx = activeCueIndex;
+            isShadowPausing = true;
+            const curRow = document.querySelector(`.fr-cue[data-fr-cue-idx="${activeCueIndex}"]`);
+            curRow?.classList.add("is-shadow-pausing");
+            listenAudio.pause();
+            shadowPauseTimer = setTimeout(() => {
+              if (!isShadowPausing) return;
+              isShadowPausing = false;
+              shadowPauseTimer = null;
+              curRow?.classList.remove("is-shadow-pausing");
+              listenAudio?.play().catch(() => {});
+            }, 1000);
             return;
           }
         }
@@ -3344,6 +3458,10 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       }
       if (e.target.closest("#btn-fr-tr-beginner")) {
         beginnerMode = !beginnerMode;
+        clearShadowPause();
+        lastShadowPausedCueIdx = -1;
+        listenSpeed = beginnerMode ? 0.85 : 1.0;
+        if (listenAudio) listenAudio.playbackRate = listenSpeed;
         try {
           localStorage.setItem(BEGINNER_MODE_KEY, beginnerMode ? "1" : "0");
         } catch {
@@ -3352,6 +3470,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
         activeCueIndex = -1;
         renderListeningCard();
         if (listenAudio) syncActiveTranscriptCue(listenAudio.currentTime, { forceScroll: true });
+        showToast(beginnerMode ? "🐣 初学者模式：已切 0.85x + 句末停顿 1s 跟读" : "已切换标准模式：1.0x 原速连播");
         return;
       }
       if (e.target.closest("#btn-fr-tr-loop")) {
@@ -3435,6 +3554,8 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       const vocabBtn = e.target.closest("[data-fr-listen-vocab-fr]");
       if (vocabBtn) {
         saveKiosqueVocabItem(vocabBtn.dataset.frListenVocabFr, vocabBtn.dataset.frListenVocabZh);
+        const ep = getActiveListeningEpisode();
+        if (ep) updateListeningVocabRow(ep, activeCueIndex);
       }
     });
   }

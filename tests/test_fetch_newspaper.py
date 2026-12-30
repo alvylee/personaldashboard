@@ -513,6 +513,29 @@ class TestFetchNewspaper(unittest.TestCase):
         # Re-joined text matches original words
         self.assertEqual(" ".join(chunks), long_sent)
 
+    def test_enrich_transcript_cues_with_vocab_filters_noise_and_attaches_per_cue(self):
+        cues = [
+            {"start": 3.0, "end": 8.0, "fr": "Les frappes américaines selon Donald lundi."},
+            {"start": 8.0, "end": 14.0, "fr": "Cette année, ils ont dérobé des logiciels de cryptomonnaies."},
+        ]
+
+        def fake_tx(txt: str, lang: str) -> str:
+            parts = txt.split("\n§§§\n")
+            mapping = {"cryptomonnaies": "加密货币"}
+            return "\n§§§\n".join(mapping.get(p, p) for p in parts)
+
+        out_cues, ep_vocab = fn.enrich_transcript_cues_with_vocab(cues, fake_tx)
+        c0_fr = [v["fr"] for v in out_cues[0].get("vocab", [])]
+        c1_fr = [v["fr"] for v in out_cues[1].get("vocab", [])]
+        self.assertIn("frappes", c0_fr)
+        self.assertNotIn("américaines", c0_fr)
+        self.assertNotIn("donald", c0_fr)
+        self.assertNotIn("lundi", c0_fr)
+        self.assertIn("dérobé", c1_fr)
+        self.assertIn("logiciels", c1_fr)
+        self.assertIn("cryptomonnaies", c1_fr)
+        self.assertGreaterEqual(len(ep_vocab), 3)
+
 
 if __name__ == "__main__":
     unittest.main()
