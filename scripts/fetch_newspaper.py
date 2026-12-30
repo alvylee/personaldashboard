@@ -1024,6 +1024,7 @@ _FR_VOCAB_SKIP = {
     "environ", "quasiment", "apres", "avant", "depuis", "contre", "entre",
     "effet", "selon", "donc", "ainsi", "alors", "parce", "quand", "comme",
     "elles", "notre", "votre", "leurs", "cette", "autres", "avoir", "etait",
+    "sommes", "etaient", "avaient", "serait", "aurait", "pouvait", "devait", "faisait",
 }
 
 
@@ -1041,9 +1042,10 @@ def extract_french_vocab(
         if len(picked) >= max_items:
             break
         pattern = rf"(?<![a-zàâçéèêëîïôûùüÿñæœ]){re.escape(term)}(?![a-zàâçéèêëîïôûùüÿñæœ])"
-        if re.search(pattern, blob):
+        norm_term = _strip_accents(term.lower())
+        if norm_term not in seen_fr and re.search(pattern, blob):
             picked.append({"fr": term, "zh": zh})
-            seen_fr.add(term)
+            seen_fr.add(norm_term)
 
     if len(picked) < max_items:
         candidates = re.findall(r"\b[a-zàâçéèêëîïôûùüÿñæœ]{6,}\b", title.lower())
@@ -2315,6 +2317,8 @@ def fetch_french_listening(
                             ep["transcript"] = prev_ep["transcript"]
                             ep["transcript_aligned"] = True
                             ep["transcript_chunk_v"] = TRANSCRIPT_CHUNK_VERSION
+                            if isinstance(prev_ep.get("vocab"), list) and prev_ep["vocab"]:
+                                ep["vocab"] = prev_ep["vocab"]
                             continue
                         if not ep.get("page_url"):
                             continue

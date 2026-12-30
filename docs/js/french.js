@@ -2944,12 +2944,14 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     let items = [];
     const seen = new Set();
 
+    const TRIVIAL_VOCAB = new Set(["sommes", "etaient", "avaient", "serait", "aurait", "pouvait", "devait", "faisait", "americaines", "americains", "americain", "americaine"]);
     const addUnique = (arr, limit) => {
       for (const v of arr || []) {
         if (items.length >= limit) break;
         const k = String(v?.fr || "").toLowerCase();
-        if (!k || seen.has(k) || !v?.zh) continue;
-        seen.add(k);
+        const norm = k.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (!k || seen.has(norm) || TRIVIAL_VOCAB.has(norm) || !v?.zh) continue;
+        seen.add(norm);
         items.push(v);
       }
     };
@@ -2963,6 +2965,12 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
     if (!items.length) {
       label = "📖 本期核心词";
       addUnique(ep?.vocab, 10);
+      if (items.length < 10 && hasPerCue) {
+        for (const c of cues) {
+          if (items.length >= 10) break;
+          addUnique(c?.vocab, 10);
+        }
+      }
     }
     if (!items.length) return "";
 
@@ -3114,7 +3122,9 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       // ignore
     }
     kiosqueVocab = list;
-    render();
+    const activeEp = getActiveListeningEpisode();
+    if (activeEp) updateListeningVocabRow(activeEp, activeCueIndex);
+    renderNotesView(aggregateFrenchNotes(state.notes, kiosqueVocab));
     showToast(`⭐ 已收藏生词：${cleanFr} — ${cleanZh}`);
     return true;
   }
@@ -3512,7 +3522,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
         }
         listenAudio.currentTime = startSec;
         listenAudio.play().catch(() => {});
-        syncActiveTranscriptCue(startSec);
+        syncActiveTranscriptCue(startSec, { forceScroll: true });
         return;
       }
       const filterBtn = e.target.closest("[data-fr-listen-filter]");
