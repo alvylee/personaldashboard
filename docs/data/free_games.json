@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-30T06:16:11+08:00",
+  "generated_at": "2026-12-30T14:51:02+08:00",
   "is_seed": false,
   "counts": {
-    "active": 38,
+    "active": 37,
     "upcoming": 1,
-    "total": 39
+    "total": 38
   },
   "sources": [
     {
@@ -18,7 +18,7 @@
       "id": "gamerpower",
       "name": "GamerPower",
       "status": "ok",
-      "count": 35,
+      "count": 34,
       "error": ""
     },
     {
@@ -30,20 +30,6 @@
     }
   ],
   "items": [
-    {
-      "id": "99d0f3dd0e4d",
-      "title": "The Seven Enchantments",
-      "platform": "epic",
-      "platform_label": "Epic Games",
-      "status": "active",
-      "original_price": "$9.99",
-      "url": "https://www.gamerpower.com/open/the-seven-enchantments-epic-games-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/6b2ee6f83ade8.jpg",
-      "description": "Explore a cursed village today! The Seven Enchantments is free on the Epic Games Store through a special developer giveaway. The Seven Enchantments is a first-person folk horror adventure from Revolt Entertainment.",
-      "start_at": "2026-12-26T01:02:30+08:00",
-      "end_at": "2026-12-30T07:59:00+08:00",
-      "source": "GamerPower"
-    },
     {
       "id": "bca7194164ca",
       "title": "The Survivalists",
