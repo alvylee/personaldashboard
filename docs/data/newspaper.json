@@ -1,6 +1,6 @@
 {
   "is_sample": false,
-  "generated_at": "2026-12-30T15:08:42+08:00",
+  "generated_at": "2026-12-30T15:14:33+08:00",
   "editions": [
     {
       "id": "2026-12-30-evening",
@@ -8,7 +8,7 @@
       "vol": "VOL. I · NO. 004",
       "date_en": "WEDNESDAY, DECEMBER 30, 2026",
       "date_zh": "2026年12月30日 星期三 · 晚报",
-      "edition_time": "15:08 CST",
+      "edition_time": "15:14 CST",
       "outlet_count": 41,
       "briefing": [
         {
@@ -32,7 +32,7 @@
         "section": "world",
         "region": "US",
         "source": "New York Times",
-        "published_label": "1h ago",
+        "published_label": "2h ago",
         "lang": "en",
         "title": "Cuba Updates: Nations Spar at U.N. Meeting Over U.S. Attack on Havana",
         "title_zh": "古巴最新动态：各国在联合国会议上就美国袭击哈瓦那问题发生争执",
@@ -118,19 +118,19 @@
           "image_caption_zh": "配图：France 24"
         },
         {
-          "id": "np-c85e93643bbb",
+          "id": "np-b432329c3eb2",
           "section": "world",
           "region": "SG",
           "source": "CNA",
-          "published_label": "4h ago",
+          "published_label": "1h ago",
           "lang": "en",
-          "title": "Two Arizona Air National Guard fighter jets collide on Tucson tarmac",
-          "title_zh": "两架亚利桑那州空军国民警卫队战斗机在图森停机坪上相撞",
-          "summary": "",
-          "summary_zh": "",
-          "url": "https://www.channelnewsasia.com/world/two-arizona-air-national-guard-fighter-jets-collide-tucson-tarmac-6742146",
+          "title": "China blames Taiwan for betraying its own interests over US chip Bill",
+          "title_zh": "中国指责台湾在美国芯片问题上背叛了自己的利益",
+          "summary": "China said that the US' export controls on advanced AI chips will also hit Taiwan's chip supply chain.",
+          "summary_zh": "中国表示，美国对先进人工智能芯片的出口管制也将打击台湾的芯片供应链。",
+          "url": "https://www.channelnewsasia.com/east-asia/china-blames-taiwan-over-us-semiconductor-chip-bill-6742456",
           "kicker": "WORLD · LEAD DISPATCH",
-          "image_url": "https://dam.mediacorp.sg/image/upload/s--wNba1dtA--/c_crop,h_843,w_1500,x_0,y_1/fl_relative,g_south_east,l_one-cms:core:watermark:ap_data-1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/30/ap26363839890224.jpg?itok=1-o-9o99",
+          "image_url": "https://dam.mediacorp.sg/image/upload/s--e4bLR9GA--/c_crop,h_449,w_799,x_1,y_42/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-30T042935Z_1_LYNXMPEMBT045_RTROPTP_3_USA-TRUMP-TAIWAN.JPG?itok=CFs1Pd5U",
           "image_caption_en": "Photo: CNA",
           "image_caption_zh": "配图：CNA"
         }
@@ -153,6 +153,22 @@
           "image_caption_zh": "配图：RFI 中文"
         },
         {
+          "id": "np-c85e93643bbb",
+          "section": "world",
+          "region": "SG",
+          "source": "CNA",
+          "published_label": "4h ago",
+          "lang": "en",
+          "title": "Two Arizona Air National Guard fighter jets collide on Tucson tarmac",
+          "title_zh": "两架亚利桑那州空军国民警卫队战斗机在图森停机坪上相撞",
+          "summary": "",
+          "summary_zh": "",
+          "url": "https://www.channelnewsasia.com/world/two-arizona-air-national-guard-fighter-jets-collide-tucson-tarmac-6742146",
+          "image_url": "https://dam.mediacorp.sg/image/upload/s--wNba1dtA--/c_crop,h_843,w_1500,x_0,y_1/fl_relative,g_south_east,l_one-cms:core:watermark:ap_data-1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/30/ap26363839890224.jpg?itok=1-o-9o99",
+          "image_caption_en": "Photo: CNA",
+          "image_caption_zh": "配图：CNA"
+        },
+        {
           "id": "np-2a946555e8a7",
           "section": "world",
           "region": "UK",
@@ -167,22 +183,6 @@
           "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/47a5/live/194ac520-03d3-11f2-9789-d34d7df2383c.jpg",
           "image_caption_en": "Photo: BBC World",
           "image_caption_zh": "配图：BBC World"
-        },
-        {
-          "id": "np-b432329c3eb2",
-          "section": "world",
-          "region": "SG",
-          "source": "CNA",
-          "published_label": "55m ago",
-          "lang": "en",
-          "title": "China blames Taiwan for betraying its own interests over US chip Bill",
-          "title_zh": "中国指责台湾在美国芯片问题上背叛了自己的利益",
-          "summary": "China said that the US' export controls on advanced AI chips will also hit Taiwan's chip supply chain.",
-          "summary_zh": "中国表示，美国对先进人工智能芯片的出口管制也将打击台湾的芯片供应链。",
-          "url": "https://www.channelnewsasia.com/east-asia/china-blames-taiwan-over-us-semiconductor-chip-bill-6742456",
-          "image_url": "https://dam.mediacorp.sg/image/upload/s--e4bLR9GA--/c_crop,h_449,w_799,x_1,y_42/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-30T042935Z_1_LYNXMPEMBT045_RTROPTP_3_USA-TRUMP-TAIWAN.JPG?itok=CFs1Pd5U",
-          "image_caption_en": "Photo: CNA",
-          "image_caption_zh": "配图：CNA"
         },
         {
           "id": "np-a28b93da2a6e",
@@ -205,7 +205,7 @@
           "section": "europe",
           "region": "FR",
           "source": "France 24",
-          "published_label": "8m ago",
+          "published_label": "14m ago",
           "lang": "en",
           "title": "PSG ready to make a move for Juventus' Turkish prodigy Kenan Yildiz",
           "title_zh": "巴黎圣日耳曼准备引进尤文图斯的土耳其神童凯南·耶尔迪兹",
@@ -256,7 +256,7 @@
           "section": "culture",
           "region": "US",
           "source": "NYT Arts",
-          "published_label": "2h ago",
+          "published_label": "3h ago",
           "lang": "en",
           "title": "Jean Rondeau Is Mapping His Own Path on the Harpsichord",
           "title_zh": "让·朗多 (Jean Rondeau) 正在探索自己的羽管键琴之路",
@@ -314,22 +314,6 @@
             ]
           },
           {
-            "id": "np-cb4fcad63eb3",
-            "section": "china",
-            "region": "FR",
-            "source": "RFI 中国",
-            "published_label": "9h ago",
-            "lang": "zh",
-            "title": "中国2026年航天发射99次创纪录 可重复使用火箭技术缩小与美国差距",
-            "title_zh": "中国2026年航天发射99次创纪录 可重复使用火箭技术缩小与美国差距",
-            "summary": "中国2026年共实施99次航天发射，创历史新高，其中商业航天发射占三分之二。中国商业航天企业蓝箭航天今年8月成功回收朱雀三号运载火箭第一级，进一步缩小了中美在可重复使用火箭技术领域的差距。",
-            "summary_zh": "中国2026年共实施99次航天发射，创历史新高，其中商业航天发射占三分之二。中国商业航天企业蓝箭航天今年8月成功回收朱雀三号运载火箭第一级，进一步缩小了中美在可重复使用火箭技术领域的差距。",
-            "url": "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261229-%E4%B8%AD%E5%9B%BD2026%E5%B9%B4%E8%88%AA%E5%A4%A9%E5%8F%91%E5%B0%8499%E6%AC%A1%E5%88%9B%E7%BA%AA%E5%BD%95-%E5%8F%AF%E9%87%8D%E5%A4%8D%E4%BD%BF%E7%94%A8%E7%81%AB%E7%AE%AD%E6%8A%80%E6%9C%AF%E7%BC%A9%E5%B0%8F%E4%B8%8E%E7%BE%8E%E5%9B%BD%E5%B7%AE%E8%B7%9D",
-            "image_url": "https://s.rfi.fr/media/display/852c49c0-03cf-11f2-9e98-59ec80bf33d0/w:1024/p:16x9/images-340.jpg",
-            "image_caption_en": "Photo: RFI 中国",
-            "image_caption_zh": "配图：RFI 中国"
-          },
-          {
             "id": "np-35f7e740bb4e",
             "section": "china",
             "region": "US",
@@ -366,6 +350,22 @@
             "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/200f/live/e2ddc060-0241-11f2-8b00-e3013bf1b2ff.jpg",
             "image_caption_en": "Photo: BBC China",
             "image_caption_zh": "配图：BBC China"
+          },
+          {
+            "id": "np-18eb4eab459b",
+            "section": "china",
+            "region": "FR",
+            "source": "RFI 中国",
+            "published_label": "9h ago",
+            "lang": "zh",
+            "title": "中国一夜买入逾70万吨美国大豆 距2500万吨采购承诺目标更进一步",
+            "title_zh": "中国一夜买入逾70万吨美国大豆 距2500万吨采购承诺目标更进一步",
+            "summary": "中国买家一夜之间向美国采购逾70万公吨黄豆，这是美国总统特朗普（Donald Trump）与中国国家主席习近平本月稍早会面后，中国首次大规模采购美国黄豆，也使北京进一步接近履行2500万公吨的年度采购承诺。",
+            "summary_zh": "中国买家一夜之间向美国采购逾70万公吨黄豆，这是美国总统特朗普（Donald Trump）与中国国家主席习近平本月稍早会面后，中国首次大规模采购美国黄豆，也使北京进一步接近履行2500万公吨的年度采购承诺。",
+            "url": "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261229-%E4%B8%AD%E5%9B%BD%E4%B8%80%E5%A4%9C%E4%B9%B0%E5%85%A5%E9%80%BE70%E4%B8%87%E5%90%A8%E7%BE%8E%E5%9B%BD%E5%A4%A7%E8%B1%86-%E8%B7%9D2500%E4%B8%87%E5%90%A8%E9%87%87%E8%B4%AD%E6%89%BF%E8%AF%BA%E7%9B%AE%E6%A0%87%E6%9B%B4%E8%BF%9B%E4%B8%80%E6%AD%A5",
+            "image_url": "https://s.rfi.fr/media/display/b7ac7d0e-1271-11ea-aeea-005056a99247/w:1024/p:16x9/960x614_no-caption.jpg",
+            "image_caption_en": "Photo: RFI 中国",
+            "image_caption_zh": "配图：RFI 中国"
           },
           {
             "id": "np-b2a0e72a052d",
@@ -418,7 +418,7 @@
             "section": "asia",
             "region": "APAC",
             "source": "BBC 中文",
-            "published_label": "14m ago",
+            "published_label": "20m ago",
             "lang": "zh",
             "title": "教宗良十四世迎來華北鬆獅犬進駐梵蒂岡",
             "title_zh": "教宗良十四世迎来华北鬆獅犬进駐梵蒂岡",
@@ -464,7 +464,7 @@
             "section": "europe",
             "region": "FR",
             "source": "France 24",
-            "published_label": "4h ago",
+            "published_label": "5h ago",
             "lang": "en",
             "title": "Opponents of Congo president released from 20-year prison sentence",
             "title_zh": "刚果总统反对者被判20年徒刑获释",
@@ -492,20 +492,20 @@
             "image_caption_zh": "配图：BBC Europe"
           },
           {
-            "id": "np-0eafd08ced22",
+            "id": "np-9bc2b6cd88ed",
             "section": "europe",
-            "region": "FR",
-            "source": "France 24",
-            "published_label": "9h ago",
+            "region": "EU",
+            "source": "Euronews",
+            "published_label": "6m ago",
             "lang": "en",
-            "title": "Trump plans to ban money transfers from the US to Somalia",
-            "title_zh": "特朗普计划禁止从美国向索马里汇款",
-            "summary": "First, Somalia urges the US Trump administration to roll back plans to stop Somalis living in the United States from sending money back home to support their families. Then, the families of the victims of a stampede at the Yaoundé Military Stadium on December 26, which left at least 21 people dead and about 30 injured during a canceled concert by French-Congolese artist Tiakola, are still in shock. And, urban crime typically surges during the end-of-year holiday season in Madagascar. To tackle this seasonal crime wave, police launched a major security operation in the capital two months ago.",
-            "summary_zh": "首先，索马里敦促美国特朗普政府取消阻止居住在美国的索马里人汇款回家养家糊口的计划。 12 月 26 日，法裔刚果艺术家蒂亚科拉 (Tiakola) 取消演唱会，雅温得军事体育场发生踩踏事件，造成至少 21 人死亡、约 30 人受伤，受害者家属仍处于震惊之中。而且，马达加斯加的城市犯罪通常会在年底假期期间激增。为了应对这一季节性犯罪浪潮，警方两个月前在首都发起了一项重大安全行动。",
-            "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20261229-trump-plans-to-ban-money-transfers-from-the-us-to-somalia",
-            "image_url": "https://s.france24.com/media/display/b9e507a0-03cb-11f2-acfa-59ec80bf33d0/w:1024/p:16x9/DL00006236-VOD-00023727-01.jpg",
-            "image_caption_en": "Photo: France 24",
-            "image_caption_zh": "配图：France 24"
+            "title": "Lithuania’s China reset risks coming at Taiwan’s expense",
+            "title_zh": "立陶宛的中国以台湾为代价重新设置风险",
+            "summary": "As Vilnius prepares to take over the EU Council presidency, its efforts to repair ties with Beijing are raising questions about how much it is willing to concede — and what it stands to lose.",
+            "summary_zh": "随着维尔纽斯准备接任欧盟理事会主席国，它修复与北京关系的努力引发了人们的疑问：它愿意做出多少让步，以及它会失去什么。",
+            "url": "https://www.euronews.com/2026/12/30/lithuanias-china-reset-risks-coming-at-taiwans-expense",
+            "image_url": "https://images.euronews.com/articles/stories/10/05/20/91/1200x675_cmsv2_f15780ab-5e20-5575-a4d1-3712b0df6ffb-10052091.jpg",
+            "image_caption_en": "Photo: Euronews",
+            "image_caption_zh": "配图：Euronews"
           }
         ],
         "americas": [
@@ -513,7 +513,7 @@
             "id": "np-24139dbe0cd6",
             "section": "americas",
             "region": "CA",
-            "source": "CBC News",
+            "source": "CBC Canada",
             "published_label": "11h ago",
             "lang": "en",
             "title": "Nurse dies following stabbing at Ottawa mental health centre, police say",
@@ -522,8 +522,8 @@
             "summary_zh": "据渥太华警方称，周二下午，皇家渥太华心理健康中心发生刺伤事件，一名妇女死亡。警方表示，他们于中午 12 点 45 分左右被叫到该设施。周二，有报道称发生了刺伤事件。到达后，警方发现一名妇女因利器受伤。",
             "url": "https://www.cbc.ca/news/canada/ottawa/nurse-hospital-police-9.7476586?cmp=rss",
             "image_url": "https://i.cbc.ca/ais/95abf78d-3445-4c16-b629-8fa308069c43,1798582449433/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C756%2C4032%2C2268%29%3B",
-            "image_caption_en": "Photo: CBC News — Police cars and police tape at the Royal Ottawa Hospital in Ottawa.",
-            "image_caption_zh": "配图：CBC News",
+            "image_caption_en": "Photo: CBC Canada — Police cars and police tape at the Royal Ottawa Hospital in Ottawa.",
+            "image_caption_zh": "配图：CBC Canada",
             "paragraphs": [
               "Nurse dies following stabbing at Royal Ottawa, police say",
               "A woman has died following a stabbing at the Royal Ottawa Mental Health Centre on Tuesday afternoon, according to Ottawa Police.",
@@ -538,20 +538,20 @@
             ]
           },
           {
-            "id": "np-6f1bd9cea7d6",
+            "id": "np-e2a3ecc29b15",
             "section": "americas",
             "region": "CA",
-            "source": "CBC Canada",
-            "published_label": "7h ago",
+            "source": "CBC News",
+            "published_label": "8h ago",
             "lang": "en",
-            "title": "Police presence increases in northern Alberta as RCMP continue search for shooting suspect",
-            "title_zh": "随着加拿大皇家骑警继续搜寻枪击嫌疑人，艾伯塔省北部警力增加",
-            "summary": "More police resources have been deployed to High Prairie, Alta., and the surrounding region as a manhunt continues to try to find a 21-year-old man suspected in two separate shootings in the area within the last seven days.",
-            "summary_zh": "更多警察资源已部署到阿尔伯塔州海普雷里及周边地区，继续搜捕一名涉嫌在过去 7 天内在该地区发生两起枪击事件的 21 岁男子。",
-            "url": "https://www.cbc.ca/news/canada/edmonton/high-prairie-alberta-shootings-manhunt-suspect-9.7476773?cmp=rss",
-            "image_url": "https://i.cbc.ca/ais/cfa8da70-640e-4060-9592-7dad8adbe015,1798588174324/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C132%2C384%2C216%29%3B",
-            "image_caption_en": "Photo: CBC Canada — A mugshot of a man. He has dark hair and facial hair and is wearing a white T-shirt.",
-            "image_caption_zh": "配图：CBC Canada"
+            "title": "3rd spacewalk's the charm: Astronauts complete cooling pump repairs on ISS, but face tricky re-entry",
+            "title_zh": "第三次太空行走的魅力：宇航员在国际空间站完成冷却泵维修，但重返大气层面临棘手问题",
+            "summary": "Canadian astronaut Joshua Kutryk and NASA astronaut Anil Menon have finished the last of three trips into space needed to replace a key cooling pump on the International Space Station (ISS), in an eventful final spacewalk on Tuesday that ended with Menon briefly struggling to close the airlock hatch behind him.",
+            "summary_zh": "加拿大宇航员约书亚·库特里克 (Joshua Kutryk) 和美国宇航局宇航员阿尼尔·梅农 (Anil Menon) 完成了三次太空旅行中的最后一次，以更换国际空间站 (ISS) 的关键冷却泵。周二，他们进行了最后一次太空行走，最终梅农短暂地努力关闭身后的气闸舱门。",
+            "url": "https://www.cbc.ca/news/science/spacewalk-cooling-pump-replacement-airlock-9.7475754?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/64908715-9d09-411b-9c56-af793274cfe3,1798574567047/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C0%2C1905%2C1071%29%3B",
+            "image_caption_en": "Photo: CBC News — A person in a space suit drifts on the outside of a space station, next to a large, cylindrical metal section, with the blue curve of the E…",
+            "image_caption_zh": "配图：CBC News"
           },
           {
             "id": "np-4ffc96e95556",
@@ -739,7 +739,7 @@
           "section": "french",
           "region": "FR",
           "source": "Le Figaro",
-          "published_label": "just now",
+          "published_label": "9m ago",
           "lang": "fr",
           "title": "Les sites de l’Assemblée nationale et des élections législatives à leur tour piratés",
           "title_zh": "国民议会和立法选举网站相继遭到黑客攻击",
@@ -797,13 +797,13 @@
           ]
         },
         {
-          "id": "np-ba912106cd9f",
+          "id": "np-5cd0b7cf5ecf",
           "section": "french",
           "region": "FR",
           "source": "Le Monde",
           "published_label": "8h ago",
           "lang": "fr",
-          "title": "Google victime d’un vol de secrets de fabrication de ses modèles d’IA Gemini 4",
+          "title": "Google victime du vol de secrets de fabrication de ses modèles d’IA Gemini 4",
           "title_zh": "谷歌成为 Gemini 4 人工智能模型制造机密被盗的受害者",
           "summary": "Le groupe travaille avec le FBI pour identifier l’auteur du vol, qui a exploité « une vulnérabilité impliquant un identifiant d’employé » pour s’introduire dans un espace en ligne isolé, réservé aux tests.",
           "summary_zh": "该组织正在与联邦调查局合作，查明肇事者的身份，该人利用“员工身份漏洞”闯入了一个僻静的在线测试空间。",
@@ -3379,44 +3379,16 @@
       "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261229-frappes-am%C3%A9ricaines-sur-cuba-des-opposants-cubains-arr%C3%AAt%C3%A9s-cryptomonnaies-la-cor%C3%A9e-du-nord-a-vol%C3%A9-7-milliards-de-dollars-kenya-un-artiste-peint-pendant-250-heures?PcNCvtcnHj",
       "vocab": [
         {
-          "fr": "sécurité",
-          "zh": "安全"
-        },
-        {
           "fr": "frappes",
           "zh": "打击 / 袭击"
-        },
-        {
-          "fr": "politique",
-          "zh": "政治 / 政策"
         },
         {
           "fr": "opposants",
           "zh": "反对派人士"
         },
         {
-          "fr": "régime",
-          "zh": "政权 / 制度"
-        },
-        {
-          "fr": "témoignage",
-          "zh": "证词 / 亲历讲述"
-        },
-        {
-          "fr": "intelligence artificielle",
-          "zh": "人工智能"
-        },
-        {
-          "fr": "pirates",
-          "zh": "黑客 / 窃取者"
-        },
-        {
-          "fr": "logiciels",
-          "zh": "软件"
-        },
-        {
-          "fr": "améliorer",
-          "zh": "改善 / 提升"
+          "fr": "arrêtés",
+          "zh": "被捕"
         }
       ],
       "transcript": [
@@ -6119,44 +6091,16 @@
       "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261228-cuba-donald-trump-se-dit-pr%C3%AAt-%C3%A0-aller-jusqu-au-bout-cameroun-enqu%C3%AAte-ouverte-apr%C3%A8s-21-morts-au-concert-de-tiakola-climat-de-nouvelles-couleurs-sur-les-cartes-m%C3%A9t%C3%A9o?PcNCvtcnHj",
       "vocab": [
         {
-          "fr": "bombardement",
-          "zh": "轰炸"
+          "fr": "enquête",
+          "zh": "调查"
         },
         {
-          "fr": "président",
-          "zh": "总统"
+          "fr": "climat",
+          "zh": "气候"
         },
         {
-          "fr": "gouvernement",
-          "zh": "政府"
-        },
-        {
-          "fr": "prétexte",
-          "zh": "借口"
-        },
-        {
-          "fr": "réchauffement",
-          "zh": "变暖"
-        },
-        {
-          "fr": "conférence",
-          "zh": "会议 / 发布会"
-        },
-        {
-          "fr": "annoncer",
-          "zh": "宣布"
-        },
-        {
-          "fr": "régime",
-          "zh": "政权 / 制度"
-        },
-        {
-          "fr": "frappes",
-          "zh": "打击 / 袭击"
-        },
-        {
-          "fr": "chantier",
-          "zh": "工地 / 船厂"
+          "fr": "cameroun",
+          "zh": "喀麦隆"
         }
       ],
       "transcript": [
@@ -8913,44 +8857,16 @@
       "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261225-rdc-inondations-meurtri%C3%A8res-%C3%A0-kinshasa-russie-ukraine-la-tr%C3%AAve-peut-elle-durer-france-les-candidats-souhaitent-no%C3%ABl?PcNCvtcnHj",
       "vocab": [
         {
+          "fr": "trêve",
+          "zh": "休战 / 停火"
+        },
+        {
           "fr": "inondations",
           "zh": "洪水"
         },
         {
-          "fr": "victimes",
-          "zh": "受害者们"
-        },
-        {
-          "fr": "accord",
-          "zh": "协议"
-        },
-        {
-          "fr": "retour",
-          "zh": "回归 / 返回"
-        },
-        {
-          "fr": "ministre",
-          "zh": "部长"
-        },
-        {
-          "fr": "campagne",
-          "zh": "竞选 / 行动"
-        },
-        {
-          "fr": "autorités",
-          "zh": "当局"
-        },
-        {
-          "fr": "bilan",
-          "zh": "统计 / 伤亡结果"
-        },
-        {
-          "fr": "témoignage",
-          "zh": "证词 / 亲历讲述"
-        },
-        {
-          "fr": "paix",
-          "zh": "和平"
+          "fr": "inondations",
+          "zh": "洪水"
         }
       ],
       "transcript": [
@@ -11775,44 +11691,16 @@
       "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261224-cisjordanie-no%C3%ABl-%C3%A0-bethl%C3%A9em-pause-dans-la-guerre-entre-la-russie-et-l-ukraine-france-ne-pas-oublier-christophe-gleizes?PcNCvtcnHj",
       "vocab": [
         {
-          "fr": "cessez-le-feu",
-          "zh": "停火"
+          "fr": "cisjordanie",
+          "zh": "约旦河西岸"
         },
         {
-          "fr": "élections",
-          "zh": "选举"
+          "fr": "bethléem",
+          "zh": "伯利恒"
         },
         {
-          "fr": "témoignage",
-          "zh": "证词 / 亲历讲述"
-        },
-        {
-          "fr": "trêve",
-          "zh": "休战 / 停火"
-        },
-        {
-          "fr": "conflit",
-          "zh": "冲突"
-        },
-        {
-          "fr": "président",
-          "zh": "总统"
-        },
-        {
-          "fr": "expliquer",
-          "zh": "解释"
-        },
-        {
-          "fr": "accord",
-          "zh": "协议"
-        },
-        {
-          "fr": "économique",
-          "zh": "经济的"
-        },
-        {
-          "fr": "économie",
-          "zh": "经济"
+          "fr": "guerre",
+          "zh": "战争"
         }
       ],
       "transcript": [
@@ -14615,40 +14503,12 @@
           "zh": "选举"
         },
         {
-          "fr": "inondations",
-          "zh": "洪水"
+          "fr": "menace",
+          "zh": "威胁"
         },
         {
-          "fr": "gouvernement",
-          "zh": "政府"
-        },
-        {
-          "fr": "décision",
-          "zh": "决定"
-        },
-        {
-          "fr": "ministre",
-          "zh": "部长"
-        },
-        {
-          "fr": "campagne",
-          "zh": "竞选 / 行动"
-        },
-        {
-          "fr": "électeurs",
-          "zh": "选民"
-        },
-        {
-          "fr": "réalisé",
-          "zh": "完成 / 实现"
-        },
-        {
-          "fr": "frappes",
-          "zh": "打击 / 袭击"
-        },
-        {
-          "fr": "trêve",
-          "zh": "休战 / 停火"
+          "fr": "présidentielle",
+          "zh": "总统"
         }
       ],
       "transcript": [
