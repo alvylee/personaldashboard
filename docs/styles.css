@@ -6626,3 +6626,36 @@ pre,
     padding: 10px;
   }
 }
+
+/* ---------- French Listening Beginner Mode (v62) ---------- */
+#fr-transcript-body.is-beginner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+}
+
+#fr-transcript-body.is-beginner .fr-cue {
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--border) 62%, transparent);
+  border-left: 3px solid transparent;
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+#fr-transcript-body.is-beginner .fr-cue.is-active {
+  background: var(--primary-soft);
+  border-color: color-mix(in srgb, var(--primary) 34%, var(--border));
+  border-left-color: var(--primary);
+}
+
+#fr-transcript-body.is-beginner .fr-cue-fr {
+  font-size: 0.98rem;
+  line-height: 1.56;
+}
+
+#fr-transcript-body.is-beginner .fr-cue-zh {
+  margin-top: 4px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}

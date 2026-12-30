@@ -2883,6 +2883,15 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
   let activeCueIndex = -1;
   let userScrollPauseUntil = 0;
   const LISTEN_COLLAPSED_KEY = "daily_hub_fr_listen_collapsed_v1";
+  const BEGINNER_MODE_KEY = "daily_hub_fr_beginner_v1";
+  let beginnerMode = (() => {
+    try {
+      return localStorage.getItem(BEGINNER_MODE_KEY) !== "0";
+    } catch {
+      return true;
+    }
+  })();
+  let loopActiveCue = false;
   let listenCollapsed = (() => {
     try {
       return localStorage.getItem(LISTEN_COLLAPSED_KEY) === "1";
@@ -3096,7 +3105,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       const offsetLabel = transcriptOffsetSec === 0 ? "" : `<span class="fr-tr-offset-badge">${transcriptOffsetSec > 0 ? `+${transcriptOffsetSec}s` : `${transcriptOffsetSec}s`}</span>`;
       const cuesListHtml = transcriptMode === "hidden"
         ? `<div class="muted-text fr-tr-hidden-note">已开启盲听模式，点击上方「仅法语」或「双语」展开实时文本。</div>`
-        : `<div id="fr-transcript-body" class="fr-transcript-body">${cues.map((c, idx) => {
+        : `<div id="fr-transcript-body" class="fr-transcript-body ${beginnerMode ? "is-beginner" : ""}">${cues.map((c, idx) => {
             const showZh = transcriptMode === "bilingual" || revealedZhIndices.has(idx);
             const isAct = idx === activeCueIndex;
             const peekBtn = transcriptMode === "fr" && c.zh
@@ -3130,6 +3139,8 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
                 <button type="button" class="chip ${transcriptMode === "hidden" ? "active" : ""}" data-fr-tr-mode="hidden">盲听</button>
               </div>
               <div class="fr-tr-util-btns">
+                <button type="button" class="btn btn-ghost btn-sm ${beginnerMode ? "is-on" : ""}" id="btn-fr-tr-beginner" title="初学者模式：更宽松的短句换行与大号字距，便于跟读定位">🐣 初学者</button>
+                <button type="button" class="btn btn-ghost btn-sm ${loopActiveCue ? "is-on" : ""}" id="btn-fr-tr-loop" title="单句循环复读当前短句">🔁 复读</button>
                 <button type="button" class="btn btn-ghost btn-sm" data-fr-tr-offset="-3" title="字幕提前 3 秒">-3s</button>
                 ${offsetLabel}
                 <button type="button" class="btn btn-ghost btn-sm" data-fr-tr-offset="3" title="字幕延后 3 秒">+3s</button>
@@ -3242,6 +3253,18 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
       if (seekEl && Number.isFinite(listenAudio.duration) && listenAudio.duration > 0) {
         seekEl.value = String((listenAudio.currentTime / listenAudio.duration) * 100);
       }
+      if (loopActiveCue && !listenAudio.paused && activeCueIndex >= 0) {
+        const ep = getActiveListeningEpisode();
+        const cue = ep?.transcript?.[activeCueIndex];
+        if (cue) {
+          const cueStart = Math.max(0, Number(cue.start || 0) - transcriptOffsetSec);
+          const cueEnd = Number(cue.end || 0) - transcriptOffsetSec;
+          if (cueEnd > cueStart + 0.4 && listenAudio.currentTime >= cueEnd - 0.15) {
+            listenAudio.currentTime = cueStart;
+            return;
+          }
+        }
+      }
       syncActiveTranscriptCue(listenAudio.currentTime);
     });
 
@@ -3319,6 +3342,24 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
         if (listenAudio) syncActiveTranscriptCue(listenAudio.currentTime);
         return;
       }
+      if (e.target.closest("#btn-fr-tr-beginner")) {
+        beginnerMode = !beginnerMode;
+        try {
+          localStorage.setItem(BEGINNER_MODE_KEY, beginnerMode ? "1" : "0");
+        } catch {
+          // ignore
+        }
+        activeCueIndex = -1;
+        renderListeningCard();
+        if (listenAudio) syncActiveTranscriptCue(listenAudio.currentTime, { forceScroll: true });
+        return;
+      }
+      if (e.target.closest("#btn-fr-tr-loop")) {
+        loopActiveCue = !loopActiveCue;
+        if (loopActiveCue) showToast("🔁 已开启单句循环复读，点击其他句子可切换");
+        renderListeningCard();
+        return;
+      }
       if (e.target.closest("#btn-fr-tr-follow")) {
         autoFollowTranscript = !autoFollowTranscript;
         renderListeningCard();
@@ -3350,6 +3391,7 @@ export function createFrenchModule({ showToast, onOpenSettings }) {
         activeListenId = epBtn.dataset.frListenEp;
         activeCueIndex = -1;
         transcriptOffsetSec = 0;
+        loopActiveCue = false;
         revealedZhIndices.clear();
         const ep = listeningEpisodes.find((x) => x.id === activeListenId);
         if (ep && listenAudio) {

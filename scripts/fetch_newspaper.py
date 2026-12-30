@@ -1711,8 +1711,85 @@ def _parse_duration_to_seconds(raw_dur: str, default: float = 600.0) -> float:
     return default
 
 
+TRANSCRIPT_CHUNK_VERSION = 2
+
+
+def split_french_beginner_clauses(
+    text: str,
+    max_chars: int = 92,
+    min_chars: int = 24,
+) -> list[str]:
+    """Split long French sentences into natural short breath-group clauses."""
+    raw = _WS_RE.sub(" ", str(text or "")).strip()
+    if not raw:
+        return []
+    sents = [s.strip() for s in re.split(r"(?<=[.!?…])\s+", raw) if s.strip()]
+    out: list[str] = []
+
+    def split_long_unpunctuated(clause: str) -> list[str]:
+        if len(clause) <= max_chars + 25:
+            return [clause]
+        parts = [
+            p.strip()
+            for p in re.split(
+                r"\s+(?=(?:et|mais|ou|car|qui|que|qu'|où|pour|dans|avec|selon|après|avant|pendant|malgré|parce|alors|tandis)\b)",
+                clause,
+                flags=re.IGNORECASE,
+            )
+            if p.strip()
+        ]
+        if len(parts) < 2:
+            return [clause]
+        mid = len(clause) / 2.0
+        best_idx = 1
+        acc = len(parts[0])
+        best_diff = abs(acc - mid)
+        for idx in range(1, len(parts)):
+            if abs(acc - mid) <= best_diff:
+                best_diff = abs(acc - mid)
+                best_idx = idx
+            acc += 1 + len(parts[idx])
+        left = " ".join(parts[:best_idx]).strip()
+        right = " ".join(parts[best_idx:]).strip()
+        if len(left) < min_chars or len(right) < min_chars:
+            return [clause]
+        return [left, right]
+
+    for sent in sents:
+        if len(sent) <= max_chars:
+            out.append(sent)
+            continue
+        subs = [p.strip() for p in re.split(r"(?<=[,;:])\s+|\s+(?=[—–]\s)", sent) if p.strip()]
+        packed: list[str] = []
+        buf = ""
+        for sub in subs:
+            if not buf:
+                buf = sub
+            elif len(buf) + 1 + len(sub) <= max_chars:
+                buf = f"{buf} {sub}"
+            else:
+                packed.append(buf)
+                buf = sub
+        if buf:
+            packed.append(buf)
+
+        # Avoid dangling tiny trailing fragments (< min_chars)
+        merged: list[str] = []
+        for chunk in packed:
+            if merged and len(chunk) < min_chars and len(merged[-1]) + 1 + len(chunk) <= max_chars + 32:
+                merged[-1] = f"{merged[-1]} {chunk}"
+            elif merged and len(merged[-1]) < min_chars and len(merged[-1]) + 1 + len(chunk) <= max_chars + 32:
+                merged[-1] = f"{merged[-1]} {chunk}"
+            else:
+                merged.append(chunk)
+
+        for chunk in merged:
+            out.extend(split_long_unpunctuated(chunk))
+    return out
+
+
 def extract_rfi_transcript_paragraphs(html_text: str) -> list[str]:
-    """Extract verbatim French transcript paragraphs from RFI's public episode page."""
+    """Extract verbatim French transcript from RFI's public page as beginner-friendly short clauses."""
     if not html_text:
         return []
     m = re.search(
@@ -1740,21 +1817,7 @@ def extract_rfi_transcript_paragraphs(html_text: str) -> list[str]:
             continue
         if txt.startswith("[Cette transcription") or (txt.startswith("[") and txt.endswith("]")):
             continue
-        if len(txt) <= 280:
-            cleaned.append(txt)
-        else:
-            sents = [s.strip() for s in re.split(r"(?<=[.!?…])\s+", txt) if s.strip()]
-            buf = ""
-            for s in sents:
-                if not buf:
-                    buf = s
-                elif len(buf) + 1 + len(s) <= 240:
-                    buf = f"{buf} {s}"
-                else:
-                    cleaned.append(buf)
-                    buf = s
-            if buf:
-                cleaned.append(buf)
+        cleaned.extend(split_french_beginner_clauses(txt))
     return cleaned
 
 
@@ -2054,6 +2117,7 @@ def fetch_french_listening(
                         if (
                             prev_ep
                             and prev_ep.get("transcript_aligned") is True
+                            and prev_ep.get("transcript_chunk_v") == TRANSCRIPT_CHUNK_VERSION
                             and "akamaized.net" in str(prev_ep.get("audio_url") or "")
                             and isinstance(prev_ep.get("transcript"), list)
                             and prev_ep["transcript"]
@@ -2062,6 +2126,7 @@ def fetch_french_listening(
                             ep["duration"] = prev_ep.get("duration") or ep.get("duration")
                             ep["transcript"] = prev_ep["transcript"]
                             ep["transcript_aligned"] = True
+                            ep["transcript_chunk_v"] = TRANSCRIPT_CHUNK_VERSION
                             continue
                         if not ep.get("page_url"):
                             continue
@@ -2089,6 +2154,7 @@ def fetch_french_listening(
                                 else:
                                     ep["transcript"] = translate_transcript_cues(cues, t_fn)
                                 ep["transcript_aligned"] = aligned
+                                ep["transcript_chunk_v"] = TRANSCRIPT_CHUNK_VERSION
                                 print(
                                     f"[newspaper] RFI_ALIGN {'OK' if aligned else 'FALLBACK'} "
                                     f"{ep['id']}: {len(ep['transcript'])} cues (direct={'yes' if direct_url else 'no'})"

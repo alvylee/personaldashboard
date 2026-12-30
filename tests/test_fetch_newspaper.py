@@ -498,6 +498,21 @@ class TestFetchNewspaper(unittest.TestCase):
         self.assertIn("《简易法语新闻》", fn.polish_fr_transcript_zh("Le Journal en français facile.", "简单法语的《华尔街日报》。"))
         self.assertIn("行动", fn.polish_fr_transcript_zh("L'opération militaire à 3 heures.", "手术于3点进行。"))
 
+    def test_split_french_beginner_clauses_keeps_natural_short_chunks(self):
+        long_sent = (
+            "Les frappes ont ciblé des installations militaires et le chantier naval du port de La Havane, "
+            "où Cuba construisait et testait des drones d'attaque, selon Donald Trump, "
+            "dans une conférence de presse donnée depuis sa résidence de Mar-a-Lago, en Floride."
+        )
+        chunks = fn.split_french_beginner_clauses(long_sent)
+        self.assertGreaterEqual(len(chunks), 2)
+        self.assertLessEqual(len(chunks), 4)
+        for c in chunks:
+            self.assertLessEqual(len(c), 125)
+            self.assertGreaterEqual(len(c), 20)
+        # Re-joined text matches original words
+        self.assertEqual(" ".join(chunks), long_sent)
+
 
 if __name__ == "__main__":
     unittest.main()
