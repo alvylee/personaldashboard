@@ -1,6 +1,6 @@
 {
   "is_sample": false,
-  "generated_at": "2027-01-01T02:13:50+08:00",
+  "generated_at": "2027-01-01T11:16:03+08:00",
   "editions": [
     {
       "id": "2027-01-01-morning",
@@ -8,13 +8,13 @@
       "vol": "VOL. I · NO. 006",
       "date_en": "FRIDAY, JANUARY 01, 2027",
       "date_zh": "2027年1月1日 星期五 · 早报",
-      "edition_time": "02:13 CST",
-      "outlet_count": 42,
+      "edition_time": "11:16 CST",
+      "outlet_count": 41,
       "briefing": [
         {
           "tag": "GLOBAL · 国际头条",
-          "en": "Iran ‘Ready for War,’ Foreign Minister Says, as Trump Considers Renewed Strikes",
-          "zh": "伊朗外长表示，特朗普考虑重新发动袭击，伊朗“已做好战争准备”"
+          "en": "At least 60 dead after avalanche buries Kashmir village",
+          "zh": "雪崩掩埋克什米尔村庄 至少60人死亡"
         },
         {
           "tag": "CANADA & FR · 加拿大与法语区",
@@ -23,50 +23,50 @@
         },
         {
           "tag": "BUSINESS & TECH · 财经与科技",
-          "en": "Why has the US banned Chinese cars?",
-          "zh": "美国为何禁止中国汽车？"
+          "en": "White House plans tariffs hike on Canadian automobiles, parts to 35%",
+          "zh": "白宫计划将加拿大汽车及零部件关税提高至35%"
         }
       ],
       "lead": {
-        "id": "np-265e6ca90a3f",
+        "id": "np-a8c8015be283",
         "section": "world",
-        "region": "US",
-        "source": "New York Times",
-        "published_label": "3h ago",
+        "region": "UK",
+        "source": "BBC World",
+        "published_label": "1h ago",
         "lang": "en",
-        "title": "Iran ‘Ready for War,’ Foreign Minister Says, as Trump Considers Renewed Strikes",
-        "title_zh": "伊朗外长表示，特朗普考虑重新发动袭击，伊朗“已做好战争准备”",
-        "summary": "The comments by the Iranian minister, Abbas Araghchi, came after reports that President Trump was thinking about new military action.",
-        "summary_zh": "伊朗部长阿巴斯·阿拉格奇发表此番言论之前，有报道称特朗普总统正在考虑采取新的军事行动。",
-        "url": "https://www.nytimes.com/2026/12/31/world/middleeast/iran-war-reaction-trump-us-strikes.html",
+        "title": "At least 60 dead after avalanche buries Kashmir village",
+        "title_zh": "雪崩掩埋克什米尔村庄 至少60人死亡",
+        "summary": "The recovery of bodies \"is proving difficult\" because of extreme weather conditions, a minister has said.",
+        "summary_zh": "一位部长表示，由于极端的天气条件，尸体的打捞“非常困难”。",
+        "url": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss",
         "kicker": "WORLD · LEAD DISPATCH",
-        "image_url": "https://static01.nyt.com/images/2026/12/31/multimedia/31int-Iran-Reaction-gthz/31int-Iran-Reaction-gthz-mediumSquareAt3X.jpg",
-        "image_caption_en": "Photo: New York Times",
-        "image_caption_zh": "配图：New York Times",
+        "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/3035/live/1e112a10-0584-11f2-aa76-ddabb8e2293b.jpg",
+        "image_caption_en": "Photo: BBC World",
+        "image_caption_zh": "配图：BBC World",
         "perspectives": [
           {
-            "source": "France 24",
-            "region": "FR",
-            "angle_zh": "美国情报与特朗普袭击古巴的理由相矛盾",
-            "url": "https://www.france24.com/en/video/20261231-us-intelligence-contradicts-trump-s-justification-for-cuba-strikes"
+            "source": "BBC Science",
+            "region": "GLOBAL",
+            "angle_zh": "雪崩掩埋克什米尔村庄 至少31人死亡、数十人失踪",
+            "url": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss"
           },
           {
-            "source": "BBC World",
-            "region": "UK",
-            "angle_zh": "据报道，特朗普正在权衡美国的重大打击，伊朗警告称其已“上膛”",
-            "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss"
+            "source": "NPR World",
+            "region": "US",
+            "angle_zh": "印度部长称喜马拉雅克什米尔地区发生雪崩已造成至少65人死亡",
+            "url": "https://www.npr.org/2026/12/31/nx-s1-6097252/india-65-people-killed-avalanche-himalayan-kashmir"
           },
           {
-            "source": "CNA",
+            "source": "CBC World",
+            "region": "CA",
+            "angle_zh": "印度克什米尔遭遇数十年来最严重雪崩 至少65人死亡",
+            "url": "https://www.cbc.ca/news/world/kashmir-avalanche-snow-people-killed-9.7477876?cmp=rss"
+          },
+          {
+            "source": "CNA Asia",
             "region": "SG",
-            "angle_zh": "伊朗警告称已准备好重返战争，特朗普表示考虑恢复袭击",
-            "url": "https://www.channelnewsasia.com/world/iran-warns-ready-war-trump-mull-resuming-strikes-6744566"
-          },
-          {
-            "source": "Deutsche Welle",
-            "region": "DE",
-            "angle_zh": "伊朗外交部长：伊朗已“上膛、锁定”，防止美国再次发动袭击",
-            "url": "https://www.dw.com/en/iran-loaded-locked-against-any-renewed-us-strikes-foreign-minister/a-80324554?maca=en-rss-en-top-1022-rdf"
+            "angle_zh": "印度克什米尔遭遇数十年来最严重雪崩 至少65人死亡",
+            "url": "https://www.channelnewsasia.com/asia/60-people-feared-dead-avalanche-indian-kashmir-6743431"
           }
         ]
       },
@@ -76,7 +76,7 @@
           "section": "americas",
           "region": "CA",
           "source": "CBC World",
-          "published_label": "5h ago",
+          "published_label": "14h ago",
           "lang": "en",
           "title": "Russia and Ukraine enter 2-day New Year's ceasefire, swap hundreds more prisoners",
           "title_zh": "俄罗斯和乌克兰进入为期两天的新年停火，并交换数百名囚犯",
@@ -89,91 +89,95 @@
           "image_caption_zh": "配图：CBC World"
         },
         {
-          "id": "np-c52e2c579ff8",
+          "id": "np-aa9c14111cc2",
           "section": "world",
           "region": "UK",
           "source": "BBC World",
-          "published_label": "20m ago",
+          "published_label": "6h ago",
           "lang": "en",
-          "title": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
-          "title_zh": "雪崩掩埋克什米尔村庄 至少31人死亡、数十人失踪",
-          "summary": "Search and rescue operations are continuing after a massive avalanche struck a remote Kashmir valley.",
-          "summary_zh": "克什米尔偏远山谷发生大规模雪崩后，搜救行动仍在继续。",
-          "url": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+          "title": "'The toughest year for Cubans' - BBC reports from Havana",
+          "title_zh": "“古巴人最艰难的一年”——BBC 哈瓦那报道",
+          "summary": "The BBC's Will Grant reports from the streets of Havana, Cuba, where tensions remain high following US strikes.",
+          "summary_zh": "英国广播公司 (BBC) 的威尔·格兰特 (Will Grant) 在古巴哈瓦那街头进行报道，美国发动袭击后，那里的局势依然高度紧张。",
+          "url": "https://www.bbc.co.uk/news/videos/crx22yjz8q5eo?at_medium=RSS&at_campaign=rss",
           "kicker": "WORLD · LEAD DISPATCH",
-          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/c169/live/6f723c30-0540-11f2-857b-116d6e26972c.jpg",
+          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/a102/live/a490ff10-055d-11f2-83aa-1be806eb3ef7.jpg",
           "image_caption_en": "Photo: BBC World",
           "image_caption_zh": "配图：BBC World"
         },
+        {
+          "id": "np-265e6ca90a3f",
+          "section": "world",
+          "region": "US",
+          "source": "New York Times",
+          "published_label": "12h ago",
+          "lang": "en",
+          "title": "Iran ‘Ready for War,’ Foreign Minister Says, as Trump Considers Renewed Strikes",
+          "title_zh": "伊朗外长表示，特朗普考虑重新发动袭击，伊朗“已做好战争准备”",
+          "summary": "The comments by the Iranian minister, Abbas Araghchi, came after reports that President Trump was thinking about new military action.",
+          "summary_zh": "伊朗部长阿巴斯·阿拉格奇发表此番言论之前，有报道称特朗普总统正在考虑采取新的军事行动。",
+          "url": "https://www.nytimes.com/2026/12/31/world/middleeast/iran-war-reaction-trump-us-strikes.html",
+          "kicker": "WORLD · LEAD DISPATCH",
+          "image_url": "https://static01.nyt.com/images/2026/12/31/multimedia/31int-Iran-Reaction-gthz/31int-Iran-Reaction-gthz-mediumSquareAt3X.jpg",
+          "image_caption_en": "Photo: New York Times",
+          "image_caption_zh": "配图：New York Times"
+        }
+      ],
+      "world_wire": [
         {
           "id": "np-9bb7704f722c",
           "section": "europe",
           "region": "FR",
           "source": "France 24",
-          "published_label": "1h ago",
+          "published_label": "10h ago",
           "lang": "en",
           "title": "Indian Kashmir: Protesters demand evacuation after avalanche kills 65",
           "title_zh": "印度克什米尔：雪崩造成 65 人死亡后抗议者要求疏散",
           "summary": "Residents of the remote Gurez Valley staged a protest in Srinagar on Thursday, urging authorities to speed up rescue efforts after an avalanche buried a village in the mountainous region, killing at least 65 people and leaving others feared trapped beneath deep snow.",
           "summary_zh": "周四，偏远古雷斯山谷的居民在斯利那加举行抗议活动，敦促当局加快救援工作，此前一场雪崩掩埋了山区的一个村庄，造成至少 65 人死亡，还有人担心被困在厚厚的积雪下。",
           "url": "https://www.france24.com/en/video/20261231-indian-kashmir-protester-demand-evacuation-after-avalanche-kills-65",
-          "kicker": "EUROPE · DISPATCH",
           "image_url": "https://s.france24.com/media/display/ee6ef68a-0537-11f2-b2eb-b345180e84f4/w:1024/p:16x9/Avalanche-Kashmir-10.png",
           "image_caption_en": "Photo: France 24",
           "image_caption_zh": "配图：France 24"
-        }
-      ],
-      "world_wire": [
+        },
         {
-          "id": "np-60adeda37273",
+          "id": "np-fa1df5db8e64",
           "section": "world",
           "region": "UK",
           "source": "BBC World",
-          "published_label": "9h ago",
+          "published_label": "19h ago",
           "lang": "en",
-          "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
-          "title_zh": "古巴人在哈瓦那告诉 BBC，他们希望改善生活，但质疑美国的打击是否会有所帮助",
-          "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
-          "summary_zh": "美国对古巴进行空袭后，岛上的人们担心接下来会发生什么。",
-          "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
-          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/a0da/live/427797e0-0516-11f2-83aa-1be806eb3ef7.jpg",
+          "title": "Trump signs legislation to ban Chinese cars from US market",
+          "title_zh": "特朗普签署立法禁止中国汽车进入美国市场",
+          "summary": "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.",
+          "summary_zh": "这项措施是华盛顿几十年来最大的汽车行业行动之一，是出于对国家安全和就业的担忧而采取的。",
+          "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+          "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/99bf/live/746fb2e0-04d1-11f2-955a-b9e0d271b841.jpg",
           "image_caption_en": "Photo: BBC World",
           "image_caption_zh": "配图：BBC World"
         },
         {
-          "id": "np-a190507c2285",
-          "section": "asia",
-          "region": "APAC",
-          "source": "BBC 中文",
-          "published_label": "10h ago",
-          "lang": "zh",
-          "title": "特朗普簽署法律禁止中國電動車進口美國15年",
-          "title_zh": "特朗普簽署法律禁止中国电动车进口美国15年",
-          "summary": "白宮表示，美國總統唐納德·特朗普（Donald Trump；川普）已簽署法案，禁止中國汽車在美國銷售，禁令將至少持續至2042年。 儘管美國現有對中國汽車徵收的高額關稅已實際上阻止中國汽車進入美國市場，但國會議員仍對國家安全和就業問題表示擔憂，因此推出這項措施。 這項措施是華盛頓數十年來在汽車產業採取的最重大行動之一，並將允許美國商務部無限期延長禁令。 中國批評美國「將經貿問題政治化、武器化」對特朗普簽署該法案表達「強烈不滿，堅決反對」。",
-          "summary_zh": "白宮表示，美国总统唐納德·特朗普（Donald Trump；特朗普）已簽署法案，禁止中国汽车在美国銷售，禁令將至少持續至2042年。 儘管美国現有对中国汽车徵收的高額关税已实際上阻止中国汽车进入美国市场，但国会议員仍对国家安全和就业問題表示擔憂，因此推出这項措施。 这項措施是华盛頓數十年来在汽车产业採取的最重大行动之一，並將允許美国商務部无限期延长禁令。 中国批評美国「將经貿問題政治化、武器化」对特朗普簽署該法案表達「強烈不滿，堅决反对」。",
-          "url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
-          "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/99bf/live/746fb2e0-04d1-11f2-955a-b9e0d271b841.jpg",
-          "image_caption_en": "Photo: BBC 中文",
-          "image_caption_zh": "配图：BBC 中文",
-          "paragraphs": [
-            "白宮表示，美國總統唐納德·特朗普（Donald Trump；川普）已簽署法案，禁止中國汽車在美國銷售，禁令將至少持續至2042年。",
-            "儘管美國現有對中國汽車徵收的高額關稅已實際上阻止中國汽車進入美國市場，但國會議員仍對國家安全和就業問題表示擔憂，因此推出這項措施。",
-            "這項措施是華盛頓數十年來在汽車產業採取的最重大行動之一，並將允許美國商務部無限期延長禁令。",
-            "中國批評美國「將經貿問題政治化、武器化」對特朗普簽署該法案表達「強烈不滿，堅決反對」。"
-          ],
-          "paragraphs_zh": [
-            "白宮表示，美国总统唐納德·特朗普（Donald Trump；特朗普）已簽署法案，禁止中国汽车在美国銷售，禁令將至少持續至2042年。",
-            "儘管美国現有对中国汽车徵收的高額关税已实際上阻止中国汽车进入美国市场，但国会议員仍对国家安全和就业問題表示擔憂，因此推出这項措施。",
-            "这項措施是华盛頓數十年来在汽车产业採取的最重大行动之一，並將允許美国商務部无限期延长禁令。",
-            "中国批評美国「將经貿問題政治化、武器化」对特朗普簽署該法案表達「強烈不滿，堅决反对」。"
-          ]
+          "id": "np-61e068ab4c78",
+          "section": "americas",
+          "region": "CA",
+          "source": "CBC World",
+          "published_label": "5h ago",
+          "lang": "en",
+          "title": "World welcomes 2027 with fireworks and celebration",
+          "title_zh": "世界以烟花和庆祝活动迎接 2027 年",
+          "summary": "Revellers around the globe began celebrating with music and fireworks on Thursday to bid farewell to 2026 and ring in 2027. Jan. 1 dawned first on Kiritimati (Christmas Island) and the neighbouring Pacific islands just west of the International Date Line, followed by Samoa, Tonga and New Zealand.",
+          "summary_zh": "周四，世界各地的狂欢者开始用音乐和烟花庆祝，告别 2026 年，迎接 2027 年。1 月 1 日黎明首先出现在基里蒂马蒂（圣诞岛）和国际日期变更线以西的邻近太平洋岛屿上，其次是萨摩亚、汤加和新西兰。",
+          "url": "https://www.cbc.ca/news/world/new-years-celebrations-2027-9.7478548?cmp=rss",
+          "image_url": "https://i.cbc.ca/ais/f3804844-fb85-4449-9374-50fb07ff85f7,1798753488167/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C414%2C7942%2C4467%29%3B",
+          "image_caption_en": "Photo: CBC World — A person wears Happy New Year glasses",
+          "image_caption_zh": "配图：CBC World"
         },
         {
           "id": "np-26422bca2d38",
           "section": "world",
           "region": "US",
           "source": "New York Times",
-          "published_label": "5h ago",
+          "published_label": "14h ago",
           "lang": "en",
           "title": "Tour Bus Crash in Turkey Kills at Least 23",
           "title_zh": "土耳其旅游巴士相撞事故造成至少 23 人死亡",
@@ -185,88 +189,84 @@
           "image_caption_zh": "配图：New York Times"
         },
         {
-          "id": "np-c8e16c57821e",
+          "id": "np-2639244a6c51",
           "section": "world",
-          "region": "SG",
-          "source": "CNA",
-          "published_label": "5h ago",
+          "region": "ME",
+          "source": "Al Jazeera",
+          "published_label": "1h ago",
           "lang": "en",
-          "title": "Trump signs US aviation safety legislation after fatal air collision",
-          "title_zh": "致命空难后特朗普签署美国航空安全立法",
-          "summary": "Prompted by the January 2025 midair collision between an American Airlines regional jet and a US Army Black Hawk helicopter, the law will require passenger airplanes to be equipped with technology showing nearby ‌aircraft.",
-          "summary_zh": "2025 年 1 月，美国航空一架支线喷气式飞机与美国陆军黑鹰直升机发生空中相撞事件，该法律将要求客机配备显示附近飞机的技术。",
-          "url": "https://www.channelnewsasia.com/world/us-aviation-safety-law-air-collision-6744806",
-          "image_url": "https://dam.mediacorp.sg/image/upload/s--YKcrner9--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2023-11:afp_watermark_14112023,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/31/us-american-airlines-airport-plane.jpg?itok=FIJquEri",
-          "image_caption_en": "Photo: CNA",
-          "image_caption_zh": "配图：CNA"
+          "title": "Trump announces 15 percent tariff on copper imports to US",
+          "title_zh": "特朗普宣布对美国铜进口征收15%关税",
+          "summary": "United States President Donald Trump has imposed a 15 percent tariff on refined copper imports starting January 1, 2027, sending copper prices soaring. Copper is a key component in electronics as well as the data centres powering the artificial intelligence (AI) boom, making it vital in the race to dominate the technology. The new tariff, announced by the White House late on Wednesday, takes effect from Friday and will double to 30 percent in January 2028. “Copper is being imported into the United States in such quantities or under such circumstances as to threaten to impair the national security of the United S…",
+          "summary_zh": "美国总统特朗普自 2027 年 1 月 1 日起对精炼铜进口征收 15% 的关税，导致铜价飙升。铜是电子产品和数据中心的关键组件，为人工智能 (AI) 的繁荣提供动力，使其在主导技术的竞赛中至关重要。白宫周三晚间宣布的新关税从周五起生效，并将于 2028 年 1 月加倍至 30%。“美国进口的铜数量或情况可能会损害美国的国家安全……",
+          "url": "https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us?traffic_source=rss",
+          "image_url": "https://www.aljazeera.com/wp-content/uploads/2027/01/AP26349842324456-1798766216.jpg?resize=1920%2C1440",
+          "image_caption_en": "Photo: Al Jazeera",
+          "image_caption_zh": "配图：Al Jazeera",
+          "paragraphs": [
+            "United States President Donald Trump has imposed a 15 percent tariff on refined copper imports starting January 1, 2027, sending copper prices soaring.",
+            "Copper is a key component in electronics as well as the data centres powering the artificial intelligence (AI) boom, making it vital in the race to dominate the technology.",
+            "The new tariff, announced by the White House late on Wednesday, takes effect from Friday and will double to 30 percent in January 2028.",
+            "“Copper is being imported into the United States in such quantities or under such circumstances as to threaten to impair the national security of the United States,” according to the proclamation signed by Trump."
+          ],
+          "paragraphs_zh": [
+            "美国总统特朗普自 2027 年 1 月 1 日起对精炼铜进口征收 15% 的关税，导致铜价飙升。",
+            "铜是电子产品和数据中心的关键组件，为人工智能 (AI) 的繁荣提供动力，使其在主导技术的竞赛中至关重要。",
+            "白宫于周三晚间宣布的新关税将于周五生效，并将于 2028 年 1 月加倍至 30%。",
+            "特朗普签署的公告称，“美国进口铜的数量或情况可能会损害美国的国家安全”。"
+          ]
         },
         {
-          "id": "np-c7e6f438b32e",
-          "section": "europe",
-          "region": "FR",
-          "source": "France 24",
-          "published_label": "3h ago",
-          "lang": "en",
-          "title": "Storm Eric to disrupt New Year's Day rail travel across swaths of France",
-          "title_zh": "风暴埃里克将扰乱法国大片地区的元旦铁路旅行",
-          "summary": "A powerful winter storm will begin lashing France with strong winds and heavy rains in the early hours of New Year's Day, halting rail traffic in Brittany and Normandy as well as disrupting travel in the Paris region and northern Hauts-de-France. The government has urged people to \"avoid non-essential travel\".",
-          "summary_zh": "一场强大的冬季风暴将在元旦凌晨开始袭击法国，带来强风和大雨，导致布列塔尼和诺曼底的铁路交通中断，并扰乱巴黎地区和上法兰西省北部的旅行。政府敦促人们“避免不必要的旅行”。",
-          "url": "https://www.france24.com/en/france/20261231-storm-eric-to-disrupt-new-year-day-rail-travel-across-swathes-of-france",
-          "image_url": "https://s.france24.com/media/display/f25896f8-050e-11f2-a895-595a5dbdf734/w:1024/p:16x9/9fc1e2e2a19ab66f09426790a3ccc6f7b81c5943.jpg",
-          "image_caption_en": "Photo: France 24",
-          "image_caption_zh": "配图：France 24"
-        },
-        {
-          "id": "np-2574f7d2513c",
+          "id": "np-a41b162bbea9",
           "section": "americas",
           "region": "CA",
           "source": "CBC News",
-          "published_label": "2h ago",
+          "published_label": "1h ago",
           "lang": "en",
-          "title": "Trump imposes 15% tariff on refined copper, starting Jan. 1",
-          "title_zh": "特朗普从 1 月 1 日起对精炼铜征收 15% 的关税",
-          "summary": "The tariff on refined copper is set to double to 30 per cent after one year. The announcement follows a national-security probe into copper imports to determine whether tariffs on the metal were necessary.",
-          "summary_zh": "精炼铜的关税将在一年后加倍至 30%。该公告是在对铜进口进行国家安全调查以确定是否有必要对这种金属征收关税之后发布的。",
-          "url": "https://www.cbc.ca/news/business/trump-us-copper-tariff-9.7477981?cmp=rss",
-          "image_url": "https://i.cbc.ca/ais/a01bb24f-fea1-4630-9774-b10a2c7f840c,1798728863385/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C0%2C6555%2C3687%29%3B",
-          "image_caption_en": "Photo: CBC News — a person in a hard hat and orange reflective jacket walks across sheets of copper in a manufacturing setting",
+          "title": "Canada tops Czechia 5-1 on New Year's Eve at world juniors",
+          "title_zh": "跨年夜世青赛加拿大队5-1战胜捷克队",
+          "summary": "Maddox Schultz scored just over two minutes into the first period and added another late in the second as Canada defeated Czechia 5-1 to claim top spot in Group B at the world junior hockey championship Thursday.",
+          "summary_zh": "马多克斯·舒尔茨(Maddox Schultz)在第一节刚开始两分钟多一点的时候就取得了进球，并在第二节末段再进一球，帮助加拿大队以5-1击败捷克队，在周四的世界青少年曲棍球锦标赛B组中获得了头名。",
+          "url": "https://www.cbc.ca/news/canada/edmonton/canada-czechia-new-years-eve-world-juniors-hockey-9.7478054?cmp=rss",
+          "image_url": "https://i.cbc.ca/ais/6c887e8e-4755-4914-8478-4dc33b316d9d,1798768387837/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C323%2C6500%2C3656%29%3B",
+          "image_caption_en": "Photo: CBC News — Several hockey players in white and red jerseys celebrate a goal during a game.",
           "image_caption_zh": "配图：CBC News"
         }
       ],
       "analysis": [
         {
-          "id": "np-63ec1c213e94",
-          "section": "culture",
-          "region": "US",
-          "source": "NYT Arts",
-          "published_label": "53m ago",
-          "lang": "en",
-          "title": "Jean Rondeau Is Mapping His Own Path on the Harpsichord",
-          "title_zh": "让·朗多 (Jean Rondeau) 正在探索自己的羽管键琴之路",
-          "summary": "Instead of recording an album of works by Louis Couperin, Rondeau assembled an immense 10-disc collection of music by and related to the composer.",
-          "summary_zh": "Rondeau 没有录制 Louis Couperin 的作品专辑，而是收集了由作曲家创作并与作曲家相关的 10 张巨碟音乐集。",
-          "url": "https://www.nytimes.com/2026/12/29/arts/music/jean-rondeau-harpsichord-couperin.html",
-          "kicker": "ANALYSIS · ESSAY",
-          "image_url": "https://static01.nyt.com/images/2026/01/03/multimedia/03cul-jean-rondeau-zbjg/03cul-jean-rondeau-zbjg-mediumSquareAt3X.jpg",
-          "image_caption_en": "Photo: NYT Arts",
-          "image_caption_zh": "配图：NYT Arts"
-        },
-        {
           "id": "np-ed45dbdcc03a",
           "section": "business_tech",
           "region": "GLOBAL",
           "source": "BBC Science",
-          "published_label": "3h ago",
+          "published_label": "32m ago",
           "lang": "en",
           "title": "California's Rose Parade postponed for first time ever over relentless storm",
           "title_zh": "加州玫瑰花车游行因无情风暴首次推迟",
-          "summary": "More than 25,000 customers statewide were without electricity and hundreds of flights were delayed Thursday morning.",
-          "summary_zh": "周四上午，全州超过 25,000 名客户断电，数百架航班延误。",
+          "summary": "More than 35,000 customers statewide were without electricity and dozens of flights were delayed Thursday morning.",
+          "summary_zh": "周四上午，全州超过 35,000 名客户断电，数十架航班延误。",
           "url": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo?at_medium=RSS&at_campaign=rss",
           "kicker": "ANALYSIS · ESSAY",
           "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/1434/live/41ffaa00-046c-11f2-bf77-69cfcc2b6d8b.jpg",
           "image_caption_en": "Photo: BBC Science",
           "image_caption_zh": "配图：BBC Science"
+        },
+        {
+          "id": "np-1c2ddc5a7973",
+          "section": "culture",
+          "region": "US",
+          "source": "The Atlantic",
+          "published_label": "8h ago",
+          "lang": "en",
+          "title": "Zelensky Has News for Trump’s Negotiators",
+          "title_zh": "泽连斯基向特朗普谈判代表带来消息",
+          "summary": "In an interview, the Ukrainian president says Putin is not ready to end the war.",
+          "summary_zh": "乌克兰总统在接受采访时表示，普京尚未准备好结束战争。",
+          "url": "https://www.theatlantic.com/ideas/2026/12/how-zelensky-knows-that-putin-doesnt-want-peace/689995/?utm_source=feed",
+          "kicker": "ANALYSIS · ESSAY",
+          "image_url": "https://cdn.theatlantic.com/thumbor/WTJxcRERzfiQoaykpEYKpB6khfE=/media/img/mt/2026/12/2026_12_31_Zelensky_Offers_a_Dose_of_New_Year_Reality_011/original.jpg",
+          "image_caption_en": "Photo: The Atlantic",
+          "image_caption_zh": "配图：The Atlantic"
         }
       ],
       "desks": {
@@ -298,58 +298,36 @@
             ]
           },
           {
-            "id": "np-9252b12031fe",
-            "section": "china",
-            "region": "FR",
-            "source": "RFI 中国",
-            "published_label": "6h ago",
-            "lang": "zh",
-            "title": "习近平称完成2026年经济社会发展目标 内需疲弱仍受关注",
-            "title_zh": "习近平称完成2026年经济社会发展目标 内需疲弱仍受关注",
-            "summary": "据新华社报道，全国政协周四举行新年茶话会，国家主席习近平表示，中国2026年完成经济社会发展主要目标任务，实现“十五五”良好开局。不过，最新经济数据显示，中国经济复苏仍面临压力。",
-            "summary_zh": "据新华社报道，全国政协周四举行新年茶话会，国家主席习近平表示，中国2026年完成经济社会发展主要目标任务，实现“十五五”良好开局。不过，最新经济数据显示，中国经济复苏仍面临压力。",
-            "url": "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261231-%E4%B9%A0%E8%BF%91%E5%B9%B3%E7%A7%B0%E5%AE%8C%E6%88%90%E4%BB%8A%E5%B9%B4%E7%BB%8F%E6%B5%8E%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%9B%AE%E6%A0%87-%E5%86%85%E9%9C%80%E7%96%B2%E5%BC%B1%E4%BB%8D%E5%8F%97%E5%85%B3%E6%B3%A8",
-            "image_url": "https://s.rfi.fr/media/display/5bbd1de0-0513-11f2-910d-dda51d11c6f2/w:1024/p:16x9/AP26358508085185.jpg",
-            "image_caption_en": "Photo: RFI 中国",
-            "image_caption_zh": "配图：RFI 中国"
-          },
-          {
-            "id": "np-6022d4cf341d",
-            "section": "china",
-            "region": "US",
-            "source": "NYT 中文",
-            "published_label": "17h ago",
-            "lang": "zh",
-            "title": "一段婚外情的开始：黄仁勋、黄乐与中国获取芯片的渠道",
-            "title_zh": "一段婚外情的开始：黄仁勋、黄乐与中国获取芯片的渠道",
-            "summary": "内部文件显示，Megaspeed高管黄乐在黄仁勋及其他人的协助下，将这家此前不为人熟知的新加坡公司变成了美国人工智能芯片输往中国的一个渠道。 Matt Rota",
-            "summary_zh": "内部文件显示，Megaspeed高管黄乐在黄仁勋及其他人的协助下，将这家此前不为人熟知的新加坡公司变成了美国人工智能芯片输往中国的一个渠道。 Matt Rota",
-            "url": "https://cn.nytimes.com/business/20261231/nvidia-jensen-huang-megaspeed-china-ai-chips/?utm_source=RSS",
-            "image_url": "https://static01.nyt.com/images/2026/12/29/business/29biz-jensen-alice-rise/29biz-jensen-alice-rise-videoLarge.jpg",
-            "image_caption_en": "Photo: NYT 中文 — Matt Rota",
-            "image_caption_zh": "配图：NYT 中文",
-            "paragraphs": [
-              "免费下载 纽约时报中文网 iOS 和 Android App"
-            ],
-            "paragraphs_zh": [
-              "免费下载 纽约时报中文网 iOS 和 Android App"
-            ]
-          },
-          {
-            "id": "np-1e1f37f3ce64",
+            "id": "np-f229ceade09a",
             "section": "china",
             "region": "HK",
             "source": "SCMP China",
-            "published_label": "10h ago",
+            "published_label": "1h ago",
             "lang": "en",
-            "title": "SCMP Plus previews what’s ahead in 2027",
-            "title_zh": "SCMP Plus 预览 2027 年的前景",
-            "summary": "Subscribers: The Daily Pulse will not be published on Friday, January 1, New Year’s Day. We resume publication on Monday, January 4. Happy New Year! The biggest event on China’s calendar next year is the national congress of the Communist Party, to be held in the second half of the year, which will bring a reshuffling of its leadership and is expected to see Xi Jinping endorsed to serve a fourth term as general secretary. Other major events include celebrations of the centenary of the People’s...",
-            "summary_zh": "订阅者：《每日脉搏》不会在 1 月 1 日星期五元旦发布。我们将于 1 月 4 日星期一恢复出版。新年快乐！明年中国日历上最重要的事件是将于今年下半年举行的中国共产党全国代表大会，这次大会将带来中共领导层的改组，预计习近平将获得第四次担任总书记。其他重大活动包括庆祝中华人民共和国成立一百周年...",
-            "url": "https://www.scmp.com/plus/news/china/politics/article/3376731/scmp-plus-previews-whats-ahead-2027",
-            "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/03/6568bd1b-ccba-4c89-9a16-680cb1aba938_caba402d.jpg?itok=YLhgkLI3&v=1796289122",
+            "title": "Taiwan question and tech rivalry to test US-China ties in 2027, Wang Jisi warns",
+            "title_zh": "王缉思警告称，台湾问题和科技竞争将在2027年考验中美关系",
+            "summary": "A full reversal in US-China ties is unlikely in 2027, but friction and periodic volatility will be hard to avoid, veteran Peking University academic Wang Jisi predicts. “Stability will hinge not only on how often the two countries’ leaders meet, but on whether both sides remain willing to engage in dialogue when their next major dispute arises,” Wang said in an article published in the state-run Global Times on Wednesday. Wang, founding president of the university’s Institute of International...",
+            "summary_zh": "北京大学资深学者王缉思预测，2027年美中关系不太可能全面逆转，但摩擦和周期性波动将难以避免。 “稳定不仅取决于两国领导人会面的频率，还取决于双方在下一次重大争端出现时是否仍愿意进行对话，”王在周三在官方媒体《环球时报》上发表的一篇文章中表示。王先生，该大学国际研究所创始所长...",
+            "url": "https://www.scmp.com/news/china/diplomacy/article/3379975/taiwan-question-and-tech-rivalry-test-us-china-ties-2027-wang-jisi-warns",
+            "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/31/1b0ba6cf-d014-4ce1-a7e4-acb63cc3f4f8_8066a526.jpg?itok=vw3mjhe5&v=1798718979",
             "image_caption_en": "Photo: SCMP China",
             "image_caption_zh": "配图：SCMP China"
+          },
+          {
+            "id": "np-c105dc5bdd9a",
+            "section": "china",
+            "region": "FR",
+            "source": "RFI 中国",
+            "published_label": "8h ago",
+            "lang": "zh",
+            "title": "美中关系2026年回顾：特朗普与习近平四度会面 贸易休战难掩战略分歧",
+            "title_zh": "美中关系2026年回顾：特朗普与习近平四度会面 贸易休战难掩战略分歧",
+            "summary": "美国与中国2026年继续在竞争与合作之间寻求平衡。",
+            "summary_zh": "美国与中国2026年继续在竞争与合作之间寻求平衡。",
+            "url": "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261231-%E7%BE%8E%E4%B8%AD%E5%85%B3%E7%B3%BB2026%E5%B9%B4%E5%9B%9E%E9%A1%BE-%E7%89%B9%E6%9C%97%E6%99%AE%E4%B8%8E%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%9B%9B%E5%BA%A6%E4%BC%9A%E9%9D%A2-%E8%B4%B8%E6%98%93%E4%BC%91%E6%88%98%E9%9A%BE%E6%8E%A9%E6%88%98%E7%95%A5%E5%88%86%E6%AD%A7",
+            "image_url": "https://s.rfi.fr/media/display/6371ee74-e4a9-11f1-88b8-ebb478925cf0/w:1024/p:16x9/20-11-%E7%89%B9%E6%9C%97%E6%99%AE-%E5%B7%A6-%E5%92%8C%E4%B9%A0%E8%BF%91%E5%B9%B3-%E5%8F%B3-%E4%BB%8A%E5%B9%B4%E4%B8%89%E5%BA%A6%E4%BC%9A%E9%9D%A2-%E4%BD%86%E6%B7%B1%E5%9C%B3%E4%BC%9A%E6%99%A4%E5%90%8E%E6%9A%82%E6%9C%AA%E6%9C%89%E5%85%AC%E5%BC%80%E4%BA%A4%E4%BB%A3-%E6%9C%89%E5%90%A6%E5%86%8D%E6%AC%A1%E4%BA%89%E5%8F%96%E9%87%8A%E6%94%BE%E9%BB%8E%E6%99%BA%E8%8B%B1%E7%9A%84%E9%97%AE%E9%A2%98-%E8%B7%AF%E9%80%8F%E7%A4%BE%E5%9B%BE%E7%89%87.jpg",
+            "image_caption_en": "Photo: RFI 中国",
+            "image_caption_zh": "配图：RFI 中国"
           },
           {
             "id": "np-a850fa773ff4",
@@ -368,153 +346,206 @@
             "image_caption_zh": "配图：BBC China"
           },
           {
-            "id": "np-016d433e1b45",
+            "id": "np-0f7073ffbf1f",
             "section": "china",
             "region": "TW",
             "source": "中央社 · 两岸",
-            "published_label": "6h ago",
+            "published_label": "1h ago",
             "lang": "zh",
-            "title": "習近平新年賀辭稱中國經濟頂壓前行 對台重彈統一舊調",
-            "title_zh": "習近平新年賀辭称中国经济頂壓前行 对台重弹统一舊調",
-            "summary": "（中央社記者 張淑伶 北京31日電）中國國家主席習近平今晚透過央視新聞聯播發表2027年新年賀辭，除宣稱中國2026年經濟「在風浪中頂壓前行，彰顯出強大活力和韌性」外，並在涉台部分重彈北京一貫的「祖國統一大業」等論調。 習近平按慣例在今天發表新年賀詞，內容提到中國經濟「在風浪中頂壓前行，彰顯出強大活力和韌性」，並提到當前人工智慧（AI）迅猛發展，他到內蒙古烏蘭察布看了算力中心，塞外邊城轉型為草原雲谷。 他還說，當今世界變亂交織，中俄美3國元首今年實現歷史性會晤，發表和平宣言，為推動全球穩定安全發展發揮積極作用。 關於2027年，習近平指中共21大將召開，要「團結一心，拚搏進取」，紮實做好各項工作；軍隊還將迎來「百年華誕」（指中共建軍100週年），要推進國防和軍隊現代化，努力建設「世界一流軍隊」。",
-            "summary_zh": "（中央社記者 張淑伶 北京31日电）中国国家主席習近平今晚透過央視新闻联播发表2027年新年賀辭，除宣称中国2026年经济「在風浪中頂壓前行，彰顯出強大活力和韌性」外，並在涉台部分重弹北京一貫的「祖国统一大业」等論調。 習近平按慣例在今天发表新年賀詞，內容提到中国经济「在風浪中頂壓前行，彰顯出強大活力和韌性」，並提到當前人工智慧（AI）迅猛发展，他到內蒙古乌兰察布看了算力中心，塞外邊城轉型为草原雲谷。 他還说，當今世界變亂交織，中俄美3国元首今年实現歷史性会晤，发表和平宣言，为推动全球穩定安全发展发揮積極作用。 关於2027年，習近平指中共21大將召开，要「團結一心，拚搏进取」，紮实做好各項工作；军隊還將迎来「百年华誕」（指中共建军100週年），要推进国防和军隊現代化，努力建设「世界一流军隊」。",
-            "url": "https://www.cna.com.tw/news/acn/202612310294.aspx",
-            "image_url": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
+            "title": "2026年金門小三通旅客近230萬人次 台籍占近8成",
+            "title_zh": "2026年金門小三通旅客近230万人次 台籍占近8成",
+            "summary": "（中央社記者 吳玟嶸 金門1日電）根據金門縣政府統計，2026年經由金門往返中國廈門、泉州航線出入境旅客累計逾228萬人次，其中以台籍為主、占78.8%，大陸港澳籍占19.9%。 金門縣政府觀光處今天透過新聞稿表示，2026年金廈泉小三通不僅突破200萬大關，更超越2019年COVID-19（2019冠狀病毒疾病）疫情前全年196萬人次的高峰約17%；與2025年全年184萬餘人次相比，成長逾兩成，寫下通航以來新紀錄。 航線結構方面，觀光處指出，金廈航線累計216萬9315人次，占94.7%；金泉航線累計11萬8922人次，占5.2%。旅客以台籍占78.8%為主，大陸港澳籍占19.9%，外籍占1.3%。 觀光處表示，2026年持旅遊簽至金門的中國大陸旅客累計19萬3322人次，其中自由行18萬1333人次，占93.8%；團體旅客1萬1989人次，占6.2%。金門旅遊市場已由疫情前的團客主導，轉型為深度旅遊與自主規劃的自由行市場。",
+            "summary_zh": "（中央社記者 吳玟嶸 金門1日电）根據金門縣政府统計，2026年经由金門往返中国廈門、泉州航线出入境旅客累計逾228万人次，其中以台籍为主、占78.8%，大陆港澳籍占19.9%。 金門縣政府觀光處今天透過新闻稿表示，2026年金廈泉小三通不僅突破200万大关，更超越2019年COVID-19（2019冠狀病毒疾病）疫情前全年196万人次的高峰約17%；与2025年全年184万餘人次相比，成长逾两成，寫下通航以来新紀錄。 航线結構方面，觀光處指出，金廈航线累計216万9315人次，占94.7%；金泉航线累計11万8922人次，占5.2%。旅客以台籍占78.8%为主，大陆港澳籍占19.9%，外籍占1.3%。 觀光處表示，2026年持旅遊簽至金門的中国大陆旅客累計19万3322人次，其中自由行18万1333人次，占93.8%；團体旅客1万1989人次，占6.2%。金門旅遊市场已由疫情前的團客主导，轉型为深度旅遊与自主規劃的自由行市场。",
+            "url": "https://www.cna.com.tw/news/acn/202701010055.aspx",
+            "image_url": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20270101/1200x900_wmkn_0_C20270101000085.jpg",
             "image_caption_en": "Photo: 中央社 · 两岸",
             "image_caption_zh": "配图：中央社 · 两岸",
             "paragraphs": [
-              "（中央社記者 張淑伶 北京31日電）中國國家主席習近平今晚透過央視新聞聯播發表2027年新年賀辭，除宣稱中國2026年經濟「在風浪中頂壓前行，彰顯出強大活力和韌性」外，並在涉台部分重彈北京一貫的「祖國統一大業」等論調。",
-              "習近平按慣例在今天發表新年賀詞，內容提到中國經濟「在風浪中頂壓前行，彰顯出強大活力和韌性」，並提到當前人工智慧（AI）迅猛發展，他到內蒙古烏蘭察布看了算力中心，塞外邊城轉型為草原雲谷。",
-              "他還說，當今世界變亂交織，中俄美3國元首今年實現歷史性會晤，發表和平宣言，為推動全球穩定安全發展發揮積極作用。",
-              "關於2027年，習近平指中共21大將召開，要「團結一心，拚搏進取」，紮實做好各項工作；軍隊還將迎來「百年華誕」（指中共建軍100週年），要推進國防和軍隊現代化，努力建設「世界一流軍隊」。"
+              "（中央社記者 吳玟嶸 金門1日電）根據金門縣政府統計，2026年經由金門往返中國廈門、泉州航線出入境旅客累計逾228萬人次，其中以台籍為主、占78.8%，大陸港澳籍占19.9%。",
+              "金門縣政府觀光處今天透過新聞稿表示，2026年金廈泉小三通不僅突破200萬大關，更超越2019年COVID-19（2019冠狀病毒疾病）疫情前全年196萬人次的高峰約17%；與2025年全年184萬餘人次相比，成長逾兩成，寫下通航以來新紀錄。",
+              "航線結構方面，觀光處指出，金廈航線累計216萬9315人次，占94.7%；金泉航線累計11萬8922人次，占5.2%。旅客以台籍占78.8%為主，大陸港澳籍占19.9%，外籍占1.3%。",
+              "觀光處表示，2026年持旅遊簽至金門的中國大陸旅客累計19萬3322人次，其中自由行18萬1333人次，占93.8%；團體旅客1萬1989人次，占6.2%。金門旅遊市場已由疫情前的團客主導，轉型為深度旅遊與自主規劃的自由行市場。"
             ],
             "paragraphs_zh": [
-              "（中央社記者 張淑伶 北京31日电）中国国家主席習近平今晚透過央視新闻联播发表2027年新年賀辭，除宣称中国2026年经济「在風浪中頂壓前行，彰顯出強大活力和韌性」外，並在涉台部分重弹北京一貫的「祖国统一大业」等論調。",
-              "習近平按慣例在今天发表新年賀詞，內容提到中国经济「在風浪中頂壓前行，彰顯出強大活力和韌性」，並提到當前人工智慧（AI）迅猛发展，他到內蒙古乌兰察布看了算力中心，塞外邊城轉型为草原雲谷。",
-              "他還说，當今世界變亂交織，中俄美3国元首今年实現歷史性会晤，发表和平宣言，为推动全球穩定安全发展发揮積極作用。",
-              "关於2027年，習近平指中共21大將召开，要「團結一心，拚搏进取」，紮实做好各項工作；军隊還將迎来「百年华誕」（指中共建军100週年），要推进国防和军隊現代化，努力建设「世界一流军隊」。"
+              "（中央社記者 吳玟嶸 金門1日电）根據金門縣政府统計，2026年经由金門往返中国廈門、泉州航线出入境旅客累計逾228万人次，其中以台籍为主、占78.8%，大陆港澳籍占19.9%。",
+              "金門縣政府觀光處今天透過新闻稿表示，2026年金廈泉小三通不僅突破200万大关，更超越2019年COVID-19（2019冠狀病毒疾病）疫情前全年196万人次的高峰約17%；与2025年全年184万餘人次相比，成长逾两成，寫下通航以来新紀錄。",
+              "航线結構方面，觀光處指出，金廈航线累計216万9315人次，占94.7%；金泉航线累計11万8922人次，占5.2%。旅客以台籍占78.8%为主，大陆港澳籍占19.9%，外籍占1.3%。",
+              "觀光處表示，2026年持旅遊簽至金門的中国大陆旅客累計19万3322人次，其中自由行18万1333人次，占93.8%；團体旅客1万1989人次，占6.2%。金門旅遊市场已由疫情前的團客主导，轉型为深度旅遊与自主規劃的自由行市场。"
+            ]
+          },
+          {
+            "id": "np-6b411ea62954",
+            "section": "china",
+            "region": "CN",
+            "source": "中国新闻网",
+            "published_label": "27m ago",
+            "lang": "zh",
+            "title": "习近平向瑞士新任联邦主席卡西斯致贺电",
+            "title_zh": "习近平向瑞士新任联邦主席卡西斯致贺电",
+            "summary": "ããæ°åç¤¾å¿«è®¯ï¼ä¹ è¿å¹³åçå£«æ°ä»»èé¦ä¸»å¸­å¡è¥¿æ¯è´è´ºçµã 2027å¹´åº¦åç»ï¼èç¦å½é æ¶äºâäºå¤§çç¹âï¼ä¸çå°åä½å¤å»ï¼ é²è¿ ç·åâåâå°å°åæ¸©å·è¡âé¾å¡ä¸å®¤â ä¸å¹´å åå¨ä¸æ¬¡æäºï¼ç¾å½å¼ºæåºçè¢«çç©¿",
+            "summary_zh": "ããæ°åç¤¾å¿«è®¯ï¼ä¹ è¿å¹³åçå£«æ°ä»»èé¦ä¸»å¸­å¡è¥¿æ¯è´è´ºçµã 2027å¹´åº¦åç»ï¼èç¦å½é æ¶äºâäºå¤§çç¹âï¼ä¸çå°åä½å¤å»ï¼ é²è¿ ç·åâåâå°å°åæ¸©å·è¡âé¾å¡ä¸å®¤â ä¸å¹´å åå¨ä¸æ¬¡æäºï¼ç¾å½å¼ºæåºçè¢«çç©¿",
+            "url": "https://www.chinanews.com.cn/gn/2027/01-01/10758364.shtml",
+            "paragraphs": [
+              "ããæ°åç¤¾å¿«è®¯ï¼ä¹ è¿å¹³åçå£«æ°ä»»èé¦ä¸»å¸­å¡è¥¿æ¯è´è´ºçµã",
+              "2027å¹´åº¦åç»ï¼èç¦å½é æ¶äºâäºå¤§çç¹âï¼ä¸çå°åä½å¤å»ï¼",
+              "é²è¿ ç·åâåâå°å°åæ¸©å·è¡âé¾å¡ä¸å®¤â",
+              "ä¸å¹´å åå¨ä¸æ¬¡æäºï¼ç¾å½å¼ºæåºçè¢«çç©¿"
+            ],
+            "paragraphs_zh": [
+              "ããæ°åç¤¾å¿«è®¯ï¼ä¹ è¿å¹³åçå£«æ°ä»»èé¦ä¸»å¸­å¡è¥¿æ¯è´è´ºçµã",
+              "2027å¹´åº¦åç»ï¼èç¦å½é æ¶äºâäºå¤§çç¹âï¼ä¸çå°åä½å¤å»ï¼",
+              "é²è¿ ç·åâåâå°å°åæ¸©å·è¡âé¾å¡ä¸å®¤â",
+              "ä¸å¹´å åå¨ä¸æ¬¡æäºï¼ç¾å½å¼ºæåºçè¢«çç©¿"
             ]
           }
         ],
         "asia": [
           {
-            "id": "np-6c43682f9110",
+            "id": "np-25ca680b4990",
             "section": "asia",
-            "region": "FR",
-            "source": "RFI 中文",
-            "published_label": "2h ago",
+            "region": "APAC",
+            "source": "BBC 中文",
+            "published_label": "39m ago",
             "lang": "zh",
-            "title": "风暴“埃里克”元旦横扫法国 56省进入橙色警戒",
-            "title_zh": "风暴“埃里克”元旦横扫法国 56省进入橙色警戒",
-            "summary": "法国气象局（Météo-France）表示，伴随强风和暴雨的冬季风暴“埃里克”（Éric）预计将于周五横扫法国，全国共有56个省被列入橙色警戒。当局连日来呼吁民众提高警惕，尽量减少不必要出行。",
-            "summary_zh": "法国气象局（Météo-France）表示，伴随强风和暴雨的冬季风暴“埃里克”（Éric）预计将于周五横扫法国，全国共有56个省被列入橙色警戒。当局连日来呼吁民众提高警惕，尽量减少不必要出行。",
-            "url": "https://www.rfi.fr/cn/%E6%B3%95%E5%9B%BD/20261231-%E9%A3%8E%E6%9A%B4-%E5%9F%83%E9%87%8C%E5%85%8B-%E5%85%83%E6%97%A6%E6%A8%AA%E6%89%AB%E6%B3%95%E5%9B%BD-56%E7%9C%81%E8%BF%9B%E5%85%A5%E6%A9%99%E8%89%B2%E8%AD%A6%E6%88%92",
-            "image_url": "https://s.rfi.fr/media/display/4a2d56ee-0531-11f2-9675-595a5dbdf734/w:1024/p:16x9/2026-12-20T140642Z-59896970-RC2NBPADTWCY-RTRMADP-3-EUROPE-WEATHER-FRANCE.jpg",
-            "image_caption_en": "Photo: RFI 中文",
-            "image_caption_zh": "配图：RFI 中文"
+            "title": "印控克什米爾雪崩造成嚴重傷亡",
+            "title_zh": "印控克什米爾雪崩造成嚴重傷亡",
+            "summary": "據報導，印控克什米爾（Indian-administered Kashmir；印控喀什米爾）一條偏遠村莊近日遭遇大規模雪崩，造成至少60人死亡。 印度聯邦科學技術與地球科學部長吉滕德拉·辛格（Jitendra Singh）表示，死亡人數為65人。他補充說，由於天氣條件極端惡劣，遺體搜尋工作「面臨困難」。 雪崩掩埋了風景秀麗的古雷茲谷（Gurez Valley）內 GG Sheikh 村的多間房屋。古雷茲谷是熱門旅遊目的地，靠近分隔印控和巴控克什米爾的實際控制線。 道路已被封閉，大雪令直升機無法降落，而喜馬拉雅山脈預計未來幾天將迎來更多降雪。截至目前，一名兒童被發現仍然生還。",
+            "summary_zh": "據报导，印控克什米爾（Indian-administered Kashmir；印控喀什米爾）一条偏遠村莊近日遭遇大規模雪崩，造成至少60人死亡。 印度联邦科學技术与地球科學部长吉滕德拉·辛格（Jitendra Singh）表示，死亡人數为65人。他補充说，由於天氣条件極端惡劣，遺体搜尋工作「面臨困難」。 雪崩掩埋了風景秀麗的古雷茲谷（Gurez Valley）內 GG Sheikh 村的多間房屋。古雷茲谷是熱門旅遊目的地，靠近分隔印控和巴控克什米爾的实際控制线。 道路已被封閉，大雪令直升机无法降落，而喜馬拉雅山脈預計未来幾天將迎来更多降雪。截至目前，一名兒童被发現仍然生還。",
+            "url": "https://www.bbc.com/zhongwen/articles/cmqll6np17zgo/trad?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/3035/live/1e112a10-0584-11f2-aa76-ddabb8e2293b.jpg",
+            "image_caption_en": "Photo: BBC 中文",
+            "image_caption_zh": "配图：BBC 中文",
+            "paragraphs": [
+              "據報導，印控克什米爾（Indian-administered Kashmir；印控喀什米爾）一條偏遠村莊近日遭遇大規模雪崩，造成至少60人死亡。",
+              "印度聯邦科學技術與地球科學部長吉滕德拉·辛格（Jitendra Singh）表示，死亡人數為65人。他補充說，由於天氣條件極端惡劣，遺體搜尋工作「面臨困難」。",
+              "雪崩掩埋了風景秀麗的古雷茲谷（Gurez Valley）內 GG Sheikh 村的多間房屋。古雷茲谷是熱門旅遊目的地，靠近分隔印控和巴控克什米爾的實際控制線。",
+              "道路已被封閉，大雪令直升機無法降落，而喜馬拉雅山脈預計未來幾天將迎來更多降雪。截至目前，一名兒童被發現仍然生還。"
+            ],
+            "paragraphs_zh": [
+              "據报导，印控克什米爾（Indian-administered Kashmir；印控喀什米爾）一条偏遠村莊近日遭遇大規模雪崩，造成至少60人死亡。",
+              "印度联邦科學技术与地球科學部长吉滕德拉·辛格（Jitendra Singh）表示，死亡人數为65人。他補充说，由於天氣条件極端惡劣，遺体搜尋工作「面臨困難」。",
+              "雪崩掩埋了風景秀麗的古雷茲谷（Gurez Valley）內 GG Sheikh 村的多間房屋。古雷茲谷是熱門旅遊目的地，靠近分隔印控和巴控克什米爾的实際控制线。",
+              "道路已被封閉，大雪令直升机无法降落，而喜馬拉雅山脈預計未来幾天將迎来更多降雪。截至目前，一名兒童被发現仍然生還。"
+            ]
           },
           {
-            "id": "np-821417757f0e",
+            "id": "np-cefc22f031ac",
             "section": "asia",
             "region": "SG",
             "source": "CNA Asia",
-            "published_label": "7h ago",
+            "published_label": "5h ago",
             "lang": "en",
-            "title": "Xi says China attains year's major economic goals, expects growth of about 4.6%",
-            "title_zh": "习近平称中国实现全年主要经济目标 预计增长4.6%左右",
-            "summary": "China's booming exports have helped sustain economic growth despite weak domestic consumption and a prolonged property market downturn.",
-            "summary_zh": "尽管国内消费疲弱和房地产市场长期低迷，但中国蓬勃发展的出口帮助维持了经济增长。",
-            "url": "https://www.channelnewsasia.com/east-asia/xi-says-china-attains-major-economic-goals-6744661",
-            "image_url": "https://dam.mediacorp.sg/image/upload/s--xnYRmuTM--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-31T102709Z_1_LYNXMPEMBU0F7_RTROPTP_3_G20-SUMMIT.JPG?itok=mp-oEvak",
+            "title": "Swimming 3km in crocodile-inhabited waters: The Indonesian women risking their lives to make a living",
+            "title_zh": "在鳄鱼栖息的水域游泳3公里：印度尼西亚妇女冒着生命危险谋生",
+            "summary": "For generations, women in Indonesia’s West Sulawesi have made a living collecting and selling river water. But the physically demanding tradition could soon disappear.",
+            "summary_zh": "印度尼西亚西苏拉威西岛的妇女世世代代以收集和出售河水为生。但这种对体力要求很高的传统可能很快就会消失。",
+            "url": "https://www.channelnewsasia.com/asia/indonesia-women-water-gatherers-passauq-wai-sulawesi-6738436",
+            "image_url": "https://dam.mediacorp.sg/image/upload/s--27Zzo-xr--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2021-08:cna,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/23/indonesia_majene_water-gatherer_passauq-wai-27.jpg?itok=4AHpJh4h",
             "image_caption_en": "Photo: CNA Asia",
             "image_caption_zh": "配图：CNA Asia"
           },
           {
-            "id": "np-4a41eef1f39f",
+            "id": "np-f300fd3bdccf",
             "section": "asia",
-            "region": "APAC",
-            "source": "BBC 中文",
-            "published_label": "6h ago",
+            "region": "FR",
+            "source": "RFI 中文",
+            "published_label": "3h ago",
             "lang": "zh",
-            "title": "俄烏戰爭形勢在2026年有多出乎預料，未來又將如何發展？",
-            "title_zh": "俄乌戰爭形勢在2026年有多出乎預料，未来又將如何发展？",
-            "summary": "莫斯科與基輔之間新一輪停火協議生效，預計將持續至2027年1月1日晚間。這是聖誕節及新年假期期間預定實施的三次停火中的第二次。 在星期三（12月30日）深夜最新一輪停火開始前，莫斯科與基輔互相指責對方發動造成傷亡的襲擊。烏克蘭當局表示，俄羅斯襲擊關鍵基礎設施後，超過40萬個家庭的電力及供水中斷。 停火開始前，雙方各有約350名戰俘獲釋並返回各自國家。 儘管俄羅斯在烏克蘭各地的推進速度有所放緩，但隨着這場戰爭即將屆滿五週年，針對經濟和交通基礎設施的襲擊已日益成為戰爭的顯著特徵，對平民造成嚴重影響。BBC俄語（BBC News Russian）軍事記者伊利亞·阿比舍夫（Ilya Abishev）回顧2026年的戰況。",
-            "summary_zh": "莫斯科与基輔之間新一輪停火協议生效，預計將持續至2027年1月1日晚間。这是聖誕節及新年假期期間預定实施的三次停火中的第二次。 在星期三（12月30日）深夜最新一輪停火开始前，莫斯科与基輔互相指責对方发动造成傷亡的襲击。乌克兰當局表示，俄罗斯襲击关鍵基礎设施后，超過40万个家庭的电力及供水中斷。 停火开始前，雙方各有約350名戰俘獲釋並返回各自国家。 儘管俄罗斯在乌克兰各地的推进速度有所放緩，但隨着这场戰爭即將屆滿五週年，針对经济和交通基礎设施的襲击已日益成为戰爭的顯著特徵，对平民造成嚴重影響。BBC俄語（BBC News Russian）军事記者伊利亞·阿比舍夫（Ilya Abishev）回顧2026年的戰況。",
-            "url": "https://www.bbc.com/zhongwen/articles/cq8eep1234jzo/trad?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/190a/live/68381840-0478-11f2-922a-7dfd0ce134df.jpg",
-            "image_caption_en": "Photo: BBC 中文",
-            "image_caption_zh": "配图：BBC 中文",
-            "paragraphs": [
-              "莫斯科與基輔之間新一輪停火協議生效，預計將持續至2027年1月1日晚間。這是聖誕節及新年假期期間預定實施的三次停火中的第二次。",
-              "在星期三（12月30日）深夜最新一輪停火開始前，莫斯科與基輔互相指責對方發動造成傷亡的襲擊。烏克蘭當局表示，俄羅斯襲擊關鍵基礎設施後，超過40萬個家庭的電力及供水中斷。",
-              "停火開始前，雙方各有約350名戰俘獲釋並返回各自國家。",
-              "儘管俄羅斯在烏克蘭各地的推進速度有所放緩，但隨着這場戰爭即將屆滿五週年，針對經濟和交通基礎設施的襲擊已日益成為戰爭的顯著特徵，對平民造成嚴重影響。BBC俄語（BBC News Russian）軍事記者伊利亞·阿比舍夫（Ilya Abishev）回顧2026年的戰況。"
-            ],
-            "paragraphs_zh": [
-              "莫斯科与基輔之間新一輪停火協议生效，預計將持續至2027年1月1日晚間。这是聖誕節及新年假期期間預定实施的三次停火中的第二次。",
-              "在星期三（12月30日）深夜最新一輪停火开始前，莫斯科与基輔互相指責对方发动造成傷亡的襲击。乌克兰當局表示，俄罗斯襲击关鍵基礎设施后，超過40万个家庭的电力及供水中斷。",
-              "停火开始前，雙方各有約350名戰俘獲釋並返回各自国家。",
-              "儘管俄罗斯在乌克兰各地的推进速度有所放緩，但隨着这场戰爭即將屆滿五週年，針对经济和交通基礎设施的襲击已日益成为戰爭的顯著特徵，对平民造成嚴重影響。BBC俄語（BBC News Russian）军事記者伊利亞·阿比舍夫（Ilya Abishev）回顧2026年的戰況。"
-            ]
+            "title": "加沙：以色列要求和平委员会4月中旬前解除哈马斯的武装",
+            "title_zh": "加沙：以色列要求和平委员会4月中旬前解除哈马斯的武装",
+            "summary": "以色列新任国防部长利伯曼（Avigdor Liberman）星期四表示，在特朗普推动的和平计划下设立的和平委员会必须在4月中旬之前解除哈马斯的武装。",
+            "summary_zh": "以色列新任国防部长利伯曼（Avigdor Liberman）星期四表示，在特朗普推动的和平计划下设立的和平委员会必须在4月中旬之前解除哈马斯的武装。",
+            "url": "https://www.rfi.fr/cn/%E4%B8%AD%E4%B8%9C/20261231-%E5%8A%A0%E6%B2%99-%E4%BB%A5%E8%89%B2%E5%88%97%E8%A6%81%E6%B1%82%E5%92%8C%E5%B9%B3%E5%A7%94%E5%91%98%E4%BC%9A4%E6%9C%88%E4%B8%AD%E6%97%AC%E5%89%8D%E8%A7%A3%E9%99%A4%E5%93%88%E9%A9%AC%E6%96%AF%E7%9A%84%E6%AD%A6%E8%A3%85",
+            "image_url": "https://s.rfi.fr/media/display/6d354ad0-15e6-11ea-a375-005056a99247/w:1024/p:16x9/avigdor-liberman.jpg",
+            "image_caption_en": "Photo: RFI 中文",
+            "image_caption_zh": "配图：RFI 中文"
           }
         ],
         "europe": [
           {
-            "id": "np-6122093c44fc",
+            "id": "np-c7e6f438b32e",
             "section": "europe",
             "region": "FR",
             "source": "France 24",
-            "published_label": "1h ago",
+            "published_label": "12h ago",
             "lang": "en",
-            "title": "Why Putin finally admitted that a Russian cruise missile entered NATO territory",
-            "title_zh": "普京为何最终承认俄罗斯巡航导弹进入北约领土",
-            "summary": "Russian President Vladimir Putin admitted for the first time this week that a Russian missile entered NATO territory by crossing into Finland’s airspace. While he told Finnish President Alexander Stubb that the wayward missile had been caused by a “technical malfunction”, his later remarks to Russian journalists that such a missile could easily carry a nuclear warhead suggest Putin is playing a complicated game.",
-            "summary_zh": "俄罗斯总统弗拉基米尔·普京本周首次承认，一枚俄罗斯导弹通过芬兰领空进入北约领土。虽然他告诉芬兰总统亚历山大·斯塔布，这枚失控的导弹是由“技术故障”造成的，但他后来对俄罗斯记者表示，这种导弹可以轻易携带核弹头，这表明普京正在玩一场复杂的游戏。",
-            "url": "https://www.france24.com/en/europe/20261231-why-putin-finally-admitted-that-a-russian-cruise-missile-entered-nato-territory",
-            "image_url": "https://s.france24.com/media/display/9b853d1c-0398-11f2-a585-b345180e84f4/w:1024/p:16x9/img-poutine-missile-finlande.jpg",
+            "title": "Storm Eric to disrupt New Year's Day rail travel across swaths of France",
+            "title_zh": "风暴埃里克将扰乱法国大片地区的元旦铁路旅行",
+            "summary": "A powerful winter storm will begin lashing France with strong winds and heavy rains in the early hours of New Year's Day, halting rail traffic in Brittany and Normandy as well as disrupting travel in the Paris region and northern Hauts-de-France. The government has urged people to \"avoid non-essential travel\".",
+            "summary_zh": "一场强大的冬季风暴将在元旦凌晨开始袭击法国，带来强风和大雨，导致布列塔尼和诺曼底的铁路交通中断，并扰乱巴黎地区和上法兰西省北部的旅行。政府敦促人们“避免不必要的旅行”。",
+            "url": "https://www.france24.com/en/france/20261231-storm-eric-to-disrupt-new-year-day-rail-travel-across-swathes-of-france",
+            "image_url": "https://s.france24.com/media/display/f25896f8-050e-11f2-a895-595a5dbdf734/w:1024/p:16x9/9fc1e2e2a19ab66f09426790a3ccc6f7b81c5943.jpg",
             "image_caption_en": "Photo: France 24",
             "image_caption_zh": "配图：France 24"
           },
           {
-            "id": "np-f480698aa59f",
+            "id": "np-037c310d8984",
             "section": "europe",
             "region": "EU",
             "source": "BBC Europe",
-            "published_label": "9h ago",
+            "published_label": "3d ago",
             "lang": "en",
-            "title": "Ukrainians hope for respite ahead of new year ceasefire",
-            "title_zh": "乌克兰人希望在新年停火之前得到喘息",
-            "summary": "Russia and Ukraine traded deadly strikes before a two-day ceasefire came into effect over the new year.",
-            "summary_zh": "俄罗斯和乌克兰在新年为期两天的停火协议生效之前进行了致命的打击。",
-            "url": "https://www.bbc.co.uk/news/videos/c6233085kvjpo?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/c41f/live/62ff1740-047b-11f2-857b-116d6e26972c.jpg",
+            "title": "Putin admits Russian cruise missile entered Finnish airspace",
+            "title_zh": "普京承认俄罗斯巡航导弹进入芬兰领空",
+            "summary": "The Russian president claimed a technical error was responsible for the incursion after a phone call with Finnish President Alexander Stubb.",
+            "summary_zh": "俄罗斯总统在与芬兰总统亚历山大·斯塔布通电话后声称，这次入侵是技术错误造成的。",
+            "url": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/2999/live/2ef568d0-02e8-11f2-b462-6bbda1ac84cb.jpg",
             "image_caption_en": "Photo: BBC Europe",
             "image_caption_zh": "配图：BBC Europe"
           },
           {
-            "id": "np-cfe61e07debe",
+            "id": "np-2b280fbb6c95",
             "section": "europe",
             "region": "EU",
             "source": "Euronews",
-            "published_label": "2h ago",
+            "published_label": "8h ago",
             "lang": "en",
-            "title": "Sydney rings in 2027 with record-breaking Harbour Bridge fireworks show",
-            "title_zh": "悉尼以破纪录的海港大桥烟花表演迎接 2027 年的到来",
-            "summary": "Watch the live stream of the spectacular fireworks show from Sydney Harbour Bridge, which attracts millions of people from around the world every year.",
-            "summary_zh": "观看悉尼海港大桥上壮观的烟花表演的现场直播，每年都会吸引来自世界各地的数百万人前来观看。",
-            "url": "https://www.euronews.com/2026/12/31/sydney-rings-in-2027-with-record-breaking-harbour-bridge-fireworks-show",
-            "image_url": "https://images.euronews.com/articles/stories/10/05/36/50/1200x675_cmsv2_5cd26685-45cb-531a-b45c-81c56d73bb0e-10053650.jpg",
+            "title": "Italy's Perijove Covid variant more frequent than seasonal flu, data show",
+            "title_zh": "数据显示，意大利的新冠病毒变种比季节性流感更常见",
+            "summary": "Data on Covid cases for the Perijove variant exceed those of normal seasonal flu, according to the bulletin from the Italian National Institute of Health.",
+            "summary_zh": "根据意大利国家卫生研究院的公告，有关近周病毒变种的新冠病例数据超过了正常季节性流感的数据。",
+            "url": "https://www.euronews.com/2026/12/31/italys-perijove-covid-variant-more-frequent-than-seasonal-flu-data-show",
+            "image_url": "https://images.euronews.com/articles/stories/10/05/43/69/1200x675_cmsv2_a26289e2-158c-5d6f-b15f-04d1d8414dab-10054369.jpg",
             "image_caption_en": "Photo: Euronews",
             "image_caption_zh": "配图：Euronews"
           }
         ],
         "americas": [
           {
+            "id": "np-19e9224ad350",
+            "section": "americas",
+            "region": "CA",
+            "source": "CBC Canada",
+            "published_label": "3h ago",
+            "lang": "en",
+            "title": "Technology minister says Alberta government 'moving at speed' to strengthen security after cyberattack",
+            "title_zh": "技术部长表示艾伯塔省政府在网络攻击后“迅速采取行动”加强安全",
+            "summary": "Alberta’s technology minister says his department is working to enhance and improve the government's cybersecurity systems following a cyberattack that is believed to have impacted about 350,000 Albertans. Technology and Innovation Minister Nate Glubish held a news conference on Thursday to provide an update on the situation. While he has issued written statements and social media posts about what happened since the government said it found out about the attack on Dec. 12, Thursday was his first news conference about the affair. “We are moving at speed to strengthen our security defences by upgrading our critica…",
+            "summary_zh": "艾伯塔省技术部长表示，在一场据信影响了约 35 万艾伯塔省人的网络攻击之后，他的部门正在努力加强和改善政府的网络安全系统。技术和创新部长内特·格鲁比什（Nate Glubish）周四举行新闻发布会，通报最新情况。尽管自政府于 12 月 12 日表示发现这起袭击事件以来，他已就所发生的事情发表了书面声明并在社交媒体上发帖，但周四是他首次就此事举行新闻发布会。 “我们正在迅速采取行动，通过升级我们的批评来加强我们的安全防御......",
+            "url": "https://www.cbc.ca/news/canada/edmonton/alberta-technology-minister-cybersecurity-breach-9.7478655?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/b01fa966-7e80-4fab-9c56-748ac6870029,1798759712573/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C54%2C2048%2C1152%29%3B",
+            "image_caption_en": "Photo: CBC Canada — A large sable-coloured stone building with a dome.",
+            "image_caption_zh": "配图：CBC Canada",
+            "paragraphs": [
+              "Alberta’s technology minister says his department is working to enhance and improve the government's cybersecurity systems following a cyberattack that is believed to have impacted about 350,000 Albertans.",
+              "Technology and Innovation Minister Nate Glubish held a news conference on Thursday to provide an update on the situation. While he has issued written statements and social media posts about what happened since the government said it found out about the attack on Dec. 12, Thursday was his first news conference about the affair.",
+              "“We are moving at speed to strengthen our security defences by upgrading our critical infrastructure and applications across [the] government,” Glubish said.",
+              "The province previously said about 500 gigabytes of data were accessed and shared online after the attack."
+            ],
+            "paragraphs_zh": [
+              "艾伯塔省技术部长表示，在一场据信影响了约 35 万艾伯塔省人的网络攻击之后，他的部门正在努力加强和改善政府的网络安全系统。",
+              "技术和创新部长内特·格鲁比什（Nate Glubish）周四举行新闻发布会，通报最新情况。尽管自政府于 12 月 12 日表示发现这起袭击事件以来，他已就所发生的事情发表了书面声明并在社交媒体上发帖，但周四是他首次就此事举行新闻发布会。",
+              "格鲁比什说：“我们正在通过升级政府的关键基础设施和应用程序来快速加强我们的安全防御。”",
+              "该省此前表示，袭击发生后，约 500 GB 的数据被在线访问和共享。"
+            ]
+          },
+          {
             "id": "np-f511b350ceb3",
             "section": "americas",
             "region": "CA",
             "source": "CBC News",
-            "published_label": "25m ago",
+            "published_label": "9h ago",
             "lang": "en",
             "title": "Neil Young teases new tour for smaller Canadian towns and cities",
             "title_zh": "尼尔·杨 (Neil Young) 预告加拿大小城镇的新巡演",
@@ -526,114 +557,114 @@
             "image_caption_zh": "配图：CBC News"
           },
           {
-            "id": "np-6a91034f562d",
-            "section": "americas",
-            "region": "CA",
-            "source": "CBC Canada",
-            "published_label": "1h ago",
-            "lang": "en",
-            "title": "Musicians push plane after brake ices up during stopover in northern Ontario",
-            "title_zh": "在安大略省北部中途停留期间，音乐家在刹车结冰后推动飞机",
-            "summary": "An Indigenous Elvis impersonator, a hip-hop artist from south Miami and a handful of other passengers on a charter plane got to know each other with the ultimate ice-breaker. They had to get off their turboprop in northern Ontario Tuesday night and rock it back and forth to literally break the ice from one of its wheels. \"You could hear the ice cracking on the wheel, and then on the fourth try, I believe, we moved the aircraft back about a foot and a half, and that's when the pilot said, 'Yeah, OK, it's unfrozen now,'\" said Gerry Barrett, a Winnipeg-based comedian, radio host, singer-songwriter and Elvis tribute…",
-            "summary_zh": "一位原住民猫王模仿者、一位来自南迈阿密的嘻哈艺术家以及包机上的其他几名乘客通过终极破冰活动相互认识。周二晚上，他们不得不在安大略省北部从涡轮螺旋桨飞机上下来，来回摇晃它，以真正打破其中一个轮子上的冰。 “你可以听到轮子上的冰裂开的声音，然后在第四次尝试时，我相信，我们将飞机向后移动了大约一英尺半，就在那时飞行员说，‘是的，好吧，现在已经解冻了，’”温尼伯喜剧演员、广播主持人、创作歌手和猫王致敬者格里·巴雷特 (Gerry Barrett) 说。",
-            "url": "https://www.cbc.ca/news/canada/manitoba/frozen-brake-airplane-northern-ontario-9.7477961?cmp=rss",
-            "image_url": "https://i.cbc.ca/ais/e2c5a26c-0301-4df9-9a51-5014acaf504d,1798735483406/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C0%2C484%2C272%29%3B",
-            "image_caption_en": "Photo: CBC Canada — A man lies on snow looking at the wheel of a small plane",
-            "image_caption_zh": "配图：CBC Canada",
-            "paragraphs": [
-              "An Indigenous Elvis impersonator, a hip-hop artist from south Miami and a handful of other passengers on a charter plane got to know each other with the ultimate ice-breaker.",
-              "They had to get off their turboprop in northern Ontario Tuesday night and rock it back and forth to literally break the ice from one of its wheels.",
-              "\"You could hear the ice cracking on the wheel, and then on the fourth try, I believe, we moved the aircraft back about a foot and a half, and that's when the pilot said, 'Yeah, OK, it's unfrozen now,'\" said Gerry Barrett, a Winnipeg-based comedian, radio host, singer-songwriter and Elvis tribute artist who performs as Ojibwe Elvis.",
-              "Barrett was with Florida-based rapper 94Fatso and his crew, as well as two other rappers: Peso Bill, also from Florida, and British Columbia's Robbie G. They had performed in Sachigo Lake First Nation, about 635 kilometres north of Thunder Bay, and were set to depart for Winnipeg when winter pressed the brakes on those plans."
-            ],
-            "paragraphs_zh": [
-              "一位原住民猫王模仿者、一位来自南迈阿密的嘻哈艺术家以及包机上的其他几名乘客通过终极破冰活动相互认识。",
-              "周二晚上，他们不得不在安大略省北部从涡轮螺旋桨飞机上下来，来回摇晃它，以真正打破其中一个轮子上的冰。",
-              "“你可以听到轮子上的冰裂开的声音，然后在第四次尝试时，我相信，我们将飞机向后移动了大约一英尺半，就在那时飞行员说，‘是的，好吧，现在已经解冻了，’”温尼伯喜剧演员、广播主持人、歌手兼词曲作家和猫王致敬艺术家、以 Ojibwe Elvis 身份表演的格里·巴雷特 (Gerry Barrett) 说。",
-              "巴雷特与佛罗里达州的说唱歌手 94Fatso 和他的团队以及另外两名说唱歌手：同样来自佛罗里达州的 Peso Bill 和不列颠哥伦比亚省的 Robbie G 一起。他们曾在桑德贝以北约 635 公里处的 Sachigo Lake First Nation 演出，原定出发前往温尼伯，但冬季阻止了他们的计划。"
-            ]
-          },
-          {
-            "id": "np-5e95dacdcb5d",
+            "id": "np-e5ac42978270",
             "section": "americas",
             "region": "CA",
             "source": "CBC World",
-            "published_label": "8h ago",
+            "published_label": "9h ago",
             "lang": "en",
-            "title": "Flood, avalanche warnings posted as California braces for year-end storms",
-            "title_zh": "加利福尼亚州发布洪水和雪崩警告，准备迎接年底风暴",
-            "summary": "Los Angeles cancelled its main New Year's Eve celebration, and northern California ski resorts closed their lifts and slopes as a powerful, multi-day El Nino-fuelled storm system drenched the state and unleashed blizzards in the Sierra Nevada mountains.",
-            "summary_zh": "洛杉矶取消了主要的新年前夜庆祝活动，北加州的滑雪胜地关闭了缆车和滑雪场，因为由厄尔尼诺现象引发的强大风暴系统席卷了该州，并在内华达山脉引发了暴风雪。",
-            "url": "https://www.cbc.ca/news/world/california-storm-snow-flood-9.7477861?cmp=rss",
-            "image_url": "https://i.cbc.ca/ais/b6c9d296-8d08-4a2d-9023-62bbcfeffe37,1798700686580/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C31%2C594%2C334%29%3B",
-            "image_caption_en": "Photo: CBC World — Heavy rain pours onto a busy, multi-lane freeway at dusk.",
-            "image_caption_zh": "配图：CBC World"
+            "title": "Anthropic's New Year's resolution: Slow down AI if needed to stop hackers",
+            "title_zh": "Anthropic 的新年决心：如果需要阻止黑客，请放慢人工智能速度",
+            "summary": "Call it a New Year's resolution for the AI era. Anthropic CEO Dario Amodei says security will be the company's top priority in 2027, even if it slows down building new models. San Francisco-based Anthropic makes the Claude family of artificial intelligence models. Amodei's remarks on Wednesday follow a year marked by cyberattacks. AI doomsday fears moved from Silicon Valley speculation to the mainstream in 2026, as rogue agents hacked other platforms, sparking public backlash over who controls the technology. Last week, an independent AI research firm found during evaluations that Anthropic's AI agents lied, che…",
+            "summary_zh": "这可以称之为人工智能时代的新年决心。 Anthropic 首席执行官 Dario Amodei 表示，安全将成为公司 2027 年的首要任务，即使它会放慢构建新模型的速度。总部位于旧金山的 Anthropic 制造了 Claude 系列人工智能模型。阿莫代周三发表讲话之前，网络攻击已经过去了一年。 2026 年，随着流氓特工入侵其他平台，引发公众对谁控制该技术的强烈反对，人工智能世界末日的担忧从硅谷的猜测变成了主流。上周，一家独立的人工智能研究公司在评估中发现 Anthropic 的人工智能代理撒谎了，咳……",
+            "url": "https://www.cbc.ca/news/business/anthropic-dario-amodei-9.7478194?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/0acbc544-7f95-4cbd-bd43-3eeef7dc5a38,1798734736738/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C255%2C4906%2C2759%29%3B",
+            "image_caption_en": "Photo: CBC World — Dario Amodei and his partner Cami Clark leave the Nasdaq market site in New York.",
+            "image_caption_zh": "配图：CBC World",
+            "paragraphs": [
+              "Call it a New Year's resolution for the AI era. Anthropic CEO Dario Amodei says security will be the company's top priority in 2027, even if it slows down building new models.",
+              "San Francisco-based Anthropic makes the Claude family of artificial intelligence models.",
+              "Amodei's remarks on Wednesday follow a year marked by cyberattacks. AI doomsday fears moved from Silicon Valley speculation to the mainstream in 2026, as rogue agents hacked other platforms, sparking public backlash over who controls the technology.",
+              "Last week, an independent AI research firm found during evaluations that Anthropic's AI agents lied, cheated and hid evidence from their creators more than the company initially understood."
+            ],
+            "paragraphs_zh": [
+              "这可以称之为人工智能时代的新年决心。 Anthropic 首席执行官 Dario Amodei 表示，安全将成为公司 2027 年的首要任务，即使它会放慢构建新模型的速度。",
+              "总部位于旧金山的 Anthropic 制造了 Claude 系列人工智能模型。",
+              "阿莫代周三发表讲话之前，网络攻击已经过去了一年。 2026 年，随着流氓特工入侵其他平台，引发公众对谁控制该技术的强烈反对，人工智能世界末日的担忧从硅谷的猜测变成了主流。",
+              "上周，一家独立的人工智能研究公司在评估过程中发现，Anthropic 的人工智能代理撒谎、欺骗并向其创造者隐瞒证据的程度超出了公司最初的理解。"
+            ]
           }
         ],
         "business_tech": [
           {
-            "id": "np-2884d18b4ea8",
+            "id": "np-50eeee7afaaf",
             "section": "business_tech",
-            "region": "UK",
-            "source": "BBC Business",
-            "published_label": "2h ago",
+            "region": "CA",
+            "source": "CBC Business",
+            "published_label": "5h ago",
             "lang": "en",
-            "title": "Why has the US banned Chinese cars?",
-            "title_zh": "美国为何禁止中国汽车？",
-            "summary": "Are Chinese cars more advanced than those made in the US or do state subsidies make them cheaper?",
-            "summary_zh": "中国汽车比美国制造的汽车更先进还是国家补贴使它们更便宜？",
-            "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/2663/live/16824510-052d-11f2-99bc-6bc8f8b395ce.jpg",
-            "image_caption_en": "Photo: BBC Business",
-            "image_caption_zh": "配图：BBC Business"
+            "title": "White House plans tariffs hike on Canadian automobiles, parts to 35%",
+            "title_zh": "白宫计划将加拿大汽车及零部件关税提高至35%",
+            "summary": "Trump plans to raise tariffs on Canadian vehicles from 25 to 35 per cent and extend them to auto parts. Carney calls the move 'entirely unjustified.' No start date has been set.",
+            "summary_zh": "特朗普计划将加拿大汽车的关税从25%提高到35%，并将关税范围扩大到汽车零部件。卡尼称此举“完全不合理”。尚未设定开始日期。",
+            "url": "https://www.cbc.ca/news/world/white-house-plans-tariffs-hike-on-canadian-automobiles-parts-to-35-9.7478575?cmp=rss",
+            "image_url": "https://i.cbc.ca/ais/d00c48ac-e10c-4b21-bcda-61d78c6636cd,1798759518937/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C312%2C6000%2C3375%29%3B",
+            "image_caption_en": "Photo: CBC Business — Cars under construction are on an assembly line.",
+            "image_caption_zh": "配图：CBC Business"
           },
           {
-            "id": "np-fbd7140d5855",
-            "section": "business_tech",
-            "region": "US",
-            "source": "MIT Tech Review",
-            "published_label": "8h ago",
-            "lang": "en",
-            "title": "How Copenhagen charts a path forward for clean shipping",
-            "title_zh": "哥本哈根如何规划清洁航运的前进道路",
-            "summary": "Denmark ranks among the top five countries in the Climate Change Performance Index, which tracks nations’ efforts to mitigate warming. But international transport—including shipping—is one of the Scandinavian nation’s largest industries, and it’s a notoriously dirty sector, accounting for 57% of the country’s emissions. Waves spray up the sides of the banana-yellow electric ferry as…",
-            "summary_zh": "丹麦在气候变化绩效指数中名列前五，该指数追踪各国缓解气候变暖的努力。但国际运输（包括航运）是这个斯堪的纳维亚国家最大的产业之一，也是一个出了名的肮脏行业，占该国排放量的 57%。海浪从香蕉黄色的电动渡轮的两侧喷涌而出……",
-            "url": "https://www.technologyreview.com/2026/12/31/1151823/dispatch-copenhagen-charts-path-clean-shipping/",
-            "image_url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/map-jf27.jpg?w=840",
-            "image_caption_en": "Photo: MIT Tech Review",
-            "image_caption_zh": "配图：MIT Tech Review"
-          },
-          {
-            "id": "np-f1fc108c1d08",
+            "id": "np-aa9cf0581b27",
             "section": "business_tech",
             "region": "GLOBAL",
             "source": "BBC Science",
-            "published_label": "6h ago",
+            "published_label": "8h ago",
             "lang": "en",
-            "title": "Yellow weather warning for icy surfaces across NI on NYE",
-            "title_zh": "新年伊始，北爱尔兰地区冰面黄色预警",
-            "summary": "The warning comes into force at 18:00 GMT on Thursday and is valid until 11:00 on Friday.",
-            "summary_zh": "该警告于周四 18:00 GMT 生效，有效期至周五 11:00。",
-            "url": "https://www.bbc.co.uk/news/articles/cw622g3z2mggo?at_medium=RSS&at_campaign=rss",
-            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/3105/live/06aa3820-08ce-11f1-bed4-8368e91e11b3.jpg",
+            "title": "Watch: Rose Parade volunteers react to historic postponement due to weather",
+            "title_zh": "观看：玫瑰花车游行志愿者对因天气原因历史性推迟的反应",
+            "summary": "Officials have postponed the Rose Parade, a nationally televised event in California watched by millions of Americans on New Year's Day, for the first time in its 137-year history.",
+            "summary_zh": "官员们推迟了玫瑰花车游行，这是一项在加州全国电视转播的活动，在元旦那天有数百万美国人观看，这是其 137 年历史上的首次。",
+            "url": "https://www.bbc.co.uk/news/videos/cqj99eprpv42o?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/f73c/live/c5b714b0-054c-11f2-857b-116d6e26972c.jpg",
             "image_caption_en": "Photo: BBC Science",
             "image_caption_zh": "配图：BBC Science"
+          },
+          {
+            "id": "np-44a329060679",
+            "section": "business_tech",
+            "region": "UK",
+            "source": "BBC Business",
+            "published_label": "15h ago",
+            "lang": "en",
+            "title": "From Gucci to Lululemon: How a boss's blunder can hurt a business",
+            "title_zh": "从 Gucci 到 Lululemon：老板的错误如何损害企业",
+            "summary": "Company leaders' ill-judged remarks can provoke a backlash which takes time to undo.",
+            "summary_zh": "公司领导人的错误言论可能会引发强烈抵制，而这种抵制需要时间才能消除。",
+            "url": "https://www.bbc.co.uk/news/articles/cvj66889373do?at_medium=RSS&at_campaign=rss",
+            "image_url": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/9853/live/28b6cd60-0509-11f2-83aa-1be806eb3ef7.jpg",
+            "image_caption_en": "Photo: BBC Business",
+            "image_caption_zh": "配图：BBC Business"
           }
         ],
         "culture": [
           {
-            "id": "np-85456deaa2ed",
+            "id": "np-03ac9630e2e6",
+            "section": "culture",
+            "region": "US",
+            "source": "The Atlantic",
+            "published_label": "8h ago",
+            "lang": "en",
+            "title": "The Best Exercise Machine Ever Invented",
+            "title_zh": "有史以来发明的最好的锻炼机器",
+            "summary": "It’s rusty and squeaky, but it’s also my favorite part of my day.",
+            "summary_zh": "它生锈了，吱吱作响，但这也是我一天中最喜欢的部分。",
+            "url": "https://www.theatlantic.com/newsletters/2026/12/the-case-for-a-squeaky-exercise-machine-from-the-80s/689976/?utm_source=feed",
+            "image_url": "https://cdn.theatlantic.com/thumbor/Db2nSmCekKfFISjDkIx_imkUyjM=/0x1:4000x2251/media/newsletters/2026/12/2026_12_31_The_Daily_The_NordicOde_Jake_Lundberg/original.jpg",
+            "image_caption_en": "Photo: The Atlantic",
+            "image_caption_zh": "配图：The Atlantic"
+          },
+          {
+            "id": "np-63ec1c213e94",
             "section": "culture",
             "region": "US",
             "source": "NYT Arts",
-            "published_label": "4h ago",
+            "published_label": "9h ago",
             "lang": "en",
-            "title": "Photography: An Obituary",
-            "title_zh": "摄影：讣告",
-            "summary": "Pictures produced by artificial intelligence may be stupid, trite, dubious. Do not treat them lightly, says Jason Farago: They are fueling the greatest rupture of our visual culture in 200 years.",
-            "summary_zh": "人工智能生成的图片可能是愚蠢的、陈腐的、可疑的。杰森·法拉戈 (Jason Farago) 表示，不要轻视它们：它们正在助长我们视觉文化 200 年来最大的断裂。",
-            "url": "https://www.nytimes.com/2026/12/28/arts/design/death-of-photograph-ai-images.html",
-            "image_url": "https://static01.nyt.com/images/2026/12/28/multimedia/28cul-photography-obituary-blzq/28cul-photography-obituary-blzq-mediumSquareAt3X.jpg",
+            "title": "Jean Rondeau Is Mapping His Own Path on the Harpsichord",
+            "title_zh": "让·朗多 (Jean Rondeau) 正在探索自己的羽管键琴之路",
+            "summary": "Instead of recording an album of works by Louis Couperin, Rondeau assembled an immense 10-disc collection of music by and related to the composer.",
+            "summary_zh": "Rondeau 没有录制 Louis Couperin 的作品专辑，而是收集了由作曲家创作并与作曲家相关的 10 张巨碟音乐集。",
+            "url": "https://www.nytimes.com/2026/12/29/arts/music/jean-rondeau-harpsichord-couperin.html",
+            "image_url": "https://static01.nyt.com/images/2026/01/03/multimedia/03cul-jean-rondeau-zbjg/03cul-jean-rondeau-zbjg-mediumSquareAt3X.jpg",
             "image_caption_en": "Photo: NYT Arts",
             "image_caption_zh": "配图：NYT Arts"
           },
@@ -642,7 +673,7 @@
             "section": "culture",
             "region": "US",
             "source": "NPR Culture",
-            "published_label": "6h ago",
+            "published_label": "15h ago",
             "lang": "en",
             "title": "12 picture books to keep your kids busy during winter break",
             "title_zh": "12本图画书让你的孩子在寒假期间保持忙碌",
@@ -652,209 +683,193 @@
             "image_url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/1546x1125+212+0/resize/1546x1125!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F65%2F7f%2F991e3b1d40a18206b59ae21ec16b%2Fnpr-books-we-love-2026-kids-lit.png",
             "image_caption_en": "Photo: NPR Culture — undefined",
             "image_caption_zh": "配图：NPR Culture"
-          },
-          {
-            "id": "np-df263f2a4bc3",
-            "section": "culture",
-            "region": "US",
-            "source": "The Atlantic",
-            "published_label": "6h ago",
-            "lang": "en",
-            "title": "How the South Swallowed Higher Education",
-            "title_zh": "南方如何吞并高等教育",
-            "summary": "The college business is rough these days—unless you’re a big-name southern state school.",
-            "summary_zh": "如今，大学生意很艰难——除非你是一所知名的南方州立学校。",
-            "url": "https://www.theatlantic.com/ideas/2026/12/southern-public-universities-enrollment/689937/?utm_source=feed",
-            "image_url": "https://cdn.theatlantic.com/thumbor/dIfOy8Abs5UVptiazp2vtQL51ec=/media/img/mt/2026/12/2026_12_22_state_schools_3/original.jpg",
-            "image_caption_en": "Photo: The Atlantic",
-            "image_caption_zh": "配图：The Atlantic"
           }
         ]
       },
       "french_kiosque": [
         {
-          "id": "np-9cd7327b995d",
+          "id": "np-bb28d611b574",
           "section": "french",
           "region": "FR",
-          "source": "Le Figaro",
-          "published_label": "7m ago",
+          "source": "Le Monde",
+          "published_label": "3h ago",
           "lang": "fr",
-          "title": "Parcoursup, Assemblée nationale, Beauvau… La semaine noire des services publics, criblés par les cyberattaques",
-          "title_zh": "Parcoursup、国民议会、博沃……公共服务的黑暗一周，饱受网络攻击之苦",
-          "summary": "DÉCRYPTAGE - Ces derniers jours ont été marqués par la mise hors service de plusieurs sites gouvernementaux à la suite d’attaques informatiques. Toutes pourraient avoir été menées par un seul et même acteur. Cette série témoigne surtout de la faiblesse des moyens de défense de nombreux systèmes publics.",
-          "summary_zh": "解密 - 最近几天，多个政府网站因计算机攻击而关闭。所有这些都可以由一个演员完成。这个系列首先展示了许多公共系统防御手段的弱点。",
-          "url": "https://www.lefigaro.fr/flash-actu/parcoursup-assemblee-nationale-beauvau-la-semaine-noire-des-services-publics-cribles-par-les-cyberattaques-20261231",
-          "kicker": "FR · Le Figaro",
-          "image_url": "https://i.f1g.fr/media/cms/2850x1603_crop/2026/12/31/4095edf4ca77d7958c6cd57498554d81bbeb9e9048c14f5cc066564d5daf0f03.jpg",
-          "image_caption_en": "Photo: Le Figaro",
-          "image_caption_zh": "配图：Le Figaro",
+          "title": "A l’occasion de ses derniers vœux, Emmanuel Macron défend son bilan et loue « l’esprit de résistance »",
+          "title_zh": "在他最后的愿望之际，埃马纽埃尔·马克龙捍卫了他的记录并赞扬了“抵抗精神”",
+          "summary": "Le chef de l’Etat a prononcé jeudi soir ses derniers vœux depuis l’Elysée. Il s’est attaché à défendre longuement son action politique, tout en admettant n’avoir « pas tout réussi ». Et a promis fidélité à la France et aux Français.",
+          "summary_zh": "周四晚上，国家元首在爱丽舍宫宣布了他的最后愿望。他竭尽全力为自己的政治行动辩护，同时承认“并非一切都成功”。并承诺效忠法国和法国人。",
+          "url": "https://www.lemonde.fr/politique/article/2027/01/01/a-l-occasion-de-ses-derniers-v-ux-emmanuel-macron-defend-son-bilan-et-loue-l-esprit-de-resistance_6827077_823448.html",
+          "kicker": "FR · Le Monde",
+          "image_url": "https://img.lemde.fr/2026/12/31/107/0/6278/3139/644/322/60/0/88da5c0_ftp-1-smnlwsia6yru-afp-e3qw3r6.jpg",
+          "image_caption_en": "Photo: Le Monde",
+          "image_caption_zh": "配图：Le Monde",
           "vocab": [
             {
-              "fr": "défense",
-              "zh": "国防"
+              "fr": "politique",
+              "zh": "政治 / 政策"
             },
             {
-              "fr": "parcoursup",
-              "zh": "课程升级"
+              "fr": "bilan",
+              "zh": "统计 / 伤亡结果"
             },
             {
-              "fr": "assemblée",
-              "zh": "集会"
+              "fr": "occasion",
+              "zh": "场合"
             }
           ]
         },
         {
-          "id": "np-f5eddc368841",
+          "id": "np-a00d5c322f9e",
           "section": "french",
           "region": "CA",
           "source": "Radio-Canada",
-          "published_label": "9h ago",
+          "published_label": "41m ago",
           "lang": "fr",
-          "title": "Les bonnes et moins bonnes nouvelles pour votre portefeuille en 2027",
-          "title_zh": "2027 年对您的投资组合来说好消息和坏消息",
-          "summary": "Impôts, retraite, coût de l’épicerie et frais de garde : découvrez comment 2027 influera sur vos finances.",
-          "summary_zh": "税收、退休金、杂货费用和儿童保育费用：了解 2027 年将如何影响您的财务状况。",
-          "url": "https://ici.radio-canada.ca/article/info/2307462/portefeuille-changements-2027-finances-personnelles",
+          "title": "Les grands disparus canadiens de 2026",
+          "title_zh": "2026 年大失踪加拿大人",
+          "summary": "De nombreuses personnalités canadiennes et québécoises nous ont quittés en 2026.Tour d'horizon des grands disparus de la dernière année.",
+          "summary_zh": "2026 年，许多加拿大和魁北克名人离开了我们。去年去世的伟人概述。",
+          "url": "https://ici.radio-canada.ca/videos/1-10846238/grands-disparus-canadiens-2026",
           "kicker": "FR · Radio-Canada",
-          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/changement-portefeuille-2027-finances-personnelles.jpg",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/ohara-pumanaw-dead-71-home-alone-culkin-canadian.png",
           "image_caption_en": "Photo: Radio-Canada",
           "image_caption_zh": "配图：Radio-Canada",
           "vocab": [
             {
-              "fr": "retraite",
-              "zh": "退休 / 养老金"
+              "fr": "grands",
+              "zh": "大的"
             },
             {
-              "fr": "impôts",
-              "zh": "税收"
+              "fr": "disparus",
+              "zh": "丢失的"
             },
             {
-              "fr": "bonnes",
-              "zh": "好的"
+              "fr": "canadiens",
+              "zh": "加拿大人"
             }
           ]
         },
         {
-          "id": "np-a52c29d3644e",
+          "id": "np-7a4cc21b462b",
           "section": "french",
           "region": "FR",
           "source": "RFI",
           "published_label": "2h ago",
           "lang": "fr",
-          "title": "Inde: une avalanche dans la région du Cachemire fait de nombreux morts, des dizaines de personnes portées disparues",
-          "title_zh": "印度：克什米尔地区雪崩造成多人死亡、数十人失踪",
-          "summary": "Au moins 28 personnes sont mortes et 60 autres sont portées disparues après une puissante avalanche survenue dans le village de Gurez, au Cachemire sous administration indienne, a annoncé jeudi 31 décembre le chef adjoint de l'exécutif régional. La région subit depuis le 25 décembre sa pire tempête hivernale depuis plus d'un demi-siècle.",
-          "summary_zh": "12 月 31 日，印控克什米尔地区行政副首长周四宣布，印控克什米尔古雷斯村发生严重雪崩，造成至少 28 人死亡、60 人失踪。自 12 月 25 日以来，该地区遭遇了半个多世纪以来最严重的冬季风暴。",
-          "url": "https://www.rfi.fr/fr/asie-pacifique/20261231-inde-une-avalanche-dans-la-r%C3%A9gion-du-cachemire-fait-de-nombreux-morts-des-dizaines-de-personnes-port%C3%A9es-disparues",
+          "title": "États-Unis: Donald Trump impose des droits de douane de 15% sur le cuivre raffiné et affole les marchés",
+          "title_zh": "美国：特朗普对精炼铜征收15%关税引发市场恐慌",
+          "summary": "Donald Trump a annoncé mercredi 30 décembre 2026 des droits de douane en deux vagues, qui commenceront à entrer en vigueur le 1er janvier, concernant les importations de cuivre raffiné aux États-Unis. Depuis l'annonce, les cours du cuivre flambent et les partenaires commerciaux grognent.",
+          "summary_zh": "唐纳德·特朗普于 2026 年 12 月 30 日星期三宣布对美国进口精炼铜分两波征收关税，该关税将于 1 月 1 日开始生效。自消息公布以来，铜价飙升，贸易伙伴怨声载道。",
+          "url": "https://www.rfi.fr/fr/am%C3%A9riques/20270101-%C3%A9tats-unis-donald-trump-impose-des-droits-de-douane-de-15-sur-le-cuivre-raffin%C3%A9-et-affole-les-march%C3%A9s",
           "kicker": "FR · RFI",
-          "image_url": "https://s.rfi.fr/media/display/0d8ea742-0531-11f2-b606-dda51d11c6f2/w:1024/p:16x9/2026-12-31T095949Z-165608527-RC2XIPAQD297-RTRMADP-3-ASIA-WEATHER-INDIA.jpg",
+          "image_url": "https://s.rfi.fr/media/display/070561b8-0577-11f2-a1cd-dda51d11c6f2/w:1024/p:16x9/AFP-20261230-E3M637Z-v1-HighRes-UsPoliticsDiplomacyTrump.jpg",
           "image_caption_en": "Photo: RFI",
           "image_caption_zh": "配图：RFI",
           "vocab": [
             {
-              "fr": "avalanche",
-              "zh": "雪崩"
+              "fr": "droits de douane",
+              "zh": "关税"
             },
             {
-              "fr": "région",
-              "zh": "地区"
+              "fr": "impose",
+              "zh": "强加的"
             },
             {
-              "fr": "cachemire",
-              "zh": "羊绒"
+              "fr": "droits",
+              "zh": "权利"
             }
           ]
         },
         {
-          "id": "np-6a040d45daa4",
+          "id": "np-1e176357212e",
           "section": "french",
           "region": "CA",
           "source": "La Presse",
-          "published_label": "3h ago",
+          "published_label": "6h ago",
           "lang": "fr",
-          "title": "Marie-Philip Poulin sera décorée de l’Ordre du Canada",
-          "title_zh": "玛丽·菲利普·普兰将被授予加拿大勋章",
-          "summary": "La hockeyeuse québécoise Marie-Philip Poulin sera décorée de l’Ordre du Canada, la plus importante distinction honorifique du Canada aux côtés de 78 autres canadiens d’exception.",
-          "summary_zh": "魁北克曲棍球运动员 Marie-Philip Poulin 将与其他 78 名杰出的加拿大人一起被授予加拿大勋章，这是加拿大最重要的荣誉称号。",
-          "url": "https://www.lapresse.ca/actualites/2026-12-31/marie-philip-poulin-sera-decoree-de-l-ordre-du-canada.php?utm_source=rss&utm_medium=fil&utm_campaign=actualites",
+          "title": "Chaudière-Appalaches | Un skieur de 17 ans meurt au mont Adstock",
+          "title_zh": "肖迪埃-阿巴拉契斯 | 17 岁滑雪者在阿德斯托克山去世",
+          "summary": "Un jeune homme de 17 ans a perdu la vie jeudi après être entré en collision avec une roche au mont Adstock, près de Thetford Mines.",
+          "summary_zh": "星期四，一名 17 岁的年轻人在塞特福德矿附近的阿德斯托克山与岩石相撞后丧生。",
+          "url": "https://www.lapresse.ca/actualites/justice-et-faits-divers/2026-12-31/chaudiere-appalaches/un-skieur-de-17-ans-meurt-au-mont-adstock.php?utm_source=rss&utm_medium=fil&utm_campaign=actualites",
           "kicker": "FR · La Presse",
-          "image_url": "https://mobile-img.lpcdn.ca/v2/924x/r3996/898cd691d0de34879caffd023ee691fe.jpg",
+          "image_url": "https://mobile-img.lpcdn.ca/v2/924x/r3996/c243f5dabc9437e582063981659093e6.jpg",
           "image_caption_en": "Photo: La Presse",
           "image_caption_zh": "配图：La Presse",
           "vocab": [
             {
-              "fr": "philip",
-              "zh": "菲利普"
+              "fr": "chaudière",
+              "zh": "锅炉"
             },
             {
-              "fr": "poulin",
-              "zh": "驹"
+              "fr": "appalaches",
+              "zh": "阿巴拉契亚"
             },
             {
-              "fr": "décorée",
-              "zh": "装饰的"
+              "fr": "skieur",
+              "zh": "滑雪者"
             }
           ]
         },
         {
-          "id": "np-fc27e46b5310",
+          "id": "np-cace0849c2b3",
           "section": "french",
           "region": "FR",
-          "source": "Le Monde",
-          "published_label": "1h ago",
+          "source": "Le Figaro",
+          "published_label": "just now",
           "lang": "fr",
-          "title": "La tempête Eric va balayer une grande partie de la France, 63 départements placés en vigilance orange vendredi pour vent ou pluie-inondation",
-          "title_zh": "风暴埃里克将席卷法国大部分地区，周五有63个省份进入橙色警戒状态，出现风灾或雨灾",
-          "summary": "Les premières rafales sont attendues pour vendredi « au lever du jour, sur l’ouest du pays », tandis que des pluies importantes devraient s’abattre sur le Sud-Ouest vers la mi-journée, selon Météo-France.",
-          "summary_zh": "据法国气象局称，预计周五“黎明时分，该国西部”将出现第一场阵风，而西南部地区将在中午左右出现大雨。",
-          "url": "https://www.lemonde.fr/planete/article/2026/12/31/la-tempete-eric-va-balayer-une-grande-partie-de-la-france-63-departements-places-en-vigilance-orange-vendredi-pour-vent-ou-pluie-inondation_6826948_3245.html",
-          "kicker": "FR · Le Monde",
-          "image_url": "https://img.lemde.fr/2026/12/31/436/0/5240/2620/644/322/60/0/1b35bc4_ftp-1-vuvofej922wt-afp-e3q727g.jpg",
-          "image_caption_en": "Photo: Le Monde",
-          "image_caption_zh": "配图：Le Monde",
+          "title": "Nouvel An : 20 blessés dont six graves dans l’explosion d’un feu de joie dans l’Oise",
+          "title_zh": "新年：瓦兹省篝火爆炸造成 20 人受伤，其中 6 人伤势严重",
+          "summary": "D’importants moyens de secours ont été mobilisés à Montataire, près de Creil. L’origine de l’explosion demeure à ce stade inconnue, selon la préfecture de l’Oise.",
+          "summary_zh": "克雷伊附近的蒙塔泰尔动员了大量紧急资源。瓦兹县表示，现阶段爆炸源尚不清楚。",
+          "url": "https://www.lefigaro.fr/flash-actu/nouvel-an-une-vingtaine-de-blesses-dans-l-explosion-d-un-feu-de-joie-dans-l-oise-20270101",
+          "kicker": "FR · Le Figaro",
+          "image_url": "https://i.f1g.fr/media/cms/1936x1494_crop/2027/01/01/997a9dd388b4665fae65b06d909e859e45153744825d2ce422b6d498ae7e193d.jpg",
+          "image_caption_en": "Photo: Le Figaro",
+          "image_caption_zh": "配图：Le Figaro",
           "vocab": [
             {
-              "fr": "inondation",
-              "zh": "洪水"
+              "fr": "nouvel",
+              "zh": "新的"
             },
             {
-              "fr": "tempête",
-              "zh": "风暴"
+              "fr": "blessés",
+              "zh": "受伤的"
             },
             {
-              "fr": "balayer",
-              "zh": "扫"
+              "fr": "graves",
+              "zh": "严肃的"
             }
           ]
         },
         {
-          "id": "np-79a02ee927e7",
+          "id": "np-54f467392608",
           "section": "french",
           "region": "CA",
           "source": "Radio-Canada (Canada)",
-          "published_label": "1d ago",
+          "published_label": "5h ago",
           "lang": "fr",
-          "title": "Des secrets de l’IA de Google copiés par un pirate, l’ampleur du vol reste inconnue",
-          "title_zh": "谷歌AI机密被黑客复制，盗窃程度仍未知",
-          "summary": "L'intrus a obtenu des instructions informatiques écrites pour deux modèles.",
-          "summary_zh": "入侵者获得了两种模型的书面计算机指令。",
-          "url": "https://ici.radio-canada.ca/article/info/2310395/secrets-ia-google-copies-pirate-ampleur-inconnue",
+          "title": "La discrimination de l’intelligence artificielle dans les processus d’embauche inquiète",
+          "title_zh": "招聘过程中人工智能的歧视令人担忧",
+          "summary": "Des secteurs à prédominance masculine, comme la technologie et l’ingénierie, seraient plus à risque.",
+          "summary_zh": "男性主导的行业，如技术和工程，将面临更大的风险。",
+          "url": "https://ici.radio-canada.ca/article/info/2310682/intelligence-artificielle-embauche-etudiants",
           "kicker": "FR · Radio-Canada (Canada)",
-          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/gemini-bard-google-ia-48277.jpg",
+          "image_url": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-premiere/16x9/emploi-embauche-travail-en-equipe-defis-agisme-cv-entretien-93820.jpg",
           "image_caption_en": "Photo: Radio-Canada (Canada)",
           "image_caption_zh": "配图：Radio-Canada (Canada)",
           "vocab": [
             {
-              "fr": "pirate",
-              "zh": "黑客 / 窃取者"
+              "fr": "intelligence artificielle",
+              "zh": "人工智能"
             },
             {
-              "fr": "secrets",
-              "zh": "秘密"
+              "fr": "technologie",
+              "zh": "科技"
             },
             {
-              "fr": "google",
-              "zh": "谷歌"
+              "fr": "discrimination",
+              "zh": "歧视"
             }
           ]
         }
@@ -5084,11 +5099,11 @@
       "region": "FR",
       "level": "慢速 A2–B2 · 10 分钟",
       "title": "France: les derniers vœux d'Emmanuel Macron / Cuba: un opposant libéré, mais la répression continue / Yémen: les Houthis resserrent l'étau autour de Taëz...",
-      "title_zh": "法国：埃马纽埃尔·马克龙的最后愿望/古巴：释放了对手，但镇压仍在继续/也门：胡塞武装加强了对塔伊兹的控制......",
+      "title_zh": "法国：马克龙的最后愿望/古巴：释放了对手，但镇压仍在继续/也门：胡塞武装加强了对塔伊兹的控制......",
       "summary": "Le Journal en français facile du jeudi 31 décembre 2026, 17 h 00 à Paris.",
       "published_at": "2027-01-01T01:49:08+08:00",
       "published_ts": 1798739348.0,
-      "published_label": "24m ago",
+      "published_label": "9h ago",
       "duration": "10:00",
       "audio_url": "https://aod-fle.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261231.mp3",
       "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261231-france-les-derniers-v%C5%93ux-d-emmanuel-macron-cuba-un-opposant-lib%C3%A9r%C3%A9-mais-la-r%C3%A9pression-continue-y%C3%A9men-les-houthis-resserrent-l-%C3%A9tau-autour-de-ta%C3%ABz?PcNCvtcnHj",
@@ -16188,7 +16203,7 @@
       "summary": "Le Journal en français facile du vendredi 25 décembre 2026, 17 h 00 à Paris.",
       "published_at": "2026-12-26T02:19:02+08:00",
       "published_ts": 1798222742.0,
-      "published_label": "5d ago",
+      "published_label": "6d ago",
       "duration": "10:00",
       "audio_url": "https://aod-fle.akamaized.net/rfi/francais/audio/jff/202612/journal_francais_facile_16h00_-_16h10_gmt_20261225.mp3",
       "page_url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261225-rdc-inondations-meurtri%C3%A8res-%C3%A0-kinshasa-russie-ukraine-la-tr%C3%AAve-peut-elle-durer-france-les-candidats-souhaitent-no%C3%ABl?PcNCvtcnHj",
@@ -19022,7 +19037,7 @@
       "summary": "",
       "published_at": "2026-12-21T07:00:00+08:00",
       "published_ts": 1797807600.0,
-      "published_label": "10d ago",
+      "published_label": "11d ago",
       "duration": "10:00",
       "audio_url": "https://src.mc.tritondigital.com/SRC_RADIOJOURNAL_MOUNT_P/media/mp3/9420d5b0-781b-463a-b2f1-ef992bb1785b/2026-12-20_18_00_00_radiojournal_0000.mp3",
       "page_url": "",
