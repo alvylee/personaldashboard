@@ -1,10 +1,10 @@
 {
-  "generated_at": "2027-01-01T00:31:52+08:00",
+  "generated_at": "2027-01-01T09:28:31+08:00",
   "is_seed": false,
   "counts": {
-    "active": 38,
+    "active": 33,
     "upcoming": 0,
-    "total": 38
+    "total": 33
   },
   "sources": [
     {
@@ -18,7 +18,7 @@
       "id": "gamerpower",
       "name": "GamerPower",
       "status": "ok",
-      "count": 35,
+      "count": 30,
       "error": ""
     },
     {
@@ -30,48 +30,6 @@
     }
   ],
   "items": [
-    {
-      "id": "8056342128f6",
-      "title": "Another Crab's Treasure",
-      "platform": "epic",
-      "platform_label": "Epic Games",
-      "status": "active",
-      "original_price": "$29.99",
-      "url": "https://www.gamerpower.com/open/another-crabs-treasure-epic-games-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/6b352b122c532.jpg",
-      "description": "Another Crab's Treasure turns a hermit crab's money trouble into a colourful soulslike adventure under the sea. It's free on the Epic Games Store for 24 hours, so grab it before December 31! As Kril, you'll dodge, parry ",
-      "start_at": "2026-12-30T19:04:30+08:00",
-      "end_at": "2027-01-01T07:59:00+08:00",
-      "source": "GamerPower"
-    },
-    {
-      "id": "764bfa629156",
-      "title": "Bunnyhop",
-      "platform": "epic",
-      "platform_label": "Epic Games",
-      "status": "active",
-      "original_price": "$4.99",
-      "url": "https://www.gamerpower.com/open/bunnyhop-epic-games-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/6b207153c5fa5.jpg",
-      "description": "Hop into something adorable! Bunnyhop is a cozy little side-scrolling adventure set in Cloverbell Valley, where you'll bounce through all four changing seasons gathering fresh veggies and rescuing your bunny buddies. And",
-      "start_at": "2026-12-15T01:50:51+08:00",
-      "end_at": "2027-01-01T07:59:00+08:00",
-      "source": "GamerPower"
-    },
-    {
-      "id": "cf533f2d5e66",
-      "title": "Calico",
-      "platform": "epic",
-      "platform_label": "Epic Games",
-      "status": "active",
-      "original_price": "$11.99",
-      "url": "https://www.gamerpower.com/open/calico-mobile-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/6b2d4400c38b7.jpg",
-      "description": "Calico is a cozy day-in-the-life sim about rebuilding a cat café. It's free on the Epic Games Store mobile app this week, so claim it before the offer ends. Decorate the café, fill it with cute animals and help the towns",
-      "start_at": "2026-12-24T19:13:22+08:00",
-      "end_at": "2027-01-01T07:59:00+08:00",
-      "source": "GamerPower"
-    },
     {
       "id": "0147fa73a0d1",
       "title": "Together After Dark",
@@ -113,6 +71,20 @@
       "start_at": "2027-01-01T00:00:00+08:00",
       "end_at": "2027-01-08T00:00:00+08:00",
       "source": "Epic Games 官方"
+    },
+    {
+      "id": "98604543a4f5",
+      "title": "Mark of the Deep",
+      "platform": "epic",
+      "platform_label": "Epic Games",
+      "status": "active",
+      "original_price": "$19.99",
+      "url": "https://www.gamerpower.com/open/mark-of-the-deep-mobile-epic-games-giveaway",
+      "image_url": "https://www.gamerpower.com/offers/1b/6b3683c6f3c55.jpg",
+      "description": "Mark of the Deep is a hand-drawn isometric soulslike metroidvania, and the Mobile version is free on the Epic Games Store App right now. Claim it before January 7 and it's yours to keep on mobile.",
+      "start_at": "2026-12-31T19:35:48+08:00",
+      "end_at": "2027-01-08T07:59:00+08:00",
+      "source": "GamerPower"
     },
     {
       "id": "79e0df7e1fbc",
@@ -210,62 +182,6 @@
       "description": "Anna's Quest is a hand-drawn point-and-click adventure, and it's free on GOG right now. Anna has a long journey home through a dark fairytale world full of puzzles. Claim it before January 2, 2027 and it's yours to keep,",
       "start_at": "2026-12-30T17:12:17+08:00",
       "end_at": "2027-01-03T07:59:00+08:00",
-      "source": "GamerPower"
-    },
-    {
-      "id": "2791471a12f6",
-      "title": "Dire Echo",
-      "platform": "other",
-      "platform_label": "PC / 其他",
-      "status": "active",
-      "original_price": "$5.99",
-      "url": "https://www.gamerpower.com/open/dire-echo-itchio-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/6a27eafa35794.jpg",
-      "description": "Explore deep space with this giveaway. Get Dire Echo for free on itch.io, a 3d sci-fi first-person exploration game featuring impressive visuals.",
-      "start_at": "2026-12-23T22:53:19+08:00",
-      "end_at": "2027-01-01T07:59:00+08:00",
-      "source": "GamerPower"
-    },
-    {
-      "id": "b3bd8ef6132b",
-      "title": "NIGHTBELL",
-      "platform": "other",
-      "platform_label": "PC / 其他",
-      "status": "active",
-      "original_price": "$3.99",
-      "url": "https://www.gamerpower.com/open/nightbell-itch-io-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/6a456f543d3c9.jpg",
-      "description": "Download NIGHTBELL for free on Itch.io until December 31 2026. NIGHTBELL is a 3d first person game with a creepy atmosphere. Check it out.",
-      "start_at": "2026-12-23T23:49:40+08:00",
-      "end_at": "2027-01-01T07:59:00+08:00",
-      "source": "GamerPower"
-    },
-    {
-      "id": "b1f2e8f7fdb6",
-      "title": "Rulebound",
-      "platform": "other",
-      "platform_label": "PC / 其他",
-      "status": "active",
-      "original_price": "$6.99",
-      "url": "https://www.gamerpower.com/open/rulebound-itch-io-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/6b0a0de4276dc.jpg",
-      "description": "Score Rulebound for free via itch.io! Rulebound is a 3d surreal incremental game where survival depends on split attention.",
-      "start_at": "2026-11-28T02:10:28+08:00",
-      "end_at": "2027-01-01T07:59:00+08:00",
-      "source": "GamerPower"
-    },
-    {
-      "id": "f2972d78d302",
-      "title": "Madness Inside",
-      "platform": "other",
-      "platform_label": "PC / 其他",
-      "status": "active",
-      "original_price": "$6.99",
-      "url": "https://www.gamerpower.com/open/madness-inside-itch-io-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/67c76007697b3.jpg",
-      "description": "Download Madness Inside for free on Itch.io! Madness Inside is an indie psychological walking simulator where you explore a psychiatric hospital.",
-      "start_at": "2026-12-23T17:03:43+08:00",
-      "end_at": "2027-01-01T07:59:59+08:00",
       "source": "GamerPower"
     },
     {
@@ -420,6 +336,20 @@
       "description": "Download Will Glow the Wisp for free on itch.io! Will Glow the Wisp is a minimalist platformer with lots of particles and bullets.",
       "start_at": "2026-12-11T18:38:44+08:00",
       "end_at": "2027-01-06T07:59:59+08:00",
+      "source": "GamerPower"
+    },
+    {
+      "id": "f2972d78d302",
+      "title": "Madness Inside",
+      "platform": "other",
+      "platform_label": "PC / 其他",
+      "status": "active",
+      "original_price": "$6.99",
+      "url": "https://www.gamerpower.com/open/madness-inside-itch-io-giveaway",
+      "image_url": "https://www.gamerpower.com/offers/1b/67c76007697b3.jpg",
+      "description": "Download Madness Inside for free on Itch.io! Madness Inside is an indie psychological walking simulator where you explore a psychiatric hospital.",
+      "start_at": "2026-12-23T17:03:43+08:00",
+      "end_at": "2028-01-01T07:59:59+08:00",
       "source": "GamerPower"
     },
     {
