@@ -1,10 +1,10 @@
 {
-  "generated_at": "2027-01-02T06:20:59+08:00",
+  "generated_at": "2027-01-02T14:47:50+08:00",
   "is_seed": false,
   "counts": {
-    "active": 33,
+    "active": 28,
     "upcoming": 0,
-    "total": 33
+    "total": 28
   },
   "sources": [
     {
@@ -18,7 +18,7 @@
       "id": "gamerpower",
       "name": "GamerPower",
       "status": "ok",
-      "count": 30,
+      "count": 25,
       "error": ""
     },
     {
@@ -182,76 +182,6 @@
       "description": "Anna's Quest is a hand-drawn point-and-click adventure, and it's free on GOG right now. Anna has a long journey home through a dark fairytale world full of puzzles. Claim it before January 2, 2027 and it's yours to keep,",
       "start_at": "2026-12-30T17:12:17+08:00",
       "end_at": "2027-01-03T07:59:00+08:00",
-      "source": "GamerPower"
-    },
-    {
-      "id": "0044713718ca",
-      "title": "Hotdog Killer",
-      "platform": "other",
-      "platform_label": "PC / 其他",
-      "status": "active",
-      "original_price": "$3.50",
-      "url": "https://www.gamerpower.com/open/hotdog-killer-itch-io-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/6b2e83d619786.jpg",
-      "description": "Hotdog Killer is exactly as silly as it sounds. It's free on itch.io right now, so grab the full game while the sale lasts. A weird little indie to add to the pile.",
-      "start_at": "2026-12-25T17:37:18+08:00",
-      "end_at": "2027-01-02T07:59:00+08:00",
-      "source": "GamerPower"
-    },
-    {
-      "id": "6a0d880fb2e5",
-      "title": "Liminal Lane",
-      "platform": "other",
-      "platform_label": "PC / 其他",
-      "status": "active",
-      "original_price": "$1.99",
-      "url": "https://www.gamerpower.com/open/liminal-lane-itch-io-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/69fe517a04b6a.jpg",
-      "description": "Ready for a short walk? Grab Liminal Lane for free on itch.io until January 1st. Liminal Lane is a very short 3d first person walking simulator.",
-      "start_at": "2026-12-23T22:20:40+08:00",
-      "end_at": "2027-01-02T07:59:00+08:00",
-      "source": "GamerPower"
-    },
-    {
-      "id": "bdde2a06f486",
-      "title": "Liminal Space Holiday",
-      "platform": "other",
-      "platform_label": "PC / 其他",
-      "status": "active",
-      "original_price": "$3.00",
-      "url": "https://www.gamerpower.com/open/liminal-space-holiday-itch-io-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/6aa2ad0a69420.jpg",
-      "description": "Enjoy a Liminal Space Holiday! Score Liminal Space Holiday for free via Itch.io! Liminal Space Holiday is a retro nostalgic adventure game with 3d graphics.",
-      "start_at": "2026-12-23T17:13:46+08:00",
-      "end_at": "2027-01-02T07:59:00+08:00",
-      "source": "GamerPower"
-    },
-    {
-      "id": "6c4e7a7f742f",
-      "title": "Sleep Demon",
-      "platform": "other",
-      "platform_label": "PC / 其他",
-      "status": "active",
-      "original_price": "$1.99",
-      "url": "https://www.gamerpower.com/open/sleep-demon-itchio-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/69ca788f5d0d4.jpg",
-      "description": "Download Sleep Demon for free on Itch.io, a indie single player walking simulator game about sleep paralysis.",
-      "start_at": "2026-07-02T04:24:19+08:00",
-      "end_at": "2027-01-02T07:59:00+08:00",
-      "source": "GamerPower"
-    },
-    {
-      "id": "d9691380192c",
-      "title": "The Lost Painter",
-      "platform": "other",
-      "platform_label": "PC / 其他",
-      "status": "active",
-      "original_price": "$2.99",
-      "url": "https://www.gamerpower.com/open/the-lost-painter-itchio-giveaway",
-      "image_url": "https://www.gamerpower.com/offers/1b/69e7686e9561b.jpg",
-      "description": "Are you into liminal spaces? You can grab The Lost Painter for free on itch.io, it’s a single-player, first-person atmospheric walking sim.",
-      "start_at": "2026-12-23T16:07:10+08:00",
-      "end_at": "2027-01-02T07:59:00+08:00",
       "source": "GamerPower"
     },
     {
